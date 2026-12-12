@@ -320,9 +320,85 @@
       "pq": 65
     },
     "total": 99
+  },
+  {
+    "num": "05",
+    "name": "血液系统",
+    "ver": "v2",
+    "slug": "heme",
+    "src_file": "血液系统_分层刷分_v2.html",
+    "out_file": "heme.html",
+    "subtitle": "总论与症状 · 贫血（IDA/再障/溶贫） · 出血性疾病（ITP） · 白血病 · 淋巴瘤",
+    "storage_keys": [
+      "fudan_heme_study_v2",
+      "fudan_heme_study_v1"
+    ],
+    "counts": {
+      "fc": 22,
+      "fm": 12,
+      "pq": 65
+    },
+    "total": 99
+  },
+  {
+    "num": "06",
+    "name": "内分泌系统",
+    "ver": "v2",
+    "slug": "endo",
+    "src_file": "内分泌系统_分层刷分_v2.html",
+    "out_file": "endo.html",
+    "subtitle": "总论 · 甲亢（Graves/危象） · 甲减与甲肿 · 糖尿病（降糖药/胰岛素/DKA）",
+    "storage_keys": [
+      "fudan_endo_study_v2",
+      "fudan_endo_study_v1"
+    ],
+    "counts": {
+      "fc": 28,
+      "fm": 14,
+      "pq": 50
+    },
+    "total": 92
+  },
+  {
+    "num": "07",
+    "name": "风湿性疾病",
+    "ver": "v2",
+    "slug": "rheum",
+    "src_file": "风湿性疾病_分层刷分_v2.html",
+    "out_file": "rheum.html",
+    "subtitle": "总论与雷诺 · 系统性红斑狼疮（SLE） · 类风湿关节炎（RA）",
+    "storage_keys": [
+      "fudan_rheum_study_v2",
+      "fudan_rheum_study_v1"
+    ],
+    "counts": {
+      "fc": 18,
+      "fm": 9,
+      "pq": 26
+    },
+    "total": 53
+  },
+  {
+    "num": "08",
+    "name": "神经系统",
+    "ver": "v2",
+    "slug": "neuro",
+    "src_file": "神经系统_分层刷分_v2.html",
+    "out_file": "neuro.html",
+    "subtitle": "总论 · 脑血管疾病（TIA/梗死/出血/SAH） · 发作性疾病（癫痫/偏头痛） · 重症肌无力",
+    "storage_keys": [
+      "fudan_neuro_study_v2",
+      "fudan_neuro_study_v1"
+    ],
+    "counts": {
+      "fc": 24,
+      "fm": 12,
+      "pq": 52
+    },
+    "total": 88
   }
 ];
-    const UPCOMING = ["05 血液系统", "06 内分泌系统", "07 神经系统"];
+    const UPCOMING = [];
 
     function readProgress(keys) {
       try {
@@ -377,8 +453,13 @@
         sumMastered > 0 ? `总已过 ${sumMastered}/${sumTotal}` : `共 ${sumTotal} 题`;
 
       const upEl = document.getElementById('upcoming-row');
-      upEl.innerHTML = '<span class="up-label">待上线：</span>' +
-        UPCOMING.map(u => `<span class="up-chip">${u}</span>`).join('');
+      if (UPCOMING.length === 0) {
+        upEl.style.display = 'none';
+      } else {
+        upEl.style.display = '';
+        upEl.innerHTML = '<span class="up-label">待上线：</span>' +
+          UPCOMING.map(u => `<span class="up-chip">${u}</span>`).join('');
+      }
     }
 
     render();

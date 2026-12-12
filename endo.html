@@ -1,0 +1,3285 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <title>内科护理学 · 内分泌系统分层刷分 v2</title>
+  <style>
+    :root {
+      --bg: #f7f8fa;
+      --bg-bar: rgba(247, 248, 250, 0.88);
+      --card: #ffffff;
+      --fg: #18181b;
+      --muted: #64748b;
+      --hint: rgba(24, 24, 27, 0.44);
+      --border: #e4e7ec;
+      --secondary: #eef1f5;
+      --primary: #2563eb;
+      --primary-fg: #ffffff;
+      --error: #dc2626;
+      --error-bg: rgba(220, 38, 38, 0.10);
+      --error-bd: rgba(220, 38, 38, 0.35);
+      --success: #16a34a;
+      --success-bg: rgba(22, 163, 74, 0.12);
+      --warn-bg: #fef08a;
+      --warn-fg: #713f12;
+      --warn-bd: #eab308;
+      --warn-soft: rgba(234, 179, 8, 0.18);
+      --glass-bg: rgba(255, 253, 249, 0.84);
+      --glass-bd: rgba(255, 255, 255, 0.92);
+      --glass-fg: #1e293b;
+      --glass-muted: #475569;
+      --shadow: 0 1px 3px rgba(15, 23, 42, 0.05);
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #0f1115;
+        --bg-bar: rgba(15, 17, 21, 0.88);
+        --card: #181b21;
+        --fg: #f1f5f9;
+        --muted: #94a3b8;
+        --hint: rgba(241, 245, 249, 0.45);
+        --border: #2a2f3a;
+        --secondary: #222630;
+        --primary: #3b82f6;
+        --primary-fg: #ffffff;
+        --error: #f87171;
+        --error-bg: rgba(248, 113, 113, 0.15);
+        --error-bd: rgba(248, 113, 113, 0.40);
+        --success: #4ade80;
+        --success-bg: rgba(74, 222, 128, 0.14);
+        --warn-bg: #fde047;
+        --warn-fg: #422006;
+        --warn-bd: #facc15;
+        --warn-soft: rgba(250, 204, 21, 0.22);
+        --glass-bg: rgba(248, 250, 252, 0.88);
+        --glass-bd: rgba(255, 255, 255, 0.92);
+        --glass-fg: #0f172a;
+        --glass-muted: #475569;
+        --shadow: 0 1px 3px rgba(0, 0, 0, 0.35);
+      }
+    }
+    *, *::before, *::after {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg);
+      color: var(--fg);
+      font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Segoe UI", Roboto, sans-serif;
+      -webkit-font-smoothing: antialiased;
+      min-height: 100vh;
+      min-height: 100dvh;
+    }
+    button {
+      font: inherit;
+      color: inherit;
+      background: none;
+      border: none;
+      padding: 0;
+      cursor: pointer;
+    }
+    .app {
+      max-width: 512px;
+      margin: 0 auto;
+      min-height: 100vh;
+      min-height: 100dvh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* 顶栏两行极简结构 */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: var(--bg);
+      border-bottom: 1px solid var(--border);
+      padding: 8px 12px 8px;
+      padding-top: calc(8px + env(safe-area-inset-top));
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+    .row-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+    }
+    .chapter-tabs {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      overflow-x: auto;
+      min-width: 0;
+      padding: 2px 0;
+      scrollbar-width: none;
+      -ms-overflow-style: none;
+    }
+    .chapter-tabs::-webkit-scrollbar { display: none; }
+    .chip {
+      flex-shrink: 0;
+      font-size: 12px;
+      line-height: 1;
+      padding: 7px 10px;
+      border-radius: 999px;
+      font-weight: 500;
+      background: var(--secondary);
+      color: var(--muted);
+      transition: background 0.15s, color 0.15s;
+    }
+    .chip.active {
+      background: var(--primary);
+      color: var(--primary-fg);
+    }
+    .top-right-tools {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      flex-shrink: 0;
+    }
+    .wrong-btn {
+      flex-shrink: 0;
+      font-size: 12px;
+      font-weight: 500;
+      padding: 5px 9px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--muted);
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      transition: all 0.15s;
+    }
+    .wrong-btn.active {
+      background: var(--error-bg);
+      border-color: var(--error);
+      color: var(--error);
+    }
+    .dot-err {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--error);
+      display: inline-block;
+    }
+    .help-btn {
+      width: 26px;
+      height: 26px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.15s;
+    }
+    .help-btn:active {
+      background: var(--secondary);
+      color: var(--fg);
+    }
+    .row-tier {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+    }
+    .tier-group {
+      flex: 1;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      padding: 2px;
+      border-radius: 9px;
+      background: var(--secondary);
+      border: 1px solid var(--border);
+    }
+    .tier-btn {
+      font-size: 12px;
+      font-weight: 500;
+      padding: 5px 4px;
+      border-radius: 7px;
+      color: var(--muted);
+      transition: all 0.15s;
+    }
+    .tier-btn.active {
+      background: var(--card);
+      color: var(--fg);
+      box-shadow: var(--shadow);
+    }
+    .progress-label {
+      flex-shrink: 0;
+      font-size: 12px;
+      font-variant-numeric: tabular-nums;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      color: var(--muted);
+    }
+    .progress-track {
+      width: 100%;
+      height: 3px;
+      border-radius: 999px;
+      background: var(--secondary);
+      overflow: hidden;
+    }
+    .progress-fill {
+      height: 100%;
+      background: var(--primary);
+      width: 0%;
+      transition: width 0.25s ease;
+    }
+
+    /* 主内容区 */
+    .stage {
+      flex: 1;
+      padding: 11px 12px calc(66px + env(safe-area-inset-bottom));
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .card-wrap {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .card-wrap.card-enter {
+      animation: fadeSlide 0.16s ease-out;
+    }
+    @keyframes fadeSlide {
+      from { opacity: 0; transform: translateY(5px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes revealIn {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .reveal-anim {
+      animation: revealIn 0.16s ease-out;
+    }
+    .card {
+      flex: 1;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 15px;
+      padding: 14px 14px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+    }
+    .card.clickable {
+      cursor: pointer;
+      user-select: none;
+    }
+    .card.clickable:active {
+      background: var(--card);
+    }
+    .meta-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 12px;
+      color: var(--muted);
+      margin-bottom: 10px;
+    }
+    .meta-left {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 5px;
+    }
+    .badge {
+      font-size: 11px;
+      padding: 2px 6px;
+      border-radius: 5px;
+      font-weight: 500;
+    }
+    .badge-red { color: var(--error); font-weight: 600; padding: 0; }
+    .badge-wrong { background: var(--error-bg); color: var(--error); }
+    .badge-warn { background: var(--warn-bg); color: var(--warn-fg); font-weight: 600; }
+    .badge-pass { background: var(--success-bg); color: var(--success); }
+    .pager {
+      display: inline-flex;
+      align-items: center;
+      gap: 2px;
+      flex-shrink: 0;
+      font-variant-numeric: tabular-nums;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    }
+    .pager-btn {
+      width: 26px;
+      height: 26px;
+      border-radius: 6px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--muted);
+      font-size: 16px;
+    }
+    .pager-btn:active { background: var(--secondary); }
+
+    /* 题眼闪卡（极简动态提示区） */
+    .fc-front {
+      font-size: 16.5px;
+      font-weight: 600;
+      line-height: 1.55;
+      color: var(--fg);
+    }
+    .fc-tap-zone {
+      flex: 1;
+      min-height: 180px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 24px 18px;
+      gap: 8px;
+    }
+    .fc-hint-text {
+      font-size: 13.5px;
+      line-height: 1.65;
+      color: var(--hint);
+      max-width: 260px;
+      font-weight: 450;
+    }
+    .fc-tap-dot {
+      width: 28px;
+      height: 3px;
+      border-radius: 999px;
+      background: var(--border);
+      opacity: 0.85;
+    }
+    .fc-back {
+      margin-top: 13px;
+      padding-top: 12px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+    .fc-disease {
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--primary);
+    }
+    .fc-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      font-size: 14px;
+      line-height: 1.55;
+    }
+    .fc-list li {
+      display: flex;
+      gap: 7px;
+    }
+    .bullet { color: var(--muted); user-select: none; }
+    .hl { color: var(--error); font-weight: 600; }
+
+    /* 涂黑费曼三态（0闪白平滑微过渡） */
+    .fm-q {
+      font-size: 14.5px;
+      font-weight: 600;
+      line-height: 1.55;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--border);
+      white-space: pre-line;
+    }
+    .fm-tools {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 6px 0 3px;
+    }
+    .fm-state-hint {
+      font-size: 11px;
+      color: var(--muted);
+    }
+    .fm-toggle {
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--primary);
+      padding: 3px 4px;
+    }
+    .fm-body {
+      font-size: 14px;
+      line-height: 1.82;
+      flex: 1;
+    }
+    .fm-body p { margin: 0 0 3px; }
+    .fm-gap { height: 7px; }
+    .cloze-hidden {
+      background: var(--fg);
+      color: transparent;
+      border-radius: 5px;
+      padding: 1px 7px;
+      margin: 0 2px;
+      cursor: pointer;
+      user-select: none;
+      display: inline-block;
+      line-height: 1.38;
+      border: 1.5px solid transparent;
+      transition: background-color 0.16s ease, color 0.16s ease, border-color 0.16s ease, box-shadow 0.16s ease;
+    }
+    .cloze-hidden.has-mark {
+      border-color: var(--warn-bd);
+      box-shadow: 0 0 0 2px var(--warn-soft);
+    }
+    .cloze-revealed {
+      background: transparent;
+      color: var(--primary);
+      font-weight: 600;
+      padding: 1px 3px;
+      margin: 0 1px;
+      border-bottom: 1.5px solid var(--primary);
+      border-radius: 2px;
+      cursor: pointer;
+      display: inline;
+      transition: background-color 0.16s ease, color 0.16s ease, border-color 0.16s ease;
+    }
+    .cloze-revealed.soft-open {
+      color: var(--muted);
+      font-weight: 500;
+      border-bottom-color: var(--border);
+    }
+    .cloze-yellow {
+      background: var(--warn-bg);
+      color: var(--warn-fg);
+      font-weight: 700;
+      padding: 1px 5px;
+      margin: 0 1px;
+      border-radius: 5px;
+      box-shadow: inset 0 -1.5px 0 var(--warn-bd);
+      cursor: pointer;
+      display: inline;
+      transition: background-color 0.16s ease, color 0.16s ease, box-shadow 0.16s ease;
+    }
+
+    /* 单选题库与毒药对比 */
+    .pq-q {
+      font-size: 14.5px;
+      font-weight: 600;
+      line-height: 1.55;
+      margin-bottom: 12px;
+    }
+    .opts {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .opt-btn {
+      width: 100%;
+      text-align: left;
+      font-size: 14px;
+      line-height: 1.42;
+      padding: 11px 12px;
+      min-height: 46px;
+      border-radius: 11px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--fg);
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+      transition: background-color 0.16s ease, border-color 0.16s ease, color 0.16s ease, opacity 0.16s ease;
+    }
+    .opt-btn:active { transform: scale(0.99); }
+    .opt-key {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      opacity: 0.65;
+      flex-shrink: 0;
+    }
+    .opt-btn.correct {
+      background: var(--success-bg);
+      border-color: var(--success);
+      color: var(--success);
+      font-weight: 600;
+    }
+    .opt-btn.wrong {
+      background: var(--error-bg);
+      border-color: var(--error);
+      color: var(--error);
+    }
+    .opt-btn.selected {
+      background: rgba(37, 99, 235, 0.10);
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+    .opt-btn.missed {
+      background: var(--warn-soft);
+      border-color: var(--warn-bd);
+      color: var(--warn-fg);
+    }
+    .badge-multi {
+      background: rgba(37, 99, 235, 0.12);
+      color: var(--primary);
+    }
+    .opt-btn.dim {
+      color: var(--muted);
+      opacity: 0.6;
+    }
+    .compare-box {
+      margin-top: 12px;
+      padding-top: 10px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+    .compare-row {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 10px;
+      font-size: 12.5px;
+      line-height: 1.42;
+      padding: 2px 0;
+    }
+    .compare-k {
+      font-weight: 600;
+      color: var(--fg);
+      flex-shrink: 0;
+    }
+    .compare-v {
+      text-align: right;
+      color: var(--muted);
+    }
+
+    /* 底部操作按钮（粘底悬浮，长答案无需下拉寻找） */
+    .sticky-actions {
+      position: sticky;
+      bottom: calc(58px + env(safe-area-inset-bottom));
+      z-index: 15;
+      padding: 6px 0 2px;
+      background: linear-gradient(to bottom, transparent, var(--bg) 28%);
+    }
+    .actions {
+      display: grid;
+      gap: 10px;
+    }
+    .actions.cols-1 { grid-template-columns: 1fr; }
+    .actions.cols-2 { grid-template-columns: 1fr 1fr; }
+    .btn {
+      min-height: 48px;
+      border-radius: 12px;
+      font-size: 14px;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: transform 0.1s, background-color 0.16s, color 0.16s, border-color 0.16s;
+    }
+    .btn:active { transform: scale(0.98); }
+    .btn-primary {
+      background: var(--primary);
+      color: var(--primary-fg);
+    }
+    .btn-danger {
+      background: var(--card);
+      border: 1px solid var(--error-bd);
+      color: var(--error);
+      box-shadow: inset 0 0 0 100px var(--error-bg);
+    }
+    .btn-warn {
+      background: var(--warn-bg);
+      border: 1px solid var(--warn-bd);
+      color: var(--warn-fg);
+    }
+    .is-hidden { display: none !important; }
+
+    /* 空态 */
+    .empty {
+      margin: auto 0;
+      padding: 56px 16px;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 14px;
+    }
+    .empty-title { font-size: 15px; font-weight: 600; }
+    .empty-btn {
+      font-size: 13px;
+      font-weight: 500;
+      padding: 10px 18px;
+      border-radius: 10px;
+      background: var(--secondary);
+      color: var(--fg);
+    }
+
+    /* 底部三模式导航栏 */
+    .bottom-nav {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 20;
+      background: var(--card);
+      border-top: 1px solid var(--border);
+      padding-bottom: env(safe-area-inset-bottom);
+    }
+    .mode-tabs {
+      max-width: 512px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      height: 52px;
+    }
+    .mode-btn {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 3px;
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--muted);
+    }
+    .mode-btn.active { color: var(--primary); font-weight: 600; }
+    .mode-bar {
+      width: 22px;
+      height: 2.5px;
+      border-radius: 999px;
+      background: var(--primary);
+      opacity: 0;
+      transition: opacity 0.15s;
+    }
+    .mode-btn.active .mode-bar { opacity: 1; }
+
+    /* ==================== 聚光灯 + 奶油白毛玻璃新手向导 ==================== */
+    .tour-root {
+      position: fixed;
+      inset: 0;
+      z-index: 90;
+      display: none;
+    }
+    .tour-root.open {
+      display: block;
+    }
+    .tour-blocker {
+      position: fixed;
+      inset: 0;
+      z-index: 91;
+      background: transparent;
+    }
+    .tour-spot {
+      position: fixed;
+      z-index: 92;
+      pointer-events: none;
+      border-radius: 14px;
+      border: 1.5px solid rgba(255, 255, 255, 0.9);
+      box-shadow:
+        0 0 0 9999px rgba(15, 23, 42, 0.56),
+        0 0 0 5px rgba(255, 255, 255, 0.18);
+      transition:
+        top 0.36s cubic-bezier(0.22, 1, 0.36, 1),
+        left 0.36s cubic-bezier(0.22, 1, 0.36, 1),
+        width 0.36s cubic-bezier(0.22, 1, 0.36, 1),
+        height 0.36s cubic-bezier(0.22, 1, 0.36, 1),
+        border-radius 0.36s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .tour-card {
+      position: fixed;
+      z-index: 95;
+      width: min(332px, calc(100vw - 28px));
+      padding: 16px 16px 14px;
+      border-radius: 20px;
+      background: var(--glass-bg);
+      backdrop-filter: blur(16px) saturate(160%);
+      -webkit-backdrop-filter: blur(16px) saturate(160%);
+      border: 1px solid var(--glass-bd);
+      box-shadow:
+        0 14px 36px rgba(15, 23, 42, 0.24),
+        inset 0 1px 0 rgba(255, 255, 255, 0.95);
+      color: var(--glass-fg);
+      transition:
+        top 0.32s cubic-bezier(0.22, 1, 0.36, 1),
+        left 0.32s cubic-bezier(0.22, 1, 0.36, 1),
+        opacity 0.22s ease;
+    }
+    .tour-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 8px;
+    }
+    .tour-step-pill {
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--primary);
+      background: rgba(37, 99, 235, 0.10);
+      padding: 3px 8px;
+      border-radius: 999px;
+      font-variant-numeric: tabular-nums;
+    }
+    .tour-skip {
+      font-size: 12px;
+      color: var(--glass-muted);
+      padding: 3px 4px;
+    }
+    .tour-title {
+      font-size: 15px;
+      font-weight: 700;
+      margin-bottom: 5px;
+      color: var(--glass-fg);
+    }
+    .tour-desc {
+      font-size: 13px;
+      line-height: 1.6;
+      color: var(--glass-muted);
+      margin-bottom: 13px;
+    }
+    .tour-desc .pill-y {
+      background: var(--warn-bg);
+      color: var(--warn-fg);
+      font-weight: 700;
+      padding: 0 5px;
+      border-radius: 4px;
+    }
+    .tour-foot {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .tour-dots {
+      display: flex;
+      gap: 5px;
+      align-items: center;
+    }
+    .tour-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 999px;
+      background: rgba(100, 116, 139, 0.32);
+      transition: all 0.2s;
+    }
+    .tour-dot.active {
+      width: 18px;
+      background: var(--primary);
+    }
+    .tour-btns {
+      display: flex;
+      gap: 7px;
+      align-items: center;
+    }
+    .tour-prev {
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--glass-muted);
+      padding: 7px 11px;
+      border-radius: 10px;
+      background: rgba(15, 23, 42, 0.06);
+    }
+    .tour-next {
+      font-size: 12.5px;
+      font-weight: 600;
+      color: #ffffff;
+      background: var(--primary);
+      padding: 7px 14px;
+      border-radius: 10px;
+      box-shadow: 0 4px 12px rgba(37, 99, 235, 0.28);
+    }
+
+    .home-back-btn {
+      width: 28px;
+      height: 28px;
+      border-radius: 999px;
+      background: var(--secondary);
+      color: var(--muted);
+      font-size: 16px;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      text-decoration: none;
+      flex-shrink: 0;
+      line-height: 1;
+      transition: background 0.15s, color 0.15s;
+    }
+    .home-back-btn:active { background: var(--border); color: var(--fg); }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <header id="topbar" class="topbar">
+      <div class="row-top">
+        <a href="./index.html" class="home-back-btn" aria-label="返回系统列表" title="返回主页">‹</a>
+        <div id="chapter-tabs" class="chapter-tabs"></div>
+        <div class="top-right-tools">
+          <button id="wrong-filter-btn" class="wrong-btn" type="button">
+            <span class="dot-err"></span>
+            <span>错题</span>
+            <span id="wrong-count" style="font-variant-numeric:tabular-nums">0</span>
+          </button>
+          <button id="help-btn" class="help-btn" type="button" aria-label="使用向导">?</button>
+        </div>
+      </div>
+      <div id="tier-row" class="row-tier">
+        <div id="tier-tabs" class="tier-group"></div>
+        <div id="progress-label" class="progress-label">0/0</div>
+      </div>
+      <div class="progress-track">
+        <div id="progress-bar" class="progress-fill"></div>
+      </div>
+    </header>
+
+    <main id="main-stage" class="stage"></main>
+
+    <nav id="bottom-nav" class="bottom-nav">
+      <div id="mode-tabs" class="mode-tabs"></div>
+    </nav>
+  </div>
+
+  <!-- 聚光灯 + 奶油白毛玻璃向导层 -->
+  <div id="tour-root" class="tour-root" aria-modal="true" role="dialog">
+    <div id="tour-blocker" class="tour-blocker"></div>
+    <div id="tour-spot" class="tour-spot"></div>
+    <div id="tour-card" class="tour-card">
+      <div class="tour-head">
+        <span id="tour-step-pill" class="tour-step-pill">1 / 4</span>
+        <button id="tour-skip" class="tour-skip" type="button">跳过</button>
+      </div>
+      <div id="tour-title" class="tour-title"></div>
+      <div id="tour-desc" class="tour-desc"></div>
+      <div class="tour-foot">
+        <div id="tour-dots" class="tour-dots"></div>
+        <div class="tour-btns">
+          <button id="tour-prev" class="tour-prev" type="button">上一步</button>
+          <button id="tour-next" class="tour-next" type="button">下一步</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const CHAPTERS = [
+  "全部",
+  "总论",
+  "甲亢",
+  "甲减与甲肿",
+  "糖尿病"
+];
+    const TIERS = [
+      { id: 60, label: '60% 掌握', short: '掌握' },
+      { id: 80, label: '80% 熟悉', short: '熟悉' },
+      { id: 90, label: '90% 了解', short: '了解' }
+    ];
+
+    const FLASHCARDS = [
+  {
+    "id": "fc-endo-1",
+    "chapter": "总论",
+    "tier": 60,
+    "red": true,
+    "isEn": false,
+    "tag": "总论 · 红字掌握",
+    "front": "内分泌系统激素分泌最主要的调节机制是什么？包含哪三大功能轴？",
+    "back": "主要机制：{{反馈调节（负反馈为主）}}。\n三大轴：{{下丘脑-腺垂体-甲状腺轴}}、{{肾上腺皮质轴}}、{{性腺轴}}。\n另有{{神经调节}}（交感↑→儿茶酚胺↑；迷走↑→胰岛素↑）、{{效应物调节}}及{{神经-内分泌-免疫调节环路}}。"
+  },
+  {
+    "id": "fc-endo-2",
+    "chapter": "总论",
+    "tier": 60,
+    "red": true,
+    "isEn": false,
+    "tag": "总论 · 红字掌握",
+    "front": "甲状腺两类细胞分别分泌什么激素？参与血钙调节的三大激素方向如何？",
+    "back": "• 甲状腺{{滤泡上皮细胞}} → 甲状腺素（T3、T4）；\n• 甲状腺{{滤泡旁细胞}} → {{降钙素（CT）}}。\n• 血钙调节：{{PTH}}、{{维生素D3（1,25-(OH)2-D3）}} → 血钙{{升高（+）}}；{{降钙素（CT）}} → 血钙{{降低（-）}}。"
+  },
+  {
+    "id": "fc-endo-3",
+    "chapter": "总论",
+    "tier": 80,
+    "red": false,
+    "isEn": false,
+    "tag": "总论 · 熟悉",
+    "front": "速配内分泌常用动态/特殊检查的临床意义：TRH 兴奋、¹³¹I 摄取率、地塞米松抑制、尿 VMA。",
+    "back": "• {{TRH兴奋试验}}：鉴别原发性与中枢性甲减；\n• {{甲状腺¹³¹I摄取率}}：鉴别甲状腺毒症病因；\n• {{口服地塞米松抑制试验}}：诊断库欣综合征及病因鉴别；\n• {{尿儿茶酚胺及VMA}}：诊断嗜铬细胞瘤；\n• {{OGTT}}：糖尿病可疑者明确诊断。"
+  },
+  {
+    "id": "fc-endo-4",
+    "chapter": "总论",
+    "tier": 80,
+    "red": false,
+    "isEn": true,
+    "tag": "总论 · 英译中",
+    "front": "endocrine / paracrine / autocrine / neurocrine / Cushing syndrome",
+    "back": "• endocrine：{{内分泌}}（最经典）；\n• paracrine：{{旁分泌}}；\n• autocrine：{{自分泌}}；\n• neurocrine：{{神经分泌}}；\n• Cushing syndrome：{{库欣综合征}}（特征：满月脸、向心性肥胖、皮肤紫纹）。"
+  },
+  {
+    "id": "fc-endo-5",
+    "chapter": "甲亢",
+    "tier": 60,
+    "red": true,
+    "isEn": false,
+    "tag": "甲亢 · 23级单选真题",
+    "front": "Graves 病（GD）的四大核心临床表现与甲状腺特异性体征是什么？",
+    "back": "四大核心表现（PPT红字）：{{甲状腺毒症}}、{{弥漫性甲状腺肿}}、{{眼征}}、{{胫前黏液性水肿}}。\n特异性体征：甲状腺弥漫对称肿大、质软无压痛，{{双上极触及震颤、闻及血管杂音}}（肿大程度与病情无明显关系）。"
+  },
+  {
+    "id": "fc-endo-6",
+    "chapter": "甲亢",
+    "tier": 60,
+    "red": true,
+    "isEn": false,
+    "tag": "甲亢 · 掌握",
+    "front": "单纯性突眼 vs 浸润性突眼（GO）的发病机制及保护眼睛关键措施？",
+    "back": "• 单纯性突眼（双侧）：交感兴奋致{{眼外肌、提上睑肌张力增高}}。\n• 浸润性突眼（常一侧重）：{{眶后组织自身免疫炎症}}。\n• 护眼核心：外出戴墨镜、人工泪液/眼药水湿润勿揉眼、睡前涂眼膏+眼罩覆盖、{{睡觉抬高床头}}、{{限制水钠摄入}}（适量利尿剂）、戒烟、定期查角膜。"
+  },
+  {
+    "id": "fc-endo-7",
+    "chapter": "甲亢",
+    "tier": 60,
+    "red": true,
+    "isEn": false,
+    "tag": "甲亢 · 危象必背",
+    "front": "甲状腺危象的典型表现及「五步药物抢救」核心顺序是什么？",
+    "back": "表现：{{高热（>39℃）}}、{{心率 140～240 次/分}}（常伴房颤/房扑）、烦躁大汗、{{呕吐腹泻}}→脱水休克昏迷。\n抢救顺序：① 首选 {{PTU}}（首剂 500～1000 mg）抑合成（绝不停 ATD）；② {{口服 PTU 后 1 h}} 加{{复方碘口服溶液}}抑释放；③ {{普萘洛尔}}抑 T4→T3；④ {{氢化可的松}}静滴；⑤ 透析/血浆置换+降温吸氧补液。"
+  },
+  {
+    "id": "fc-endo-8",
+    "chapter": "甲亢",
+    "tier": 60,
+    "red": true,
+    "isEn": false,
+    "tag": "甲亢 · 用药核心",
+    "front": "ATD（PTU vs MMI）的作用差异、维持疗程、粒细胞减少停药标准及疗效观察标志？",
+    "back": "• {{PTU}} 既抑合成又阻断外周 {{T4→T3}}（危象、严重病例、{{妊娠早期首选}}）；{{MMI}} 为一般治疗及{{哺乳期首选}}（哺乳后服药，3 h 后再哺乳）。\n• 维持期：{{1.5～2 年}}。\n• 粒细胞减少（多发于用药后 2～3 个月）：{{WBC < 3×10⁹/L 或 N < 1.5×10⁹/L}} 立即停药；伴发热咽痛立即停药。\n• 治疗有效标志：{{脉搏减慢、体重增加}}。"
+  },
+  {
+    "id": "fc-endo-9",
+    "chapter": "甲亢",
+    "tier": 60,
+    "red": false,
+    "isEn": false,
+    "tag": "甲亢 · 饮食掌握",
+    "front": "甲亢病人的饮食护理原则（补什么、喝多少、忌什么）？",
+    "back": "• 原则：{{高热量、高蛋白、高维生素}}及矿物质饮食；\n• 饮水：充足饮水 {{2000～3000 ml/d}}（合并心脏病者避免大量饮水）；\n• 三忌：禁食刺激性食物饮料、{{减少粗纤维摄入}}（防腹泻加重）、{{避免含碘丰富食物}}（海带/紫菜）及致甲状腺肿食物。"
+  },
+  {
+    "id": "fc-endo-10",
+    "chapter": "甲亢",
+    "tier": 80,
+    "red": false,
+    "isEn": false,
+    "tag": "甲亢 · 熟悉检查",
+    "front": "诊断甲亢「最敏感一线指标」「主要诊断指标」「GD 病因指标」分别是？",
+    "back": "• 最敏感/一线筛查：{{敏感 TSH（sTSH < 0.1 mU/L）}}；\n• 诊断主要指标：{{FT3、FT4}}（直接反映甲功）；\n• T3 型甲亢特异性指标：{{TT3}}；\n• 诊断 GD 重要指标：{{TRAb、TSAb}}（TSH 受体刺激抗体）；\n• 毒症病因鉴别：{{¹³¹I 摄取率}}（甲亢升高且{{高峰前移}}）。"
+  },
+  {
+    "id": "fc-endo-11",
+    "chapter": "甲亢",
+    "tier": 80,
+    "red": false,
+    "isEn": false,
+    "tag": "甲亢 · 治疗对比",
+    "front": "放射性 ¹³¹I 与手术治疗甲亢各自的禁忌证与核心并发症？",
+    "back": "• {{¹³¹I 治疗}}：β 射线破坏滤泡；禁忌：{{妊娠、哺乳期妇女}}；并发症：{{甲减（发生率高）}}、放射性甲状腺炎、浸润性突眼恶化。\n• {{手术治疗}}：禁忌：{{浸润性突眼}}、严重心肝肾病、{{妊娠早/晚期}}、轻症可药控者；并发症：喉上/喉返神经损伤、甲旁减、出血感染、甲状腺危象。\n• {{复方碘溶液}}：{{仅用于术前准备和甲状腺危象}}。"
+  },
+  {
+    "id": "fc-endo-12",
+    "chapter": "甲亢",
+    "tier": 60,
+    "red": false,
+    "isEn": true,
+    "tag": "甲亢 · 英译中",
+    "front": "Thyrotoxicosis / Hyperthyroidism / Graves' ophthalmopathy (GO, TED) / Thyroid storm",
+    "back": "• Thyrotoxicosis：{{甲状腺毒症}}；\n• Hyperthyroidism：{{甲状腺功能亢进症}}；\n• Graves' ophthalmopathy (GO) / thyroid eye disease (TED)：{{Graves 眼病 / 甲状腺眼病（浸润性突眼）}}；\n• Thyroid storm：{{甲状腺危象}}。"
+  },
+  {
+    "id": "fc-endo-13",
+    "chapter": "甲减与甲肿",
+    "tier": 80,
+    "red": false,
+    "isEn": false,
+    "tag": "甲肿 · 熟悉",
+    "front": "地方性甲状腺肿的流行病学判定标准及评估甲状腺结节恶性风险的首选检查？",
+    "back": "• 地方性甲状腺肿：某地区儿童单纯性甲状腺肿患病率 {{≥5%}}（主因缺碘）；\n• 首选检查：{{B 超}}（单纯性甲状腺肿主要检查及评估结节恶性风险首选方法）；\n• 预防：妊娠/哺乳期适度增碘，避免致甲状腺肿食物及含氟/钙过多饮水。"
+  },
+  {
+    "id": "fc-endo-14",
+    "chapter": "甲减与甲肿",
+    "tier": 60,
+    "red": true,
+    "isEn": false,
+    "tag": "甲减 · 抢救重点",
+    "front": "黏液性水肿昏迷的「五低」表现、主要诱因与抢救措施是什么？",
+    "back": "• 特征「五低」：{{低反应、低体温、低通气功能、低心率、低血压}}（死亡率达 20%）；\n• 诱因：{{寒冷、感染}}、手术、使用麻醉镇静药；\n• 抢救：{{先静滴氢化可的松覆盖}}（防肾上腺危象），再给甲状腺激素（PPT：{{碘塞罗宁静注}}；临床注：ATA 首选静脉左甲状腺素 T4）+ {{保暖、吸氧、通畅气道}} + 补液抗感染。"
+  },
+  {
+    "id": "fc-endo-15",
+    "chapter": "甲减与甲肿",
+    "tier": 80,
+    "red": false,
+    "isEn": false,
+    "tag": "甲减 · 熟悉",
+    "front": "甲减的病理特征、最敏感早期检查、定位试验及常规治疗药物？",
+    "back": "• 病理特征：{{黏多糖}}在组织和皮肤堆积（非凹陷性黏液性水肿）；\n• 最敏感早期指标：{{TSH}}（TT4/FT4 必备）；\n• 定位诊断：{{TRH 兴奋试验}}鉴别原发性 vs 中枢性甲减；\n• 常规治疗：{{左甲状腺素终身替代}}。"
+  },
+  {
+    "id": "fc-endo-16",
+    "chapter": "甲减与甲肿",
+    "tier": 80,
+    "red": false,
+    "isEn": true,
+    "tag": "甲减与甲肿 · 英译中",
+    "front": "Simple goiter / Hypothyroidism / Myxedema",
+    "back": "• Simple goiter：{{单纯性甲状腺肿}}；\n• Hypothyroidism：{{甲状腺功能减退症}}；\n• Myxedema：{{黏液性水肿}}。"
+  },
+  {
+    "id": "fc-endo-17",
+    "chapter": "糖尿病",
+    "tier": 60,
+    "red": true,
+    "isEn": false,
+    "tag": "糖尿病 · 红字诊断切点",
+    "front": "糖尿病 WHO 1999 诊断标准、IFG/IGT 切点、GDM 切点及 HbA1c 标准？",
+    "back": "• DM 诊断（任一+重复确认）：典型症状+随机血糖 {{≥11.1 mmol/L}}，或 FPG {{≥7.0 mmol/L}}，或 OGTT 2hPG {{≥11.1 mmol/L}}（2020 指南纳入 {{HbA1c ≥6.5%}}）。\n• 糖尿病前期：{{IFG}} 为 FPG {{6.1～6.9}}（<7.0）且 2hPG <7.8；{{IGT}} 为 FPG <7.0 且 2hPG {{7.8～<11.1}}。\n• GDM：FPG {{≥5.1}} / 1h {{≥10.0}} / 2h {{≥8.5}} mmol/L。"
+  },
+  {
+    "id": "fc-endo-18",
+    "chapter": "糖尿病",
+    "tier": 60,
+    "red": true,
+    "isEn": false,
+    "tag": "糖尿病 · 1型 vs 2型",
+    "front": "1 型糖尿病 vs 2 型糖尿病的核心发病机制、启动因素、抗体与临床特点差异？",
+    "back": "• {{1 型 DM}}：青少年、起病急、三多一少明显、少肥胖、{{胰岛素绝对不足}}（残存 β 细胞 10%）、抗体阳性（ICA/IAA/GADA）、启动最重要环境因素为{{病毒感染}}、{{有自发 DKA 倾向}}。\n• {{2 型 DM}}：成人、隐匿、多肥胖、{{胰岛素抵抗（IR）+ β 细胞分泌缺陷}}（第一时相减弱消失）、不易自发酮症。"
+  },
+  {
+    "id": "fc-endo-19",
+    "chapter": "糖尿病",
+    "tier": 60,
+    "red": true,
+    "isEn": false,
+    "tag": "糖尿病 · OGTT 与糖化指标",
+    "front": "OGTT 成人糖量、前 3 天碳水要求及 HbA1c vs 糖化白蛋白（GA）反映时间？",
+    "back": "• OGTT：试验前 3 天碳水{{不少于 150 g/天}}；禁食 {{8～10 h}}；成人口服无水葡萄糖 {{75 g}}（溶于 300 ml 水，5 min 内服完）；第一口计时，0/30/60/120/180 min 采血。\n• {{HbA1c}}：反映采血前 {{8～12 周}}平均血糖（<6.5% 良好）；\n• {{糖化白蛋白（GA）}}：反映近 {{2～3 周}}平均血糖（正常 11%～17%）。"
+  },
+  {
+    "id": "fc-endo-20",
+    "chapter": "糖尿病",
+    "tier": 60,
+    "red": true,
+    "isEn": false,
+    "tag": "糖尿病 · 21级真题核心",
+    "front": "五大常见口服降糖药的「服药时间」与「标志性不良反应」速配？",
+    "back": "• {{磺脲类}}：{{餐前 30 min}}；副作用：{{低血糖}}、体重增加；\n• {{双胍类}}（肥胖 T2DM 一线）：{{餐中或餐后}}；副作用：胃肠反应、金属味、VitB12 缺乏、{{乳酸酸中毒}}；\n• {{噻唑烷二酮（TZDs）}}：空腹/餐前；副作用：{{水肿、骨折、心衰风险}}；\n• {{α-糖苷酶抑制剂}}：{{与第一口饭同时嚼服}}；副作用：{{腹部胀气}}；\n• {{SGLT-2 抑制剂}}：抑制肾小管重吸收；副作用：{{生殖泌尿道感染}}。"
+  },
+  {
+    "id": "fc-endo-21",
+    "chapter": "糖尿病",
+    "tier": 60,
+    "red": true,
+    "isEn": false,
+    "tag": "糖尿病 · 23级10分大题",
+    "front": "DKA 抢救「四大核心数字」：首要措施、胰岛素速率、换液切点、补钾与补碱切点？",
+    "back": "① 首要关键：{{补液}}（先快后慢、先盐后糖，1～2 h 输 NS 1000～2000 ml）；\n② {{小剂量胰岛素}}：{{0.1 U/(kg·h)}} 短效 RI 静滴；血糖降至 {{13.9 mmol/L}} 改 5% GS + RI（2～4 g 糖:1 U）；缓解转皮下前与静脉重叠 1～2 h（勿单凭尿酮转阴）；\n③ 补钾：血钾升至 3.5 再用胰岛素，{{见尿补钾}}（尿量 >40 ml/h、K+ <5.2）；\n④ 补碱：仅 {{pH ≤ 6.9}}（ADA 2024：<7.0）给等渗碳酸氢钠；\n⑤ 急救护理：立即建立{{两条}}静脉通路、低流量吸氧、记 24 h 出入量。"
+  },
+  {
+    "id": "fc-endo-22",
+    "chapter": "糖尿病",
+    "tier": 60,
+    "red": true,
+    "isEn": false,
+    "tag": "糖尿病 · 低血糖急救",
+    "front": "糖尿病患者低血糖诊断阈值及「15/15 急救原则」？",
+    "back": "• 阈值：非 DM ≤2.8 mmol/L；{{DM 患者 ≤3.9 mmol/L}}。\n• {{15/15 原则}}：清醒者口服 {{15～20 g 糖类}} → {{15 min}} 后复测血糖，仍 ≤3.9 再补 1 份；>3.9 但距下餐 >1 h 加淀粉/蛋白食物；意识障碍静注 {{50% GS 20～40 ml}}（或肌注胰高血糖素 0.5～1 mg），仍 ≤3.0 推 50% GS 60 ml；续测 24～48 h。"
+  },
+  {
+    "id": "fc-endo-23",
+    "chapter": "糖尿病",
+    "tier": 60,
+    "red": true,
+    "isEn": false,
+    "tag": "糖尿病 · 胰岛素红字",
+    "front": "胰岛素使用的五大硬核铁律（消毒、部位吸收速度、吸药顺序、轮换、保存）？",
+    "back": "① 消毒：PPT 红字用{{酒精}}待干后注射，不用含碘消毒剂（临床注：碘变性属传统教学说法，核心为清洁待干）；\n② 吸收快→慢：{{腹部（87 min，首选，避脐周 5 cm）> 手臂（144）> 臀部（155）> 大腿（164，避内侧）}}；\n③ 合用吸药：短效 RI 与传统 PZI/NPH 合用时{{先抽清澈短效 RI，再抽混悬 PZI/NPH}}（{{甘精/地特/德谷等长效类似物严禁混抽}}！）；\n④ 轮换：同部位点距 {{≥1 cm}}，1 月不重复，针头一次性；\n⑤ 保存：未拆封 {{2～8℃ 冷藏}}；已拆封 {{常温（<25℃）避晒，4 周（28～30 天）内用完}}（按说明书为准）。"
+  },
+  {
+    "id": "fc-endo-24",
+    "chapter": "糖尿病",
+    "tier": 60,
+    "red": true,
+    "isEn": false,
+    "tag": "糖尿病 · 经典鉴别",
+    "front": "清晨空腹高血糖两大陷阱：黎明现象 vs Somogyi 反应如何鉴别与调药？",
+    "back": "靠{{夜间多次测血糖}}鉴别：\n• {{黎明现象}}：夜间血糖良好，仅黎明因皮质醇/GH 等拮抗激素↑致高血糖 → {{增加睡前胰岛素}}；\n• {{Somogyi 反应}}：夜间发生未察觉的{{低血糖}}→反跳性高血糖 → {{减少睡前胰岛素、睡前适量加餐}}。"
+  },
+  {
+    "id": "fc-endo-25",
+    "chapter": "糖尿病",
+    "tier": 60,
+    "red": true,
+    "isEn": false,
+    "tag": "糖尿病 · 饮食核心",
+    "front": "糖尿病饮食三大营养素占比、标准体重公式、限盐标准及吃水果血糖条件？",
+    "back": "• 关键：{{控制总热量}}；标准体重（kg）= {{身高（cm）- 105}}；\n• 营养素：{{碳水 50%～65%}}（4 kcal/g）、脂肪 20%～30%（9 kcal/g）、蛋白 15%～20%（4 kcal/g；肾功正常 1.0 / 显性蛋白尿 0.8 / GFR↓ 0.6 g/kg）；食盐 {{< 6 g/d}}；低 GI（≤55%）；\n• 水果条件：{{FBG < 7.8 mmol/L 且 2hPG < 10.0 mmol/L}} 时两餐间或睡前吃 1 份（1 交换份 ≈ 80 kcal）。"
+  },
+  {
+    "id": "fc-endo-26",
+    "chapter": "糖尿病",
+    "tier": 60,
+    "red": false,
+    "isEn": false,
+    "tag": "糖尿病 · 运动与五驾马车",
+    "front": "糖尿病管理「五驾马车」及运动处方核心参数与禁忌证？",
+    "back": "• 五驾马车：{{教育（核心）、饮食（基础）、运动（手段）、药物（武器）、监测（保障）}}。\n• 运动参数：目标心率 {{= 170 - 年龄}}（达最大耗氧量时心率的 {{60%}}）；{{餐后 1 h 最佳}}（不空腹防低血糖）；30～40 min/天、每周 ≥150 min。\n• 禁忌：{{空腹血糖 > 16.7 mmol/L}}、反复低血糖、DKA、急性感染、增生型视网膜病变、严重心肾病。"
+  },
+  {
+    "id": "fc-endo-27",
+    "chapter": "糖尿病",
+    "tier": 80,
+    "red": false,
+    "isEn": false,
+    "tag": "糖尿病 · 急症鉴别",
+    "front": "DKA vs 高渗高血糖综合征（HHS） vs 乳酸酸中毒的关键化验鉴别？",
+    "back": "• {{DKA}}（1 型多见）：血糖 {{16.7～33.3}} mmol/L、{{血酮/尿酮强阳性}}、pH <7.35（临床指南标准：<7.30）、深快呼吸伴烂苹果味；\n• {{HHS}}（50～70 岁老人）：血糖极高（{{33.3～66.6}} mmol/L）、血钠可达 155、高渗透压、{{酮症较轻}}、神经精神症状突出；\n• {{乳酸酸中毒}}（缺氧/肝肾不全/苯乙双胍）：{{血酮尿酮不升高}}、{{血乳酸升高}}、pH↓。"
+  },
+  {
+    "id": "fc-endo-28",
+    "chapter": "糖尿病",
+    "tier": 60,
+    "red": false,
+    "isEn": true,
+    "tag": "糖尿病 · 英译中",
+    "front": "Diabetes mellitus (DM) / Insulin resistance (IR) / DKA / HHS / Diabetic foot (DF) / DPN / Somogyi effect",
+    "back": "• DM：{{糖尿病}}；IR：{{胰岛素抵抗}}；\n• DKA：{{糖尿病酮症酸中毒}}；HHS：{{高渗高血糖综合征}}；\n• DF：{{糖尿病足}}；DPN：{{糖尿病周围神经病变}}；\n• Somogyi effect：{{苏木杰反应（夜间低血糖后清晨反跳性高血糖）}}。"
+  }
+];
+    const FEYNMAN_ITEMS = [
+  {
+    "id": "fm-endo-1",
+    "chapter": "总论",
+    "tier": 60,
+    "tag": "总论 · 首页掌握简答",
+    "prompt": "简述内分泌与代谢性疾病病人「身体外形改变」的护理诊断、护理目标与核心护理措施。",
+    "answer": "1. 护理诊断：{{身体意像紊乱 / 自我形象紊乱}}（与疾病引起身体外形改变等因素有关）。\n2. 护理目标：建立有效的调适机制和良好人际关系；身体外形逐渐恢复正常。\n3. 护理措施：\n   - 提供{{心理支持}}（倾听接纳、消除自卑焦虑）；\n   - 提供{{修饰技巧}}（合理衣着发型等改善外观）；\n   - 建立良好的{{家庭互动关系}}；\n   - 促进病人{{社会交往}}，积极配合原发病治疗。"
+  },
+  {
+    "id": "fm-endo-2",
+    "chapter": "甲亢",
+    "tier": 60,
+    "tag": "甲亢 · 高频抢答大题",
+    "prompt": "什么是甲状腺危象？诱因与典型表现有哪些？如何按顺序用药抢救及配合护理？",
+    "answer": "1. 诱因：好发于较重甲亢未治疗或治疗不充分者，常见{{感染}}、{{严重精神刺激}}、创伤/应激、{{手术准备不充分或术中过度挤压甲状腺}}、未按时服 ATD。\n2. 表现：原有甲亢加重 + {{高热（>39℃）}} + {{心动过速（140～240 次/分）}}伴房颤/房扑 + 烦躁大汗呼吸急促 + {{恶心、呕吐、腹泻}} → 脱水休克、谵妄昏迷。\n3. 用药顺序：\n   - 抑合成：首选 {{PTU}}（首剂 500～1000 mg，后 250 mg Q4h，不可停 ATD）；\n   - 抑释放：{{口服 PTU 后 1 h}} 加{{复方碘口服溶液}}（5 滴后 Q6h，用 3～7 天）；\n   - 抑外周 T4→T3：{{普萘洛尔}}；\n   - 提应激：{{氢化可的松}}静滴；必要时透析/血浆置换 + 物理/药物降温、吸氧补液。\n4. 护理配合：{{绝对卧床、半卧位、吸氧}}；建立静脉通路准确给药；监测生命体征、神志及 {{24 h 出入液量}}；做好降温、安全、昏迷及肛周护理。"
+  },
+  {
+    "id": "fm-endo-3",
+    "chapter": "甲亢",
+    "tier": 60,
+    "tag": "甲亢 · 思考题简答",
+    "prompt": "简述抗甲状腺药物（ATD）的分类与机制、疗程三阶段、副作用观察及用药病情监测指导。",
+    "answer": "1. 分类与机制：分{{硫脲类（PTU、MTU）}}和{{咪唑类（MMI、CMZ）}}；机制为抑制过氧化物酶活性、{{抑制 TH 合成}}（{{PTU}} 还能阻断外周 {{T4 转化为 T3}}）。\n2. 疗程三阶段：{{初治期}} → {{减量期}}（每 2～4 周减 1 次） → {{维持期（1.5～2 年）}}。\n3. 副作用与停药指征：\n   - {{粒细胞减少/缺乏}}（多在用药后 2～3 个月）：最初 3 个月{{每周查血象 1 次}}，{{WBC < 3×10⁹/L 或 N < 1.5×10⁹/L}} 停药；伴{{发热、咽痛、皮疹}}立即停药；\n   - {{药疹}}：轻症用抗组胺药不必停药，严重皮疹立即停药防剥脱性皮炎；\n   - 中毒性肝炎/肝坏死/胆汁淤积等立即停药。\n4. 用药与监测指导：遵医嘱按剂量疗程服药，{{不可自行减量或停药}}；每 1～2 月复查甲功；每天清晨自测脉搏、定期测体重（{{脉搏减慢、体重增加}}是有效标志）；严禁挤压甲状腺。"
+  },
+  {
+    "id": "fm-endo-4",
+    "chapter": "甲亢",
+    "tier": 60,
+    "tag": "甲亢 · 思考题简答",
+    "prompt": "简述甲亢病人的饮食护理原则及女性生育/哺乳期用药指导。",
+    "answer": "1. 饮食原则：\n   - {{高热量、高蛋白、高维生素}}及矿物质饮食；\n   - 充足饮水 {{2000～3000 ml/d}}（并发心脏病者避免大量饮水）；\n   - 禁食浓茶、咖啡、烟酒等{{刺激性食物饮料}}；\n   - {{减少粗纤维摄入}}（避免腹泻加重）；\n   - {{避免含碘丰富食物}}（海带、紫菜等），慎食致甲状腺肿食物。\n2. 生育与哺乳指导：\n   - 宜{{治愈后再妊娠}}；妊娠期{{禁用 ¹³¹I}}，妊娠早期首选 {{PTU}}；\n   - 产后一般不宜哺乳，如需继续用药（哺乳期首选 {{MMI}}），应在{{哺乳后服药，服药后 3 小时再哺乳}}。"
+  },
+  {
+    "id": "fm-endo-5",
+    "chapter": "甲亢",
+    "tier": 60,
+    "tag": "甲亢 · 🇬🇧 英文命题中文作答",
+    "prompt": "Describe the eye care measures for patients with Graves' ophthalmopathy (infiltrative exophthalmos).",
+    "answer": "（题干译：简述 Graves 眼病/浸润性突眼病人的眼部护理措施）\n1. 外出配戴{{有色眼镜 / 墨镜}}，防强光、防尘；\n2. 常用{{眼药水 / 人工泪液}}保持眼睛湿润防干燥；有异物感或刺痛时{{勿用手揉眼}}，可用 1% 甲基纤维素或 0.5% 氢化可的松滴眼；\n3. 睡前涂{{抗生素眼膏}}，眼睑不能闭合者用{{无菌纱布或眼罩}}覆盖保护角膜；\n4. 休息睡觉时{{抬高床头}}；\n5. {{限制钠盐及水摄入}}，遵医嘱适量使用{{利尿剂}}减轻眶后水肿；\n6. {{戒烟}}，定期到眼科检查角膜，防止{{角膜溃疡}}或失明。"
+  },
+  {
+    "id": "fm-endo-6",
+    "chapter": "甲减与甲肿",
+    "tier": 80,
+    "tag": "甲减 · 熟悉简答",
+    "prompt": "简述黏液性水肿昏迷的临床特征（「五低」）、常见诱因及抢救护理措施。",
+    "answer": "1. 「五低」表现：{{低反应、低体温、低通气功能、低心率、低血压}}（多见老年长期未治者，死亡率 20%）。\n2. 诱因：{{寒冷、感染}}、手术、使用{{麻醉镇静药}}。\n3. 抢救与护理：\n   - 建立静脉通路，遵医嘱{{先静滴氢化可的松覆盖}}（防肾上腺危象），随后给予甲状腺激素（PPT：静注{{碘塞罗宁}}；临床注：ATA 首选静脉左甲状腺素 T4），按需补液、控制感染；\n   - {{保持呼吸道通畅、吸氧}}；\n   - 注意{{保暖}}；\n   - 严密监测生命体征、神志、{{动脉血气分析}}及 {{24 h 出入量}}。"
+  },
+  {
+    "id": "fm-endo-7",
+    "chapter": "糖尿病",
+    "tier": 60,
+    "tag": "糖尿病 · 🎯21级真题简答",
+    "prompt": "【21 级期末真题】简述口服降糖药的类型、代表药物及主要作用机制。",
+    "answer": "1. 促胰岛素分泌剂：\n   - {{磺脲类}}（格列苯脲、格列吡嗪、格列齐特）：作用于 β 细胞受体，{{促进胰岛素释放}}；\n   - {{非磺脲类 / 格列奈类}}（瑞格列奈、那格列奈）：刺激 β 细胞分泌、改善第一时相，快而短，{{主要控制餐后高血糖}}；\n   - {{DPP-4 抑制剂}}（西格列汀等）：抑制 DPP-4 活性，{{减少内源性 GLP-1 分解失活}}。\n2. 增加胰岛素敏感性药物：\n   - {{双胍类}}（二甲双胍）：{{减少肝脏葡萄糖输出（抑糖异生/糖原分解）、增加外周组织对糖的摄取利用、改善胰岛素抵抗}}；\n   - {{噻唑烷二酮类 / TZDs}}（罗格列酮、吡格列酮）：{{增强靶组织对胰岛素敏感性、减轻胰岛素抵抗}}。\n3. {{α-葡萄糖苷酶抑制剂}}（阿卡波糖、伏格列波糖）：抑制小肠黏膜 α-糖苷酶，{{延缓碳水化合物消化吸收、降餐后高血糖}}。\n4. {{SGLT-2 抑制剂}}（达格列净、恩格列净）：抑制近端肾小管 SGLT-2，{{抑制尿糖重吸收、降低肾糖阈、促尿糖排泄}}。"
+  },
+  {
+    "id": "fm-endo-8",
+    "chapter": "糖尿病",
+    "tier": 60,
+    "tag": "糖尿病 · 🇬🇧 21级真题英文版",
+    "prompt": "What are the main classes, mechanisms, and administration timing of oral hypoglycemic (glucose-lowering) agents?",
+    "answer": "（题干译：简述口服降糖药的主要分类、作用机制及服用时间）\n1. {{磺脲类}}：促胰岛素释放 → {{餐前 30 分钟}}服；\n2. {{格列奈类}}：改善第一时相控餐后高血糖 → 餐前即刻服；\n3. {{DPP-4 抑制剂}}：减少 GLP-1 失活；\n4. {{双胍类}}：抑肝糖输出/糖异生、促外周利用、改善 IR → {{餐中或餐后}}服（减轻胃肠反应）；\n5. {{噻唑烷二酮类（TZDs）}}：胰岛素增敏剂 → 空腹或餐前/餐时服；\n6. {{α-葡萄糖苷酶抑制剂}}：延缓肠道碳水吸收 → {{与第一口饭同时嚼服}}；\n7. {{SGLT-2 抑制剂}}：抑制肾小管葡萄糖重吸收、促尿糖排泄。"
+  },
+  {
+    "id": "fm-endo-9",
+    "chapter": "糖尿病",
+    "tier": 60,
+    "tag": "糖尿病 · 🎯23级10分病例真题",
+    "prompt": "【23 级病例分析原题】女，15 岁，近 3 个月多饮多食多尿、体重降 5 kg。淋雨后头晕恶心呕吐，入院意识丧失，咽部充血水肿，T 38℃，R 30，BP 130/80，WBC 12×10⁹/L，N 80%，血酮（+），血糖 22.4 mmol/L，pH 7.3，血钠 140。\n请作答：① 最主要医疗诊断 ② 治疗原则 ③ 最主要护理诊断及护理措施。",
+    "answer": "1. 最主要医疗诊断：{{1 型糖尿病}} 并发 {{糖尿病酮症酸中毒（DKA）}}（伴{{急性上呼吸道感染}}）。\n2. 治疗原则：\n   - {{补液（首要、关键措施）}}：先快后慢、先盐后糖，1～2 h 输 NS 1000～2000 ml；\n   - {{小剂量胰岛素持续静滴}}：0.1 U/(kg·h) 短效 RI；血糖降至 {{13.9 mmol/L}} 改 5% GS + RI（2～4 g 糖加 1 U）；\n   - {{纠正水电解质及酸碱失调}}：{{见尿补钾}}（尿量 >40 ml/h、K+ <5.2）；本例 pH 7.3 属轻度酸中毒{{无需补碱}}（仅 pH ≤6.9 补等渗碳酸氢钠）；\n   - {{防治诱因及并发症}}：积极{{抗感染}}治疗上感。\n3. 护理诊断（2～3 个）：\n   - {{潜在并发症：糖尿病酮症酸中毒 / 昏迷}}；\n   - {{体液不足}}（与高血糖渗透性利尿、呕吐有关）；\n   - {{营养失调：低于机体需要量}} / {{体温过高}}（与上感有关）。\n   核心护理措施：立即建立{{两条静脉通路}}准确输液及静滴胰岛素；{{绝对卧床、保暖、持续低流量吸氧}}；严密监测生命体征、神志、{{24 h 出入量}}、定时查血糖血酮电解质血气；做好{{昏迷常规护理}}、口腔皮肤护理防压疮及继发感染。"
+  },
+  {
+    "id": "fm-endo-10",
+    "chapter": "糖尿病",
+    "tier": 60,
+    "tag": "糖尿病 · 思考题简答",
+    "prompt": "简述糖尿病的诊断标准（WHO 1999 + 2020 指南）及如何规范进行 OGTT 检查。",
+    "answer": "1. 诊断标准（单独符合任一条，需非同日重复确认）：\n   - 典型糖尿病症状 + {{随机血浆葡萄糖 ≥ 11.1 mmol/L}}；\n   - 或 {{空腹血浆葡萄糖（FPG，禁食≥8 h）≥ 7.0 mmol/L}}；\n   - 或 {{OGTT 2 h 血糖 ≥ 11.1 mmol/L}}；\n   - 中国 2020 指南将 {{HbA1c ≥ 6.5%}} 纳入诊断依据。\n2. OGTT 方法与注意事项：\n   - 试验前 3 天碳水化合物{{不少于 150 g/天}}，前 3～7 天遵医嘱停影响药物；\n   - 试验前禁食 {{8～10 小时}}，清晨采空腹血；\n   - 成人口服无水葡萄糖 {{75 g}}（溶于 300 ml 水，{{5 min 内服完}}）；\n   - 从{{第一口开始计时}}，于 30、60、120、180 min 采血；\n   - 急性病/应激不宜做；过程中不喝茶咖啡、不吸烟、{{不做剧烈运动}}。"
+  },
+  {
+    "id": "fm-endo-11",
+    "chapter": "糖尿病",
+    "tier": 60,
+    "tag": "糖尿病 · 🇬🇧 英文命题中文作答",
+    "prompt": "State the key precautions for insulin injection, site rotation, and storage.",
+    "answer": "（题干译：简述胰岛素注射、部位轮换及保存的关键注意事项）\n1. 准确用药与吸药：核对制剂与浓度（40 U/ml vs 100 U/ml）；RI 餐前 30 min，传统长效 PZI 早餐前 1 h（现代甘精每日固定时间、地特个体化）；RI 与传统 PZI/NPH 合用时{{先抽清澈短效 RI，再抽混悬 PZI/NPH}}（{{甘精/地特/德谷严禁混抽}}）。\n2. 消毒与进针：PPT 用{{酒精}}待干后消毒、不用碘剂（临床注：核心为清洁待干，碘变性属传统教学说法）；拇指食指捏皮垂直或 45° 皮下注射（避入肌肉层/表皮层），针头{{一次性使用}}。\n3. 部位选择与轮换：优先选{{腹部（避脐周 5 cm，吸收最快恒定）}}，大腿选前/外侧，上臂需注意避入肌层；同一部位点距 {{≥1 cm}}，{{1 个月内不重复同一点}}。\n4. 保存：未拆封 {{2～8℃ 冷藏}}（初用前回温）；已拆封{{常温（25℃ 以下）避晒保存，4 周（28～30 天）内用完}}（按具体说明书），乘机随身携带勿托运。"
+  },
+  {
+    "id": "fm-endo-12",
+    "chapter": "糖尿病",
+    "tier": 60,
+    "tag": "糖尿病 · 高频简答",
+    "prompt": "简述低血糖症的「15/15 急救原则」，以及如何鉴别处理黎明现象与 Somogyi 反应？",
+    "answer": "1. 低血糖阈值（DM {{≤3.9 mmol/L}}）与 15/15 原则：\n   - 清醒轻症：口服 {{15～20 g 糖类}}，{{15 min}} 后复测血糖，仍 ≤3.9 再补 1 份；>3.9 但距下餐 >1 h 加含淀粉/蛋白食物；\n   - 意识障碍：静注 {{50% GS 20～40 ml}}（或肌注胰高血糖素 0.5～1 mg），仍 ≤3.0 推 50% GS 60 ml；续测血糖 24～48 h。\n2. 清晨高血糖鉴别（靠{{夜间多次测血糖}}）：\n   - {{黎明现象}}：夜间血糖正常，仅黎明因拮抗激素↑升高 → {{增加睡前胰岛素}}；\n   - {{Somogyi 反应}}：夜间低血糖后反跳性高血糖 → {{减少睡前胰岛素、睡前加餐}}。"
+  },
+  {
+    "id": "fm-endo-13",
+    "chapter": "糖尿病",
+    "tier": 60,
+    "tag": "糖尿病 · 思考题简答",
+    "prompt": "简述糖尿病足的预防与足部护理措施。",
+    "answer": "1. 评估危险因素与每日查足：{{每天检查双足 1 次}}（颜色、温度、{{足背动脉搏动}}、鸡眼/胼胝/破溃），定期 10 g 尼龙丝触觉与 128 Hz 震动觉测试。\n2. 保持清洁与防烫伤：每日温水洗足擦干、干燥涂羊毛脂；{{冬天禁用热水袋、电热毯、烤灯}}防烫伤。\n3. 预防外伤：不赤脚、外出不穿拖鞋；{{下午买鞋}}（宽大圆头平底透气）、每日查鞋内异物、穿棉毛透气袜；趾甲{{与脚趾平齐修剪}}勿过短。\n4. 促循环与控危因：餐后 1～1.5 h 步行、提脚跟/甩腿/毕格尔氏运动法；严格控血糖并{{戒烟}}。"
+  },
+  {
+    "id": "fm-endo-14",
+    "chapter": "糖尿病",
+    "tier": 80,
+    "tag": "糖尿病 · 🇬🇧 英文命题中文作答",
+    "prompt": "Describe the dietary and exercise nursing guidance for patients with diabetes mellitus.",
+    "answer": "（题干译：简述糖尿病病人的饮食与运动护理指导）\n1. 饮食指导：\n   - 关键：{{控制总热量}}（标准体重 = 身高 - 105，按劳动强度估算；肥胖 -5、消瘦/孕哺 +5 kcal/kg）；\n   - 比例：{{碳水 50%～65%}}、脂肪 20%～30%、蛋白 15%～20%、食盐 {{<6 g/d}}、提倡低 GI（≤55%）；\n   - 分配：三餐 1/5、2/5、2/5 或 1/3、1/3、1/3，波动者 5～6 餐；{{FBG <7.8 且 2hPG <10.0}} 时两餐间/睡前可吃 1 份水果。\n2. 运动指导：\n   - 原则：{{因人而异、循序渐进、持之以恒}}，有氧为主 + 2～3 次/周抗阻；\n   - 强度与时间：目标心率 {{170 - 年龄}}（60% 最大耗氧量时心率），{{餐后 1 h 最佳}}（禁空腹防低血糖），30～40 min/天、每周 ≥150 min；\n   - 禁忌：{{FPG >16.7 mmol/L}}、反复低血糖、DKA、急性感染、增生型视网膜病变等。"
+  }
+];
+    const POISON_QUIZ = [
+  {
+    "id": "pq-endo-hyper-p1",
+    "chapter": "甲亢",
+    "tier": 60,
+    "tag": "甲亢 · 用药毒药题",
+    "question": "甲亢患者口服抗甲状腺药物（ATD）期间定期复查血象，下列哪项指标出现时应立即停药？",
+    "options": [
+      "WBC < 4.0×10⁹/L 或 N < 2.0×10⁹/L",
+      "WBC < 3.0×10⁹/L 或 N < 1.5×10⁹/L",
+      "WBC < 2.0×10⁹/L 或 N < 1.0×10⁹/L",
+      "PLT < 100×10⁹/L 伴轻度皮肤药疹",
+      "淋巴细胞比例轻度升高"
+    ],
+    "answer": 1,
+    "compare": [
+      [
+        "ATD 停药红线",
+        "WBC < 3×10⁹/L 或中性粒细胞 N < 1.5×10⁹/L 必须停药（PPT P44, P54）"
+      ],
+      [
+        "监测频率",
+        "最初 3 个月每周查血象 1 次；伴发热、咽痛、严重皮疹立即停药"
+      ]
+    ]
+  },
+  {
+    "id": "pq-endo-hyper-p2",
+    "chapter": "甲亢",
+    "tier": 60,
+    "tag": "甲亢 · 危象与孕哺毒药",
+    "question": "关于甲亢危象及妊娠/哺乳期抗甲状腺治疗，下列哪项正确？",
+    "options": [
+      "甲状腺危象应先静滴复方碘溶液，1 小时后再服 PTU",
+      "妊娠早期甲亢首选放射性 ¹³¹I 治疗以减少药物致畸",
+      "甲状腺危象首选 PTU 口服，1 小时后再加用复方碘口服溶液",
+      "产后服药期间必须在哺乳前 30 分钟服药",
+      "浸润性突眼是甲状腺次全切除术的最佳适应证"
+    ],
+    "answer": 2,
+    "compare": [
+      [
+        "危象顺序",
+        "先 PTU（抑合成）→ 1 h 后再给复方碘（抑释放），否则碘变成合成原料"
+      ],
+      [
+        "孕哺/手术禁忌",
+        "妊娠哺乳禁用 ¹³¹I；孕早期首选 PTU，哺乳期首选 MMI（哺乳后服，3 h 后再哺乳）；浸润性突眼禁手术"
+      ]
+    ]
+  },
+  {
+    "id": "pq-endo-hypo-p1",
+    "chapter": "甲减与甲肿",
+    "tier": 80,
+    "tag": "甲肿 · 课件原考点",
+    "question": "关于非毒性甲状腺肿的流行病学及检查，下列哪项正确？",
+    "options": [
+      "某地区儿童单纯性甲状腺肿患病率 ≥10% 称地方性甲状腺肿",
+      "某地区儿童单纯性甲状腺肿患病率 ≥5% 称地方性甲状腺肿，B 超是首选检查",
+      "单纯性甲状腺肿常伴明显甲状腺功能亢进",
+      "妊娠和哺乳期妇女应严格限制碘摄入",
+      "放射性 ¹³¹I 摄取率是评估甲状腺结节恶性风险的首选方法"
+    ],
+    "answer": 1,
+    "compare": [
+      [
+        "地方性标准",
+        "儿童患病率 ≥5%（PPT P5）；多因缺碘，孕哺期应适度增加碘摄入"
+      ],
+      [
+        "首选检查",
+        "B 超是单纯性甲状腺肿主要检查及评估结节恶性风险的首选方法（PPT P6-P7）"
+      ]
+    ]
+  },
+  {
+    "id": "pq-endo-hypo-p2",
+    "chapter": "甲减与甲肿",
+    "tier": 60,
+    "tag": "甲减 · 昏迷抢救毒药",
+    "question": "老年甲减患者冬季受凉感染后出现昏迷，以下哪项不符合黏液性水肿昏迷的「五低」表现或抢救原则？",
+    "options": [
+      "表现为低反应、低体温、低通气、低心率、低血压",
+      "病理特征为黏多糖在组织和皮肤堆积",
+      "抢救可静注碘塞罗宁并静滴氢化可的松",
+      "应注意保暖、吸氧、保持呼吸道通畅",
+      "为缓解躁动应首选大剂量麻醉镇静药"
+    ],
+    "answer": 4,
+    "compare": [
+      [
+        "致命禁忌",
+        "麻醉镇静药本身就是黏液性水肿昏迷的典型诱因，严禁滥用（PPT P73）"
+      ],
+      [
+        "抢救核心",
+        "五低表现 + 先静滴氢化可的松覆盖再给甲状腺激素（PPT 列碘塞罗宁，ATA 指南首选静脉 T4）+ 保暖吸氧通畅气道"
+      ]
+    ]
+  },
+  {
+    "id": "pq-endo-hypo-p3",
+    "chapter": "甲减与甲肿",
+    "tier": 80,
+    "tag": "甲减 · 检查与定位",
+    "question": "诊断甲状腺功能减退症最敏感、最早期的指标以及鉴别原发性与中枢性甲减的定位试验分别是？",
+    "options": [
+      "FT3；¹³¹I 摄取率",
+      "TSH；TRH 兴奋试验",
+      "TT4；地塞米松抑制试验",
+      "TRAb；OGTT",
+      "反 T3；T3 抑制试验"
+    ],
+    "answer": 1,
+    "compare": [
+      [
+        "甲减检查",
+        "TSH 最敏感、最早期指标；TT4/FT4 必备（PPT P70）"
+      ],
+      [
+        "定位与治疗",
+        "TRH 兴奋试验鉴别原发 vs 中枢性甲减；常规左甲状腺素终身替代"
+      ]
+    ]
+  },
+  {
+    "id": "pq-endo-hypo-p4",
+    "chapter": "甲减与甲肿",
+    "tier": 90,
+    "tag": "甲减 · 临床表现",
+    "question": "下列哪项不属于成人甲状腺功能减退症的典型临床表现？",
+    "options": [
+      "黏液性水肿面容：表情呆滞、颜面眼睑浮肿、唇厚舌大有齿痕",
+      "皮肤干燥粗糙脱屑、体温偏低、毛发稀疏",
+      "心动过缓、心音低弱、心包积液",
+      "怕热多汗、脉压增大、手舌细震颤",
+      "女性月经过多、久病闭经"
+    ],
+    "answer": 3,
+    "compare": [
+      [
+        "甲减 vs 甲亢",
+        "甲减为低代谢（怕冷、心动过缓、便秘、黏液水肿）；D 为甲亢高代谢表现"
+      ]
+    ]
+  },
+  {
+    "id": "pq-endo-dm-p1",
+    "chapter": "糖尿病",
+    "tier": 60,
+    "tag": "糖尿病 · 黎明 vs Somogyi",
+    "question": "1 型糖尿病患者睡前注射中效胰岛素，近期清晨空腹血糖偏高，监测凌晨 3:00 血糖为 2.9 mmol/L。该现象及正确处理是？",
+    "options": [
+      "黎明现象；增加睡前胰岛素用量",
+      "黎明现象；减少睡前胰岛素用量",
+      "Somogyi 反应；减少睡前胰岛素用量并睡前适量加餐",
+      "Somogyi 反应；增加睡前胰岛素用量",
+      "蜜月期；立即停用所有胰岛素"
+    ],
+    "answer": 2,
+    "compare": [
+      [
+        "Somogyi 反应",
+        "凌晨 3:00 低血糖 → 拮抗激素分泌↑ → 清晨反跳高血糖 → 减睡前胰岛素+加餐"
+      ],
+      [
+        "黎明现象",
+        "夜间血糖正常，仅黎明拮抗激素↑致高血糖 → 增睡前胰岛素（PPT P15）"
+      ]
+    ]
+  },
+  {
+    "id": "pq-endo-dm-p2",
+    "chapter": "糖尿病",
+    "tier": 60,
+    "tag": "糖尿病 · 胰岛素红字毒药",
+    "question": "关于胰岛素注射及保存的护理指导，下列哪项错误？",
+    "options": [
+      "注射局部皮肤应用酒精消毒待干后注射（PPT 强调不用含碘消毒剂）",
+      "腹部吸收最快且恒定，优先选择，需避开肚脐周围 5 cm",
+      "短效 RI 与传统 PZI/NPH 合用时，先抽短效 RI 再抽 PZI/NPH（甘精/地特等类似物不可混抽）",
+      "同一注射部位内点距至少 1 cm，1 个月内不重复同一点",
+      "已拆封正在使用的胰岛素笔芯每次用完须放回 2～8℃ 冰箱冷藏"
+    ],
+    "answer": 4,
+    "compare": [
+      [
+        "保存红线",
+        "未拆封：2～8℃ 冷藏至效期；已拆封：常温（<25℃）避晒保存 4 周（28～30 天，按说明书为准），无需放冰箱（PPT P24）"
+      ],
+      [
+        "安全临床注",
+        "甘精、地特、德谷严禁与其他胰岛素混抽；酒精消毒须待完全挥发后进针（碘使氨基酸变性属 PPT 传统说法）"
+      ]
+    ]
+  },
+  {
+    "id": "pq-endo-dm-p3",
+    "chapter": "糖尿病",
+    "tier": 60,
+    "tag": "糖尿病 · 低血糖 15/15",
+    "question": "糖尿病患者发生低血糖症的血糖判定标准，以及神志清醒者的「15/15 急救原则」正确的是？",
+    "options": [
+      "≤2.8 mmol/L；口服 15～20 g 糖类，30 min 后复测血糖",
+      "≤3.9 mmol/L；口服 15～20 g 糖类，15 min 后复测血糖",
+      "≤3.9 mmol/L；立即静注 50% GS 60 ml，15 min 后复测",
+      "≤4.4 mmol/L；口服 15 g 蛋白质，15 min 后复测血糖",
+      "≤3.0 mmol/L；饮用 500 ml 温开水后卧床观察"
+    ],
+    "answer": 1,
+    "compare": [
+      [
+        "低血糖阈值",
+        "非 DM ≤2.8 mmol/L；DM 患者 ≤3.9 mmol/L 即诊低血糖（PPT P6）"
+      ],
+      [
+        "15/15 急救",
+        "清醒口服 15～20 g 糖 → 15 min 复测；昏迷静注 50% GS 20～40 ml（PPT P16）"
+      ]
+    ]
+  },
+  {
+    "id": "pq-endo-dm-p4",
+    "chapter": "糖尿病",
+    "tier": 60,
+    "tag": "糖尿病 · DKA 换液与补钾",
+    "question": "DKA 患者经小剂量胰岛素（0.1 U/kg/h）静滴治疗，血糖降至多少时应改输 5% 葡萄糖液并按比例加入短效胰岛素？",
+    "options": [
+      "16.7 mmol/L",
+      "13.9 mmol/L",
+      "11.1 mmol/L",
+      "7.8 mmol/L",
+      "6.1 mmol/L"
+    ],
+    "answer": 1,
+    "compare": [
+      [
+        "DKA 换液线",
+        "血糖降至 13.9 mmol/L 改输 5% GS + RI（每 2～4 g 糖加 1 U 胰岛素）（PPT P16）"
+      ],
+      [
+        "补钾/补碱线",
+        "见尿补钾（尿量 >40 ml/h 且 K+ <5.2）；仅 pH ≤6.9（ADA：<7.0）考虑等渗碳酸氢钠"
+      ]
+    ]
+  },
+  {
+    "id": "pq-endo-dm-p5",
+    "chapter": "糖尿病",
+    "tier": 60,
+    "tag": "糖尿病 · 糖尿病足毒药",
+    "question": "关于糖尿病足预防与足部护理的健康指导，下列哪项做法是不恰当的？",
+    "options": [
+      "每天检查双足一次，观察皮肤色温、破溃及足背动脉搏动",
+      "尽量选择下午买鞋，挑轻巧柔软、前端宽大圆头的平底鞋",
+      "修剪趾甲时避免太短，应与脚趾平齐",
+      "冬季足部发凉时可用热水袋或电热毯持续暖脚促进循环",
+      "不赤脚走路、外出不穿拖鞋，积极控糖并戒烟"
+    ],
+    "answer": 3,
+    "compare": [
+      [
+        "防烫伤铁律",
+        "合并神经病变痛温觉减退，冬季严禁使用热水袋、电热毯、烤灯防烫伤（PPT P26）"
+      ],
+      [
+        "细节考点",
+        "下午买鞋（足略胀更合脚）、平齐剪甲、干燥涂羊毛脂、10 g 尼龙丝查触觉"
+      ]
+    ]
+  },
+  {
+    "id": "pq-endo-dm-p6",
+    "chapter": "糖尿病",
+    "tier": 80,
+    "tag": "糖尿病 · GDM 与围术期",
+    "question": "关于妊娠期糖尿病（GDM）的诊断切点（FPG / OGTT 1h / 2h）及药物选择，下列正确的是？",
+    "options": [
+      "5.1 / 10.0 / 8.5 mmol/L；饮食运动控不住用胰岛素，忌用口服降糖药",
+      "6.1 / 10.0 / 7.8 mmol/L；首选二甲双胍口服",
+      "7.0 / 11.1 / 11.1 mmol/L；首选磺脲类口服",
+      "5.6 / 9.5 / 8.0 mmol/L；产后无需随访",
+      "5.1 / 10.0 / 8.5 mmol/L；首选 SGLT-2 抑制剂"
+    ],
+    "answer": 0,
+    "compare": [
+      [
+        "GDM 切点",
+        "FPG ≥5.1、1h ≥10.0、2h ≥8.5 mmol/L（PPT P10）"
+      ],
+      [
+        "GDM 治疗",
+        "严控饮食运动，不佳用短/中效胰岛素，忌用口服降糖药，产后 6 周重评（PPT P17）"
+      ]
+    ]
+  },
+  {
+    "id": "pq-endo-gen-1",
+    "chapter": "总论",
+    "tier": 60,
+    "tag": "总论 · 课后原题",
+    "question": "下列哪项不是甲状腺激素的功能:",
+    "options": [
+      "促进物质代谢",
+      "促进能量代谢",
+      "促进新陈代谢",
+      "促进生长发育",
+      "调节血钙水平"
+    ],
+    "answer": 4,
+    "compare": [
+      [
+        "核心区分",
+        "甲状腺素（T3/T4，滤泡上皮）促代谢与生长发育；调节血钙由降钙素（滤泡旁细胞）、PTH 及 VitD3 负责（PPT P3）"
+      ]
+    ]
+  },
+  {
+    "id": "pq-endo-gen-2",
+    "chapter": "总论",
+    "tier": 60,
+    "tag": "总论 · 课后原题",
+    "question": "关于胰岛素的生理功能,下列哪项错误:",
+    "options": [
+      "促进葡萄糖的利用",
+      "促进肝糖原的合成",
+      "促进糖异生",
+      "促进脂肪的合成",
+      "促进蛋白质的合成"
+    ],
+    "answer": 2,
+    "compare": [
+      [
+        "胰岛素作用",
+        "唯一降糖激素：促糖利用、促肝糖原/脂肪/蛋白合成，抑制糖异生（糖异生升高血糖）"
+      ]
+    ]
+  },
+  {
+    "id": "pq-endo-gen-3",
+    "chapter": "总论",
+    "tier": 60,
+    "tag": "总论 · 课后原题（V2校订）",
+    "question": "下列哪项不是皮质醇的一般作用（蛋白质代谢以多数外周组织为例）？",
+    "options": [
+      "促进蛋白质的合成",
+      "抑制蛋白质的合成",
+      "抗过敏、抗炎",
+      "抗毒、抗休克",
+      "抑制机体免疫功能"
+    ],
+    "answer": 0,
+    "compare": [
+      [
+        "皮质醇作用",
+        "多数外周组织中抑制蛋白合成（促分解致肌无力/紫纹），具抗炎、抗过敏、抗毒、抗休克、抑免疫"
+      ],
+      [
+        "校订注",
+        "原 D 录入笔误“抗病毒”已校订为“抗毒”，原答案与校订答案均为 A"
+      ]
+    ]
+  },
+  {
+    "id": "pq-endo-gen-4",
+    "chapter": "总论",
+    "tier": 90,
+    "tag": "总论 · 课后原题",
+    "question": "下列哪种原因可导致继发性营养失调",
+    "options": [
+      "消化吸收障碍",
+      "脂肪摄取不足",
+      "蛋白质摄入不足",
+      "能量摄取过量",
+      "营养物质摄入比例不当"
+    ],
+    "answer": 0,
+    "compare": [
+      [
+        "营养失调分类",
+        "原发性：摄入不足/过量/比例不当；继发性：消化吸收障碍、利用障碍或消耗增加（PPT P5）"
+      ]
+    ]
+  },
+  {
+    "id": "pq-endo-gen-5",
+    "chapter": "总论",
+    "tier": 80,
+    "tag": "总论 · 课后原题",
+    "question": "下列属于功能亢进的疾病是:",
+    "options": [
+      "糖尿病",
+      "库欣综合征",
+      "呆小症",
+      "黏液性水肿",
+      "尿崩症"
+    ],
+    "answer": 1,
+    "compare": [
+      [
+        "亢进 vs 减退",
+        "库欣综合征=皮质醇分泌亢进；糖尿病/呆小症/黏液性水肿/尿崩症均属分泌不足或减退"
+      ]
+    ]
+  },
+  {
+    "id": "pq-endo-gen-6",
+    "chapter": "总论",
+    "tier": 60,
+    "tag": "总论 · 课后原题（V2校订）",
+    "question": "口服葡萄糖耐量试验的指导，下列错误的是：",
+    "options": [
+      "试验前需禁食8-10小时",
+      "试验过程中不进食，可按检查机构要求少量饮白水",
+      "试验过程中不做剧烈运动",
+      "试验前3天每天应限制碳水化合物摄入量至150 g以下",
+      "试验前的用药调整应遵医嘱"
+    ],
+    "answer": 3,
+    "compare": [
+      [
+        "OGTT 要点",
+        "试验前 3 天碳水不少于 150 g/天（不可限制至 <150 g），禁食 8～10 h，不做剧烈运动（PPT P8）"
+      ],
+      [
+        "校订注",
+        "原平台答案待定且 B/D/E 表述含糊，V2.0 校订后与复旦 PPT 完全吻合（选 D）"
+      ]
+    ]
+  },
+  {
+    "id": "pq-endo-gen-7",
+    "chapter": "总论",
+    "tier": 60,
+    "tag": "总论 · 课后原题",
+    "question": "Cushing综合征的身体外形特征表现是:",
+    "options": [
+      "身材过长",
+      "毛发稀疏",
+      "皮肤紫纹",
+      "消瘦",
+      "眼裂增宽"
+    ],
+    "answer": 2,
+    "compare": [
+      [
+        "库欣外形",
+        "向心性肥胖、满月脸、水牛背、皮肤紫纹、多毛痤疮（PPT P7）"
+      ]
+    ]
+  },
+  {
+    "id": "pq-endo-gen-8",
+    "chapter": "总论",
+    "tier": 60,
+    "tag": "总论 · 课后原题",
+    "question": "患者,女,25岁,因病出现向心性肥胖,满月脸,毛发增多,感到很痛苦。此时可能的护理诊断为:",
+    "options": [
+      "自我形象紊乱",
+      "个人应对无效",
+      "自我照顾能力下降",
+      "活动无耐力",
+      "舒适的改变"
+    ],
+    "answer": 0,
+    "compare": [
+      [
+        "首页掌握诊断",
+        "外形改变引发痛苦 → 自我形象紊乱 / 身体意像紊乱（PPT P7）"
+      ]
+    ]
+  },
+  {
+    "id": "pq-endo-hyper-1",
+    "chapter": "甲亢",
+    "tier": 60,
+    "tag": "甲亢 · 23级考点原题",
+    "question": "Graves病特异性的体征是:",
+    "options": [
+      "甲状腺弥漫性、对称性肿大",
+      "甲状腺上下极触及震颤、闻及血管杂音",
+      "单纯性突眼",
+      "浸润性突眼",
+      "手、眼和舌震颤"
+    ],
+    "answer": 1,
+    "compare": [
+      [
+        "GD 特异性体征",
+        "甲状腺弥漫对称肿大，双上极触及震颤、闻及血管杂音（PPT P28）"
+      ]
+    ]
+  },
+  {
+    "id": "pq-endo-hyper-2",
+    "chapter": "甲亢",
+    "tier": 60,
+    "tag": "甲亢 · 课后原题",
+    "question": "下列哪项不符合甲状腺功能亢进症心血管系统的表现:",
+    "options": [
+      "窦性心动过速",
+      "收缩压增高",
+      "脉压变小",
+      "周围血管征",
+      "心悸、气短"
+    ],
+    "answer": 2,
+    "compare": [
+      [
+        "心血管表现",
+        "收缩压↑、舒张压↓ → 脉压增大（不是变小），伴窦速、房颤、周围血管征（PPT P20）"
+      ]
+    ]
+  },
+  {
+    "id": "pq-endo-hyper-3",
+    "chapter": "甲亢",
+    "tier": 60,
+    "tag": "甲亢 · 课后原题",
+    "question": "甲状腺功能亢进症患者一般不会出现哪项消化系统表现:",
+    "options": [
+      "食欲亢进",
+      "排便次数增多",
+      "排稀便",
+      "多食肥胖",
+      "肝功能损害"
+    ],
+    "answer": 3,
+    "compare": [
+      [
+        "消化表现",
+        "高代谢致食欲亢进、多食消瘦（非肥胖）、排便次数增多/稀便，重者肝损（PPT P22）"
+      ]
+    ]
+  },
+  {
+    "id": "pq-endo-hyper-4",
+    "chapter": "甲亢",
+    "tier": 60,
+    "tag": "甲亢 · 课后原题",
+    "question": "甲状腺功能亢进症患者低热的原因是:",
+    "options": [
+      "感染",
+      "机体消耗增多",
+      "机体产热增加",
+      "突眼反应",
+      "应激"
+    ],
+    "answer": 2,
+    "compare": [
+      [
+        "高代谢低热",
+        "TH 分泌过多致产热↑散热↑，引起怕热多汗、低热（PPT P18）"
+      ]
+    ]
+  },
+  {
+    "id": "pq-endo-hyper-5",
+    "chapter": "甲亢",
+    "tier": 60,
+    "tag": "甲亢 · 课后原题",
+    "question": "甲状腺功能亢进症患者单纯性突眼的主要原因是:",
+    "options": [
+      "精神紧张",
+      "眼球后组织水肿",
+      "眼外肌、提上睑肌张力增高",
+      "眼球后组织炎症",
+      "眼外肌肿胀"
+    ],
+    "answer": 2,
+    "compare": [
+      [
+        "突眼鉴别",
+        "单纯性突眼=眼外肌及提上睑肌张力增高；浸润性突眼=眶后组织自身免疫炎症（PPT P29-P30）"
+      ]
+    ]
+  },
+  {
+    "id": "pq-endo-hyper-6",
+    "chapter": "甲亢",
+    "tier": 60,
+    "tag": "甲亢 · 课后原题（V2校订）",
+    "question": "下列哪项既可能诱发甲状腺危象，又是甲状腺危象的典型心血管并发症？",
+    "options": [
+      "感染",
+      "严重精神刺激",
+      "未按时服用抗甲状腺药物",
+      "手术",
+      "并发心力衰竭"
+    ],
+    "answer": 4,
+    "compare": [
+      [
+        "危象诱因 vs 并发症",
+        "感染、精神刺激、未按时服 ATD、手术均为经典诱因；心衰既可诱发又是典型严重心血管并发症"
+      ],
+      [
+        "校订注",
+        "原学习通问“错误诱因”同样选 E，V2.0 保留 5 项且表述更严谨"
+      ]
+    ]
+  },
+  {
+    "id": "pq-endo-hyper-7",
+    "chapter": "甲亢",
+    "tier": 60,
+    "tag": "甲亢 · 课后原题（V2纠错）",
+    "question": "下列哪项不属于甲状腺危象的典型临床表现？",
+    "options": [
+      "高热39℃以上",
+      "心率增快达140-240次/分",
+      "呕吐、腹泻",
+      "血压升高",
+      "呼吸急促、烦躁不安"
+    ],
+    "answer": 3,
+    "compare": [
+      [
+        "危象核心表现",
+        "高热 >39℃、HR 140～240、烦躁急促、恶心呕吐腹泻 → 脱水休克昏迷（PPT P33）"
+      ],
+      [
+        "校订注",
+        "原学习通汇总疑似错录为 C（呕吐腹泻）；对照复旦 PPT P33 呕吐腹泻属核心表现，血压升高非典型特征，选 D"
+      ]
+    ]
+  },
+  {
+    "id": "pq-endo-hyper-8",
+    "chapter": "甲亢",
+    "tier": 60,
+    "tag": "甲亢 · 课后原题",
+    "question": "既能阻断甲状腺激素合成,又能阻止外周组织中T4转化为T3的药物为:",
+    "options": [
+      "丙基硫氧嘧啶",
+      "甲巯咪唑",
+      "卡比马唑",
+      "普萘洛尔",
+      "复方碘口服液"
+    ],
+    "answer": 0,
+    "compare": [
+      [
+        "PTU 独特机制",
+        "丙基硫氧嘧啶（PTU）既抑 TH 合成，又能阻断外周 T4→T3；普萘洛尔仅抑转化不抑合成"
+      ]
+    ]
+  },
+  {
+    "id": "pq-endo-hyper-9",
+    "chapter": "甲亢",
+    "tier": 60,
+    "tag": "甲亢 · 课后原题",
+    "question": "关于甲状腺危象的处理,下列哪项是错误的:",
+    "options": [
+      "物理降温",
+      "药物降温",
+      "给予复方碘口服溶液",
+      "应用肾上腺糖皮质激素",
+      "停用抗甲状腺药物"
+    ],
+    "answer": 4,
+    "compare": [
+      [
+        "危象红线",
+        "危象必须立即大剂量首选 PTU 抑合成，绝不可停用抗甲状腺药物（PPT P48）"
+      ]
+    ]
+  },
+  {
+    "id": "pq-endo-hyper-10",
+    "chapter": "甲亢",
+    "tier": 60,
+    "tag": "甲亢 · 课后原题",
+    "question": "甲状腺功能亢进症患者在严重精神刺激、感染、创伤后,应特别注意:",
+    "options": [
+      "加强心理护理",
+      "给予镇静剂",
+      "给予高碳水化合物、高蛋白、高维生素饮食",
+      "观察甲状腺危象的先兆表现",
+      "健康教育"
+    ],
+    "answer": 3,
+    "compare": [
+      [
+        "病情观察",
+        "感染、严重精神刺激、创伤是甲状腺危象三大诱因，须严密观察危象先兆（PPT P58）"
+      ]
+    ]
+  },
+  {
+    "id": "pq-endo-hyper-11",
+    "chapter": "甲亢",
+    "tier": 60,
+    "tag": "甲亢 · 课后原题",
+    "question": "患者,女性,患甲状腺功能亢进症半年。近来,突眼程度加剧,结膜充血、水肿。在对患者进行保护眼睛健康宣教时,哪项不妥:",
+    "options": [
+      "外出时戴墨镜",
+      "常用眼药水滴眼",
+      "无需限制水、钠摄入",
+      "睡觉时抬高床头",
+      "眼睑不能闭合时可戴眼罩"
+    ],
+    "answer": 2,
+    "compare": [
+      [
+        "GO 护眼",
+        "浸润性突眼须限制水钠摄入、抬高床头、戴墨镜/眼罩、滴眼药水防角膜溃疡（PPT P57）"
+      ]
+    ]
+  },
+  {
+    "id": "pq-endo-hyper-12",
+    "chapter": "甲亢",
+    "tier": 60,
+    "tag": "甲亢 · 课后原题",
+    "question": "患者,女性,40岁。发现怕热、手抖3个月,体重减轻10公斤,经检查甲状腺中度肿大,考虑为Graves病。在给患者进行饮食指导时正确的是:",
+    "options": [
+      "高热量、高蛋白、高维生素饮食",
+      "高热量、高蛋白、高碘饮食",
+      "高热量、低碘饮食、限制水钠摄入",
+      "低热量、优质蛋白饮食",
+      "低热量、低蛋白、粗纤维饮食"
+    ],
+    "answer": 0,
+    "compare": [
+      [
+        "甲亢饮食",
+        "高热量、高蛋白、高维生素、低碘、少粗纤维、足量饮水 2000～3000 ml（无心衰时）（PPT P54）"
+      ]
+    ]
+  },
+  {
+    "id": "pq-endo-dm-1",
+    "chapter": "糖尿病",
+    "tier": 60,
+    "tag": "糖尿病 · 课后原题",
+    "question": "启动1型糖尿病自身免疫反应的最重要环境因素为:",
+    "options": [
+      "细菌感染",
+      "病毒感染",
+      "真菌感染",
+      "支原体感染",
+      "衣原体感染"
+    ],
+    "answer": 1,
+    "compare": [
+      [
+        "T1DM 病因",
+        "第 2 期环境触发：病毒感染启动自身免疫反应（PPT P2, P4）"
+      ]
+    ]
+  },
+  {
+    "id": "pq-endo-dm-2",
+    "chapter": "糖尿病",
+    "tier": 60,
+    "tag": "糖尿病 · 课后原题",
+    "question": "OGTT试验时,WHO推荐的成人口服无水葡萄糖的量是:",
+    "options": [
+      "30g",
+      "50g",
+      "75g",
+      "100g",
+      "150g"
+    ],
+    "answer": 2,
+    "compare": [
+      [
+        "OGTT 糖量",
+        "成人 75 g 无水葡萄糖溶于 300 ml 水 5 min 内服完（儿童 1.75 g/kg，≤75 g）（PPT P8）"
+      ]
+    ]
+  },
+  {
+    "id": "pq-endo-dm-3",
+    "chapter": "糖尿病",
+    "tier": 60,
+    "tag": "糖尿病 · 课后原题",
+    "question": "糖化血红蛋白A1c测定可反映糖尿病患者什么时间的血糖总水平:",
+    "options": [
+      "采血前1~2周",
+      "采血前2~3周",
+      "采血前4~8周",
+      "采血前8~12周",
+      "采血前12~16周"
+    ],
+    "answer": 3,
+    "compare": [
+      [
+        "糖化双指标",
+        "HbA1c 反映 8～12 周平均血糖；糖化白蛋白（GA）反映 2～3 周（PPT P8-P9）"
+      ]
+    ]
+  },
+  {
+    "id": "pq-endo-dm-4",
+    "chapter": "糖尿病",
+    "tier": 60,
+    "tag": "糖尿病 · 课后原题",
+    "question": "空腹血糖受损(IFG)是指空腹血浆葡萄糖:",
+    "options": [
+      "≤6.0mmol/L",
+      "6.1-6.9mmol/L",
+      "≥7.0mmol/L",
+      "7.8-11.1mmol/L",
+      "≥11.1mmol/L"
+    ],
+    "answer": 1,
+    "compare": [
+      [
+        "糖尿病前期",
+        "IFG：FPG 6.1～6.9（<7.0）且 2hPG <7.8；IGT：FPG <7.0 且 2hPG 7.8～<11.1（PPT P9）"
+      ]
+    ]
+  },
+  {
+    "id": "pq-endo-dm-5",
+    "chapter": "糖尿病",
+    "tier": 60,
+    "tag": "糖尿病 · 课后原题",
+    "question": "张某,男性,45岁。单位体检时发现空腹血糖为6.2mmol/L,为明确诊断可建议进行哪项检查:",
+    "options": [
+      "血常规",
+      "血脂",
+      "糖化血红蛋白",
+      "血清电解质",
+      "口服葡萄糖耐量试验"
+    ],
+    "answer": 4,
+    "compare": [
+      [
+        "OGTT 适应证",
+        "空腹血糖 6.2（高于 6.1 又未达 7.0 诊断线）→ 行 OGTT 明确诊断（PPT P8）"
+      ]
+    ]
+  },
+  {
+    "id": "pq-endo-dm-6",
+    "chapter": "糖尿病",
+    "tier": 60,
+    "tag": "糖尿病 · 21级考点原题",
+    "question": "磺脲类口服降糖药的主要作用机制是:",
+    "options": [
+      "促进胰岛素释放",
+      "促进肌肉等外周组织摄取和利用葡萄糖",
+      "抑制葡萄糖异生",
+      "改善胰岛素受体和受体后缺陷",
+      "增强靶组织对胰岛素的敏感性、减轻胰岛素抵抗"
+    ],
+    "answer": 0,
+    "compare": [
+      [
+        "磺脲类机制",
+        "直接作用于胰岛 β 细胞受体，促进胰岛素释放（餐前 30 min 服）（PPT P11）"
+      ]
+    ]
+  },
+  {
+    "id": "pq-endo-dm-7",
+    "chapter": "糖尿病",
+    "tier": 60,
+    "tag": "糖尿病 · 21级考点（V2校订）",
+    "question": "二甲双胍通过作用于肝脏降低血糖的主要机制是：",
+    "options": [
+      "促进胰岛素释放",
+      "促进肌肉等外周组织摄取和利用葡萄糖",
+      "抑制葡萄糖异生",
+      "改善胰岛素受体和受体后缺陷",
+      "增强外周组织对胰岛素的敏感性"
+    ],
+    "answer": 2,
+    "compare": [
+      [
+        "双胍类三大机制",
+        "作用于肝脏：抑制糖异生/糖原分解（C）；作用于外周：促肌肉等摄取利用（B）、减轻胰岛素抵抗（E）（PPT P12-P13）"
+      ],
+      [
+        "考场口径提示",
+        "本题 V2.0 限定“作用于肝脏”选 C；若考场原题未限定“肝脏”直接问主要机制，学习通原答案为 B"
+      ]
+    ]
+  },
+  {
+    "id": "pq-endo-dm-8",
+    "chapter": "糖尿病",
+    "tier": 80,
+    "tag": "糖尿病 · 课后原题",
+    "question": "女性,72岁,糖尿病病史20年,患者主诉两足底有针刺样疼痛感。问该患者可能并发了:",
+    "options": [
+      "白内障或视网膜病变",
+      "冠心病",
+      "神经病变",
+      "肢端坏疽",
+      "感染"
+    ],
+    "answer": 2,
+    "compare": [
+      [
+        "周围神经病变",
+        "DPN 最常见：对称性手套/袜套样感觉异常、足底针刺痛/烧灼/踏棉垫感（PPT P7）"
+      ]
+    ]
+  },
+  {
+    "id": "pq-endo-dm-9",
+    "chapter": "糖尿病",
+    "tier": 60,
+    "tag": "糖尿病 · 课后原题（V2校订）",
+    "question": "对于无二甲双胍禁忌证、无优先使用心肾保护药物适应证的超重或肥胖2型糖尿病患者，下列哪类药物可作为传统一线降糖药？",
+    "options": [
+      "磺脲类降糖药",
+      "双胍类降糖药",
+      "胰岛素",
+      "α-葡萄糖苷酶抑制剂",
+      "噻唑烷二酮"
+    ],
+    "answer": 1,
+    "compare": [
+      [
+        "肥胖 T2DM 首选",
+        "双胍类（二甲双胍）是肥胖或超重 T2DM 传统一线药物（PPT P12 红字）"
+      ]
+    ]
+  },
+  {
+    "id": "pq-endo-dm-10",
+    "chapter": "糖尿病",
+    "tier": 60,
+    "tag": "糖尿病 · 23级考点原题",
+    "question": "糖尿病酮症酸中毒首要的、关键的治疗措施是:",
+    "options": [
+      "输液治疗",
+      "胰岛素治疗",
+      "对症治疗",
+      "纠正电解质紊乱",
+      "纠正酸碱失衡"
+    ],
+    "answer": 0,
+    "compare": [
+      [
+        "DKA 首要措施",
+        "补液是抢救 DKA 首要、关键措施（先快后慢、先盐后糖）（PPT P16 红字）"
+      ]
+    ]
+  },
+  {
+    "id": "pq-endo-dm-11",
+    "chapter": "糖尿病",
+    "tier": 60,
+    "tag": "糖尿病 · 课后原题（V2校订）",
+    "question": "糖尿病酮症酸中毒的治疗中，下列哪项不妥？",
+    "options": [
+      "静脉补液，根据病情补充血容量",
+      "快速大剂量胰岛素静脉滴注",
+      "严重酸中毒（pH < 7.0）时考虑静脉补充碳酸氢钠",
+      "治疗诱因和并发症",
+      "对症治疗"
+    ],
+    "answer": 1,
+    "compare": [
+      [
+        "DKA 胰岛素铁律",
+        "须小剂量（0.1 U/kg/h）持续静滴，严禁快速大剂量静滴（防低血糖/脑水肿）"
+      ],
+      [
+        "复旦 PPT 口径",
+        "补碱阈值：谢老师 PPT P16 写 pH ≤ 6.9（ADA 2024 共识为 pH < 7.0），轻中度无需补碱"
+      ]
+    ]
+  },
+  {
+    "id": "pq-endo-dm-12",
+    "chapter": "糖尿病",
+    "tier": 60,
+    "tag": "糖尿病 · 课后原题",
+    "question": "2型糖尿病患者经速效胰岛素治疗尿糖转为阴性后突然昏迷,应首先考虑为:",
+    "options": [
+      "高渗性昏迷",
+      "酮症酸中毒昏迷",
+      "心肌梗死",
+      "癫痫发作",
+      "低血糖昏迷"
+    ],
+    "answer": 4,
+    "compare": [
+      [
+        "急症鉴别",
+        "速效胰岛素治疗后尿糖转阴、突发昏迷 → 首先警惕低血糖昏迷（起病急以小时计）"
+      ]
+    ]
+  },
+  {
+    "id": "pq-endo-dm-13",
+    "chapter": "糖尿病",
+    "tier": 60,
+    "tag": "糖尿病 · 课后原题",
+    "question": "糖尿病患者的饮食中,碳水化合物应占总热量的比例为:",
+    "options": [
+      "10~25%",
+      "20~35%",
+      "30~45%",
+      "40~55%",
+      "50~65%"
+    ],
+    "answer": 4,
+    "compare": [
+      [
+        "三大营养素",
+        "碳水 50%～65%、脂肪 20%～30%、蛋白 15%～20%（PPT P18）"
+      ]
+    ]
+  },
+  {
+    "id": "pq-endo-dm-14",
+    "chapter": "糖尿病",
+    "tier": 60,
+    "tag": "糖尿病 · 课后原题",
+    "question": "按传统护理教学中的简易估算公式，糖尿病患者运动时的目标心率（次/分）一般为：",
+    "options": [
+      "220-年龄",
+      "200-年龄",
+      "170-年龄",
+      "150-年龄",
+      "120-年龄"
+    ],
+    "answer": 2,
+    "compare": [
+      [
+        "运动心率公式",
+        "传统估算目标心率 = 170 - 年龄，餐后 1 h 运动最佳（PPT P21）"
+      ]
+    ]
+  },
+  {
+    "id": "pq-endo-dm-15",
+    "chapter": "糖尿病",
+    "tier": 60,
+    "tag": "糖尿病 · 课后原题（V2纠错）",
+    "question": "按传统护理教学中的运动强度估算方法，糖尿病患者活动时心率宜达到个体最大耗氧量时心率的多少？",
+    "options": [
+      "20%",
+      "30%",
+      "40%",
+      "50%",
+      "60%"
+    ],
+    "answer": 4,
+    "compare": [
+      [
+        "运动耗氧量",
+        "活动时心率达个体最大耗氧量时心率的 60%（HR = 170 - 年龄）（PPT P21 原文）"
+      ],
+      [
+        "校订注",
+        "原学习通汇总疑似错录为 D（50%），对照复旦 PPT P21 白纸黑字为 60%，选 E"
+      ]
+    ]
+  },
+  {
+    "id": "pq-endo-dm-16",
+    "chapter": "糖尿病",
+    "tier": 60,
+    "tag": "糖尿病 · 课后原题",
+    "question": "α-葡萄糖苷酶抑制剂的服用时间一般为:",
+    "options": [
+      "餐前60分钟",
+      "餐前30分钟",
+      "餐中或餐后",
+      "与第一口饭同时服用",
+      "临睡前口服"
+    ],
+    "answer": 3,
+    "compare": [
+      [
+        "α-糖苷酶抑制剂",
+        "阿卡波糖/伏格列波糖须与第一口饭同时嚼服，延缓肠道碳水吸收（PPT P13, P22）"
+      ]
+    ]
+  },
+  {
+    "id": "pq-endo-dm-17",
+    "chapter": "糖尿病",
+    "tier": 60,
+    "tag": "糖尿病 · 课后原题",
+    "question": "胰岛素最常见的不良反应为:",
+    "options": [
+      "过敏反应",
+      "注射部位皮下脂肪萎缩",
+      "胰岛素浮肿",
+      "低血糖反应",
+      "酮症酸中毒"
+    ],
+    "answer": 3,
+    "compare": [
+      [
+        "胰岛素副作用",
+        "最常见为低血糖反应，其次过敏、皮下脂肪萎缩/增生、水肿、视物模糊（PPT P24）"
+      ]
+    ]
+  },
+  {
+    "id": "pq-endo-dm-18",
+    "chapter": "糖尿病",
+    "tier": 60,
+    "tag": "糖尿病 · 课后原题",
+    "question": "患者,女性,29岁。初发糖尿病,按医嘱使用胰岛素治疗。胰岛素每瓶10ml含胰岛素400U。现患者需注射胰岛素20U,应抽吸:",
+    "options": [
+      "0.4ml",
+      "0.5ml",
+      "1ml",
+      "2ml",
+      "3ml"
+    ],
+    "answer": 1,
+    "compare": [
+      [
+        "剂量换算",
+        "400 U / 10 ml = 40 U/ml → 抽 20 U 需 20 / 40 = 0.5 ml（PPT P24 注意 40 U vs 100 U 规格）"
+      ]
+    ]
+  }
+];
+
+    // 常规轮播淡灰提示池（克制不啰嗦，始终提醒轻点揭晓）
+    const DAILY_HINTS = [
+      '先思考 3 秒，再轻点空白处看采分点',
+      '脑中主动提取一次，胜过干看十遍 · 轻点揭晓',
+      '试着说出 2 个关键词，点此核对答案',
+      '卡壳也没关系，翻开标红就是提分点',
+      '先做完再做好，想好再轻点翻面'
+    ];
+
+    const STORAGE_KEY = "fudan_endo_study_v2";
+    const LEGACY_STORAGE_KEYS = ["fudan_endo_study_v1"];
+    const saved = (() => {
+      try {
+        let raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) {
+          for (const k of LEGACY_STORAGE_KEYS) {
+            raw = localStorage.getItem(k);
+            if (raw) break;
+          }
+        }
+        return JSON.parse(raw || '{}');
+      } catch { return {}; }
+    })();
+
+    const state = {
+      mode: saved.mode || 'flashcard',
+      chapter: CHAPTERS.includes(saved.chapter) ? saved.chapter : '全部',
+      tier: [60, 80, 90].includes(saved.tier) ? saved.tier : 60,
+      onlyWrong: false,
+      mastered: new Set(saved.mastered || []),
+      wrong: new Set(saved.wrong || []),
+      fmMarks: new Set(saved.fmMarks || []),
+      tourDone: Boolean(saved.tourDone),
+      index: { flashcard: 0, feynman: 0, poison: 0 },
+      fcRevealed: false,
+      fmViewState: {},
+      fmCardInitId: null,
+      fmAllOpen: false,
+      pqSelected: null,
+      pqMultiPicks: new Set()
+    };
+
+    function persist() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify({
+          mode: state.mode,
+          chapter: state.chapter,
+          tier: state.tier,
+          mastered: [...state.mastered],
+          wrong: [...state.wrong],
+          fmMarks: [...state.fmMarks],
+          tourDone: state.tourDone
+        }));
+      } catch {}
+    }
+
+    function escapeHtml(s) {
+      return String(s)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;');
+    }
+
+    function renderHighlighted(text) {
+      return escapeHtml(text).replace(/\{\{(.*?)\}\}/g, '<span class="hl">$1</span>');
+    }
+
+    function getFeynmanClozeKeys(item) {
+      const keys = [];
+      let idx = 0;
+      String(item.answer).replace(/\{\{(.*?)\}\}/g, () => {
+        keys.push(`${item.id}:${idx++}`);
+        return '';
+      });
+      return keys;
+    }
+
+    function getItemWrongMarksCount(itemId) {
+      const prefix = `${itemId}:`;
+      let n = 0;
+      state.fmMarks.forEach(k => { if (k.startsWith(prefix)) n++; });
+      return n;
+    }
+
+    function syncFeynmanWrongSet(itemId) {
+      const count = getItemWrongMarksCount(itemId);
+      if (count > 0) {
+        state.wrong.add(itemId);
+        state.mastered.delete(itemId);
+      } else {
+        state.wrong.delete(itemId);
+      }
+    }
+
+    function getClozeClass(key) {
+      const v = state.fmViewState[key] || 'hidden';
+      const isMarked = state.fmMarks.has(key);
+      if (v === 'yellow') return 'cloze-yellow';
+      if (v === 'revealed') return 'cloze-revealed';
+      if (v === 'soft-open') return 'cloze-revealed soft-open';
+      return 'cloze-hidden' + (isMarked ? ' has-mark' : '');
+    }
+
+    function initFeynmanCardView(item) {
+      const sig = `${item.id}@${state.onlyWrong ? 'W' : 'N'}`;
+      if (state.fmCardInitId === sig) return;
+      state.fmCardInitId = sig;
+      state.fmViewState = {};
+      state.fmAllOpen = false;
+      const keys = getFeynmanClozeKeys(item);
+      const hasAnyMark = getItemWrongMarksCount(item.id) > 0;
+      keys.forEach(k => {
+        const isMarked = state.fmMarks.has(k);
+        if (state.onlyWrong && hasAnyMark) {
+          state.fmViewState[k] = isMarked ? 'hidden' : 'soft-open';
+        } else {
+          state.fmViewState[k] = 'hidden';
+        }
+      });
+    }
+
+    function renderCloze(item) {
+      initFeynmanCardView(item);
+      let idx = 0;
+      return escapeHtml(item.answer).split('\n').map(line => {
+        if (!line.trim()) return '<div class="fm-gap"></div>';
+        const html = line.replace(/\{\{(.*?)\}\}/g, (_, word) => {
+          const key = `${item.id}:${idx++}`;
+          return `<span data-cloze="${key}" class="${getClozeClass(key)}">${word}</span>`;
+        });
+        return `<p>${html}</p>`;
+      }).join('');
+    }
+
+    // 真实进度 + 卡片情境联动提示语（14条）
+    function getFlashcardHint(item, idx, list) {
+      const tierObj = TIERS.find(t => t.id === state.tier) || TIERS[0];
+      const tierName = tierObj.short;
+      const masteredCount = list.filter(x => state.mastered.has(x.id)).length;
+      const pct = list.length ? Math.round((masteredCount / list.length) * 100) : 0;
+
+      if (state.onlyWrong) return '专程来消灭错题了，先回忆再轻点揭晓';
+      if (item.isEn) return '看懂英文题眼就能拿分，试着直译中文再轻点核对';
+      if (pct === 100 && list.length > 0) return `「${tierName}」已全部打卡，轻点卡片二刷巩固`;
+      if (pct >= 90 && pct < 100) return `只剩最后几张就能刷穿「${tierName}」了，点此验证`;
+      if (pct >= 72 && pct <= 82) return `继续加油！你已完成「${tierName}」${pct}% 的内容，点击看答案`;
+      if (pct >= 48 && pct <= 56) return `「${tierName}」进度过半啦，先回忆再轻点核对`;
+      if (pct >= 22 && pct <= 30) return `已经啃下「${tierName}」约 1/4 了，轻点翻面`;
+      if (masteredCount === 0 && idx === 0) return '先在脑海里过一遍，轻点卡片看答案';
+      if (item.pptRed && idx % 2 === 1) return '老师 PPT 标红高频点，想清关键词再轻点查看';
+      return DAILY_HINTS[idx % DAILY_HINTS.length];
+    }
+
+    function getSourceList(mode) {
+      if (mode === 'flashcard') return FLASHCARDS;
+      if (mode === 'feynman') return FEYNMAN_ITEMS;
+      return POISON_QUIZ;
+    }
+
+    function getFilteredList(mode = state.mode) {
+      return getSourceList(mode).filter(item => {
+        const chOk = state.chapter === '全部' || item.chapter === state.chapter;
+        const tierOk = item.tier <= state.tier;
+        const wrongOk = !state.onlyWrong || state.wrong.has(item.id);
+        return chOk && tierOk && wrongOk;
+      });
+    }
+
+    function resetCardView() {
+      state.index[state.mode] = 0;
+      state.fcRevealed = false;
+      state.fmCardInitId = null;
+      state.fmViewState = {};
+      state.fmAllOpen = false;
+      state.pqSelected = null;
+      state.pqMultiPicks = new Set();
+    }
+
+    function stepIndex(delta, list) {
+      if (!list.length) return;
+      state.fcRevealed = false;
+      state.fmCardInitId = null;
+      state.fmViewState = {};
+      state.fmAllOpen = false;
+      state.pqSelected = null;
+      state.pqMultiPicks = new Set();
+      state.index[state.mode] = (state.index[state.mode] + delta + list.length) % list.length;
+      renderAll(true);
+    }
+
+    function judgeItem(item, isPass) {
+      if (isPass) {
+        state.mastered.add(item.id);
+        state.wrong.delete(item.id);
+      } else {
+        state.wrong.add(item.id);
+        state.mastered.delete(item.id);
+      }
+      persist();
+      const nextList = getFilteredList();
+      state.fcRevealed = false;
+      state.fmCardInitId = null;
+      state.fmViewState = {};
+      state.fmAllOpen = false;
+      state.pqSelected = null;
+      state.pqMultiPicks = new Set();
+      if (nextList.length > 0) {
+        if (state.onlyWrong && isPass) {
+          state.index[state.mode] = state.index[state.mode] % nextList.length;
+        } else {
+          state.index[state.mode] = (state.index[state.mode] + 1) % nextList.length;
+        }
+      }
+      renderAll(true);
+    }
+
+    // 轻量局部刷新顶栏数字与进度条（不重绘按钮列表，彻底消除闪烁）
+    function updateChromeMetrics() {
+      const wrongCount = [...state.wrong].filter(id =>
+        getSourceList(state.mode).some(x => x.id === id)
+      ).length;
+      document.getElementById('wrong-count').textContent = wrongCount;
+
+      const list = getFilteredList();
+      const masteredCount = list.filter(x => state.mastered.has(x.id)).length;
+      const pct = list.length ? Math.round((masteredCount / list.length) * 100) : 0;
+      document.getElementById('progress-label').textContent = `${masteredCount}/${list.length}`;
+      document.getElementById('progress-bar').style.width = `${pct}%`;
+    }
+
+    function renderChrome() {
+      const chEl = document.getElementById('chapter-tabs');
+      chEl.innerHTML = CHAPTERS.map(ch => {
+        const active = state.chapter === ch ? 'active' : '';
+        return `<button type="button" data-ch="${ch}" class="chip ${active}">${ch}</button>`;
+      }).join('');
+      chEl.querySelectorAll('button').forEach(btn => {
+        btn.onclick = () => {
+          state.chapter = btn.dataset.ch;
+          resetCardView();
+          persist();
+          renderAll(true);
+        };
+      });
+
+      const wrongBtn = document.getElementById('wrong-filter-btn');
+      wrongBtn.className = 'wrong-btn' + (state.onlyWrong ? ' active' : '');
+      wrongBtn.onclick = () => {
+        state.onlyWrong = !state.onlyWrong;
+        resetCardView();
+        renderAll(true);
+      };
+
+      document.getElementById('help-btn').onclick = () => startTour();
+
+      const tierEl = document.getElementById('tier-tabs');
+      tierEl.innerHTML = TIERS.map(t => {
+        const active = state.tier === t.id ? 'active' : '';
+        return `<button type="button" data-tier="${t.id}" class="tier-btn ${active}">${t.label}</button>`;
+      }).join('');
+      tierEl.querySelectorAll('button').forEach(btn => {
+        btn.onclick = () => {
+          state.tier = Number(btn.dataset.tier);
+          resetCardView();
+          persist();
+          renderAll(true);
+        };
+      });
+
+      updateChromeMetrics();
+
+      const modes = [
+        { id: 'flashcard', label: '题眼闪卡' },
+        { id: 'feynman', label: '涂黑费曼' },
+        { id: 'poison', label: '题库刷题' }
+      ];
+      const modeEl = document.getElementById('mode-tabs');
+      modeEl.innerHTML = modes.map(m => {
+        const active = state.mode === m.id ? 'active' : '';
+        return `<button type="button" data-mode="${m.id}" class="mode-btn ${active}">
+          <span>${m.label}</span>
+          <span class="mode-bar"></span>
+        </button>`;
+      }).join('');
+      modeEl.querySelectorAll('button').forEach(btn => {
+        btn.onclick = () => {
+          state.mode = btn.dataset.mode;
+          resetCardView();
+          persist();
+          renderAll(true);
+        };
+      });
+    }
+
+    function pagerHtml(idx, total) {
+      return `<div class="pager">
+        <button type="button" data-step="-1" class="pager-btn" aria-label="上一题">‹</button>
+        <span>${idx + 1}/${total}</span>
+        <button type="button" data-step="1" class="pager-btn" aria-label="下一题">›</button>
+      </div>`;
+    }
+
+    function bindPager(stage, list) {
+      stage.querySelectorAll('[data-step]').forEach(btn => {
+        btn.onclick = (e) => {
+          e.stopPropagation();
+          stepIndex(Number(btn.dataset.step), list);
+        };
+      });
+    }
+
+    function renderStage(animate = false) {
+      const stage = document.getElementById('main-stage');
+      const list = getFilteredList();
+
+      if (list.length === 0) {
+        stage.innerHTML = `<div class="empty">
+          <div class="empty-title">${state.onlyWrong ? '当前筛选下已无错题' : '当前分层暂无题目'}</div>
+          <button type="button" id="reset-filter-btn" class="empty-btn">
+            ${state.onlyWrong ? '返回全部题目' : (state.tier < 80 ? '切换到 80% 熟悉' : '切换到 90% 了解')}
+          </button>
+        </div>`;
+        document.getElementById('reset-filter-btn').onclick = () => {
+          if (state.onlyWrong) state.onlyWrong = false;
+          else state.tier = state.tier < 80 ? 80 : 90;
+          resetCardView();
+          persist();
+          renderAll(true);
+        };
+        return;
+      }
+
+      if (state.index[state.mode] >= list.length) state.index[state.mode] = 0;
+      const idx = state.index[state.mode];
+      const item = list[idx];
+
+      if (state.mode === 'flashcard') renderFlashcard(stage, item, idx, list, animate);
+      else if (state.mode === 'feynman') renderFeynman(stage, item, idx, list, animate);
+      else renderPoison(stage, item, idx, list, animate);
+    }
+
+    // ==================== 模式 1：题眼闪卡（极简无蓝色揭晓键 + 动态进度提示 + 原地展开） ====================
+    function renderFlashcard(stage, item, idx, list, animate) {
+      const tierText = item.tier === 60 ? '掌握' : item.tier === 80 ? '熟悉' : '了解';
+      const isWrong = state.wrong.has(item.id);
+      const isMastered = state.mastered.has(item.id);
+      const hintText = getFlashcardHint(item, idx, list);
+
+      stage.innerHTML = `<div class="card-wrap ${animate ? 'card-enter' : ''}">
+        <div id="fc-card" class="card ${state.fcRevealed ? '' : 'clickable'}">
+          <div class="meta-row">
+            <div class="meta-left">
+              <span>${escapeHtml(item.chapter)} · ${tierText}</span>
+              ${item.pptRed ? '<span class="badge badge-red">标红</span>' : ''}
+              ${isWrong ? '<span class="badge badge-wrong">错题</span>' : ''}
+              ${isMastered ? '<span class="badge badge-pass">已过</span>' : ''}
+            </div>
+            ${pagerHtml(idx, list.length)}
+          </div>
+
+          <div class="fc-front">${escapeHtml(item.front)}</div>
+
+          <div id="fc-tap-zone" class="fc-tap-zone ${state.fcRevealed ? 'is-hidden' : ''}">
+            <div class="fc-tap-dot"></div>
+            <div class="fc-hint-text">${escapeHtml(hintText)}</div>
+          </div>
+
+          <div id="fc-back" class="fc-back ${state.fcRevealed ? '' : 'is-hidden'}">
+            <div class="fc-disease">${escapeHtml(item.disease)}</div>
+            <ul class="fc-list">
+              ${item.points.map(p => `<li><span class="bullet">•</span><span>${renderHighlighted(p)}</span></li>`).join('')}
+            </ul>
+          </div>
+        </div>
+
+        <div id="fc-actions" class="sticky-actions ${state.fcRevealed ? '' : 'is-hidden'}">
+          <div class="actions cols-2">
+            <button type="button" id="btn-wrong" class="btn btn-danger">卡壳 · 标红</button>
+            <button type="button" id="btn-pass" class="btn btn-primary">秒杀 · 过</button>
+          </div>
+        </div>
+      </div>`;
+
+      bindPager(stage, list);
+
+      function revealFlashcardInPlace() {
+        if (state.fcRevealed) return;
+        state.fcRevealed = true;
+        const card = document.getElementById('fc-card');
+        const tapZone = document.getElementById('fc-tap-zone');
+        const back = document.getElementById('fc-back');
+        const actions = document.getElementById('fc-actions');
+        if (card) card.classList.remove('clickable');
+        if (tapZone) tapZone.classList.add('is-hidden');
+        if (back) {
+          back.classList.remove('is-hidden');
+          back.classList.add('reveal-anim');
+        }
+        if (actions) {
+          actions.classList.remove('is-hidden');
+          actions.classList.add('reveal-anim');
+        }
+      }
+
+      document.getElementById('fc-card').onclick = revealFlashcardInPlace;
+      document.getElementById('btn-wrong').onclick = () => judgeItem(item, false);
+      document.getElementById('btn-pass').onclick = () => judgeItem(item, true);
+    }
+
+    // ==================== 模式 2：涂黑费曼（全原地局部更新，0 闪白） ====================
+    function updateFeynmanLocalUI(item) {
+      const wrongMarks = getItemWrongMarksCount(item.id);
+      const isMastered = state.mastered.has(item.id);
+
+      const badgeSlot = document.getElementById('fm-status-badges');
+      if (badgeSlot) {
+        badgeSlot.innerHTML =
+          (wrongMarks > 0 ? `<span class="badge badge-warn">错点 ${wrongMarks}</span>` : '') +
+          (isMastered && wrongMarks === 0 ? '<span class="badge badge-pass">已过</span>' : '');
+      }
+
+      const hintEl = document.getElementById('fm-state-hint');
+      if (hintEl) {
+        hintEl.textContent = state.onlyWrong && wrongMarks > 0
+          ? '错题模式：仅重测黄边错点'
+          : '点1下揭晓 · 再点变荧光黄入错题';
+      }
+
+      const toggleEl = document.getElementById('toggle-all-cloze');
+      if (toggleEl) {
+        toggleEl.textContent = state.fmAllOpen ? '全部遮住' : '全部揭晓';
+      }
+
+      const btn = document.getElementById('fm-main-btn');
+      if (btn) {
+        if (wrongMarks > 0) {
+          btn.className = 'btn btn-warn';
+          btn.textContent = `保留 ${wrongMarks} 处错点 · 下一题`;
+          btn.dataset.action = 'keep';
+        } else {
+          btn.className = 'btn btn-primary';
+          btn.textContent = '能默写 · 下一题';
+          btn.dataset.action = 'pass';
+        }
+      }
+
+      updateChromeMetrics();
+    }
+
+    function renderFeynman(stage, item, idx, list, animate) {
+      initFeynmanCardView(item);
+
+      stage.innerHTML = `<div class="card-wrap ${animate ? 'card-enter' : ''}">
+        <div class="card">
+          <div class="meta-row">
+            <div class="meta-left">
+              <span>${escapeHtml(item.chapter)} · ${escapeHtml(item.qType)}</span>
+              <span id="fm-status-badges" style="display:inline-flex;gap:5px;align-items:center"></span>
+            </div>
+            ${pagerHtml(idx, list.length)}
+          </div>
+
+          <div class="fm-q">${escapeHtml(item.question)}</div>
+
+          <div class="fm-tools">
+            <span id="fm-state-hint" class="fm-state-hint"></span>
+            <button type="button" id="toggle-all-cloze" class="fm-toggle"></button>
+          </div>
+
+          <div id="cloze-body" class="fm-body">
+            ${renderCloze(item)}
+          </div>
+        </div>
+
+        <div class="sticky-actions">
+          <div class="actions cols-1">
+            <button type="button" id="fm-main-btn" class="btn btn-primary"></button>
+          </div>
+        </div>
+      </div>`;
+
+      bindPager(stage, list);
+      updateFeynmanLocalUI(item);
+
+      const bodyEl = document.getElementById('cloze-body');
+      bodyEl.querySelectorAll('[data-cloze]').forEach(el => {
+        el.onclick = () => {
+          const k = el.dataset.cloze;
+          const cur = state.fmViewState[k] || 'hidden';
+
+          if (cur === 'hidden') {
+            state.fmViewState[k] = 'revealed';
+            if (state.onlyWrong && state.fmMarks.has(k)) {
+              state.fmMarks.delete(k);
+              syncFeynmanWrongSet(item.id);
+              persist();
+            }
+          } else if (cur === 'revealed' || cur === 'soft-open') {
+            state.fmViewState[k] = 'yellow';
+            state.fmMarks.add(k);
+            syncFeynmanWrongSet(item.id);
+            persist();
+          } else {
+            state.fmViewState[k] = 'hidden';
+            state.fmMarks.delete(k);
+            syncFeynmanWrongSet(item.id);
+            persist();
+          }
+
+          // 原地仅更新被点中词块的样式类，整张卡片 0 闪白、滚动位置纹丝不动
+          el.className = getClozeClass(k);
+          updateFeynmanLocalUI(item);
+        };
+      });
+
+      document.getElementById('toggle-all-cloze').onclick = () => {
+        state.fmAllOpen = !state.fmAllOpen;
+        const keys = getFeynmanClozeKeys(item);
+        keys.forEach(k => {
+          state.fmViewState[k] = state.fmAllOpen
+            ? (state.fmMarks.has(k) ? 'yellow' : 'revealed')
+            : 'hidden';
+        });
+        bodyEl.querySelectorAll('[data-cloze]').forEach(el => {
+          el.className = getClozeClass(el.dataset.cloze);
+        });
+        updateFeynmanLocalUI(item);
+      };
+
+      document.getElementById('fm-main-btn').onclick = (e) => {
+        if (e.currentTarget.dataset.action === 'keep') {
+          syncFeynmanWrongSet(item.id);
+          persist();
+          stepIndex(1, getFilteredList());
+        } else {
+          judgeItem(item, true);
+        }
+      };
+    }
+
+    // ==================== 模式 3：题库刷题（支持单选/多选 · 原地标色展开对比，0 闪白） ====================
+    function renderPoison(stage, item, idx, list, animate) {
+      const isMulti = Array.isArray(item.answer);
+      const ansSet = new Set(isMulti ? item.answer : [item.answer]);
+      const answered = state.pqSelected !== null;
+      const isWrong = state.wrong.has(item.id);
+      const isMastered = state.mastered.has(item.id);
+
+      stage.innerHTML = `<div class="card-wrap ${animate ? 'card-enter' : ''}">
+        <div class="card">
+          <div class="meta-row">
+            <div class="meta-left">
+              <span>${escapeHtml(item.chapter)} · ${escapeHtml(item.tag)}</span>
+              ${isMulti ? '<span class="badge badge-multi">多选</span>' : ''}
+              <span id="pq-status-badges" style="display:inline-flex;gap:5px;align-items:center">
+                ${isWrong ? '<span class="badge badge-wrong">错题</span>' : ''}
+                ${isMastered ? '<span class="badge badge-pass">已过</span>' : ''}
+              </span>
+            </div>
+            ${pagerHtml(idx, list.length)}
+          </div>
+
+          <div class="pq-q">${escapeHtml(item.question)}</div>
+
+          <div id="pq-opts" class="opts">
+            ${item.options.map((opt, i) => {
+              let cls = 'opt-btn';
+              if (answered) {
+                const picked = isMulti ? state.pqSelected.includes(i) : state.pqSelected === i;
+                if (ansSet.has(i) && picked) cls += ' correct';
+                else if (ansSet.has(i) && !picked) cls += (isMulti ? ' missed' : ' correct');
+                else if (picked) cls += ' wrong';
+                else cls += ' dim';
+              } else if (isMulti && state.pqMultiPicks.has(i)) {
+                cls += ' selected';
+              }
+              return `<button type="button" data-opt="${i}" class="${cls}">
+                <span class="opt-key">${String.fromCharCode(65 + i)}.</span>
+                <span>${escapeHtml(opt)}</span>
+              </button>`;
+            }).join('')}
+          </div>
+
+          <div id="pq-compare" class="compare-box ${answered ? '' : 'is-hidden'}">
+            ${item.compare.map(([k, v]) => `
+              <div class="compare-row">
+                <span class="compare-k">${escapeHtml(k)}</span>
+                <span class="compare-v">${escapeHtml(v)}</span>
+              </div>
+            `).join('')}
+          </div>
+        </div>
+
+        ${isMulti ? `<div id="pq-submit-wrap" class="sticky-actions ${answered ? 'is-hidden' : ''}">
+          <div class="actions cols-1">
+            <button type="button" id="pq-submit" class="btn btn-primary" ${state.pqMultiPicks.size ? '' : 'style="opacity:0.5"'}>
+              ${state.pqMultiPicks.size ? `确认提交（已选 ${state.pqMultiPicks.size} 项）` : '请点选所有正确项'}
+            </button>
+          </div>
+        </div>` : ''}
+
+        <div id="pq-actions" class="sticky-actions ${answered ? '' : 'is-hidden'}">
+          <div class="actions cols-1">
+            <button type="button" id="pq-next" class="btn btn-primary">下一题</button>
+          </div>
+        </div>
+      </div>`;
+
+      bindPager(stage, list);
+
+      const optBtns = [...document.getElementById('pq-opts').querySelectorAll('[data-opt]')];
+      const finalizeAnswer = (pickedArr) => {
+        state.pqSelected = isMulti ? pickedArr : pickedArr[0];
+        const ok = pickedArr.length === ansSet.size && pickedArr.every(x => ansSet.has(x));
+        if (ok) {
+          state.mastered.add(item.id);
+          state.wrong.delete(item.id);
+        } else {
+          state.wrong.add(item.id);
+          state.mastered.delete(item.id);
+        }
+        persist();
+
+        // 原地更新选项高亮与对比框，0 闪白
+        const pickSet = new Set(pickedArr);
+        optBtns.forEach((b, i) => {
+          if (ansSet.has(i) && pickSet.has(i)) b.className = 'opt-btn correct';
+          else if (ansSet.has(i) && !pickSet.has(i)) b.className = isMulti ? 'opt-btn missed' : 'opt-btn correct';
+          else if (pickSet.has(i)) b.className = 'opt-btn wrong';
+          else b.className = 'opt-btn dim';
+        });
+        const badges = document.getElementById('pq-status-badges');
+        if (badges) {
+          badges.innerHTML = ok
+            ? '<span class="badge badge-pass">已过</span>'
+            : '<span class="badge badge-wrong">错题</span>';
+        }
+        const subWrap = document.getElementById('pq-submit-wrap');
+        if (subWrap) subWrap.classList.add('is-hidden');
+        const cmp = document.getElementById('pq-compare');
+        if (cmp) { cmp.classList.remove('is-hidden'); cmp.classList.add('reveal-anim'); }
+        const act = document.getElementById('pq-actions');
+        if (act) { act.classList.remove('is-hidden'); act.classList.add('reveal-anim'); }
+        updateChromeMetrics();
+      };
+
+      optBtns.forEach(btn => {
+        btn.onclick = () => {
+          if (state.pqSelected !== null) return;
+          const pick = Number(btn.dataset.opt);
+          if (!isMulti) {
+            finalizeAnswer([pick]);
+          } else {
+            if (state.pqMultiPicks.has(pick)) {
+              state.pqMultiPicks.delete(pick);
+              btn.className = 'opt-btn';
+            } else {
+              state.pqMultiPicks.add(pick);
+              btn.className = 'opt-btn selected';
+            }
+            const subBtn = document.getElementById('pq-submit');
+            if (subBtn) {
+              const n = state.pqMultiPicks.size;
+              subBtn.style.opacity = n ? '1' : '0.5';
+              subBtn.textContent = n ? `确认提交（已选 ${n} 项）` : '请点选所有正确项';
+            }
+          }
+        };
+      });
+
+      const subBtn = document.getElementById('pq-submit');
+      if (subBtn) {
+        subBtn.onclick = () => {
+          if (state.pqSelected !== null || state.pqMultiPicks.size === 0) return;
+          finalizeAnswer([...state.pqMultiPicks].sort((a, b) => a - b));
+        };
+      }
+
+      document.getElementById('pq-next').onclick = () => {
+        const nextList = getFilteredList();
+        state.pqSelected = null;
+        state.pqMultiPicks = new Set();
+        if (nextList.length > 0) {
+          const removed = state.onlyWrong && !state.wrong.has(item.id);
+          state.index[state.mode] = removed
+            ? state.index[state.mode] % nextList.length
+            : (state.index[state.mode] + 1) % nextList.length;
+        }
+        renderAll(true);
+      };
+    }
+
+    // ==================== 聚光灯 + 奶油白毛玻璃新手向导 ====================
+    const tourState = { active: false, step: 0, restoreMode: null, restoreWrong: false };
+
+    const TOUR_STEPS = [
+      {
+        selector: '#tier-row',
+        pad: 6,
+        radius: 12,
+        title: '先刷 60% 掌握，分层递进',
+        desc: '顶部按章节定向切换；建议先吃透「60% 掌握」标红必考点，再进阶 80% 熟悉与 90% 了解。'
+      },
+      {
+        selector: '#bottom-nav',
+        pad: 2,
+        radius: 14,
+        title: '三种刷分模式自由切换',
+        desc: `碎片时间轻点「题眼闪卡」看答案，大题与英文题用「涂黑费曼」，单选直刷 ${POISON_QUIZ.length} 道高频与课后题。`
+      },
+      {
+        selector: '#cloze-body',
+        pad: 8,
+        radius: 14,
+        beforeShow: () => {
+          state.onlyWrong = false;
+          state.mode = 'feynman';
+          state.fmCardInitId = null;
+          renderAll(false);
+        },
+        title: '涂黑三态 · 0 闪白精准标错',
+        desc: '默背答案后点 1 下揭晓；背错了再点 1 下亮起 <span class="pill-y">荧光黄</span> 自动入错题；再点 1 下回黑块。'
+      },
+      {
+        selector: '#wrong-filter-btn',
+        pad: 5,
+        radius: 999,
+        title: '错题开关 · 只重考标黄错点',
+        desc: '开启「错题」二刷费曼题时，会背的空默认敞开，只把荧光黄错点收成黄边黑块定向重测。点旁边的 ? 可随时重播。'
+      }
+    ];
+
+    function positionTour() {
+      if (!tourState.active) return;
+      const step = TOUR_STEPS[tourState.step];
+      const target = document.querySelector(step.selector);
+      const spot = document.getElementById('tour-spot');
+      const card = document.getElementById('tour-card');
+      if (!target) return;
+
+      const rect = target.getBoundingClientRect();
+      const pad = step.pad ?? 6;
+      const vw = window.innerWidth;
+      const vh = window.innerHeight;
+
+      const sLeft = Math.max(6, rect.left - pad);
+      const sTop = Math.max(6, rect.top - pad);
+      const sWidth = Math.min(vw - 12, rect.width + pad * 2);
+      const sHeight = Math.min(vh - 12, Math.min(rect.height + pad * 2, vh * 0.44));
+
+      spot.style.left = `${sLeft}px`;
+      spot.style.top = `${sTop}px`;
+      spot.style.width = `${sWidth}px`;
+      spot.style.height = `${sHeight}px`;
+      spot.style.borderRadius = `${step.radius || 14}px`;
+
+      const cardRect = card.getBoundingClientRect();
+      const cardH = cardRect.height || 180;
+      const cardW = cardRect.width || Math.min(332, vw - 28);
+      const spaceBelow = vh - (sTop + sHeight);
+      const spaceAbove = sTop;
+
+      let cTop;
+      if (spaceBelow >= cardH + 22) {
+        cTop = sTop + sHeight + 14;
+      } else if (spaceAbove >= cardH + 22) {
+        cTop = sTop - cardH - 14;
+      } else {
+        cTop = Math.max(16, Math.min(vh - cardH - 16, (vh - cardH) / 2));
+      }
+      const cLeft = Math.max(14, Math.min(vw - cardW - 14, (vw - cardW) / 2));
+      card.style.top = `${cTop}px`;
+      card.style.left = `${cLeft}px`;
+    }
+
+    function renderTourStep() {
+      const step = TOUR_STEPS[tourState.step];
+      if (step.beforeShow) step.beforeShow();
+
+      document.getElementById('tour-step-pill').textContent = `${tourState.step + 1} / ${TOUR_STEPS.length}`;
+      document.getElementById('tour-title').textContent = step.title;
+      document.getElementById('tour-desc').innerHTML = step.desc;
+      document.getElementById('tour-prev').style.display = tourState.step === 0 ? 'none' : 'inline-block';
+      document.getElementById('tour-next').textContent =
+        tourState.step === TOUR_STEPS.length - 1 ? '开始刷分' : '下一步';
+      document.getElementById('tour-dots').innerHTML = TOUR_STEPS.map((_, i) =>
+        `<span class="tour-dot ${i === tourState.step ? 'active' : ''}"></span>`
+      ).join('');
+
+      requestAnimationFrame(() => positionTour());
+    }
+
+    function startTour() {
+      tourState.active = true;
+      tourState.step = 0;
+      tourState.restoreMode = state.mode;
+      tourState.restoreWrong = state.onlyWrong;
+      document.getElementById('tour-root').classList.add('open');
+      renderTourStep();
+    }
+
+    function endTour() {
+      tourState.active = false;
+      state.tourDone = true;
+      document.getElementById('tour-root').classList.remove('open');
+      if (tourState.restoreMode) {
+        state.mode = tourState.restoreMode;
+        state.onlyWrong = tourState.restoreWrong;
+        state.fmCardInitId = null;
+      }
+      persist();
+      renderAll(false);
+    }
+
+    document.getElementById('tour-skip').onclick = endTour;
+    document.getElementById('tour-blocker').onclick = () => {
+      if (tourState.step < TOUR_STEPS.length - 1) {
+        tourState.step++;
+        renderTourStep();
+      } else {
+        endTour();
+      }
+    };
+    document.getElementById('tour-prev').onclick = () => {
+      if (tourState.step > 0) {
+        tourState.step--;
+        renderTourStep();
+      }
+    };
+    document.getElementById('tour-next').onclick = () => {
+      if (tourState.step < TOUR_STEPS.length - 1) {
+        tourState.step++;
+        renderTourStep();
+      } else {
+        endTour();
+      }
+    };
+    window.addEventListener('resize', positionTour);
+
+    document.addEventListener('keydown', (e) => {
+      if (tourState.active) {
+        if (e.key === 'Escape') endTour();
+        else if (e.key === 'ArrowRight' || e.key === 'Enter') {
+          if (tourState.step < TOUR_STEPS.length - 1) { tourState.step++; renderTourStep(); }
+          else endTour();
+        } else if (e.key === 'ArrowLeft' && tourState.step > 0) {
+          tourState.step--; renderTourStep();
+        }
+        return;
+      }
+      const list = getFilteredList();
+      if (!list.length) return;
+      if (e.key === 'ArrowLeft') {
+        stepIndex(-1, list);
+        return;
+      }
+      if (e.key === 'ArrowRight') {
+        stepIndex(1, list);
+        return;
+      }
+      if (state.mode !== 'flashcard') return;
+      const item = list[state.index.flashcard % list.length];
+      if (e.code === 'Space') {
+        e.preventDefault();
+        const card = document.getElementById('fc-card');
+        if (!state.fcRevealed && card) card.click();
+      } else if (state.fcRevealed && e.key === '1') {
+        judgeItem(item, false);
+      } else if (state.fcRevealed && e.key === '2') {
+        judgeItem(item, true);
+      }
+    });
+
+    function renderAll(animate = false) {
+      renderChrome();
+      renderStage(animate);
+    }
+
+    renderAll(false);
+    if (!state.tourDone) {
+      setTimeout(startTour, 260);
+    }
+  </script>
+</body>
+</html>

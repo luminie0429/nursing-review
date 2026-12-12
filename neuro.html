@@ -1,0 +1,3227 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <title>内科护理学 · 神经系统分层刷分 v2</title>
+  <style>
+    :root {
+      --bg: #f7f8fa;
+      --bg-bar: rgba(247, 248, 250, 0.88);
+      --card: #ffffff;
+      --fg: #18181b;
+      --muted: #64748b;
+      --hint: rgba(24, 24, 27, 0.44);
+      --border: #e4e7ec;
+      --secondary: #eef1f5;
+      --primary: #2563eb;
+      --primary-fg: #ffffff;
+      --error: #dc2626;
+      --error-bg: rgba(220, 38, 38, 0.10);
+      --error-bd: rgba(220, 38, 38, 0.35);
+      --success: #16a34a;
+      --success-bg: rgba(22, 163, 74, 0.12);
+      --warn-bg: #fef08a;
+      --warn-fg: #713f12;
+      --warn-bd: #eab308;
+      --warn-soft: rgba(234, 179, 8, 0.18);
+      --glass-bg: rgba(255, 253, 249, 0.84);
+      --glass-bd: rgba(255, 255, 255, 0.92);
+      --glass-fg: #1e293b;
+      --glass-muted: #475569;
+      --shadow: 0 1px 3px rgba(15, 23, 42, 0.05);
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #0f1115;
+        --bg-bar: rgba(15, 17, 21, 0.88);
+        --card: #181b21;
+        --fg: #f1f5f9;
+        --muted: #94a3b8;
+        --hint: rgba(241, 245, 249, 0.45);
+        --border: #2a2f3a;
+        --secondary: #222630;
+        --primary: #3b82f6;
+        --primary-fg: #ffffff;
+        --error: #f87171;
+        --error-bg: rgba(248, 113, 113, 0.15);
+        --error-bd: rgba(248, 113, 113, 0.40);
+        --success: #4ade80;
+        --success-bg: rgba(74, 222, 128, 0.14);
+        --warn-bg: #fde047;
+        --warn-fg: #422006;
+        --warn-bd: #facc15;
+        --warn-soft: rgba(250, 204, 21, 0.22);
+        --glass-bg: rgba(248, 250, 252, 0.88);
+        --glass-bd: rgba(255, 255, 255, 0.92);
+        --glass-fg: #0f172a;
+        --glass-muted: #475569;
+        --shadow: 0 1px 3px rgba(0, 0, 0, 0.35);
+      }
+    }
+    *, *::before, *::after {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg);
+      color: var(--fg);
+      font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Segoe UI", Roboto, sans-serif;
+      -webkit-font-smoothing: antialiased;
+      min-height: 100vh;
+      min-height: 100dvh;
+    }
+    button {
+      font: inherit;
+      color: inherit;
+      background: none;
+      border: none;
+      padding: 0;
+      cursor: pointer;
+    }
+    .app {
+      max-width: 512px;
+      margin: 0 auto;
+      min-height: 100vh;
+      min-height: 100dvh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* 顶栏两行极简结构 */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: var(--bg);
+      border-bottom: 1px solid var(--border);
+      padding: 8px 12px 8px;
+      padding-top: calc(8px + env(safe-area-inset-top));
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+    .row-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+    }
+    .chapter-tabs {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      overflow-x: auto;
+      min-width: 0;
+      padding: 2px 0;
+      scrollbar-width: none;
+      -ms-overflow-style: none;
+    }
+    .chapter-tabs::-webkit-scrollbar { display: none; }
+    .chip {
+      flex-shrink: 0;
+      font-size: 12px;
+      line-height: 1;
+      padding: 7px 10px;
+      border-radius: 999px;
+      font-weight: 500;
+      background: var(--secondary);
+      color: var(--muted);
+      transition: background 0.15s, color 0.15s;
+    }
+    .chip.active {
+      background: var(--primary);
+      color: var(--primary-fg);
+    }
+    .top-right-tools {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      flex-shrink: 0;
+    }
+    .wrong-btn {
+      flex-shrink: 0;
+      font-size: 12px;
+      font-weight: 500;
+      padding: 5px 9px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--muted);
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      transition: all 0.15s;
+    }
+    .wrong-btn.active {
+      background: var(--error-bg);
+      border-color: var(--error);
+      color: var(--error);
+    }
+    .dot-err {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--error);
+      display: inline-block;
+    }
+    .help-btn {
+      width: 26px;
+      height: 26px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.15s;
+    }
+    .help-btn:active {
+      background: var(--secondary);
+      color: var(--fg);
+    }
+    .row-tier {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+    }
+    .tier-group {
+      flex: 1;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      padding: 2px;
+      border-radius: 9px;
+      background: var(--secondary);
+      border: 1px solid var(--border);
+    }
+    .tier-btn {
+      font-size: 12px;
+      font-weight: 500;
+      padding: 5px 4px;
+      border-radius: 7px;
+      color: var(--muted);
+      transition: all 0.15s;
+    }
+    .tier-btn.active {
+      background: var(--card);
+      color: var(--fg);
+      box-shadow: var(--shadow);
+    }
+    .progress-label {
+      flex-shrink: 0;
+      font-size: 12px;
+      font-variant-numeric: tabular-nums;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      color: var(--muted);
+    }
+    .progress-track {
+      width: 100%;
+      height: 3px;
+      border-radius: 999px;
+      background: var(--secondary);
+      overflow: hidden;
+    }
+    .progress-fill {
+      height: 100%;
+      background: var(--primary);
+      width: 0%;
+      transition: width 0.25s ease;
+    }
+
+    /* 主内容区 */
+    .stage {
+      flex: 1;
+      padding: 11px 12px calc(66px + env(safe-area-inset-bottom));
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .card-wrap {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .card-wrap.card-enter {
+      animation: fadeSlide 0.16s ease-out;
+    }
+    @keyframes fadeSlide {
+      from { opacity: 0; transform: translateY(5px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes revealIn {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .reveal-anim {
+      animation: revealIn 0.16s ease-out;
+    }
+    .card {
+      flex: 1;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 15px;
+      padding: 14px 14px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+    }
+    .card.clickable {
+      cursor: pointer;
+      user-select: none;
+    }
+    .card.clickable:active {
+      background: var(--card);
+    }
+    .meta-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 12px;
+      color: var(--muted);
+      margin-bottom: 10px;
+    }
+    .meta-left {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 5px;
+    }
+    .badge {
+      font-size: 11px;
+      padding: 2px 6px;
+      border-radius: 5px;
+      font-weight: 500;
+    }
+    .badge-red { color: var(--error); font-weight: 600; padding: 0; }
+    .badge-wrong { background: var(--error-bg); color: var(--error); }
+    .badge-warn { background: var(--warn-bg); color: var(--warn-fg); font-weight: 600; }
+    .badge-pass { background: var(--success-bg); color: var(--success); }
+    .pager {
+      display: inline-flex;
+      align-items: center;
+      gap: 2px;
+      flex-shrink: 0;
+      font-variant-numeric: tabular-nums;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    }
+    .pager-btn {
+      width: 26px;
+      height: 26px;
+      border-radius: 6px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--muted);
+      font-size: 16px;
+    }
+    .pager-btn:active { background: var(--secondary); }
+
+    /* 题眼闪卡（极简动态提示区） */
+    .fc-front {
+      font-size: 16.5px;
+      font-weight: 600;
+      line-height: 1.55;
+      color: var(--fg);
+    }
+    .fc-tap-zone {
+      flex: 1;
+      min-height: 180px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 24px 18px;
+      gap: 8px;
+    }
+    .fc-hint-text {
+      font-size: 13.5px;
+      line-height: 1.65;
+      color: var(--hint);
+      max-width: 260px;
+      font-weight: 450;
+    }
+    .fc-tap-dot {
+      width: 28px;
+      height: 3px;
+      border-radius: 999px;
+      background: var(--border);
+      opacity: 0.85;
+    }
+    .fc-back {
+      margin-top: 13px;
+      padding-top: 12px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+    .fc-disease {
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--primary);
+    }
+    .fc-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      font-size: 14px;
+      line-height: 1.55;
+    }
+    .fc-list li {
+      display: flex;
+      gap: 7px;
+    }
+    .bullet { color: var(--muted); user-select: none; }
+    .hl { color: var(--error); font-weight: 600; }
+
+    /* 涂黑费曼三态（0闪白平滑微过渡） */
+    .fm-q {
+      font-size: 14.5px;
+      font-weight: 600;
+      line-height: 1.55;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--border);
+      white-space: pre-line;
+    }
+    .fm-tools {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 6px 0 3px;
+    }
+    .fm-state-hint {
+      font-size: 11px;
+      color: var(--muted);
+    }
+    .fm-toggle {
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--primary);
+      padding: 3px 4px;
+    }
+    .fm-body {
+      font-size: 14px;
+      line-height: 1.82;
+      flex: 1;
+    }
+    .fm-body p { margin: 0 0 3px; }
+    .fm-gap { height: 7px; }
+    .cloze-hidden {
+      background: var(--fg);
+      color: transparent;
+      border-radius: 5px;
+      padding: 1px 7px;
+      margin: 0 2px;
+      cursor: pointer;
+      user-select: none;
+      display: inline-block;
+      line-height: 1.38;
+      border: 1.5px solid transparent;
+      transition: background-color 0.16s ease, color 0.16s ease, border-color 0.16s ease, box-shadow 0.16s ease;
+    }
+    .cloze-hidden.has-mark {
+      border-color: var(--warn-bd);
+      box-shadow: 0 0 0 2px var(--warn-soft);
+    }
+    .cloze-revealed {
+      background: transparent;
+      color: var(--primary);
+      font-weight: 600;
+      padding: 1px 3px;
+      margin: 0 1px;
+      border-bottom: 1.5px solid var(--primary);
+      border-radius: 2px;
+      cursor: pointer;
+      display: inline;
+      transition: background-color 0.16s ease, color 0.16s ease, border-color 0.16s ease;
+    }
+    .cloze-revealed.soft-open {
+      color: var(--muted);
+      font-weight: 500;
+      border-bottom-color: var(--border);
+    }
+    .cloze-yellow {
+      background: var(--warn-bg);
+      color: var(--warn-fg);
+      font-weight: 700;
+      padding: 1px 5px;
+      margin: 0 1px;
+      border-radius: 5px;
+      box-shadow: inset 0 -1.5px 0 var(--warn-bd);
+      cursor: pointer;
+      display: inline;
+      transition: background-color 0.16s ease, color 0.16s ease, box-shadow 0.16s ease;
+    }
+
+    /* 单选题库与毒药对比 */
+    .pq-q {
+      font-size: 14.5px;
+      font-weight: 600;
+      line-height: 1.55;
+      margin-bottom: 12px;
+    }
+    .opts {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .opt-btn {
+      width: 100%;
+      text-align: left;
+      font-size: 14px;
+      line-height: 1.42;
+      padding: 11px 12px;
+      min-height: 46px;
+      border-radius: 11px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--fg);
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+      transition: background-color 0.16s ease, border-color 0.16s ease, color 0.16s ease, opacity 0.16s ease;
+    }
+    .opt-btn:active { transform: scale(0.99); }
+    .opt-key {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      opacity: 0.65;
+      flex-shrink: 0;
+    }
+    .opt-btn.correct {
+      background: var(--success-bg);
+      border-color: var(--success);
+      color: var(--success);
+      font-weight: 600;
+    }
+    .opt-btn.wrong {
+      background: var(--error-bg);
+      border-color: var(--error);
+      color: var(--error);
+    }
+    .opt-btn.selected {
+      background: rgba(37, 99, 235, 0.10);
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+    .opt-btn.missed {
+      background: var(--warn-soft);
+      border-color: var(--warn-bd);
+      color: var(--warn-fg);
+    }
+    .badge-multi {
+      background: rgba(37, 99, 235, 0.12);
+      color: var(--primary);
+    }
+    .opt-btn.dim {
+      color: var(--muted);
+      opacity: 0.6;
+    }
+    .compare-box {
+      margin-top: 12px;
+      padding-top: 10px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+    .compare-row {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 10px;
+      font-size: 12.5px;
+      line-height: 1.42;
+      padding: 2px 0;
+    }
+    .compare-k {
+      font-weight: 600;
+      color: var(--fg);
+      flex-shrink: 0;
+    }
+    .compare-v {
+      text-align: right;
+      color: var(--muted);
+    }
+
+    /* 底部操作按钮（粘底悬浮，长答案无需下拉寻找） */
+    .sticky-actions {
+      position: sticky;
+      bottom: calc(58px + env(safe-area-inset-bottom));
+      z-index: 15;
+      padding: 6px 0 2px;
+      background: linear-gradient(to bottom, transparent, var(--bg) 28%);
+    }
+    .actions {
+      display: grid;
+      gap: 10px;
+    }
+    .actions.cols-1 { grid-template-columns: 1fr; }
+    .actions.cols-2 { grid-template-columns: 1fr 1fr; }
+    .btn {
+      min-height: 48px;
+      border-radius: 12px;
+      font-size: 14px;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: transform 0.1s, background-color 0.16s, color 0.16s, border-color 0.16s;
+    }
+    .btn:active { transform: scale(0.98); }
+    .btn-primary {
+      background: var(--primary);
+      color: var(--primary-fg);
+    }
+    .btn-danger {
+      background: var(--card);
+      border: 1px solid var(--error-bd);
+      color: var(--error);
+      box-shadow: inset 0 0 0 100px var(--error-bg);
+    }
+    .btn-warn {
+      background: var(--warn-bg);
+      border: 1px solid var(--warn-bd);
+      color: var(--warn-fg);
+    }
+    .is-hidden { display: none !important; }
+
+    /* 空态 */
+    .empty {
+      margin: auto 0;
+      padding: 56px 16px;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 14px;
+    }
+    .empty-title { font-size: 15px; font-weight: 600; }
+    .empty-btn {
+      font-size: 13px;
+      font-weight: 500;
+      padding: 10px 18px;
+      border-radius: 10px;
+      background: var(--secondary);
+      color: var(--fg);
+    }
+
+    /* 底部三模式导航栏 */
+    .bottom-nav {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 20;
+      background: var(--card);
+      border-top: 1px solid var(--border);
+      padding-bottom: env(safe-area-inset-bottom);
+    }
+    .mode-tabs {
+      max-width: 512px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      height: 52px;
+    }
+    .mode-btn {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 3px;
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--muted);
+    }
+    .mode-btn.active { color: var(--primary); font-weight: 600; }
+    .mode-bar {
+      width: 22px;
+      height: 2.5px;
+      border-radius: 999px;
+      background: var(--primary);
+      opacity: 0;
+      transition: opacity 0.15s;
+    }
+    .mode-btn.active .mode-bar { opacity: 1; }
+
+    /* ==================== 聚光灯 + 奶油白毛玻璃新手向导 ==================== */
+    .tour-root {
+      position: fixed;
+      inset: 0;
+      z-index: 90;
+      display: none;
+    }
+    .tour-root.open {
+      display: block;
+    }
+    .tour-blocker {
+      position: fixed;
+      inset: 0;
+      z-index: 91;
+      background: transparent;
+    }
+    .tour-spot {
+      position: fixed;
+      z-index: 92;
+      pointer-events: none;
+      border-radius: 14px;
+      border: 1.5px solid rgba(255, 255, 255, 0.9);
+      box-shadow:
+        0 0 0 9999px rgba(15, 23, 42, 0.56),
+        0 0 0 5px rgba(255, 255, 255, 0.18);
+      transition:
+        top 0.36s cubic-bezier(0.22, 1, 0.36, 1),
+        left 0.36s cubic-bezier(0.22, 1, 0.36, 1),
+        width 0.36s cubic-bezier(0.22, 1, 0.36, 1),
+        height 0.36s cubic-bezier(0.22, 1, 0.36, 1),
+        border-radius 0.36s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .tour-card {
+      position: fixed;
+      z-index: 95;
+      width: min(332px, calc(100vw - 28px));
+      padding: 16px 16px 14px;
+      border-radius: 20px;
+      background: var(--glass-bg);
+      backdrop-filter: blur(16px) saturate(160%);
+      -webkit-backdrop-filter: blur(16px) saturate(160%);
+      border: 1px solid var(--glass-bd);
+      box-shadow:
+        0 14px 36px rgba(15, 23, 42, 0.24),
+        inset 0 1px 0 rgba(255, 255, 255, 0.95);
+      color: var(--glass-fg);
+      transition:
+        top 0.32s cubic-bezier(0.22, 1, 0.36, 1),
+        left 0.32s cubic-bezier(0.22, 1, 0.36, 1),
+        opacity 0.22s ease;
+    }
+    .tour-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 8px;
+    }
+    .tour-step-pill {
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--primary);
+      background: rgba(37, 99, 235, 0.10);
+      padding: 3px 8px;
+      border-radius: 999px;
+      font-variant-numeric: tabular-nums;
+    }
+    .tour-skip {
+      font-size: 12px;
+      color: var(--glass-muted);
+      padding: 3px 4px;
+    }
+    .tour-title {
+      font-size: 15px;
+      font-weight: 700;
+      margin-bottom: 5px;
+      color: var(--glass-fg);
+    }
+    .tour-desc {
+      font-size: 13px;
+      line-height: 1.6;
+      color: var(--glass-muted);
+      margin-bottom: 13px;
+    }
+    .tour-desc .pill-y {
+      background: var(--warn-bg);
+      color: var(--warn-fg);
+      font-weight: 700;
+      padding: 0 5px;
+      border-radius: 4px;
+    }
+    .tour-foot {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .tour-dots {
+      display: flex;
+      gap: 5px;
+      align-items: center;
+    }
+    .tour-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 999px;
+      background: rgba(100, 116, 139, 0.32);
+      transition: all 0.2s;
+    }
+    .tour-dot.active {
+      width: 18px;
+      background: var(--primary);
+    }
+    .tour-btns {
+      display: flex;
+      gap: 7px;
+      align-items: center;
+    }
+    .tour-prev {
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--glass-muted);
+      padding: 7px 11px;
+      border-radius: 10px;
+      background: rgba(15, 23, 42, 0.06);
+    }
+    .tour-next {
+      font-size: 12.5px;
+      font-weight: 600;
+      color: #ffffff;
+      background: var(--primary);
+      padding: 7px 14px;
+      border-radius: 10px;
+      box-shadow: 0 4px 12px rgba(37, 99, 235, 0.28);
+    }
+
+    .home-back-btn {
+      width: 28px;
+      height: 28px;
+      border-radius: 999px;
+      background: var(--secondary);
+      color: var(--muted);
+      font-size: 16px;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      text-decoration: none;
+      flex-shrink: 0;
+      line-height: 1;
+      transition: background 0.15s, color 0.15s;
+    }
+    .home-back-btn:active { background: var(--border); color: var(--fg); }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <header id="topbar" class="topbar">
+      <div class="row-top">
+        <a href="./index.html" class="home-back-btn" aria-label="返回系统列表" title="返回主页">‹</a>
+        <div id="chapter-tabs" class="chapter-tabs"></div>
+        <div class="top-right-tools">
+          <button id="wrong-filter-btn" class="wrong-btn" type="button">
+            <span class="dot-err"></span>
+            <span>错题</span>
+            <span id="wrong-count" style="font-variant-numeric:tabular-nums">0</span>
+          </button>
+          <button id="help-btn" class="help-btn" type="button" aria-label="使用向导">?</button>
+        </div>
+      </div>
+      <div id="tier-row" class="row-tier">
+        <div id="tier-tabs" class="tier-group"></div>
+        <div id="progress-label" class="progress-label">0/0</div>
+      </div>
+      <div class="progress-track">
+        <div id="progress-bar" class="progress-fill"></div>
+      </div>
+    </header>
+
+    <main id="main-stage" class="stage"></main>
+
+    <nav id="bottom-nav" class="bottom-nav">
+      <div id="mode-tabs" class="mode-tabs"></div>
+    </nav>
+  </div>
+
+  <!-- 聚光灯 + 奶油白毛玻璃向导层 -->
+  <div id="tour-root" class="tour-root" aria-modal="true" role="dialog">
+    <div id="tour-blocker" class="tour-blocker"></div>
+    <div id="tour-spot" class="tour-spot"></div>
+    <div id="tour-card" class="tour-card">
+      <div class="tour-head">
+        <span id="tour-step-pill" class="tour-step-pill">1 / 4</span>
+        <button id="tour-skip" class="tour-skip" type="button">跳过</button>
+      </div>
+      <div id="tour-title" class="tour-title"></div>
+      <div id="tour-desc" class="tour-desc"></div>
+      <div class="tour-foot">
+        <div id="tour-dots" class="tour-dots"></div>
+        <div class="tour-btns">
+          <button id="tour-prev" class="tour-prev" type="button">上一步</button>
+          <button id="tour-next" class="tour-next" type="button">下一步</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const CHAPTERS = [
+  "全部",
+  "总论",
+  "脑血管疾病",
+  "发作性疾病",
+  "重症肌无力"
+];
+    const TIERS = [
+      { id: 60, label: '60% 掌握', short: '掌握' },
+      { id: 80, label: '80% 熟悉', short: '熟悉' },
+      { id: 90, label: '90% 了解', short: '了解' }
+    ];
+
+    const FLASHCARDS = [
+  {
+    "id": "fc-nr-1",
+    "chapter": "总论",
+    "tier": 60,
+    "red": true,
+    "isEn": false,
+    "tag": "总论 · 意识障碍核心",
+    "front": "意识障碍的发病机制是什么？浅昏迷与深昏迷最核心的鉴别点？",
+    "back": "• 发病机制（PPT红字）：{{脑干网状结构损害}}或{{大脑皮质弥漫性损害}}。\n• 浅昏迷 vs 深昏迷：核心看{{角膜反射、对光反射及疼痛防御反射是否存在}}（浅昏迷存在、生命体征平稳；深昏迷 PPT 口径{{所有反射均消失}}、生命体征变化，临床注：须区分脑干反射与脊髓反射；均有二便失禁）。\n• 评估量表：{{Glasgow coma scale（GCS）}}（E/V/M 分项记录，3～15 分）。"
+  },
+  {
+    "id": "fc-nr-2",
+    "chapter": "总论",
+    "tier": 60,
+    "red": true,
+    "isEn": false,
+    "tag": "总论 · 上下神经元必背",
+    "front": "上运动神经元瘫痪 vs 下运动神经元瘫痪的五大鉴别点（最肯定指标是？）？",
+    "back": "• 最肯定鉴别点：{{病理反射（巴宾斯基征）}}（上阳性、下阴性）。\n• 上运动神经元（痉挛性）：整个肢体为主、肌张力{{增高}}、腱反射{{增强}}、无或轻度失用性萎缩、无肌束颤动；\n• 下运动神经元（弛缓性）：肌群为主、肌张力{{减低}}、腱反射{{减低或消失}}、{{肌萎缩明显}}、有肌束颤动。"
+  },
+  {
+    "id": "fc-nr-3",
+    "chapter": "总论",
+    "tier": 60,
+    "red": false,
+    "isEn": false,
+    "tag": "总论 · 肌力与康复时机",
+    "front": "肌力 0～5 级（重点 2 级）、脑卒中早期康复时机及患侧护理红线？",
+    "back": "• 肌力：0 无收缩；1 有收缩无移动；{{2 级：床面水平移动不能抬起}}；3 级抬离床面不能抗阻；4 级抗部分阻力；5 级正常。\n• 早期康复时机：缺血性脑血管病起病 {{48 小时后}}；脑出血可在 {{10～14 天}}开始。\n• 患侧红线：尽量在患侧操作刺激、{{尽量不在患侧静脉输液}}、{{慎用热水袋}}、热水瓶禁放伸手可及处防烫伤。"
+  },
+  {
+    "id": "fc-nr-4",
+    "chapter": "总论",
+    "tier": 60,
+    "red": false,
+    "isEn": false,
+    "tag": "总论 · 失语定位必考",
+    "front": "Broca 失语、Wernicke 失语、失读、失写及内囊「三偏综合征」的精准定位？",
+    "back": "• {{Broca 失语（运动性）}}：非流利电报语 → 优势半球{{额下回后部}}；\n• {{Wernicke 失语（感觉性）}}：流利但理解障碍 → 优势半球{{颞上回后部}}；\n• {{失读}}（看不懂文字）：优势半球{{顶叶角回}}；{{失写}}：额中回后部；\n• {{三偏综合征}}（对侧偏瘫+偏身感觉障碍+同向偏盲）：{{内囊}}；\n• {{交叉瘫}}（一侧脑神经+对侧肢体瘫）：{{脑干}}。"
+  },
+  {
+    "id": "fc-nr-5",
+    "chapter": "总论",
+    "tier": 80,
+    "red": true,
+    "isEn": false,
+    "tag": "总论 · 脑神经与球麻痹",
+    "front": "12 对脑神经中纯感觉神经是哪三对？真性 vs 假性球麻痹核心鉴别？",
+    "back": "• 纯感觉脑神经（PPT红字）：{{Ⅰ 嗅神经、Ⅱ 视神经、Ⅷ 前庭蜗神经}}。\n• {{真性球麻痹}}（Ⅸ、Ⅹ 神经损）：咽反射{{消失}}、无强哭强笑、可有舌肌萎缩、无双锥体束征；\n• {{假性球麻痹}}（双侧皮质脑干束损）：下颌反射{{亢进}}、咽反射{{存在}}、{{有强哭强笑}}、无舌肌萎缩、常有双锥体束征。"
+  },
+  {
+    "id": "fc-nr-6",
+    "chapter": "总论",
+    "tier": 80,
+    "red": false,
+    "isEn": true,
+    "tag": "总论 · 英译中",
+    "front": "Glasgow coma scale (GCS) / aphasia / ataxia / Babinski sign / paresthesia",
+    "back": "• GCS：{{格拉斯哥昏迷量表}}；\n• aphasia：{{失语症}}（语言交流能力障碍）；\n• ataxia：{{共济失调}}；\n• Babinski sign：{{巴宾斯基征}}（锥体束损害病理征）；\n• paresthesia：{{感觉异常}}（无外界刺激自发蚁行感）。"
+  },
+  {
+    "id": "fc-nr-7",
+    "chapter": "脑血管疾病",
+    "tier": 60,
+    "red": true,
+    "isEn": false,
+    "tag": "脑血管 · 血供与危因",
+    "front": "大脑前/后循环分别供血哪些部位（哪支最危及生命）？脑缺血耐受时间及最重要危因？",
+    "back": "• 前循环（颈内动脉）：眼部及大脑前 2/3；后循环（椎-基底动脉）：{{小脑、脑干}}及大脑后 1/3（{{累及脑干生命中枢最危及生命}}）。\n• 缺氧时间：血供完全中断 {{2 min}} 脑电停止，{{5 min}} 不可逆损伤。\n• 最重要可干预危险因素（红字）：{{高血压}}。"
+  },
+  {
+    "id": "fc-nr-8",
+    "chapter": "脑血管疾病",
+    "tier": 60,
+    "red": true,
+    "isEn": false,
+    "tag": "脑血管 · TIA 鉴别",
+    "front": "TIA 的时间与恢复特点？颈内动脉系统 vs 椎-基底动脉系统 TIA 的特征症状？",
+    "back": "• 特点：持续数分～数十分（常 <1 h，≤24 h 完全恢复），{{不留任何神经功能缺损}}，是缺血卒中最重要危险因素。\n• {{颈内动脉 TIA}}：对侧偏瘫/单肢无力麻木；特征：{{病变侧单眼一过性黑朦/失明}}、失语；\n• {{椎-基底动脉 TIA}}：眩晕呕吐平衡失调；特征：{{跌倒发作、短暂性全面遗忘症}}、交叉瘫、共济失调。"
+  },
+  {
+    "id": "fc-nr-9",
+    "chapter": "脑血管疾病",
+    "tier": 60,
+    "red": true,
+    "isEn": false,
+    "tag": "脑血管 · 红字必考对比",
+    "front": "脑血栓形成 vs 脑栓塞的核心区别（病因、起病、达峰、溶栓窗、梗死性质）？",
+    "back": "• {{脑血栓形成}}（占 60%）：病因{{脑动脉粥样硬化}}；{{安静/睡眠中}}缓起，10 h～2 d 达峰；常有 TIA 史；目标{{拯救缺血半暗带}}，标准静脉溶栓时间窗 {{4.5 小时}}（部分严格影像筛选者可延窗）。\n• {{脑栓塞}}：病因{{心源性最常见（房颤/风心病二狭最常见）}}；任何年龄、{{活动中突发起病、数秒～数分钟达高峰}}；易多发梗死、易复发、{{最易发生出血性梗死}}（PPT 口径停抗凝/抗板；临床注：出血性转化须依出血程度及原适应证个体化评估抗栓）；防治重点为{{治疗原发病}}。"
+  },
+  {
+    "id": "fc-nr-10",
+    "chapter": "脑血管疾病",
+    "tier": 60,
+    "red": true,
+    "isEn": false,
+    "tag": "脑血管 · 红字吞咽护理",
+    "front": "脑梗死患者「吞咽障碍」的两大评估工具及防误吸进食护理要点？",
+    "back": "• 评估工具：{{洼田饮水试验}}、{{V-VST（容积粘度筛查试验）}}（2024 指南注：首次进食/饮水/口服药前完成筛查，意识不清或高误吸风险者禁直接饮水测试）。\n• 饮食护理：进食时{{抬高床头、尽量端坐、头稍前倾}}；小口慢喂充分咀嚼；{{床旁备负压吸引器}}；严重吞咽困难遵医嘱{{鼻饲}}防误吸窒息。"
+  },
+  {
+    "id": "fc-nr-11",
+    "chapter": "脑血管疾病",
+    "tier": 60,
+    "red": true,
+    "isEn": false,
+    "tag": "脑血管 · 脑出血定位",
+    "front": "脑出血最常见病因、首选影像及四大出血部位（壳核/丘脑/脑桥/小脑）的核心表现？",
+    "back": "• 病因：{{高血压合并细小动脉粥样硬化}}；首选检查：{{头颅 CT（边界清楚高密度影）}}。\n• {{壳核出血}}（最常见 60%～65%）：{{三偏综合征}}；\n• {{丘脑出血}}：三偏 + 深感觉障碍突出；\n• {{脑桥出血}}（最严重）：>5 ml 迅速深昏迷、{{双侧针尖样瞳孔}}、中枢高热、咖啡样呕吐、呼吸障碍；\n• {{小脑出血}}：眩晕/共济失调/枕部痛，大量出血 12～24 h 致{{枕骨大孔疝（小脑扁桃体疝）}}。"
+  },
+  {
+    "id": "fc-nr-12",
+    "chapter": "脑血管疾病",
+    "tier": 60,
+    "red": false,
+    "isEn": false,
+    "tag": "脑血管 · 脑出血控压与手术",
+    "front": "脑出血水肿高峰期、华山 PPT 血压调控阈值、手术指征及抬高头部的目的？",
+    "back": "• 脑水肿高峰：发病后 {{48 小时}}（维持 3～5 天下降），紧急降颅压用{{甘露醇}}。\n• 血压调控（PPT P57 考纲）：{{≥200/110 mmHg}} 降压至略高于病前或 {{180/105 mmHg}}；180～200/100～110 暂不用降压药（临床注：AHA 2022/中国 2024 共识轻中度 ICH 目标约 140[130～150]；180/105 多见于溶栓后上限）。\n• 手术指征（PPT P57 考纲）：壳核 {{>30 ml}}，小脑或丘脑 {{>10 ml}}（6～24 h 内）（临床注：2024 指南幕上看恶化/脑疝，小脑看脑干压迫/脑积水或 ≥15 ml）。\n• 抬高头部目的：{{促进脑静脉回流、降低颅内压}}。"
+  },
+  {
+    "id": "fc-nr-13",
+    "chapter": "脑血管疾病",
+    "tier": 60,
+    "red": true,
+    "isEn": false,
+    "tag": "脑血管 · SAH 红字必背",
+    "front": "蛛网膜下腔出血（SAH）最常见病因、最具特征性体征、两大检查及防再出血铁律？",
+    "back": "• 病因：{{颅内动脉瘤（约 85%）}}，其中{{后交通动脉瘤最常见}}。\n• 表现：突发爆裂样剧痛 + {{脑膜刺激征（最具特征性）}}。\n• 检查：CT 首选；{{DSA 确诊动脉瘤最有价值}}；脑脊液{{均匀血性（PPT 三管试验阳性）}}（临床注：重点看红细胞与 12 h 后黄变，三管不可单独确诊/排除）。\n• 防再出血（最严重急性并发症，病死率 50%）：{{绝对卧床 4～6 周，床头抬高 15°～20°}}（临床注：2024 指南动脉瘤处理且稳定后可早期康复），避用力排便/情绪激动，防治{{脑血管痉挛}}。"
+  },
+  {
+    "id": "fc-nr-14",
+    "chapter": "脑血管疾病",
+    "tier": 60,
+    "red": false,
+    "isEn": true,
+    "tag": "脑血管 · 英译中",
+    "front": "TIA / stroke / cerebral embolism / ICH / SAH / DSA / MRI-DWI / V-VST",
+    "back": "• TIA：{{短暂性脑缺血发作}}；stroke：{{脑卒中}}；\n• cerebral embolism：{{脑栓塞}}；ICH：{{脑出血}}；SAH：{{蛛网膜下腔出血}}；\n• DSA：{{数字减影血管造影（脑血管金标准）}}；MRI-DWI：{{弥散加权成像（2 h 显早期梗死）}}；\n• V-VST：{{容积粘度筛查试验（吞咽评估）}}。"
+  },
+  {
+    "id": "fc-nr-15",
+    "chapter": "发作性疾病",
+    "tier": 60,
+    "red": true,
+    "isEn": false,
+    "tag": "癫痫 · 红字定义共性",
+    "front": "癫痫的核心病理本质、四大临床共性及诊断最主要依据是什么？",
+    "back": "• 本质：{{脑部神经元高度同步化异常放电}}（单次称痫性发作，反复多次称癫痫）。\n• 四大共性：{{发作性、短暂性（多 <30 min）、重复性、刻板性}}。\n• 诊断依据：{{病史}} + {{脑电图（EEG）痫样放电（最重要辅助检查）}}。"
+  },
+  {
+    "id": "fc-nr-16",
+    "chapter": "发作性疾病",
+    "tier": 60,
+    "red": true,
+    "isEn": false,
+    "tag": "癫痫 · 持续状态红字",
+    "front": "癫痫持续状态的时间判定标准、最常见诱因、首选急救药及难治性癫痫定义？",
+    "back": "• {{癫痫持续状态}}：全面强直-阵挛发作{{持续 5 分钟以上}}（或反复发作间期意识未恢复）；最常见原因为{{不规范 AEDs 治疗（如自行停药）}}；建立静脉通路后首选{{地西泮静脉注射}}。\n• {{难治性癫痫}}（PPT P12 红字考纲）：每月发作 {{≥4 次}}、正规 AEDs 有效血药浓度下观察 {{≥2 年}}仍不能控制（ILAE 临床注：≥2 种恰当充分的抗发作药方案失败即属药物难治性）。"
+  },
+  {
+    "id": "fc-nr-17",
+    "chapter": "发作性疾病",
+    "tier": 60,
+    "red": true,
+    "isEn": false,
+    "tag": "癫痫 · 21级真题急救",
+    "front": "全面强直-阵挛发作（大发作）首要护理措施及两大操作禁忌是什么？",
+    "back": "• 首要措施：{{保持呼吸道通畅}}（就地平卧、头偏一侧、解衣领、清分泌物防窒息）。\n• 两大禁忌：① {{切勿强行按压抽搐肢体}}（防骨折脱臼）；② 牙关紧闭时{{切勿强行向口内塞压舌板}}（防断牙误吸）。\n• 复杂部分性发作多在{{颞叶}}；失神发作表现为儿童突发发呆、动作中断约 10 s、无记忆。"
+  },
+  {
+    "id": "fc-nr-18",
+    "chapter": "发作性疾病",
+    "tier": 60,
+    "red": false,
+    "isEn": false,
+    "tag": "癫痫 · 用药原则",
+    "front": "抗癫痫药物（AEDs）的核心用药原则（起始剂量、单药/联合、停药要求）？",
+    "back": "• 起始：{{小剂量开始逐步滴定}}（绝不大剂量开始！）；\n• 方案：{{单药治疗优先}}，单一无效再联合用药；\n• 疗程：达效后规律长期服药，{{严禁自行减量或停药}}（防癫痫持续状态）；长期无发作经专科评估后缓慢减量停药。"
+  },
+  {
+    "id": "fc-nr-19",
+    "chapter": "发作性疾病",
+    "tier": 80,
+    "red": false,
+    "isEn": false,
+    "tag": "头痛 · 熟悉鉴别",
+    "front": "三大原发性头痛（偏头痛 / 紧张性头痛 / 丛集性头痛）如何快速鉴别？",
+    "back": "• {{偏头痛}}（无先兆最常见）：多单侧（颞部）中重度{{搏动性头痛}}，持续 {{4～72 h}}，伴恶心呕吐，声光加重、休息缓解；\n• {{紧张性头痛}}：持续数天至月，情绪疲劳诱发，伴焦虑抑郁；\n• {{丛集性头痛}}：刻板眼眶/颞部痛，伴同侧{{流泪、鼻塞、面红、流涕}}。"
+  },
+  {
+    "id": "fc-nr-20",
+    "chapter": "重症肌无力",
+    "tier": 60,
+    "red": true,
+    "isEn": false,
+    "tag": "MG · 23级英文真题定义",
+    "front": "【23 级真题】重症肌无力（MG）的定义、最常见致病抗体及胸腺相关性？",
+    "back": "• 定义：一种{{神经-肌肉接头传递障碍}}的获得性自身免疫性疾病，主要由于神经-肌肉接头{{突触后膜上乙酰胆碱受体（AChR）受损}}引起（临床注：另含 MuSK/LRP4 亚型）。\n• 抗体：PPT 口径 80%～90% 可检出 {{AChR-Ab}}（全身型约 80%～85%，眼肌型约 40%～50%）。\n• 胸腺：80% 胸腺肥大/滤泡增生，{{10%～20% 合并胸腺瘤}}（指南约 10%～15%，>40 岁男多见）。"
+  },
+  {
+    "id": "fc-nr-21",
+    "chapter": "重症肌无力",
+    "tier": 60,
+    "red": true,
+    "isEn": false,
+    "tag": "MG · 23级英文真题临表",
+    "front": "【23 级真题】重症肌无力（MG）最常见首发症状、特征性表现及 Osserman 分型？",
+    "back": "• 最常见首发症状：眼外肌受累——{{上眼睑下垂、双眼复视}}（可累及面/咀嚼/咽喉/四肢/呼吸肌）。\n• 特征性表现：受累骨骼肌{{病态疲劳}}——{{活动后加重、休息后减轻、「晨轻暮重」}}。\n• Osserman 分型：Ⅰ 单纯眼肌型、Ⅱa 轻度全身、Ⅱb 中度全身、Ⅲ 急性进展、Ⅳ 迟发重症、Ⅴ 肌萎缩型。"
+  },
+  {
+    "id": "fc-nr-22",
+    "chapter": "重症肌无力",
+    "tier": 60,
+    "red": true,
+    "isEn": false,
+    "tag": "MG · 红字危象铁律",
+    "front": "重症肌无力三大危象是什么？发生危象时的首要红字抢救铁律？",
+    "back": "• 三大危象：{{肌无力危象}}（药不足）、{{胆碱能危象}}（药过量）、{{反拗危象}}（对药不敏感）。\n• 抢救铁律（PPT P10 红字考纲）：不论何种危象均应首要{{保持呼吸道通畅}}，一旦发生呼吸肌麻痹，{{立即行气管切开、呼吸机辅助呼吸}}。\n• 临床注（中国 MG 2025 指南）：转 ICU 评估气道与呼吸，按病情选无创通气或气管插管（气切用于长期通气）；肌无力危象尽早予 IVIG/血浆置换，胆碱能危象停过量药。"
+  },
+  {
+    "id": "fc-nr-23",
+    "chapter": "重症肌无力",
+    "tier": 80,
+    "red": false,
+    "isEn": false,
+    "tag": "MG · 检查要点",
+    "front": "诊断重症肌无力（MG）的五大核心辅助检查及其典型阳性表现？",
+    "back": "① {{疲劳试验（Jolly 试验）}}阳性；\n② {{新斯的明试验}}阳性；\n③ {{重复神经电刺激}}提示{{波幅递减}}；\n④ 血清 {{AChR-Ab 滴度增高}}（特异性血清学依据）；\n⑤ {{胸腺 CT / MRI}}（查胸腺增生或胸腺瘤）。"
+  },
+  {
+    "id": "fc-nr-24",
+    "chapter": "重症肌无力",
+    "tier": 60,
+    "red": false,
+    "isEn": true,
+    "tag": "神经 · 英译中必背",
+    "front": "myasthenia gravis (MG) / AChR-Ab / myasthenic crisis / epilepsy / status epilepticus / migraine",
+    "back": "• myasthenia gravis (MG)：{{重症肌无力}}；\n• AChR-Ab：{{乙酰胆碱受体抗体}}；\n• myasthenic crisis：{{重症肌无力危象}}；\n• epilepsy / status epilepticus：{{癫痫 / 癫痫持续状态}}；\n• migraine：{{偏头痛}}。"
+  }
+];
+    const FEYNMAN_ITEMS = [
+  {
+    "id": "fm-nr-1",
+    "chapter": "总论",
+    "tier": 60,
+    "tag": "总论 · 核心鉴别简答",
+    "prompt": "比较上运动神经元瘫痪与下运动神经元瘫痪的核心鉴别点，并简述脑卒中偏瘫病人的早期康复与安全护理。",
+    "answer": "1. 上 vs 下运动神经元瘫痪：\n   - 部位：上（中央前回/锥体束）vs 下（颅神经核/脊髓前角）；\n   - 分布：上（整个肢体为主）vs 下（肌群为主）；\n   - 肌张力：上{{增高（痉挛性）}} vs 下{{减低（弛缓性）}}；\n   - 腱反射：上{{增强}} vs 下{{减低或消失}}；\n   - 病理反射（巴宾斯基征，最肯定鉴别）：上{{阳性}} vs 下{{阴性}}；\n   - 肌萎缩与肌束颤动：上（无或轻度失用性、无颤动）vs 下（{{肌萎缩明显}}、有肌束颤动）。\n2. 早期康复与安全护理：\n   - 康复时机：缺血性脑血管病起病 {{48 小时后}}开始，脑出血 {{10～14 天}}开始；\n   - 患侧保护：保持{{良肢位}}，尽量在患侧刺激操作，{{尽量不在患侧静脉输液}}，{{慎用热水袋}}；\n   - 安全：床栏、走廊厕所扶手、步态不稳专人陪护、清障碍物、热水瓶禁放伸手可及处；防压疮和 DVT。"
+  },
+  {
+    "id": "fm-nr-2",
+    "chapter": "总论",
+    "tier": 60,
+    "tag": "总论 · 昏迷护理简答",
+    "prompt": "简述浅昏迷与深昏迷的主要区别，以及意识障碍（昏迷）病人的五大核心护理措施。",
+    "answer": "1. 浅 vs 深昏迷区别：核心在于{{角膜反射、对光反射及疼痛防御反射是否存在}}（浅昏迷存在且生命体征平稳；深昏迷 PPT 口径{{所有反射均消失}}且生命体征有变化，临床注：查体须区分脑干反射与脊髓反射；两者均有二便失禁）。\n2. 五大护理措施：\n   - {{保持呼吸道通畅}}：平卧头偏一侧或侧卧，开放气道、及时清除分泌物；\n   - {{病情监测}}：严密观察生命体征、意识（GCS 分项）及{{瞳孔变化}}；\n   - {{日常生活护理}}：加床栏、保持床单位清洁、肢体功能位、皮肤按摩、口腔及大小便护理、保暖；\n   - {{饮食护理}}：高热量高维生素饮食，进食抬高床头（昏迷予鼻饲）；\n   - {{预防并发症}}：防压疮、各类感染、坠床/自伤及深静脉血栓（DVT）。"
+  },
+  {
+    "id": "fm-nr-3",
+    "chapter": "脑血管疾病",
+    "tier": 60,
+    "tag": "脑血管 · PPT 红字思考题",
+    "prompt": "【华山 PPT 红字思考题】比较「脑血栓形成」与「脑栓塞」在病因、起病、临床特点及治疗上的区别。",
+    "answer": "1. 常见病因：脑血栓形成以{{脑动脉粥样硬化}}最常见；脑栓塞以{{心源性栓子（房颤/风心病二狭最常见）}}最常见。\n2. 好发年龄与起病：脑血栓形成多 >50 岁，常在{{安静或睡眠中缓起}}，{{10 h 或 1～2 日达高峰}}，病前常有 TIA 史；脑栓塞{{任何年龄}}均可，常在{{活动中突发起病，数秒至数分钟达高峰}}。\n3. 梗死特点：脑栓塞更易导致{{多发性梗死}}、易复发，且{{最易发生出血性梗死}}（PPT 口径停用抗凝/抗血小板；临床注：出血性转化须依程度与原适应证个体化评估抗栓）。\n4. 治疗重点：脑血栓形成强调{{拯救缺血半暗带}}（标准静脉溶栓时间窗 {{4.5 小时}}）及抗血小板/改善循环；脑栓塞防治重要环节为{{积极治疗原发病}}（如房颤）。"
+  },
+  {
+    "id": "fm-nr-4",
+    "chapter": "脑血管疾病",
+    "tier": 60,
+    "tag": "脑血管 · PPT 红字护理",
+    "prompt": "简述脑梗死病人「吞咽障碍」的评估方法及防误吸/窒息的饮食护理措施。",
+    "answer": "1. 吞咽功能评估：评估吞咽困难持续时间与频率，常用{{洼田饮水试验}}及 {{V-VST（容积粘度筛查试验）}}（依次测不同粘度与容积下的安全性与有效性征象）。\n2. 防误吸饮食护理：\n   - 体位：进食时{{抬高床头、尽量端坐、头稍前倾}}；\n   - 喂食技巧：提供充足进食时间，{{每次进食量要少}}，让患者充分咀嚼吞咽；\n   - 急救准备：{{床旁备负压吸引器}}，防误吸与窒息；\n   - 替代途径：对严重吞咽困难不能经口安全进食者，遵医嘱给予{{鼻饲饮食}}。"
+  },
+  {
+    "id": "fm-nr-5",
+    "chapter": "脑血管疾病",
+    "tier": 60,
+    "tag": "脑血管 · 脑出血重点简答",
+    "prompt": "简述高血压脑出血（壳核/脑桥/小脑）的核心临床表现、急性期治疗要点（脱水/血压/手术）及护理观察重点。",
+    "answer": "1. 典型部位表现：\n   - {{壳核出血}}（最常见 60%～65%）：{{三偏综合征}}（对侧偏瘫、偏身感觉缺失、同向偏盲）；\n   - {{脑桥出血}}（最严重）：>5 ml 迅速深昏迷、{{双侧针尖样瞳孔}}、中枢高热、咖啡色呕吐、中枢性呼吸障碍；\n   - {{小脑出血}}：眩晕、共济失调、枕部痛、频吐，大量出血易发{{枕骨大孔疝}}。\n2. 急性期治疗要点：\n   - 首选检查：{{头颅 CT（边界清楚高密度影）}}；\n   - 脱水降颅压：发病 {{48 h 水肿达高峰}}，遵医嘱静滴{{甘露醇}}；\n   - 调控血压（PPT P57 考纲）：{{≥200/110 mmHg}} 降压至略高于病前或 {{180/105 mmHg}}；180～200/100～110 暂不用降压药（临床注：AHA 2022/中国 2024 共识轻中度 ICH 目标约 140[130～150]）；\n   - 手术指征（PPT P57 考纲）：壳核 {{>30 ml}}、小脑或丘脑 {{>10 ml}}（6～24 h 内）（临床注：2024 指南幕上看恶化/脑疝，小脑 ≥15 ml 或脑干压迫/脑积水）。\n3. 护理重点：头部抬高（{{促进脑静脉回流、降低颅内压}}）；严密观察意识/瞳孔/生命体征防{{脑疝}}；观察呕吐物与大便防{{上消化道出血}}。"
+  },
+  {
+    "id": "fm-nr-6",
+    "chapter": "脑血管疾病",
+    "tier": 60,
+    "tag": "脑血管 · 🇬🇧 英文命题中文作答",
+    "prompt": "Describe the key clinical features and nursing measures to prevent rebleeding in patients with subarachnoid hemorrhage (SAH).",
+    "answer": "（题干译：简述 SAH 病人的核心临床特征及预防再出血的护理措施）\n1. 病因与特征：主要病因为{{颅内动脉瘤（约 85%，后交通动脉瘤最常见）}}；典型表现突发爆裂样剧烈头痛、呕吐，{{脑膜刺激征}}最具特征性；CT 首选、DSA 确诊动脉瘤、脑脊液呈{{均匀血性（PPT 三管试验阳性）}}（临床注：重点看红细胞与 12 h 后黄变，三管不可单独确诊/排除）。\n2. 预防再出血（最严重急性并发症，病死率 50%）核心护理：\n   - 绝对卧床：{{绝对卧床休息 4～6 周，床头抬高 15°～20°}}（临床注：2024 指南动脉瘤未处理前绝对卧床，处理后稳定可早期康复），保持环境安静、适当镇静；\n   - 避免诱因：严防一切升高血压和颅内压因素（情绪激动、用力排便、剧烈咳嗽、过早下床）；\n   - 调控血压与观察：平稳控压，密切观察有无再次剧烈头痛、呕吐、意识加深（警惕{{再出血}}）或新发偏瘫失语（警惕{{脑血管痉挛}}）。"
+  },
+  {
+    "id": "fm-nr-7",
+    "chapter": "发作性疾病",
+    "tier": 60,
+    "tag": "癫痫 · 🎯21级真题简答",
+    "prompt": "【21 级期末真题】简述癫痫发作时的护理观察要点（观察什么），以及癫痫持续状态的判定与急救处理。",
+    "answer": "1. 癫痫观察要点（发作前、中、后）：\n   - 发作前：有无{{先兆症状}}及诱因（漏服/自行停药、缺觉、疲劳、饮酒、情绪激动等）；\n   - 发作中：观察抽搐的{{起始部位、扩展顺序及性质}}（强直/阵挛）、{{意识状态、瞳孔变化及对光反射}}、呼吸面色有无发绀、有无{{大小便失禁、舌咬伤或坠床外伤}}；\n   - 持续时间与频率：准确记录发作时间——若全面强直-阵挛发作{{持续 5 分钟以上}}或反复发作间期意识未恢复，立即按{{癫痫持续状态}}抢救；\n   - 发作后：观察意识恢复时间、有无嗜睡/头痛/肌痛、对发作有无记忆；监测生命体征及潜在并发症（{{脑水肿、酸中毒、水电解质紊乱}}）。\n2. 癫痫持续状态急救：首要{{保持呼吸道通畅}}（头偏一侧清分泌物、吸氧），建立静脉通路后首选{{地西泮静脉注射}}迅速控制发作。"
+  },
+  {
+    "id": "fm-nr-8",
+    "chapter": "发作性疾病",
+    "tier": 60,
+    "tag": "癫痫 · 🇬🇧 英文命题中文作答",
+    "prompt": "Describe the emergency nursing care during a generalized tonic-clonic seizure and the principles of antiepileptic drug (AED) therapy.",
+    "answer": "（题干译：简述全面强直-阵挛发作时的急救护理及抗癫痫药物治疗原则）\n1. 发作期急救护理：\n   - 首要{{保持呼吸道通畅}}：就地平卧、头偏一侧、解开衣领腰带、及时清除口鼻分泌物、必要时吸氧；\n   - 安全防护：移开周围硬物尖锐物、加床栏防坠床；{{切勿强行按压抽搐肢体}}（防骨折脱臼）；牙关紧闭时{{切勿强行塞压舌板}}（防断牙窒息）。\n2. AEDs 用药原则：\n   - {{小剂量开始逐步滴定}}（绝不大剂量起始）；\n   - {{单一用药优先}}，无效再联合用药；\n   - 达效后长期规律服药，{{严禁自行减量或停药}}（防诱发癫痫持续状态）；\n   - 长期无发作经专科评估后{{缓慢减量停药}}；戒酒、规律作息、禁高空/驾驶/游泳等危险活动。"
+  },
+  {
+    "id": "fm-nr-9",
+    "chapter": "重症肌无力",
+    "tier": 60,
+    "tag": "MG · 🎯23级6分英文真题原题",
+    "prompt": "【23 级期末英文简答原题】State the definition and clinical manifestations of myasthenia gravis (MG).",
+    "answer": "（题干译：简述重症肌无力的定义与临床表现）\n1. 定义：是一种{{神经-肌肉接头传递障碍}}的获得性自身免疫性疾病，主要由于神经-肌肉接头{{突触后膜上乙酰胆碱受体（AChR）受损}}引起（80%～90% 可检出 AChR-Ab，10%～20% 合并胸腺瘤）。\n2. 临床表现：\n   - 好发人群：20～40 岁女性多见；40 岁以上男性居多且多合并胸腺瘤；\n   - 肌无力分布：{{眼外肌最常首发（上眼睑下垂、双眼复视）}}；可累及面肌、咀嚼肌、咽喉肌（构音及吞咽障碍）、颈肌、四肢肌及呼吸肌；\n   - 核心特征：{{受累骨骼肌病态疲劳}}，表现为{{活动后加重、休息后减轻、「晨轻暮重」}}；\n   - {{重症肌无力危象}}（最危急状态）：累及呼吸肌致呼吸困难，分肌无力危象、胆碱能危象、反拗危象；\n   - Osserman 成人分型：Ⅰ 单纯眼肌型、Ⅱa 轻度全身、Ⅱb 中度全身、Ⅲ 急性进展、Ⅳ 迟发重症、Ⅴ 肌萎缩型。"
+  },
+  {
+    "id": "fm-nr-10",
+    "chapter": "重症肌无力",
+    "tier": 60,
+    "tag": "MG · 红字危象与检查",
+    "prompt": "简述重症肌无力的三大危象、危象抢救红字铁律，以及五大诊断检查与健康指导。",
+    "answer": "1. 三大危象：{{肌无力危象}}、{{胆碱能危象}}、{{反拗危象}}。\n2. 抢救铁律（PPT P10 红字考纲）：不论何种危象均应首要{{保持呼吸道通畅}}，立即评估呼吸；一旦发生呼吸肌麻痹，{{立即行气管切开、呼吸机辅助呼吸}}（中国 MG 2025 临床注：立即转 ICU，按病情选无创通气或气管插管，气切用于预计长期通气；肌无力危象予 IVIG/血浆置换，胆碱能危象停过量药）。\n3. 五大辅助检查：{{疲劳试验（Jolly 试验）}}、{{新斯的明试验}}、{{重复神经电刺激（波幅递减）}}、血清 {{AChR-Ab 测定}}、{{胸腺 CT/MRI}}。\n4. 护理与指导：预防感染与过劳；按时规律服药禁擅停；高蛋白软食防呛咳误吸；严密监测呼吸及吞咽功能。"
+  },
+  {
+    "id": "fm-nr-11",
+    "chapter": "脑血管疾病",
+    "tier": 80,
+    "tag": "脑血管 · 🇬🇧 英文命题中文作答",
+    "prompt": "Compare the typical clinical manifestations of internal carotid artery system TIA and vertebrobasilar artery system TIA.",
+    "answer": "（题干译：比较颈内动脉系统 TIA 与椎-基底动脉系统 TIA 的典型临床表现）\n1. 共性：突发局灶缺血症状，常持续数分～数十分（<1 h，≤24 h 完全恢复），{{不留任何神经功能缺损}}。\n2. {{颈内动脉系统 TIA（前循环）}}：\n   - 常见：病灶对侧发作性肢体偏瘫/单肢无力、面瘫、偏身麻木；\n   - 特征性：{{病变侧单眼一过性黑朦或失明}}、优势半球受累伴{{失语}}；另可见对侧同向偏盲。\n3. {{椎-基底动脉系统 TIA（后循环）}}：\n   - 常见：{{眩晕、恶心、呕吐、平衡失调}}；\n   - 特征性：{{跌倒发作}}、{{短暂性全面遗忘症}}；另可见吞咽障碍、构音不清、共济失调（小脑）、{{交叉性瘫痪}}（脑干）。"
+  },
+  {
+    "id": "fm-nr-12",
+    "chapter": "重症肌无力",
+    "tier": 80,
+    "tag": "MG · 🇬🇧 英文命题中文作答",
+    "prompt": "What are the main diagnostic examinations and crisis emergency nursing measures for myasthenia gravis?",
+    "answer": "（题干译：简述重症肌无力的主要诊断检查及危象急救护理措施）\n1. 主要诊断检查：{{疲劳试验（Jolly 试验）}}阳性、{{新斯的明试验}}阳性、{{重复神经电刺激}}示波幅递减、血清 {{AChR-Ab}} 滴度增高（80%～90% 阳性，特异性血清学依据）、{{胸腺 CT/MRI}}（排查胸腺增生/胸腺瘤）。\n2. 危象急救护理（肌无力/胆碱能/反拗危象）：首要{{保持呼吸道通畅}}、立即评估呼吸功能并吸氧；PPT 考纲写一旦呼吸肌麻痹{{立即行气管切开、呼吸机辅助呼吸}}（2025 指南临床注：转 ICU 按病情选无创通气或气管插管，气切用于长期通气，肌无力危象予 IVIG/血浆置换）；严密监测生命体征、血氧与动脉血气。"
+  }
+];
+    const POISON_QUIZ = [
+  {
+    "id": "pq-nr-gen-p1",
+    "chapter": "总论",
+    "tier": 80,
+    "tag": "总论 · 球麻痹与康复毒药",
+    "question": "关于真性/假性球麻痹鉴别及脑卒中偏瘫早期康复护理，下列哪项叙述错误？",
+    "options": [
+      "12 对脑神经中纯感觉神经为 Ⅰ 嗅、Ⅱ 视、Ⅷ 前庭蜗神经",
+      "假性球麻痹病变在双侧皮质脑干束，咽反射存在、下颌反射亢进、伴强哭强笑",
+      "真性球麻痹病变在舌咽/迷走神经，咽反射消失、可有舌肌萎缩",
+      "缺血性脑血管病起病 48 小时后可开始康复训练，脑出血可在 10～14 天开始",
+      "为促进患侧循环，偏瘫患者应优先选择患侧上肢静脉输液并常规热敷热水袋"
+    ],
+    "answer": 4,
+    "compare": [
+      [
+        "患侧护理红线",
+        "尽量不在患侧静脉输液，慎用热水袋防烫伤（总论 P52）"
+      ],
+      [
+        "真假球麻痹",
+        "真性=咽反射消失+无强哭强笑；假性=咽反射存在+强哭强笑+双锥体束征（总论 P5）"
+      ]
+    ]
+  },
+  {
+    "id": "pq-nr-cvd-p1",
+    "chapter": "脑血管疾病",
+    "tier": 60,
+    "tag": "脑血管 · SAH 红字毒药",
+    "question": "关于原发性蛛网膜下腔出血（SAH）的病因、特征表现及预防再出血护理，下列正确的是？",
+    "options": [
+      "最常见病因是高血压动脉硬化，最具特征表现是偏瘫",
+      "主要病因是颅内动脉瘤（以后交通动脉瘤最常见），脑膜刺激征最具特征，应绝对卧床 4～6 周、床头抬高 15°～20°",
+      "腰穿脑脊液通常清亮透明无色，DSA 对病因诊断无价值",
+      "发病 3 天头痛缓解后即可鼓励下床活动预防血栓",
+      "最严重的急性并发症是脑积水，极少发生再出血"
+    ],
+    "answer": 1,
+    "compare": [
+      [
+        "SAH 红字全套",
+        "动脉瘤占 85%（后交通最常见）+ 脑膜刺激征最特征 + 绝对卧床 4～6 周床头 15°～20°（脑血管 P62-P69）"
+      ],
+      [
+        "并发症与检查",
+        "再出血最严重（病死率 50%）；CT 首选、DSA 查动脉瘤最有价值、CSF 均匀血性"
+      ]
+    ]
+  },
+  {
+    "id": "pq-nr-cvd-p2",
+    "chapter": "脑血管疾病",
+    "tier": 60,
+    "tag": "脑血管 · 吞咽障碍毒药",
+    "question": "关于脑梗死患者吞咽障碍的评估及防误吸饮食护理，下列哪项不妥？",
+    "options": [
+      "常用洼田饮水试验和 V-VST（容积粘度筛查试验）评估吞咽功能",
+      "进食时应抬高床头、尽量端坐、头稍前倾",
+      "每次喂食量宜少，留出充分咀嚼时间",
+      "床旁应备负压吸引器，严重吞咽困难遵医嘱予鼻饲饮食",
+      "为加快吞咽，应嘱患者仰头平卧大口快速饮水送服食物"
+    ],
+    "answer": 4,
+    "compare": [
+      [
+        "防误吸体位",
+        "端坐 + 头稍前倾（仰头平卧大口饮水极易呛咳误吸窒息！）（脑血管 P31）"
+      ],
+      [
+        "评估工具",
+        "洼田饮水试验 + V-VST（容积粘度筛查试验，PPT P31-P35）"
+      ]
+    ]
+  },
+  {
+    "id": "pq-nr-cvd-p3",
+    "chapter": "脑血管疾病",
+    "tier": 80,
+    "tag": "脑血管 · 脑出血精准数值",
+    "question": "按华山医院脑血管课件要点，关于高血压脑出血（ICH）的部位、水肿高峰、控压与手术指征，下列正确的是？",
+    "options": [
+      "壳核出血最常见（60%～65%，三偏征）；发病 48 h 脑水肿达高峰；血压 ≥200/110 mmHg 降压至 180/105 mmHg；壳核 >30 ml 或小脑/丘脑 >10 ml 可手术",
+      "脑叶出血最常见，48 h 内禁止使用任何脱水剂",
+      "血压只要高于 140/90 mmHg 必须 10 分钟内迅速降至 110/70 mmHg",
+      "止血和凝血药是高血压脑出血最核心、最有效的治疗药物",
+      "脑桥出血常表现为双侧瞳孔散大、体温过低"
+    ],
+    "answer": 0,
+    "compare": [
+      [
+        "脑出血四数值（华山 PPT 考纲）",
+        "壳核 60%～65% / 水肿高峰 48 h / ≥200/110 降压至 180/105 / 手术壳核 >30 ml、小脑或丘脑 >10 ml（脑血管 P50, P57）"
+      ],
+      [
+        "现代临床注（AHA 2022/中国 2024）",
+        "轻中度 ICH（SBP 150～220）降压目标约 140（130～150，避 <130）；手术看幕上恶化/脑疝、小脑 ≥15 ml 或脑干压迫"
+      ]
+    ]
+  },
+  {
+    "id": "pq-nr-ep-p1",
+    "chapter": "发作性疾病",
+    "tier": 60,
+    "tag": "癫痫 · 持续状态红字",
+    "question": "按华山医院课件红字标准，全面强直-阵挛发作持续多久以上即考虑「癫痫持续状态」？最常见诱因是什么？",
+    "options": [
+      "持续 1 分钟以上；高热",
+      "持续 5 分钟以上；不规范的 AEDs 治疗（如自行停用抗癫痫药）",
+      "持续 30 分钟以上；低血糖",
+      "持续 60 分钟以上；饮酒",
+      "持续 10 秒以上；睡眠不足"
+    ],
+    "answer": 1,
+    "compare": [
+      [
+        "PPT 红字标准",
+        "全面强直-阵挛发作持续 5 分钟以上即考虑癫痫持续状态；最常见诱因为不规范 AEDs 治疗/自行停药（发作性疾病 P11）"
+      ]
+    ]
+  },
+  {
+    "id": "pq-nr-ep-p2",
+    "chapter": "发作性疾病",
+    "tier": 80,
+    "tag": "发作性疾病 · 难治与头痛",
+    "question": "下列关于难治性癫痫及原发性头痛鉴别的叙述，正确的是？",
+    "options": [
+      "难治性癫痫指每月发作 ≥4 次、正规 AEDs 有效血药浓度下观察 ≥2 年仍不能控制且影响日常生活",
+      "偏头痛最常见的临床类型是偏瘫性偏头痛",
+      "紧张性头痛典型表现为单侧眼眶剧痛伴同侧流泪、鼻塞、流涕",
+      "癫痫持续状态发作时，为防止抽搐骨折应由多人用力按压患者四肢",
+      "脑电图正常即可完全排除癫痫诊断"
+    ],
+    "answer": 0,
+    "compare": [
+      [
+        "难治性癫痫（双轨）",
+        "华山 PPT P12 红字考纲：≥4 次/月 + 正规 AEDs 有效浓度 + ≥2 年未控；ILAE 2009 临床注：≥2 种恰当充分抗发作药方案失败即属药物难治性"
+      ],
+      [
+        "头痛鉴别",
+        "无先兆偏头痛最常见；流泪/鼻塞/面红/流涕是丛集性头痛特征（P24-P25）"
+      ]
+    ]
+  },
+  {
+    "id": "pq-nr-mg-p1",
+    "chapter": "重症肌无力",
+    "tier": 60,
+    "tag": "MG · 23级真题核心",
+    "question": "关于重症肌无力（MG）的发病机制与临床特征，下列哪项描述错误？",
+    "options": [
+      "属于神经-肌肉接头传递障碍的获得性自身免疫病，主要累及突触后膜乙酰胆碱受体（AChR）",
+      "受累骨骼肌呈病态疲劳，表现为活动后加重、休息后减轻、「晨轻暮重」",
+      "80%～90% 患者血清 AChR-Ab 阳性，10%～20% 合并胸腺瘤",
+      "重复神经电刺激检查典型表现为波幅递减",
+      "症状通常清晨起床时最重、傍晚劳累后完全缓解，且与胸腺无关"
+    ],
+    "answer": 4,
+    "compare": [
+      [
+        "MG 23级真题核心",
+        "病态疲劳 = 晨轻暮重（活动加重、休息减轻）；80% 胸腺肥大、10%～20% 胸腺瘤（MG P2-P8）"
+      ]
+    ]
+  },
+  {
+    "id": "pq-nr-mg-p2",
+    "chapter": "重症肌无力",
+    "tier": 60,
+    "tag": "MG · 危象分类与急救",
+    "question": "重症肌无力危象分三大类型，一旦出现呼吸肌麻痹时的最紧迫处理原则是？",
+    "options": [
+      "分肌无力危象、胆碱能危象、反拗危象；不论何种危象均须保持气道通畅，呼吸肌麻痹立即气管切开、呼吸机辅助呼吸",
+      "仅存在肌无力危象一种，立即大量静推新斯的明即可无需管气道",
+      "让患者绝对平卧并常规使用大剂量镇静催眠药",
+      "先等待胸腺 CT 结果出来再决定是否吸氧或插管",
+      "立即鼓励经口进食高蛋白流质以补充肌力"
+    ],
+    "answer": 0,
+    "compare": [
+      [
+        "MG 红字考纲",
+        "肌无力/胆碱能/反拗三危象均首要保气道通畅，PPT P10 红字写呼吸肌麻痹立即气管切开 + 呼吸机辅助呼吸"
+      ],
+      [
+        "现代临床注（中国 MG 2025）",
+        "转 ICU 评估气道/球部与呼吸，按病情选无创通气或气管插管（气切用于长期通气）；肌无力危象尽早予 IVIG/血浆置换"
+      ]
+    ]
+  },
+  {
+    "id": "pq-nr-gen-1",
+    "chapter": "总论",
+    "tier": 60,
+    "tag": "总论 · 课后原题",
+    "question": "下列对运动障碍患者的安全护理不正确的是",
+    "options": [
+      "床铺要有保护性床栏",
+      "走廊、厕所要装扶手",
+      "将盛有热水的热水瓶与普通生活用品一同放在患者伸手可及处，供其自行取用",
+      "行走不稳或步态不稳者,需有人陪伴",
+      "清除活动范围的障碍物"
+    ],
+    "answer": 2,
+    "compare": [
+      [
+        "防烫伤红线",
+        "感觉/运动障碍者绝不可将热水瓶放伸手可及处自行取用，防烫伤（总论 P51-P52）"
+      ]
+    ]
+  },
+  {
+    "id": "pq-nr-gen-2",
+    "chapter": "总论",
+    "tier": 60,
+    "tag": "总论 · 课后原题",
+    "question": "上运动神经元瘫痪和下运动神经元瘫痪最有肯定意义的鉴别点是",
+    "options": [
+      "瘫痪范围的大小",
+      "有无肌肉萎缩",
+      "腱反射",
+      "巴宾斯基征",
+      "肌张力"
+    ],
+    "answer": 3,
+    "compare": [
+      [
+        "最肯定鉴别点",
+        "巴宾斯基征阳性提示锥体束（上运动神经元）损害，下运动神经元瘫痪为阴性（总论 P46）"
+      ]
+    ]
+  },
+  {
+    "id": "pq-nr-gen-3",
+    "chapter": "总论",
+    "tier": 60,
+    "tag": "总论 · 课后原题",
+    "question": "无外界刺激而自发的感到某部位有蚁行感称为",
+    "options": [
+      "感觉倒退",
+      "感觉倒错",
+      "感觉分离",
+      "感觉异常",
+      "感觉过度"
+    ],
+    "answer": 3,
+    "compare": [
+      [
+        "感觉异常",
+        "无外界刺激自发蚁行感、麻木、针刺感 = 感觉异常（paresthesia）（总论 P39）"
+      ]
+    ]
+  },
+  {
+    "id": "pq-nr-gen-4",
+    "chapter": "总论",
+    "tier": 60,
+    "tag": "总论 · 课后原题（V2校订）",
+    "question": "下列不是下运动神经元瘫痪特点的是",
+    "options": [
+      "肌张力增高",
+      "腱反射减低或消失",
+      "无病理反射",
+      "肌萎缩明显",
+      "瘫痪以肌群为主"
+    ],
+    "answer": 0,
+    "compare": [
+      [
+        "下运动神经元瘫",
+        "肌张力减低（弛缓性）、腱反射减低/消失、无病理征、肌萎缩明显（总论 P46）"
+      ],
+      [
+        "校订注",
+        "原题漏“下”字，V2.0 补齐后逻辑严密，选 A"
+      ]
+    ]
+  },
+  {
+    "id": "pq-nr-gen-5",
+    "chapter": "总论",
+    "tier": 60,
+    "tag": "总论 · 课后原题",
+    "question": "瘫痪患者下肢只能在床面上水平移动而不能抬起，其肌力是",
+    "options": [
+      "0级",
+      "1级",
+      "2级",
+      "3级",
+      "4级"
+    ],
+    "answer": 2,
+    "compare": [
+      [
+        "肌力分级",
+        "0 无收缩 / 1 收缩无动 / 2 水平移动不能抬起 / 3 抬起不抗阻 / 4 抗部分阻 / 5 正常"
+      ]
+    ]
+  },
+  {
+    "id": "pq-nr-gen-6",
+    "chapter": "总论",
+    "tier": 60,
+    "tag": "总论 · 课后原题",
+    "question": "浅昏迷和深昏迷的主要区别为",
+    "options": [
+      "有无自主运动",
+      "角膜反射及防御反射是否存在",
+      "有无大、小便失禁",
+      "能否被唤醒",
+      "是否有睁眼反应"
+    ],
+    "answer": 1,
+    "compare": [
+      [
+        "浅 vs 深昏迷",
+        "浅昏迷保留防御反应及角膜/对光等部分反射；深昏迷所有反射均消失（总论 P25）"
+      ]
+    ]
+  },
+  {
+    "id": "pq-nr-gen-7",
+    "chapter": "总论",
+    "tier": 60,
+    "tag": "总论 · 课后原题",
+    "question": "患者出现“三偏综合征”，其损伤在大脑的",
+    "options": [
+      "额叶",
+      "枕叶",
+      "内囊",
+      "边缘系统",
+      "间脑"
+    ],
+    "answer": 2,
+    "compare": [
+      [
+        "三偏定位",
+        "内囊受损 → 对侧偏瘫 + 对侧偏身感觉障碍 + 对侧同向偏盲（总论 P41）"
+      ]
+    ]
+  },
+  {
+    "id": "pq-nr-gen-8",
+    "chapter": "总论",
+    "tier": 60,
+    "tag": "总论 · 课后原题",
+    "question": "失语的表现一般会出现",
+    "options": [
+      "语言交流能力障碍",
+      "发音困难",
+      "语速异常",
+      "音调改变",
+      "用词不当"
+    ],
+    "answer": 0,
+    "compare": [
+      [
+        "失语 vs 构音",
+        "失语 = 脑损害致语言交流能力障碍；构音障碍 = 发音器官肌无力/不协调（总论 P33）"
+      ]
+    ]
+  },
+  {
+    "id": "pq-nr-gen-9",
+    "chapter": "总论",
+    "tier": 60,
+    "tag": "总论 · 课后原题",
+    "question": "长期卧床的截瘫患者因局部组织持续受压，最易发生的并发症是",
+    "options": [
+      "肺部感染",
+      "尿路感染",
+      "便秘",
+      "压疮",
+      "营养失调"
+    ],
+    "answer": 3,
+    "compare": [
+      [
+        "截瘫并发症",
+        "长期卧床局部持续受压最易引发压疮，需定时翻身与皮肤护理（总论 P51）"
+      ]
+    ]
+  },
+  {
+    "id": "pq-nr-gen-10",
+    "chapter": "总论",
+    "tier": 60,
+    "tag": "总论 · 课后原题",
+    "question": "一侧脑神经麻痹和对侧肢体瘫痪称为",
+    "options": [
+      "偏瘫",
+      "交叉瘫",
+      "四肢瘫",
+      "单瘫",
+      "截瘫"
+    ],
+    "answer": 1,
+    "compare": [
+      [
+        "交叉瘫定位",
+        "同侧脑神经麻痹 + 对侧肢体瘫痪 = 交叉瘫，典型定位脑干（总论 P45）"
+      ]
+    ]
+  },
+  {
+    "id": "pq-nr-gen-11",
+    "chapter": "总论",
+    "tier": 80,
+    "tag": "总论 · 课后原题",
+    "question": "与听觉、语言和记忆都有关的大脑皮层位于",
+    "options": [
+      "额叶",
+      "顶叶",
+      "颞叶",
+      "枕叶",
+      "岛叶"
+    ],
+    "answer": 2,
+    "compare": [
+      [
+        "脑叶功能",
+        "颞叶主司听觉、语言理解（Wernicke 区）与记忆"
+      ]
+    ]
+  },
+  {
+    "id": "pq-nr-gen-12",
+    "chapter": "总论",
+    "tier": 60,
+    "tag": "总论 · 课后原题",
+    "question": "下列哪种损害在上运动神经元瘫痪的典型阶段可引起深反射亢进",
+    "options": [
+      "后根受损",
+      "后束受损",
+      "前角受损",
+      "肌肉病变",
+      "脑或脊髓的下行运动通路受损"
+    ],
+    "answer": 4,
+    "compare": [
+      [
+        "深反射亢进",
+        "上运动神经元（脑或脊髓下行运动通路/锥体束）受损，解除对下级反射弧抑制 → 腱反射亢进（总论 P46）"
+      ]
+    ]
+  },
+  {
+    "id": "pq-nr-gen-13",
+    "chapter": "总论",
+    "tier": 80,
+    "tag": "总论 · 课后原题",
+    "question": "有2项或2项以上认知域受损，并导致病人的日常生活或社会能力明显减退的是",
+    "options": [
+      "轻度认知障碍(MCI)",
+      "记忆障碍",
+      "执行功能障碍",
+      "逆行性遗忘",
+      "痴呆"
+    ],
+    "answer": 4,
+    "compare": [
+      [
+        "痴呆 vs MCI",
+        "痴呆：≥2 项认知域受损且明显影响日常生活/社会能力；MCI 通常保留独立生活能力"
+      ]
+    ]
+  },
+  {
+    "id": "pq-nr-gen-14",
+    "chapter": "总论",
+    "tier": 60,
+    "tag": "总论 · 课后原题",
+    "question": "感觉性失语时损害部位在优势半球",
+    "options": [
+      "颞上回后部",
+      "颞横回",
+      "额下回后部",
+      "中央后回",
+      "中央前回"
+    ],
+    "answer": 0,
+    "compare": [
+      [
+        "失语定位",
+        "感觉性失语（Wernicke）= 优势半球颞上回后部；运动性失语（Broca）= 额下回后部（总论 P34）"
+      ]
+    ]
+  },
+  {
+    "id": "pq-nr-gen-15",
+    "chapter": "总论",
+    "tier": 60,
+    "tag": "总论 · 课后原题",
+    "question": "患者女性，60岁。患脑卒中后遗留有右侧肢体僵硬，行动不便，感觉减退。患者既往有读书看报的习惯，现看不懂文字、句子。该患者发生了",
+    "options": [
+      "Broca失语",
+      "Wernicke失语",
+      "失写",
+      "失读",
+      "传导性失语"
+    ],
+    "answer": 3,
+    "compare": [
+      [
+        "失读特征",
+        "看不懂文字、词句 = 失读，定位优势半球顶叶角回（总论 P34）"
+      ]
+    ]
+  },
+  {
+    "id": "pq-nr-cvd-1",
+    "chapter": "脑血管疾病",
+    "tier": 60,
+    "tag": "脑血管 · 课后原题",
+    "question": "导致脑血管病最重要的危险因素是",
+    "options": [
+      "高血脂",
+      "高血压",
+      "肥胖",
+      "吸烟",
+      "高盐饮食"
+    ],
+    "answer": 1,
+    "compare": [
+      [
+        "头号危因",
+        "高血压是各类脑卒中最重要的独立可干预危险因素（脑血管 P6 红字）"
+      ]
+    ]
+  },
+  {
+    "id": "pq-nr-cvd-2",
+    "chapter": "脑血管疾病",
+    "tier": 60,
+    "tag": "脑血管 · 课后原题",
+    "question": "颈内动脉系统短暂性脑缺血发作常见的肢体运动症状是",
+    "options": [
+      "眩晕",
+      "交叉性瘫痪",
+      "对侧单肢无力",
+      "单眼失明",
+      "共济失调"
+    ],
+    "answer": 2,
+    "compare": [
+      [
+        "颈内动脉 TIA",
+        "常见对侧偏瘫/单肢无力、麻木，特征为同侧单眼黑朦；眩晕/交叉瘫/共济失调属椎-基底动脉（P12）"
+      ]
+    ]
+  },
+  {
+    "id": "pq-nr-cvd-3",
+    "chapter": "脑血管疾病",
+    "tier": 60,
+    "tag": "脑血管 · 课后原题",
+    "question": "急性脑血管病患者已明确出现严重颅内压增高，需紧急降颅压时，下列哪项措施最合适",
+    "options": [
+      "头颅MRI",
+      "腰穿",
+      "脑血管造影",
+      "遵医嘱静脉输注甘露醇",
+      "头颅CT"
+    ],
+    "answer": 3,
+    "compare": [
+      [
+        "紧急降颅压",
+        "明确严重颅高压急需静滴甘露醇脱水降颅压；颅高压严禁盲目腰穿防脑疝"
+      ]
+    ]
+  },
+  {
+    "id": "pq-nr-cvd-4",
+    "chapter": "脑血管疾病",
+    "tier": 60,
+    "tag": "脑血管 · 课后原题",
+    "question": "下列检查结果中，最能为脑梗死诊断提供影像学依据的是",
+    "options": [
+      "肢体瘫痪",
+      "感觉障碍",
+      "CT示脑组织低密度影",
+      "脑脊液检查",
+      "高血压病史"
+    ],
+    "answer": 2,
+    "compare": [
+      [
+        "CT 鉴别",
+        "脑梗死 = CT 低密度影（24～48 h 显，DWI 2 h 即显）；脑出血 = CT 高密度影（P23, P43, P53）"
+      ]
+    ]
+  },
+  {
+    "id": "pq-nr-cvd-5",
+    "chapter": "脑血管疾病",
+    "tier": 60,
+    "tag": "脑血管 · 课后原题",
+    "question": "大面积小脑梗死后水肿导致小脑扁桃体向枕骨大孔移位时，最危险的并发症为",
+    "options": [
+      "小脑出血",
+      "小脑扁桃体疝",
+      "小脑幕切迹疝",
+      "失明",
+      "脑栓塞"
+    ],
+    "answer": 1,
+    "compare": [
+      [
+        "小脑水肿脑疝",
+        "后颅窝小脑大面积梗死/出血水肿 → 小脑扁桃体向枕骨大孔移位形成小脑扁桃体疝（枕骨大孔疝）"
+      ]
+    ]
+  },
+  {
+    "id": "pq-nr-cvd-6",
+    "chapter": "脑血管疾病",
+    "tier": 60,
+    "tag": "脑血管 · 课后原题",
+    "question": "在下列急性脑血管病中，哪种缺血性卒中常因栓子突然阻塞脑动脉而在短时间内达到症状高峰",
+    "options": [
+      "短暂性脑缺血发作",
+      "脑血栓形成",
+      "脑栓塞",
+      "脑出血",
+      "蛛网膜下腔出血"
+    ],
+    "answer": 2,
+    "compare": [
+      [
+        "起病最急骤",
+        "脑栓塞因栓子突堵脑动脉，活动中突发、数秒至数分钟达高峰（脑血管 P42 红字）"
+      ]
+    ]
+  },
+  {
+    "id": "pq-nr-cvd-7",
+    "chapter": "脑血管疾病",
+    "tier": 60,
+    "tag": "脑血管 · 课后原题（V2校订）",
+    "question": "急性缺血性脑卒中患者符合常规静脉溶栓适应证、无禁忌证时，标准静脉溶栓时间窗通常为",
+    "options": [
+      "发病4.5小时内",
+      "发病6小时内",
+      "发病12小时内",
+      "发病24小时内",
+      "发病48小时内"
+    ],
+    "answer": 0,
+    "compare": [
+      [
+        "静脉溶栓窗",
+        "标准静脉溶栓（再灌注）时间窗为发病 4.5 小时内，与华山 PPT P20 明文 100% 吻合！"
+      ]
+    ]
+  },
+  {
+    "id": "pq-nr-cvd-8",
+    "chapter": "脑血管疾病",
+    "tier": 60,
+    "tag": "脑血管 · 课后原题",
+    "question": "重症脑梗死患者急性期病情尚不稳定时，康复护理的首要目标是",
+    "options": [
+      "定时评估患者身心功能状况",
+      "查明和干预危险因素",
+      "保持瘫痪肢体功能位",
+      "进行适当的肢体被动运动",
+      "防止并发症"
+    ],
+    "answer": 4,
+    "compare": [
+      [
+        "重症急性期重点",
+        "病情尚不稳定时首要目标是稳定生命体征与防止并发症（压疮/肺感/DVT 等）"
+      ]
+    ]
+  },
+  {
+    "id": "pq-nr-cvd-9",
+    "chapter": "脑血管疾病",
+    "tier": 60,
+    "tag": "脑血管 · 课后原题",
+    "question": "防治脑栓塞的重要环节是",
+    "options": [
+      "治疗原发病",
+      "减轻脑水肿",
+      "改善脑血供",
+      "保护脑细胞",
+      "防治并发症"
+    ],
+    "answer": 0,
+    "compare": [
+      [
+        "防脑栓塞复发",
+        "脑栓塞极易复发（10 天内 10%～20% 再栓塞），防治关键为治疗原发病如房颤（P44）"
+      ]
+    ]
+  },
+  {
+    "id": "pq-nr-cvd-10",
+    "chapter": "脑血管疾病",
+    "tier": 60,
+    "tag": "脑血管 · 课后原题",
+    "question": "下列疾病中，哪项是典型的心源性脑栓塞高危病因",
+    "options": [
+      "冠心病",
+      "风心病二尖瓣狭窄合并心房颤动",
+      "亚急性感染性心内膜炎",
+      "败血症",
+      "气胸"
+    ],
+    "answer": 1,
+    "compare": [
+      [
+        "心源性栓子",
+        "心房颤动是心源性脑栓塞最常见病因，风心病二尖瓣狭窄合并房颤属经典高危病因（P40 红字）"
+      ]
+    ]
+  },
+  {
+    "id": "pq-nr-cvd-11",
+    "chapter": "脑血管疾病",
+    "tier": 60,
+    "tag": "脑血管 · 课后原题",
+    "question": "下列脑出血类型中，哪种因直接累及脑干生命中枢而常迅速出现严重意识和呼吸障碍",
+    "options": [
+      "内囊出血",
+      "脑叶出血",
+      "脑桥出血",
+      "小脑出血",
+      "脑室出血"
+    ],
+    "answer": 2,
+    "compare": [
+      [
+        "脑桥出血",
+        "累及脑干生命中枢，>5 ml 迅速深昏迷、双侧针尖样瞳孔、中枢高热与呼吸障碍，48 h 内多亡（P51）"
+      ]
+    ]
+  },
+  {
+    "id": "pq-nr-cvd-12",
+    "chapter": "脑血管疾病",
+    "tier": 60,
+    "tag": "脑血管 · 课后原题",
+    "question": "自发性脑出血急性期，对于血压明显升高且适合降压治疗的患者，降低血肿扩张风险的重要措施是",
+    "options": [
+      "控制脑水肿",
+      "遵医嘱平稳控制血压",
+      "止血和凝血",
+      "维持生命功能",
+      "防止并发症"
+    ],
+    "answer": 1,
+    "compare": [
+      [
+        "控压防血肿扩大",
+        "平稳控压减少血肿扩张；华山 PPT P57：≥200/110 降压至 180/105，180～200/100～110 暂不用药"
+      ]
+    ]
+  },
+  {
+    "id": "pq-nr-cvd-13",
+    "chapter": "脑血管疾病",
+    "tier": 60,
+    "tag": "脑血管 · 课后原题",
+    "question": "脑出血患者急性期置头部抬高卧位的主要目的是",
+    "options": [
+      "有利于口腔分泌物的引流",
+      "促进脑静脉回流，降低颅内压",
+      "防止呕吐",
+      "有利于循环",
+      "防止脑缺氧"
+    ],
+    "answer": 1,
+    "compare": [
+      [
+        "抬高床头目的",
+        "床头抬高（15°～20°）促进脑静脉回流、降低颅内压（脑血管 P69）"
+      ]
+    ]
+  },
+  {
+    "id": "pq-nr-cvd-14",
+    "chapter": "脑血管疾病",
+    "tier": 60,
+    "tag": "脑血管 · 课后原题",
+    "question": "非心源性缺血性脑卒中患者的二级预防中，下列哪项属于药物预防措施",
+    "options": [
+      "适当运动",
+      "抗血小板、降脂",
+      "合理饮食",
+      "脑卒中后康复锻炼",
+      "体检"
+    ],
+    "answer": 1,
+    "compare": [
+      [
+        "二级预防药物",
+        "非心源性缺血卒中二级预防核心用药：抗血小板聚集 + 降脂（脑血管 P7）"
+      ]
+    ]
+  },
+  {
+    "id": "pq-nr-cvd-15",
+    "chapter": "脑血管疾病",
+    "tier": 60,
+    "tag": "脑血管 · 课后原题",
+    "question": "患者男性，55岁。1年内出现3次突然说话不流利，每次持续30分钟左右，第3次伴右侧肢体麻木，神经系统检查正常，有动脉硬化病史。最可能的诊断是",
+    "options": [
+      "癫痫部分性发作",
+      "偏头痛",
+      "颈椎病",
+      "顶叶肿瘤",
+      "短暂性脑缺血发作"
+    ],
+    "answer": 4,
+    "compare": [
+      [
+        "TIA 病例识别",
+        "反复突发言语不流利+右侧麻木，持续 30 min 完全恢复、查体正常 → 颈内动脉系统 TIA（P9-P12）"
+      ]
+    ]
+  },
+  {
+    "id": "pq-nr-ep-1",
+    "chapter": "发作性疾病",
+    "tier": 60,
+    "tag": "癫痫 · 课后原题",
+    "question": "下列不符合癫痫药物治疗原则的是",
+    "options": [
+      "大剂量开始",
+      "单一用药无效者可联合用药",
+      "达疗效后继续正规用药",
+      "长期无发作后，经专科医生评估可缓慢减量",
+      "按医嘱逐步减量，符合停药条件后停药"
+    ],
+    "answer": 0,
+    "compare": [
+      [
+        "AEDs 原则",
+        "小剂量开始逐步滴定（绝不大剂量开始！）、单药优先、长期规律、经评估后缓慢减停"
+      ]
+    ]
+  },
+  {
+    "id": "pq-nr-ep-2",
+    "chapter": "发作性疾病",
+    "tier": 60,
+    "tag": "癫痫 · 课后原题",
+    "question": "诊断癫痫的主要依据是",
+    "options": [
+      "体格检查",
+      "头颅X线片",
+      "胸部CT、MRI",
+      "脑脊液检查",
+      "病史和脑电图"
+    ],
+    "answer": 4,
+    "compare": [
+      [
+        "癫痫诊断依据",
+        "病史 + 脑电图（EEG）痫样放电是最重要辅助检查（发作性疾病 P18 红字）"
+      ]
+    ]
+  },
+  {
+    "id": "pq-nr-ep-3",
+    "chapter": "发作性疾病",
+    "tier": 60,
+    "tag": "癫痫 · 课后原题",
+    "question": "癫痫发作的特点不包括",
+    "options": [
+      "发作性",
+      "短暂性",
+      "不同患者的发作表现完全一致",
+      "刻板性",
+      "重复性"
+    ],
+    "answer": 2,
+    "compare": [
+      [
+        "四大共性",
+        "发作性、短暂性、重复性、刻板性（同一患者每次发作相似，并非不同患者完全一致）（P3, P8）"
+      ]
+    ]
+  },
+  {
+    "id": "pq-nr-ep-4",
+    "chapter": "发作性疾病",
+    "tier": 80,
+    "tag": "癫痫 · 课后原题",
+    "question": "癫痫复杂部分性发作（局灶性意识障碍发作）的病灶部位多在",
+    "options": [
+      "颞叶",
+      "边缘系统",
+      "额叶",
+      "枕叶",
+      "顶叶"
+    ],
+    "answer": 0,
+    "compare": [
+      [
+        "病灶定位",
+        "复杂部分性发作（局灶性意识障碍发作）病灶多位于颞叶"
+      ]
+    ]
+  },
+  {
+    "id": "pq-nr-ep-5",
+    "chapter": "发作性疾病",
+    "tier": 60,
+    "tag": "癫痫 · 课后原题",
+    "question": "全面强直-阵挛发作应特别强调的护理措施是",
+    "options": [
+      "把患者送到医院救治",
+      "保暖",
+      "注射抗癫痫药物",
+      "保持气道通畅",
+      "及时吸氧"
+    ],
+    "answer": 3,
+    "compare": [
+      [
+        "首要急救",
+        "全面强直-阵挛发作首要强调保持气道通畅、防窒息（P19）"
+      ]
+    ]
+  },
+  {
+    "id": "pq-nr-ep-6",
+    "chapter": "发作性疾病",
+    "tier": 60,
+    "tag": "癫痫 · 课后原题",
+    "question": "抢救惊厥性癫痫持续状态患者，已进行初步生命支持并建立静脉通路后，下列哪项为首选抗发作药物",
+    "options": [
+      "水合氯醛灌肠",
+      "苯妥英钠静脉注射",
+      "地西泮静脉注射",
+      "氯丙嗪肌内注射",
+      "苯巴比妥钠肌内注射"
+    ],
+    "answer": 2,
+    "compare": [
+      [
+        "持续状态首选",
+        "惊厥性癫痫持续状态建立静脉通路后首选苯二氮䓬类——地西泮静脉注射"
+      ]
+    ]
+  },
+  {
+    "id": "pq-nr-ep-7",
+    "chapter": "发作性疾病",
+    "tier": 60,
+    "tag": "癫痫 · 课后原题",
+    "question": "以下不是癫痫共性特征的是",
+    "options": [
+      "发作性",
+      "短暂性",
+      "重复性",
+      "刻板性",
+      "部分性"
+    ],
+    "answer": 4,
+    "compare": [
+      [
+        "共性排除",
+        "发作性、短暂性、重复性、刻板性为四大共性；“部分性”属分类而非共性（P8）"
+      ]
+    ]
+  },
+  {
+    "id": "pq-nr-ep-8",
+    "chapter": "发作性疾病",
+    "tier": 60,
+    "tag": "癫痫 · 课后原题",
+    "question": "患儿，男，8岁。入院前2小时突发意识不清，牙关紧闭，双拳紧握，四肢强直，下肢屈曲，持续约20秒，期间患者仍意识不清，间隔3分钟后再次出现此症状，期间有小便失禁，立即急诊收入院。需立即开展的护理措施是",
+    "options": [
+      "保持呼吸道通畅",
+      "口内置压舌板防舌咬伤",
+      "留置导尿管",
+      "建立静脉通路",
+      "监测血氧饱和度"
+    ],
+    "answer": 0,
+    "compare": [
+      [
+        "持续状态急救",
+        "反复抽搐且间期意识未恢复 = 持续状态；首要保持呼吸道通畅，严禁强塞压舌板！"
+      ]
+    ]
+  },
+  {
+    "id": "pq-nr-ep-9",
+    "chapter": "发作性疾病",
+    "tier": 60,
+    "tag": "癫痫 · 课后原题",
+    "question": "患儿，男，9岁。做作业时，突然中断，发呆，手中铅笔落地，约10s后又能继续做作业。近来连续发作，1周内发作4次，但每次发作均无记忆。最可能的诊断是",
+    "options": [
+      "癫痫失神发作",
+      "肌阵挛发作",
+      "无张力发作",
+      "癫痫精神运动性发作（局灶性意识障碍发作）",
+      "癫痫单纯部分性发作（局灶性意识保留发作）"
+    ],
+    "answer": 0,
+    "compare": [
+      [
+        "失神发作识别",
+        "儿童突发动作中断、发呆、物品落地，约 10 s 恢复且无记忆 = 典型失神发作（P10）"
+      ]
+    ]
+  },
+  {
+    "id": "pq-nr-ep-10",
+    "chapter": "发作性疾病",
+    "tier": 80,
+    "tag": "偏头痛 · 课后原题",
+    "question": "患者男性，35岁，常常因劳累后诱发右侧颞部搏动性头痛，服用止痛药物后能够缓解，患者头痛有家族史。请问该患者很可能是",
+    "options": [
+      "偏头痛",
+      "低颅压性头痛",
+      "耳源性头痛",
+      "紧张型头痛",
+      "青光眼所致头痛"
+    ],
+    "answer": 0,
+    "compare": [
+      [
+        "偏头痛识别",
+        "单侧颞部搏动性头痛 + 劳累诱发 + 家族史 → 偏头痛（发作性疾病 P22-P25）"
+      ]
+    ]
+  },
+  {
+    "id": "pq-nr-mg-1",
+    "chapter": "重症肌无力",
+    "tier": 60,
+    "tag": "MG · 23级真题原题",
+    "question": "重症肌无力最常见的首发症状是",
+    "options": [
+      "咀嚼困难",
+      "构音障碍",
+      "抬头困难",
+      "上眼睑下垂/双眼复视",
+      "鼓腮漏气"
+    ],
+    "answer": 3,
+    "compare": [
+      [
+        "首发症状",
+        "眼外肌最常受累：上眼睑下垂、双眼复视（MG P5, 23级英文简答核心得分点）"
+      ]
+    ]
+  },
+  {
+    "id": "pq-nr-mg-2",
+    "chapter": "重症肌无力",
+    "tier": 60,
+    "tag": "MG · 课后原题",
+    "question": "下列检查中，哪项是重症肌无力的特异性血清学诊断依据？",
+    "options": [
+      "疲劳试验",
+      "新斯的明试验",
+      "重复神经电刺激",
+      "乙酰胆碱受体（AChR）抗体检测",
+      "胸腺CT检查"
+    ],
+    "answer": 3,
+    "compare": [
+      [
+        "特异性血清学",
+        "血清 AChR-Ab 测定阳性率 80%～90%，为 MG 特异性血清学诊断依据（MG P3, P7-P8）"
+      ]
+    ]
+  },
+  {
+    "id": "pq-nr-mg-3",
+    "chapter": "重症肌无力",
+    "tier": 60,
+    "tag": "MG · 课后原题",
+    "question": "重症肌无力最常见的致病性抗体是",
+    "options": [
+      "MuSK抗体",
+      "LRP4抗体",
+      "AQP4抗体",
+      "AChR抗体",
+      "GLP-1抗体"
+    ],
+    "answer": 3,
+    "compare": [
+      [
+        "致病抗体",
+        "AChR 抗体最常见（80%～90%）；MuSK/LRP4 亦可致病；AQP4 见于视神经脊髓炎"
+      ]
+    ]
+  },
+  {
+    "id": "pq-nr-mg-4",
+    "chapter": "重症肌无力",
+    "tier": 60,
+    "tag": "MG · 红字危象原题",
+    "question": "发生重症肌无力危象时，以下正确且首要的护理措施是",
+    "options": [
+      "保持呼吸道通畅，立即评估呼吸并配合呼吸支持",
+      "安慰病人",
+      "协助病人取平卧位",
+      "建立静脉通路",
+      "准备血浆置换"
+    ],
+    "answer": 0,
+    "compare": [
+      [
+        "危象首要护理",
+        "不论何种危象均首要保持呼吸道通畅、评估呼吸并配合呼吸支持（呼吸肌麻痹立即气切+呼吸机）（MG P10 红字）"
+      ]
+    ]
+  }
+];
+
+    // 常规轮播淡灰提示池（克制不啰嗦，始终提醒轻点揭晓）
+    const DAILY_HINTS = [
+      '先思考 3 秒，再轻点空白处看采分点',
+      '脑中主动提取一次，胜过干看十遍 · 轻点揭晓',
+      '试着说出 2 个关键词，点此核对答案',
+      '卡壳也没关系，翻开标红就是提分点',
+      '先做完再做好，想好再轻点翻面'
+    ];
+
+    const STORAGE_KEY = "fudan_neuro_study_v2";
+    const LEGACY_STORAGE_KEYS = ["fudan_neuro_study_v1"];
+    const saved = (() => {
+      try {
+        let raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) {
+          for (const k of LEGACY_STORAGE_KEYS) {
+            raw = localStorage.getItem(k);
+            if (raw) break;
+          }
+        }
+        return JSON.parse(raw || '{}');
+      } catch { return {}; }
+    })();
+
+    const state = {
+      mode: saved.mode || 'flashcard',
+      chapter: CHAPTERS.includes(saved.chapter) ? saved.chapter : '全部',
+      tier: [60, 80, 90].includes(saved.tier) ? saved.tier : 60,
+      onlyWrong: false,
+      mastered: new Set(saved.mastered || []),
+      wrong: new Set(saved.wrong || []),
+      fmMarks: new Set(saved.fmMarks || []),
+      tourDone: Boolean(saved.tourDone),
+      index: { flashcard: 0, feynman: 0, poison: 0 },
+      fcRevealed: false,
+      fmViewState: {},
+      fmCardInitId: null,
+      fmAllOpen: false,
+      pqSelected: null,
+      pqMultiPicks: new Set()
+    };
+
+    function persist() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify({
+          mode: state.mode,
+          chapter: state.chapter,
+          tier: state.tier,
+          mastered: [...state.mastered],
+          wrong: [...state.wrong],
+          fmMarks: [...state.fmMarks],
+          tourDone: state.tourDone
+        }));
+      } catch {}
+    }
+
+    function escapeHtml(s) {
+      return String(s)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;');
+    }
+
+    function renderHighlighted(text) {
+      return escapeHtml(text).replace(/\{\{(.*?)\}\}/g, '<span class="hl">$1</span>');
+    }
+
+    function getFeynmanClozeKeys(item) {
+      const keys = [];
+      let idx = 0;
+      String(item.answer).replace(/\{\{(.*?)\}\}/g, () => {
+        keys.push(`${item.id}:${idx++}`);
+        return '';
+      });
+      return keys;
+    }
+
+    function getItemWrongMarksCount(itemId) {
+      const prefix = `${itemId}:`;
+      let n = 0;
+      state.fmMarks.forEach(k => { if (k.startsWith(prefix)) n++; });
+      return n;
+    }
+
+    function syncFeynmanWrongSet(itemId) {
+      const count = getItemWrongMarksCount(itemId);
+      if (count > 0) {
+        state.wrong.add(itemId);
+        state.mastered.delete(itemId);
+      } else {
+        state.wrong.delete(itemId);
+      }
+    }
+
+    function getClozeClass(key) {
+      const v = state.fmViewState[key] || 'hidden';
+      const isMarked = state.fmMarks.has(key);
+      if (v === 'yellow') return 'cloze-yellow';
+      if (v === 'revealed') return 'cloze-revealed';
+      if (v === 'soft-open') return 'cloze-revealed soft-open';
+      return 'cloze-hidden' + (isMarked ? ' has-mark' : '');
+    }
+
+    function initFeynmanCardView(item) {
+      const sig = `${item.id}@${state.onlyWrong ? 'W' : 'N'}`;
+      if (state.fmCardInitId === sig) return;
+      state.fmCardInitId = sig;
+      state.fmViewState = {};
+      state.fmAllOpen = false;
+      const keys = getFeynmanClozeKeys(item);
+      const hasAnyMark = getItemWrongMarksCount(item.id) > 0;
+      keys.forEach(k => {
+        const isMarked = state.fmMarks.has(k);
+        if (state.onlyWrong && hasAnyMark) {
+          state.fmViewState[k] = isMarked ? 'hidden' : 'soft-open';
+        } else {
+          state.fmViewState[k] = 'hidden';
+        }
+      });
+    }
+
+    function renderCloze(item) {
+      initFeynmanCardView(item);
+      let idx = 0;
+      return escapeHtml(item.answer).split('\n').map(line => {
+        if (!line.trim()) return '<div class="fm-gap"></div>';
+        const html = line.replace(/\{\{(.*?)\}\}/g, (_, word) => {
+          const key = `${item.id}:${idx++}`;
+          return `<span data-cloze="${key}" class="${getClozeClass(key)}">${word}</span>`;
+        });
+        return `<p>${html}</p>`;
+      }).join('');
+    }
+
+    // 真实进度 + 卡片情境联动提示语（14条）
+    function getFlashcardHint(item, idx, list) {
+      const tierObj = TIERS.find(t => t.id === state.tier) || TIERS[0];
+      const tierName = tierObj.short;
+      const masteredCount = list.filter(x => state.mastered.has(x.id)).length;
+      const pct = list.length ? Math.round((masteredCount / list.length) * 100) : 0;
+
+      if (state.onlyWrong) return '专程来消灭错题了，先回忆再轻点揭晓';
+      if (item.isEn) return '看懂英文题眼就能拿分，试着直译中文再轻点核对';
+      if (pct === 100 && list.length > 0) return `「${tierName}」已全部打卡，轻点卡片二刷巩固`;
+      if (pct >= 90 && pct < 100) return `只剩最后几张就能刷穿「${tierName}」了，点此验证`;
+      if (pct >= 72 && pct <= 82) return `继续加油！你已完成「${tierName}」${pct}% 的内容，点击看答案`;
+      if (pct >= 48 && pct <= 56) return `「${tierName}」进度过半啦，先回忆再轻点核对`;
+      if (pct >= 22 && pct <= 30) return `已经啃下「${tierName}」约 1/4 了，轻点翻面`;
+      if (masteredCount === 0 && idx === 0) return '先在脑海里过一遍，轻点卡片看答案';
+      if (item.pptRed && idx % 2 === 1) return '老师 PPT 标红高频点，想清关键词再轻点查看';
+      return DAILY_HINTS[idx % DAILY_HINTS.length];
+    }
+
+    function getSourceList(mode) {
+      if (mode === 'flashcard') return FLASHCARDS;
+      if (mode === 'feynman') return FEYNMAN_ITEMS;
+      return POISON_QUIZ;
+    }
+
+    function getFilteredList(mode = state.mode) {
+      return getSourceList(mode).filter(item => {
+        const chOk = state.chapter === '全部' || item.chapter === state.chapter;
+        const tierOk = item.tier <= state.tier;
+        const wrongOk = !state.onlyWrong || state.wrong.has(item.id);
+        return chOk && tierOk && wrongOk;
+      });
+    }
+
+    function resetCardView() {
+      state.index[state.mode] = 0;
+      state.fcRevealed = false;
+      state.fmCardInitId = null;
+      state.fmViewState = {};
+      state.fmAllOpen = false;
+      state.pqSelected = null;
+      state.pqMultiPicks = new Set();
+    }
+
+    function stepIndex(delta, list) {
+      if (!list.length) return;
+      state.fcRevealed = false;
+      state.fmCardInitId = null;
+      state.fmViewState = {};
+      state.fmAllOpen = false;
+      state.pqSelected = null;
+      state.pqMultiPicks = new Set();
+      state.index[state.mode] = (state.index[state.mode] + delta + list.length) % list.length;
+      renderAll(true);
+    }
+
+    function judgeItem(item, isPass) {
+      if (isPass) {
+        state.mastered.add(item.id);
+        state.wrong.delete(item.id);
+      } else {
+        state.wrong.add(item.id);
+        state.mastered.delete(item.id);
+      }
+      persist();
+      const nextList = getFilteredList();
+      state.fcRevealed = false;
+      state.fmCardInitId = null;
+      state.fmViewState = {};
+      state.fmAllOpen = false;
+      state.pqSelected = null;
+      state.pqMultiPicks = new Set();
+      if (nextList.length > 0) {
+        if (state.onlyWrong && isPass) {
+          state.index[state.mode] = state.index[state.mode] % nextList.length;
+        } else {
+          state.index[state.mode] = (state.index[state.mode] + 1) % nextList.length;
+        }
+      }
+      renderAll(true);
+    }
+
+    // 轻量局部刷新顶栏数字与进度条（不重绘按钮列表，彻底消除闪烁）
+    function updateChromeMetrics() {
+      const wrongCount = [...state.wrong].filter(id =>
+        getSourceList(state.mode).some(x => x.id === id)
+      ).length;
+      document.getElementById('wrong-count').textContent = wrongCount;
+
+      const list = getFilteredList();
+      const masteredCount = list.filter(x => state.mastered.has(x.id)).length;
+      const pct = list.length ? Math.round((masteredCount / list.length) * 100) : 0;
+      document.getElementById('progress-label').textContent = `${masteredCount}/${list.length}`;
+      document.getElementById('progress-bar').style.width = `${pct}%`;
+    }
+
+    function renderChrome() {
+      const chEl = document.getElementById('chapter-tabs');
+      chEl.innerHTML = CHAPTERS.map(ch => {
+        const active = state.chapter === ch ? 'active' : '';
+        return `<button type="button" data-ch="${ch}" class="chip ${active}">${ch}</button>`;
+      }).join('');
+      chEl.querySelectorAll('button').forEach(btn => {
+        btn.onclick = () => {
+          state.chapter = btn.dataset.ch;
+          resetCardView();
+          persist();
+          renderAll(true);
+        };
+      });
+
+      const wrongBtn = document.getElementById('wrong-filter-btn');
+      wrongBtn.className = 'wrong-btn' + (state.onlyWrong ? ' active' : '');
+      wrongBtn.onclick = () => {
+        state.onlyWrong = !state.onlyWrong;
+        resetCardView();
+        renderAll(true);
+      };
+
+      document.getElementById('help-btn').onclick = () => startTour();
+
+      const tierEl = document.getElementById('tier-tabs');
+      tierEl.innerHTML = TIERS.map(t => {
+        const active = state.tier === t.id ? 'active' : '';
+        return `<button type="button" data-tier="${t.id}" class="tier-btn ${active}">${t.label}</button>`;
+      }).join('');
+      tierEl.querySelectorAll('button').forEach(btn => {
+        btn.onclick = () => {
+          state.tier = Number(btn.dataset.tier);
+          resetCardView();
+          persist();
+          renderAll(true);
+        };
+      });
+
+      updateChromeMetrics();
+
+      const modes = [
+        { id: 'flashcard', label: '题眼闪卡' },
+        { id: 'feynman', label: '涂黑费曼' },
+        { id: 'poison', label: '题库刷题' }
+      ];
+      const modeEl = document.getElementById('mode-tabs');
+      modeEl.innerHTML = modes.map(m => {
+        const active = state.mode === m.id ? 'active' : '';
+        return `<button type="button" data-mode="${m.id}" class="mode-btn ${active}">
+          <span>${m.label}</span>
+          <span class="mode-bar"></span>
+        </button>`;
+      }).join('');
+      modeEl.querySelectorAll('button').forEach(btn => {
+        btn.onclick = () => {
+          state.mode = btn.dataset.mode;
+          resetCardView();
+          persist();
+          renderAll(true);
+        };
+      });
+    }
+
+    function pagerHtml(idx, total) {
+      return `<div class="pager">
+        <button type="button" data-step="-1" class="pager-btn" aria-label="上一题">‹</button>
+        <span>${idx + 1}/${total}</span>
+        <button type="button" data-step="1" class="pager-btn" aria-label="下一题">›</button>
+      </div>`;
+    }
+
+    function bindPager(stage, list) {
+      stage.querySelectorAll('[data-step]').forEach(btn => {
+        btn.onclick = (e) => {
+          e.stopPropagation();
+          stepIndex(Number(btn.dataset.step), list);
+        };
+      });
+    }
+
+    function renderStage(animate = false) {
+      const stage = document.getElementById('main-stage');
+      const list = getFilteredList();
+
+      if (list.length === 0) {
+        stage.innerHTML = `<div class="empty">
+          <div class="empty-title">${state.onlyWrong ? '当前筛选下已无错题' : '当前分层暂无题目'}</div>
+          <button type="button" id="reset-filter-btn" class="empty-btn">
+            ${state.onlyWrong ? '返回全部题目' : (state.tier < 80 ? '切换到 80% 熟悉' : '切换到 90% 了解')}
+          </button>
+        </div>`;
+        document.getElementById('reset-filter-btn').onclick = () => {
+          if (state.onlyWrong) state.onlyWrong = false;
+          else state.tier = state.tier < 80 ? 80 : 90;
+          resetCardView();
+          persist();
+          renderAll(true);
+        };
+        return;
+      }
+
+      if (state.index[state.mode] >= list.length) state.index[state.mode] = 0;
+      const idx = state.index[state.mode];
+      const item = list[idx];
+
+      if (state.mode === 'flashcard') renderFlashcard(stage, item, idx, list, animate);
+      else if (state.mode === 'feynman') renderFeynman(stage, item, idx, list, animate);
+      else renderPoison(stage, item, idx, list, animate);
+    }
+
+    // ==================== 模式 1：题眼闪卡（极简无蓝色揭晓键 + 动态进度提示 + 原地展开） ====================
+    function renderFlashcard(stage, item, idx, list, animate) {
+      const tierText = item.tier === 60 ? '掌握' : item.tier === 80 ? '熟悉' : '了解';
+      const isWrong = state.wrong.has(item.id);
+      const isMastered = state.mastered.has(item.id);
+      const hintText = getFlashcardHint(item, idx, list);
+
+      stage.innerHTML = `<div class="card-wrap ${animate ? 'card-enter' : ''}">
+        <div id="fc-card" class="card ${state.fcRevealed ? '' : 'clickable'}">
+          <div class="meta-row">
+            <div class="meta-left">
+              <span>${escapeHtml(item.chapter)} · ${tierText}</span>
+              ${item.pptRed ? '<span class="badge badge-red">标红</span>' : ''}
+              ${isWrong ? '<span class="badge badge-wrong">错题</span>' : ''}
+              ${isMastered ? '<span class="badge badge-pass">已过</span>' : ''}
+            </div>
+            ${pagerHtml(idx, list.length)}
+          </div>
+
+          <div class="fc-front">${escapeHtml(item.front)}</div>
+
+          <div id="fc-tap-zone" class="fc-tap-zone ${state.fcRevealed ? 'is-hidden' : ''}">
+            <div class="fc-tap-dot"></div>
+            <div class="fc-hint-text">${escapeHtml(hintText)}</div>
+          </div>
+
+          <div id="fc-back" class="fc-back ${state.fcRevealed ? '' : 'is-hidden'}">
+            <div class="fc-disease">${escapeHtml(item.disease)}</div>
+            <ul class="fc-list">
+              ${item.points.map(p => `<li><span class="bullet">•</span><span>${renderHighlighted(p)}</span></li>`).join('')}
+            </ul>
+          </div>
+        </div>
+
+        <div id="fc-actions" class="sticky-actions ${state.fcRevealed ? '' : 'is-hidden'}">
+          <div class="actions cols-2">
+            <button type="button" id="btn-wrong" class="btn btn-danger">卡壳 · 标红</button>
+            <button type="button" id="btn-pass" class="btn btn-primary">秒杀 · 过</button>
+          </div>
+        </div>
+      </div>`;
+
+      bindPager(stage, list);
+
+      function revealFlashcardInPlace() {
+        if (state.fcRevealed) return;
+        state.fcRevealed = true;
+        const card = document.getElementById('fc-card');
+        const tapZone = document.getElementById('fc-tap-zone');
+        const back = document.getElementById('fc-back');
+        const actions = document.getElementById('fc-actions');
+        if (card) card.classList.remove('clickable');
+        if (tapZone) tapZone.classList.add('is-hidden');
+        if (back) {
+          back.classList.remove('is-hidden');
+          back.classList.add('reveal-anim');
+        }
+        if (actions) {
+          actions.classList.remove('is-hidden');
+          actions.classList.add('reveal-anim');
+        }
+      }
+
+      document.getElementById('fc-card').onclick = revealFlashcardInPlace;
+      document.getElementById('btn-wrong').onclick = () => judgeItem(item, false);
+      document.getElementById('btn-pass').onclick = () => judgeItem(item, true);
+    }
+
+    // ==================== 模式 2：涂黑费曼（全原地局部更新，0 闪白） ====================
+    function updateFeynmanLocalUI(item) {
+      const wrongMarks = getItemWrongMarksCount(item.id);
+      const isMastered = state.mastered.has(item.id);
+
+      const badgeSlot = document.getElementById('fm-status-badges');
+      if (badgeSlot) {
+        badgeSlot.innerHTML =
+          (wrongMarks > 0 ? `<span class="badge badge-warn">错点 ${wrongMarks}</span>` : '') +
+          (isMastered && wrongMarks === 0 ? '<span class="badge badge-pass">已过</span>' : '');
+      }
+
+      const hintEl = document.getElementById('fm-state-hint');
+      if (hintEl) {
+        hintEl.textContent = state.onlyWrong && wrongMarks > 0
+          ? '错题模式：仅重测黄边错点'
+          : '点1下揭晓 · 再点变荧光黄入错题';
+      }
+
+      const toggleEl = document.getElementById('toggle-all-cloze');
+      if (toggleEl) {
+        toggleEl.textContent = state.fmAllOpen ? '全部遮住' : '全部揭晓';
+      }
+
+      const btn = document.getElementById('fm-main-btn');
+      if (btn) {
+        if (wrongMarks > 0) {
+          btn.className = 'btn btn-warn';
+          btn.textContent = `保留 ${wrongMarks} 处错点 · 下一题`;
+          btn.dataset.action = 'keep';
+        } else {
+          btn.className = 'btn btn-primary';
+          btn.textContent = '能默写 · 下一题';
+          btn.dataset.action = 'pass';
+        }
+      }
+
+      updateChromeMetrics();
+    }
+
+    function renderFeynman(stage, item, idx, list, animate) {
+      initFeynmanCardView(item);
+
+      stage.innerHTML = `<div class="card-wrap ${animate ? 'card-enter' : ''}">
+        <div class="card">
+          <div class="meta-row">
+            <div class="meta-left">
+              <span>${escapeHtml(item.chapter)} · ${escapeHtml(item.qType)}</span>
+              <span id="fm-status-badges" style="display:inline-flex;gap:5px;align-items:center"></span>
+            </div>
+            ${pagerHtml(idx, list.length)}
+          </div>
+
+          <div class="fm-q">${escapeHtml(item.question)}</div>
+
+          <div class="fm-tools">
+            <span id="fm-state-hint" class="fm-state-hint"></span>
+            <button type="button" id="toggle-all-cloze" class="fm-toggle"></button>
+          </div>
+
+          <div id="cloze-body" class="fm-body">
+            ${renderCloze(item)}
+          </div>
+        </div>
+
+        <div class="sticky-actions">
+          <div class="actions cols-1">
+            <button type="button" id="fm-main-btn" class="btn btn-primary"></button>
+          </div>
+        </div>
+      </div>`;
+
+      bindPager(stage, list);
+      updateFeynmanLocalUI(item);
+
+      const bodyEl = document.getElementById('cloze-body');
+      bodyEl.querySelectorAll('[data-cloze]').forEach(el => {
+        el.onclick = () => {
+          const k = el.dataset.cloze;
+          const cur = state.fmViewState[k] || 'hidden';
+
+          if (cur === 'hidden') {
+            state.fmViewState[k] = 'revealed';
+            if (state.onlyWrong && state.fmMarks.has(k)) {
+              state.fmMarks.delete(k);
+              syncFeynmanWrongSet(item.id);
+              persist();
+            }
+          } else if (cur === 'revealed' || cur === 'soft-open') {
+            state.fmViewState[k] = 'yellow';
+            state.fmMarks.add(k);
+            syncFeynmanWrongSet(item.id);
+            persist();
+          } else {
+            state.fmViewState[k] = 'hidden';
+            state.fmMarks.delete(k);
+            syncFeynmanWrongSet(item.id);
+            persist();
+          }
+
+          // 原地仅更新被点中词块的样式类，整张卡片 0 闪白、滚动位置纹丝不动
+          el.className = getClozeClass(k);
+          updateFeynmanLocalUI(item);
+        };
+      });
+
+      document.getElementById('toggle-all-cloze').onclick = () => {
+        state.fmAllOpen = !state.fmAllOpen;
+        const keys = getFeynmanClozeKeys(item);
+        keys.forEach(k => {
+          state.fmViewState[k] = state.fmAllOpen
+            ? (state.fmMarks.has(k) ? 'yellow' : 'revealed')
+            : 'hidden';
+        });
+        bodyEl.querySelectorAll('[data-cloze]').forEach(el => {
+          el.className = getClozeClass(el.dataset.cloze);
+        });
+        updateFeynmanLocalUI(item);
+      };
+
+      document.getElementById('fm-main-btn').onclick = (e) => {
+        if (e.currentTarget.dataset.action === 'keep') {
+          syncFeynmanWrongSet(item.id);
+          persist();
+          stepIndex(1, getFilteredList());
+        } else {
+          judgeItem(item, true);
+        }
+      };
+    }
+
+    // ==================== 模式 3：题库刷题（支持单选/多选 · 原地标色展开对比，0 闪白） ====================
+    function renderPoison(stage, item, idx, list, animate) {
+      const isMulti = Array.isArray(item.answer);
+      const ansSet = new Set(isMulti ? item.answer : [item.answer]);
+      const answered = state.pqSelected !== null;
+      const isWrong = state.wrong.has(item.id);
+      const isMastered = state.mastered.has(item.id);
+
+      stage.innerHTML = `<div class="card-wrap ${animate ? 'card-enter' : ''}">
+        <div class="card">
+          <div class="meta-row">
+            <div class="meta-left">
+              <span>${escapeHtml(item.chapter)} · ${escapeHtml(item.tag)}</span>
+              ${isMulti ? '<span class="badge badge-multi">多选</span>' : ''}
+              <span id="pq-status-badges" style="display:inline-flex;gap:5px;align-items:center">
+                ${isWrong ? '<span class="badge badge-wrong">错题</span>' : ''}
+                ${isMastered ? '<span class="badge badge-pass">已过</span>' : ''}
+              </span>
+            </div>
+            ${pagerHtml(idx, list.length)}
+          </div>
+
+          <div class="pq-q">${escapeHtml(item.question)}</div>
+
+          <div id="pq-opts" class="opts">
+            ${item.options.map((opt, i) => {
+              let cls = 'opt-btn';
+              if (answered) {
+                const picked = isMulti ? state.pqSelected.includes(i) : state.pqSelected === i;
+                if (ansSet.has(i) && picked) cls += ' correct';
+                else if (ansSet.has(i) && !picked) cls += (isMulti ? ' missed' : ' correct');
+                else if (picked) cls += ' wrong';
+                else cls += ' dim';
+              } else if (isMulti && state.pqMultiPicks.has(i)) {
+                cls += ' selected';
+              }
+              return `<button type="button" data-opt="${i}" class="${cls}">
+                <span class="opt-key">${String.fromCharCode(65 + i)}.</span>
+                <span>${escapeHtml(opt)}</span>
+              </button>`;
+            }).join('')}
+          </div>
+
+          <div id="pq-compare" class="compare-box ${answered ? '' : 'is-hidden'}">
+            ${item.compare.map(([k, v]) => `
+              <div class="compare-row">
+                <span class="compare-k">${escapeHtml(k)}</span>
+                <span class="compare-v">${escapeHtml(v)}</span>
+              </div>
+            `).join('')}
+          </div>
+        </div>
+
+        ${isMulti ? `<div id="pq-submit-wrap" class="sticky-actions ${answered ? 'is-hidden' : ''}">
+          <div class="actions cols-1">
+            <button type="button" id="pq-submit" class="btn btn-primary" ${state.pqMultiPicks.size ? '' : 'style="opacity:0.5"'}>
+              ${state.pqMultiPicks.size ? `确认提交（已选 ${state.pqMultiPicks.size} 项）` : '请点选所有正确项'}
+            </button>
+          </div>
+        </div>` : ''}
+
+        <div id="pq-actions" class="sticky-actions ${answered ? '' : 'is-hidden'}">
+          <div class="actions cols-1">
+            <button type="button" id="pq-next" class="btn btn-primary">下一题</button>
+          </div>
+        </div>
+      </div>`;
+
+      bindPager(stage, list);
+
+      const optBtns = [...document.getElementById('pq-opts').querySelectorAll('[data-opt]')];
+      const finalizeAnswer = (pickedArr) => {
+        state.pqSelected = isMulti ? pickedArr : pickedArr[0];
+        const ok = pickedArr.length === ansSet.size && pickedArr.every(x => ansSet.has(x));
+        if (ok) {
+          state.mastered.add(item.id);
+          state.wrong.delete(item.id);
+        } else {
+          state.wrong.add(item.id);
+          state.mastered.delete(item.id);
+        }
+        persist();
+
+        // 原地更新选项高亮与对比框，0 闪白
+        const pickSet = new Set(pickedArr);
+        optBtns.forEach((b, i) => {
+          if (ansSet.has(i) && pickSet.has(i)) b.className = 'opt-btn correct';
+          else if (ansSet.has(i) && !pickSet.has(i)) b.className = isMulti ? 'opt-btn missed' : 'opt-btn correct';
+          else if (pickSet.has(i)) b.className = 'opt-btn wrong';
+          else b.className = 'opt-btn dim';
+        });
+        const badges = document.getElementById('pq-status-badges');
+        if (badges) {
+          badges.innerHTML = ok
+            ? '<span class="badge badge-pass">已过</span>'
+            : '<span class="badge badge-wrong">错题</span>';
+        }
+        const subWrap = document.getElementById('pq-submit-wrap');
+        if (subWrap) subWrap.classList.add('is-hidden');
+        const cmp = document.getElementById('pq-compare');
+        if (cmp) { cmp.classList.remove('is-hidden'); cmp.classList.add('reveal-anim'); }
+        const act = document.getElementById('pq-actions');
+        if (act) { act.classList.remove('is-hidden'); act.classList.add('reveal-anim'); }
+        updateChromeMetrics();
+      };
+
+      optBtns.forEach(btn => {
+        btn.onclick = () => {
+          if (state.pqSelected !== null) return;
+          const pick = Number(btn.dataset.opt);
+          if (!isMulti) {
+            finalizeAnswer([pick]);
+          } else {
+            if (state.pqMultiPicks.has(pick)) {
+              state.pqMultiPicks.delete(pick);
+              btn.className = 'opt-btn';
+            } else {
+              state.pqMultiPicks.add(pick);
+              btn.className = 'opt-btn selected';
+            }
+            const subBtn = document.getElementById('pq-submit');
+            if (subBtn) {
+              const n = state.pqMultiPicks.size;
+              subBtn.style.opacity = n ? '1' : '0.5';
+              subBtn.textContent = n ? `确认提交（已选 ${n} 项）` : '请点选所有正确项';
+            }
+          }
+        };
+      });
+
+      const subBtn = document.getElementById('pq-submit');
+      if (subBtn) {
+        subBtn.onclick = () => {
+          if (state.pqSelected !== null || state.pqMultiPicks.size === 0) return;
+          finalizeAnswer([...state.pqMultiPicks].sort((a, b) => a - b));
+        };
+      }
+
+      document.getElementById('pq-next').onclick = () => {
+        const nextList = getFilteredList();
+        state.pqSelected = null;
+        state.pqMultiPicks = new Set();
+        if (nextList.length > 0) {
+          const removed = state.onlyWrong && !state.wrong.has(item.id);
+          state.index[state.mode] = removed
+            ? state.index[state.mode] % nextList.length
+            : (state.index[state.mode] + 1) % nextList.length;
+        }
+        renderAll(true);
+      };
+    }
+
+    // ==================== 聚光灯 + 奶油白毛玻璃新手向导 ====================
+    const tourState = { active: false, step: 0, restoreMode: null, restoreWrong: false };
+
+    const TOUR_STEPS = [
+      {
+        selector: '#tier-row',
+        pad: 6,
+        radius: 12,
+        title: '先刷 60% 掌握，分层递进',
+        desc: '顶部按章节定向切换；建议先吃透「60% 掌握」标红必考点，再进阶 80% 熟悉与 90% 了解。'
+      },
+      {
+        selector: '#bottom-nav',
+        pad: 2,
+        radius: 14,
+        title: '三种刷分模式自由切换',
+        desc: `碎片时间轻点「题眼闪卡」看答案，大题与英文题用「涂黑费曼」，单选直刷 ${POISON_QUIZ.length} 道高频与课后题。`
+      },
+      {
+        selector: '#cloze-body',
+        pad: 8,
+        radius: 14,
+        beforeShow: () => {
+          state.onlyWrong = false;
+          state.mode = 'feynman';
+          state.fmCardInitId = null;
+          renderAll(false);
+        },
+        title: '涂黑三态 · 0 闪白精准标错',
+        desc: '默背答案后点 1 下揭晓；背错了再点 1 下亮起 <span class="pill-y">荧光黄</span> 自动入错题；再点 1 下回黑块。'
+      },
+      {
+        selector: '#wrong-filter-btn',
+        pad: 5,
+        radius: 999,
+        title: '错题开关 · 只重考标黄错点',
+        desc: '开启「错题」二刷费曼题时，会背的空默认敞开，只把荧光黄错点收成黄边黑块定向重测。点旁边的 ? 可随时重播。'
+      }
+    ];
+
+    function positionTour() {
+      if (!tourState.active) return;
+      const step = TOUR_STEPS[tourState.step];
+      const target = document.querySelector(step.selector);
+      const spot = document.getElementById('tour-spot');
+      const card = document.getElementById('tour-card');
+      if (!target) return;
+
+      const rect = target.getBoundingClientRect();
+      const pad = step.pad ?? 6;
+      const vw = window.innerWidth;
+      const vh = window.innerHeight;
+
+      const sLeft = Math.max(6, rect.left - pad);
+      const sTop = Math.max(6, rect.top - pad);
+      const sWidth = Math.min(vw - 12, rect.width + pad * 2);
+      const sHeight = Math.min(vh - 12, Math.min(rect.height + pad * 2, vh * 0.44));
+
+      spot.style.left = `${sLeft}px`;
+      spot.style.top = `${sTop}px`;
+      spot.style.width = `${sWidth}px`;
+      spot.style.height = `${sHeight}px`;
+      spot.style.borderRadius = `${step.radius || 14}px`;
+
+      const cardRect = card.getBoundingClientRect();
+      const cardH = cardRect.height || 180;
+      const cardW = cardRect.width || Math.min(332, vw - 28);
+      const spaceBelow = vh - (sTop + sHeight);
+      const spaceAbove = sTop;
+
+      let cTop;
+      if (spaceBelow >= cardH + 22) {
+        cTop = sTop + sHeight + 14;
+      } else if (spaceAbove >= cardH + 22) {
+        cTop = sTop - cardH - 14;
+      } else {
+        cTop = Math.max(16, Math.min(vh - cardH - 16, (vh - cardH) / 2));
+      }
+      const cLeft = Math.max(14, Math.min(vw - cardW - 14, (vw - cardW) / 2));
+      card.style.top = `${cTop}px`;
+      card.style.left = `${cLeft}px`;
+    }
+
+    function renderTourStep() {
+      const step = TOUR_STEPS[tourState.step];
+      if (step.beforeShow) step.beforeShow();
+
+      document.getElementById('tour-step-pill').textContent = `${tourState.step + 1} / ${TOUR_STEPS.length}`;
+      document.getElementById('tour-title').textContent = step.title;
+      document.getElementById('tour-desc').innerHTML = step.desc;
+      document.getElementById('tour-prev').style.display = tourState.step === 0 ? 'none' : 'inline-block';
+      document.getElementById('tour-next').textContent =
+        tourState.step === TOUR_STEPS.length - 1 ? '开始刷分' : '下一步';
+      document.getElementById('tour-dots').innerHTML = TOUR_STEPS.map((_, i) =>
+        `<span class="tour-dot ${i === tourState.step ? 'active' : ''}"></span>`
+      ).join('');
+
+      requestAnimationFrame(() => positionTour());
+    }
+
+    function startTour() {
+      tourState.active = true;
+      tourState.step = 0;
+      tourState.restoreMode = state.mode;
+      tourState.restoreWrong = state.onlyWrong;
+      document.getElementById('tour-root').classList.add('open');
+      renderTourStep();
+    }
+
+    function endTour() {
+      tourState.active = false;
+      state.tourDone = true;
+      document.getElementById('tour-root').classList.remove('open');
+      if (tourState.restoreMode) {
+        state.mode = tourState.restoreMode;
+        state.onlyWrong = tourState.restoreWrong;
+        state.fmCardInitId = null;
+      }
+      persist();
+      renderAll(false);
+    }
+
+    document.getElementById('tour-skip').onclick = endTour;
+    document.getElementById('tour-blocker').onclick = () => {
+      if (tourState.step < TOUR_STEPS.length - 1) {
+        tourState.step++;
+        renderTourStep();
+      } else {
+        endTour();
+      }
+    };
+    document.getElementById('tour-prev').onclick = () => {
+      if (tourState.step > 0) {
+        tourState.step--;
+        renderTourStep();
+      }
+    };
+    document.getElementById('tour-next').onclick = () => {
+      if (tourState.step < TOUR_STEPS.length - 1) {
+        tourState.step++;
+        renderTourStep();
+      } else {
+        endTour();
+      }
+    };
+    window.addEventListener('resize', positionTour);
+
+    document.addEventListener('keydown', (e) => {
+      if (tourState.active) {
+        if (e.key === 'Escape') endTour();
+        else if (e.key === 'ArrowRight' || e.key === 'Enter') {
+          if (tourState.step < TOUR_STEPS.length - 1) { tourState.step++; renderTourStep(); }
+          else endTour();
+        } else if (e.key === 'ArrowLeft' && tourState.step > 0) {
+          tourState.step--; renderTourStep();
+        }
+        return;
+      }
+      const list = getFilteredList();
+      if (!list.length) return;
+      if (e.key === 'ArrowLeft') {
+        stepIndex(-1, list);
+        return;
+      }
+      if (e.key === 'ArrowRight') {
+        stepIndex(1, list);
+        return;
+      }
+      if (state.mode !== 'flashcard') return;
+      const item = list[state.index.flashcard % list.length];
+      if (e.code === 'Space') {
+        e.preventDefault();
+        const card = document.getElementById('fc-card');
+        if (!state.fcRevealed && card) card.click();
+      } else if (state.fcRevealed && e.key === '1') {
+        judgeItem(item, false);
+      } else if (state.fcRevealed && e.key === '2') {
+        judgeItem(item, true);
+      }
+    });
+
+    function renderAll(animate = false) {
+      renderChrome();
+      renderStage(animate);
+    }
+
+    renderAll(false);
+    if (!state.tourDone) {
+      setTimeout(startTour, 260);
+    }
+  </script>
+</body>
+</html>

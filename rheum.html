@@ -1,0 +1,2616 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <title>内科护理学 · 风湿性疾病分层刷分 v2</title>
+  <style>
+    :root {
+      --bg: #f7f8fa;
+      --bg-bar: rgba(247, 248, 250, 0.88);
+      --card: #ffffff;
+      --fg: #18181b;
+      --muted: #64748b;
+      --hint: rgba(24, 24, 27, 0.44);
+      --border: #e4e7ec;
+      --secondary: #eef1f5;
+      --primary: #2563eb;
+      --primary-fg: #ffffff;
+      --error: #dc2626;
+      --error-bg: rgba(220, 38, 38, 0.10);
+      --error-bd: rgba(220, 38, 38, 0.35);
+      --success: #16a34a;
+      --success-bg: rgba(22, 163, 74, 0.12);
+      --warn-bg: #fef08a;
+      --warn-fg: #713f12;
+      --warn-bd: #eab308;
+      --warn-soft: rgba(234, 179, 8, 0.18);
+      --glass-bg: rgba(255, 253, 249, 0.84);
+      --glass-bd: rgba(255, 255, 255, 0.92);
+      --glass-fg: #1e293b;
+      --glass-muted: #475569;
+      --shadow: 0 1px 3px rgba(15, 23, 42, 0.05);
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #0f1115;
+        --bg-bar: rgba(15, 17, 21, 0.88);
+        --card: #181b21;
+        --fg: #f1f5f9;
+        --muted: #94a3b8;
+        --hint: rgba(241, 245, 249, 0.45);
+        --border: #2a2f3a;
+        --secondary: #222630;
+        --primary: #3b82f6;
+        --primary-fg: #ffffff;
+        --error: #f87171;
+        --error-bg: rgba(248, 113, 113, 0.15);
+        --error-bd: rgba(248, 113, 113, 0.40);
+        --success: #4ade80;
+        --success-bg: rgba(74, 222, 128, 0.14);
+        --warn-bg: #fde047;
+        --warn-fg: #422006;
+        --warn-bd: #facc15;
+        --warn-soft: rgba(250, 204, 21, 0.22);
+        --glass-bg: rgba(248, 250, 252, 0.88);
+        --glass-bd: rgba(255, 255, 255, 0.92);
+        --glass-fg: #0f172a;
+        --glass-muted: #475569;
+        --shadow: 0 1px 3px rgba(0, 0, 0, 0.35);
+      }
+    }
+    *, *::before, *::after {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg);
+      color: var(--fg);
+      font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Segoe UI", Roboto, sans-serif;
+      -webkit-font-smoothing: antialiased;
+      min-height: 100vh;
+      min-height: 100dvh;
+    }
+    button {
+      font: inherit;
+      color: inherit;
+      background: none;
+      border: none;
+      padding: 0;
+      cursor: pointer;
+    }
+    .app {
+      max-width: 512px;
+      margin: 0 auto;
+      min-height: 100vh;
+      min-height: 100dvh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* 顶栏两行极简结构 */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: var(--bg);
+      border-bottom: 1px solid var(--border);
+      padding: 8px 12px 8px;
+      padding-top: calc(8px + env(safe-area-inset-top));
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+    .row-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+    }
+    .chapter-tabs {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      overflow-x: auto;
+      min-width: 0;
+      padding: 2px 0;
+      scrollbar-width: none;
+      -ms-overflow-style: none;
+    }
+    .chapter-tabs::-webkit-scrollbar { display: none; }
+    .chip {
+      flex-shrink: 0;
+      font-size: 12px;
+      line-height: 1;
+      padding: 7px 10px;
+      border-radius: 999px;
+      font-weight: 500;
+      background: var(--secondary);
+      color: var(--muted);
+      transition: background 0.15s, color 0.15s;
+    }
+    .chip.active {
+      background: var(--primary);
+      color: var(--primary-fg);
+    }
+    .top-right-tools {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      flex-shrink: 0;
+    }
+    .wrong-btn {
+      flex-shrink: 0;
+      font-size: 12px;
+      font-weight: 500;
+      padding: 5px 9px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--muted);
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      transition: all 0.15s;
+    }
+    .wrong-btn.active {
+      background: var(--error-bg);
+      border-color: var(--error);
+      color: var(--error);
+    }
+    .dot-err {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--error);
+      display: inline-block;
+    }
+    .help-btn {
+      width: 26px;
+      height: 26px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.15s;
+    }
+    .help-btn:active {
+      background: var(--secondary);
+      color: var(--fg);
+    }
+    .row-tier {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+    }
+    .tier-group {
+      flex: 1;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      padding: 2px;
+      border-radius: 9px;
+      background: var(--secondary);
+      border: 1px solid var(--border);
+    }
+    .tier-btn {
+      font-size: 12px;
+      font-weight: 500;
+      padding: 5px 4px;
+      border-radius: 7px;
+      color: var(--muted);
+      transition: all 0.15s;
+    }
+    .tier-btn.active {
+      background: var(--card);
+      color: var(--fg);
+      box-shadow: var(--shadow);
+    }
+    .progress-label {
+      flex-shrink: 0;
+      font-size: 12px;
+      font-variant-numeric: tabular-nums;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      color: var(--muted);
+    }
+    .progress-track {
+      width: 100%;
+      height: 3px;
+      border-radius: 999px;
+      background: var(--secondary);
+      overflow: hidden;
+    }
+    .progress-fill {
+      height: 100%;
+      background: var(--primary);
+      width: 0%;
+      transition: width 0.25s ease;
+    }
+
+    /* 主内容区 */
+    .stage {
+      flex: 1;
+      padding: 11px 12px calc(66px + env(safe-area-inset-bottom));
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .card-wrap {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .card-wrap.card-enter {
+      animation: fadeSlide 0.16s ease-out;
+    }
+    @keyframes fadeSlide {
+      from { opacity: 0; transform: translateY(5px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes revealIn {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .reveal-anim {
+      animation: revealIn 0.16s ease-out;
+    }
+    .card {
+      flex: 1;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 15px;
+      padding: 14px 14px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+    }
+    .card.clickable {
+      cursor: pointer;
+      user-select: none;
+    }
+    .card.clickable:active {
+      background: var(--card);
+    }
+    .meta-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 12px;
+      color: var(--muted);
+      margin-bottom: 10px;
+    }
+    .meta-left {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 5px;
+    }
+    .badge {
+      font-size: 11px;
+      padding: 2px 6px;
+      border-radius: 5px;
+      font-weight: 500;
+    }
+    .badge-red { color: var(--error); font-weight: 600; padding: 0; }
+    .badge-wrong { background: var(--error-bg); color: var(--error); }
+    .badge-warn { background: var(--warn-bg); color: var(--warn-fg); font-weight: 600; }
+    .badge-pass { background: var(--success-bg); color: var(--success); }
+    .pager {
+      display: inline-flex;
+      align-items: center;
+      gap: 2px;
+      flex-shrink: 0;
+      font-variant-numeric: tabular-nums;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    }
+    .pager-btn {
+      width: 26px;
+      height: 26px;
+      border-radius: 6px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--muted);
+      font-size: 16px;
+    }
+    .pager-btn:active { background: var(--secondary); }
+
+    /* 题眼闪卡（极简动态提示区） */
+    .fc-front {
+      font-size: 16.5px;
+      font-weight: 600;
+      line-height: 1.55;
+      color: var(--fg);
+    }
+    .fc-tap-zone {
+      flex: 1;
+      min-height: 180px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 24px 18px;
+      gap: 8px;
+    }
+    .fc-hint-text {
+      font-size: 13.5px;
+      line-height: 1.65;
+      color: var(--hint);
+      max-width: 260px;
+      font-weight: 450;
+    }
+    .fc-tap-dot {
+      width: 28px;
+      height: 3px;
+      border-radius: 999px;
+      background: var(--border);
+      opacity: 0.85;
+    }
+    .fc-back {
+      margin-top: 13px;
+      padding-top: 12px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+    .fc-disease {
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--primary);
+    }
+    .fc-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      font-size: 14px;
+      line-height: 1.55;
+    }
+    .fc-list li {
+      display: flex;
+      gap: 7px;
+    }
+    .bullet { color: var(--muted); user-select: none; }
+    .hl { color: var(--error); font-weight: 600; }
+
+    /* 涂黑费曼三态（0闪白平滑微过渡） */
+    .fm-q {
+      font-size: 14.5px;
+      font-weight: 600;
+      line-height: 1.55;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--border);
+      white-space: pre-line;
+    }
+    .fm-tools {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 6px 0 3px;
+    }
+    .fm-state-hint {
+      font-size: 11px;
+      color: var(--muted);
+    }
+    .fm-toggle {
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--primary);
+      padding: 3px 4px;
+    }
+    .fm-body {
+      font-size: 14px;
+      line-height: 1.82;
+      flex: 1;
+    }
+    .fm-body p { margin: 0 0 3px; }
+    .fm-gap { height: 7px; }
+    .cloze-hidden {
+      background: var(--fg);
+      color: transparent;
+      border-radius: 5px;
+      padding: 1px 7px;
+      margin: 0 2px;
+      cursor: pointer;
+      user-select: none;
+      display: inline-block;
+      line-height: 1.38;
+      border: 1.5px solid transparent;
+      transition: background-color 0.16s ease, color 0.16s ease, border-color 0.16s ease, box-shadow 0.16s ease;
+    }
+    .cloze-hidden.has-mark {
+      border-color: var(--warn-bd);
+      box-shadow: 0 0 0 2px var(--warn-soft);
+    }
+    .cloze-revealed {
+      background: transparent;
+      color: var(--primary);
+      font-weight: 600;
+      padding: 1px 3px;
+      margin: 0 1px;
+      border-bottom: 1.5px solid var(--primary);
+      border-radius: 2px;
+      cursor: pointer;
+      display: inline;
+      transition: background-color 0.16s ease, color 0.16s ease, border-color 0.16s ease;
+    }
+    .cloze-revealed.soft-open {
+      color: var(--muted);
+      font-weight: 500;
+      border-bottom-color: var(--border);
+    }
+    .cloze-yellow {
+      background: var(--warn-bg);
+      color: var(--warn-fg);
+      font-weight: 700;
+      padding: 1px 5px;
+      margin: 0 1px;
+      border-radius: 5px;
+      box-shadow: inset 0 -1.5px 0 var(--warn-bd);
+      cursor: pointer;
+      display: inline;
+      transition: background-color 0.16s ease, color 0.16s ease, box-shadow 0.16s ease;
+    }
+
+    /* 单选题库与毒药对比 */
+    .pq-q {
+      font-size: 14.5px;
+      font-weight: 600;
+      line-height: 1.55;
+      margin-bottom: 12px;
+    }
+    .opts {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .opt-btn {
+      width: 100%;
+      text-align: left;
+      font-size: 14px;
+      line-height: 1.42;
+      padding: 11px 12px;
+      min-height: 46px;
+      border-radius: 11px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--fg);
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+      transition: background-color 0.16s ease, border-color 0.16s ease, color 0.16s ease, opacity 0.16s ease;
+    }
+    .opt-btn:active { transform: scale(0.99); }
+    .opt-key {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      opacity: 0.65;
+      flex-shrink: 0;
+    }
+    .opt-btn.correct {
+      background: var(--success-bg);
+      border-color: var(--success);
+      color: var(--success);
+      font-weight: 600;
+    }
+    .opt-btn.wrong {
+      background: var(--error-bg);
+      border-color: var(--error);
+      color: var(--error);
+    }
+    .opt-btn.selected {
+      background: rgba(37, 99, 235, 0.10);
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+    .opt-btn.missed {
+      background: var(--warn-soft);
+      border-color: var(--warn-bd);
+      color: var(--warn-fg);
+    }
+    .badge-multi {
+      background: rgba(37, 99, 235, 0.12);
+      color: var(--primary);
+    }
+    .opt-btn.dim {
+      color: var(--muted);
+      opacity: 0.6;
+    }
+    .compare-box {
+      margin-top: 12px;
+      padding-top: 10px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+    .compare-row {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 10px;
+      font-size: 12.5px;
+      line-height: 1.42;
+      padding: 2px 0;
+    }
+    .compare-k {
+      font-weight: 600;
+      color: var(--fg);
+      flex-shrink: 0;
+    }
+    .compare-v {
+      text-align: right;
+      color: var(--muted);
+    }
+
+    /* 底部操作按钮（粘底悬浮，长答案无需下拉寻找） */
+    .sticky-actions {
+      position: sticky;
+      bottom: calc(58px + env(safe-area-inset-bottom));
+      z-index: 15;
+      padding: 6px 0 2px;
+      background: linear-gradient(to bottom, transparent, var(--bg) 28%);
+    }
+    .actions {
+      display: grid;
+      gap: 10px;
+    }
+    .actions.cols-1 { grid-template-columns: 1fr; }
+    .actions.cols-2 { grid-template-columns: 1fr 1fr; }
+    .btn {
+      min-height: 48px;
+      border-radius: 12px;
+      font-size: 14px;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: transform 0.1s, background-color 0.16s, color 0.16s, border-color 0.16s;
+    }
+    .btn:active { transform: scale(0.98); }
+    .btn-primary {
+      background: var(--primary);
+      color: var(--primary-fg);
+    }
+    .btn-danger {
+      background: var(--card);
+      border: 1px solid var(--error-bd);
+      color: var(--error);
+      box-shadow: inset 0 0 0 100px var(--error-bg);
+    }
+    .btn-warn {
+      background: var(--warn-bg);
+      border: 1px solid var(--warn-bd);
+      color: var(--warn-fg);
+    }
+    .is-hidden { display: none !important; }
+
+    /* 空态 */
+    .empty {
+      margin: auto 0;
+      padding: 56px 16px;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 14px;
+    }
+    .empty-title { font-size: 15px; font-weight: 600; }
+    .empty-btn {
+      font-size: 13px;
+      font-weight: 500;
+      padding: 10px 18px;
+      border-radius: 10px;
+      background: var(--secondary);
+      color: var(--fg);
+    }
+
+    /* 底部三模式导航栏 */
+    .bottom-nav {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 20;
+      background: var(--card);
+      border-top: 1px solid var(--border);
+      padding-bottom: env(safe-area-inset-bottom);
+    }
+    .mode-tabs {
+      max-width: 512px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      height: 52px;
+    }
+    .mode-btn {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 3px;
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--muted);
+    }
+    .mode-btn.active { color: var(--primary); font-weight: 600; }
+    .mode-bar {
+      width: 22px;
+      height: 2.5px;
+      border-radius: 999px;
+      background: var(--primary);
+      opacity: 0;
+      transition: opacity 0.15s;
+    }
+    .mode-btn.active .mode-bar { opacity: 1; }
+
+    /* ==================== 聚光灯 + 奶油白毛玻璃新手向导 ==================== */
+    .tour-root {
+      position: fixed;
+      inset: 0;
+      z-index: 90;
+      display: none;
+    }
+    .tour-root.open {
+      display: block;
+    }
+    .tour-blocker {
+      position: fixed;
+      inset: 0;
+      z-index: 91;
+      background: transparent;
+    }
+    .tour-spot {
+      position: fixed;
+      z-index: 92;
+      pointer-events: none;
+      border-radius: 14px;
+      border: 1.5px solid rgba(255, 255, 255, 0.9);
+      box-shadow:
+        0 0 0 9999px rgba(15, 23, 42, 0.56),
+        0 0 0 5px rgba(255, 255, 255, 0.18);
+      transition:
+        top 0.36s cubic-bezier(0.22, 1, 0.36, 1),
+        left 0.36s cubic-bezier(0.22, 1, 0.36, 1),
+        width 0.36s cubic-bezier(0.22, 1, 0.36, 1),
+        height 0.36s cubic-bezier(0.22, 1, 0.36, 1),
+        border-radius 0.36s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .tour-card {
+      position: fixed;
+      z-index: 95;
+      width: min(332px, calc(100vw - 28px));
+      padding: 16px 16px 14px;
+      border-radius: 20px;
+      background: var(--glass-bg);
+      backdrop-filter: blur(16px) saturate(160%);
+      -webkit-backdrop-filter: blur(16px) saturate(160%);
+      border: 1px solid var(--glass-bd);
+      box-shadow:
+        0 14px 36px rgba(15, 23, 42, 0.24),
+        inset 0 1px 0 rgba(255, 255, 255, 0.95);
+      color: var(--glass-fg);
+      transition:
+        top 0.32s cubic-bezier(0.22, 1, 0.36, 1),
+        left 0.32s cubic-bezier(0.22, 1, 0.36, 1),
+        opacity 0.22s ease;
+    }
+    .tour-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 8px;
+    }
+    .tour-step-pill {
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--primary);
+      background: rgba(37, 99, 235, 0.10);
+      padding: 3px 8px;
+      border-radius: 999px;
+      font-variant-numeric: tabular-nums;
+    }
+    .tour-skip {
+      font-size: 12px;
+      color: var(--glass-muted);
+      padding: 3px 4px;
+    }
+    .tour-title {
+      font-size: 15px;
+      font-weight: 700;
+      margin-bottom: 5px;
+      color: var(--glass-fg);
+    }
+    .tour-desc {
+      font-size: 13px;
+      line-height: 1.6;
+      color: var(--glass-muted);
+      margin-bottom: 13px;
+    }
+    .tour-desc .pill-y {
+      background: var(--warn-bg);
+      color: var(--warn-fg);
+      font-weight: 700;
+      padding: 0 5px;
+      border-radius: 4px;
+    }
+    .tour-foot {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .tour-dots {
+      display: flex;
+      gap: 5px;
+      align-items: center;
+    }
+    .tour-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 999px;
+      background: rgba(100, 116, 139, 0.32);
+      transition: all 0.2s;
+    }
+    .tour-dot.active {
+      width: 18px;
+      background: var(--primary);
+    }
+    .tour-btns {
+      display: flex;
+      gap: 7px;
+      align-items: center;
+    }
+    .tour-prev {
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--glass-muted);
+      padding: 7px 11px;
+      border-radius: 10px;
+      background: rgba(15, 23, 42, 0.06);
+    }
+    .tour-next {
+      font-size: 12.5px;
+      font-weight: 600;
+      color: #ffffff;
+      background: var(--primary);
+      padding: 7px 14px;
+      border-radius: 10px;
+      box-shadow: 0 4px 12px rgba(37, 99, 235, 0.28);
+    }
+
+    .home-back-btn {
+      width: 28px;
+      height: 28px;
+      border-radius: 999px;
+      background: var(--secondary);
+      color: var(--muted);
+      font-size: 16px;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      text-decoration: none;
+      flex-shrink: 0;
+      line-height: 1;
+      transition: background 0.15s, color 0.15s;
+    }
+    .home-back-btn:active { background: var(--border); color: var(--fg); }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <header id="topbar" class="topbar">
+      <div class="row-top">
+        <a href="./index.html" class="home-back-btn" aria-label="返回系统列表" title="返回主页">‹</a>
+        <div id="chapter-tabs" class="chapter-tabs"></div>
+        <div class="top-right-tools">
+          <button id="wrong-filter-btn" class="wrong-btn" type="button">
+            <span class="dot-err"></span>
+            <span>错题</span>
+            <span id="wrong-count" style="font-variant-numeric:tabular-nums">0</span>
+          </button>
+          <button id="help-btn" class="help-btn" type="button" aria-label="使用向导">?</button>
+        </div>
+      </div>
+      <div id="tier-row" class="row-tier">
+        <div id="tier-tabs" class="tier-group"></div>
+        <div id="progress-label" class="progress-label">0/0</div>
+      </div>
+      <div class="progress-track">
+        <div id="progress-bar" class="progress-fill"></div>
+      </div>
+    </header>
+
+    <main id="main-stage" class="stage"></main>
+
+    <nav id="bottom-nav" class="bottom-nav">
+      <div id="mode-tabs" class="mode-tabs"></div>
+    </nav>
+  </div>
+
+  <!-- 聚光灯 + 奶油白毛玻璃向导层 -->
+  <div id="tour-root" class="tour-root" aria-modal="true" role="dialog">
+    <div id="tour-blocker" class="tour-blocker"></div>
+    <div id="tour-spot" class="tour-spot"></div>
+    <div id="tour-card" class="tour-card">
+      <div class="tour-head">
+        <span id="tour-step-pill" class="tour-step-pill">1 / 4</span>
+        <button id="tour-skip" class="tour-skip" type="button">跳过</button>
+      </div>
+      <div id="tour-title" class="tour-title"></div>
+      <div id="tour-desc" class="tour-desc"></div>
+      <div class="tour-foot">
+        <div id="tour-dots" class="tour-dots"></div>
+        <div class="tour-btns">
+          <button id="tour-prev" class="tour-prev" type="button">上一步</button>
+          <button id="tour-next" class="tour-next" type="button">下一步</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const CHAPTERS = [
+  "全部",
+  "总论",
+  "系统性红斑狼疮",
+  "类风湿关节炎"
+];
+    const TIERS = [
+      { id: 60, label: '60% 掌握', short: '掌握' },
+      { id: 80, label: '80% 熟悉', short: '熟悉' },
+      { id: 90, label: '90% 了解', short: '了解' }
+    ];
+
+    const FLASHCARDS = [
+  {
+    "id": "fc-rh-1",
+    "chapter": "总论",
+    "tier": 60,
+    "red": true,
+    "isEn": false,
+    "tag": "总论 · 掌握护理",
+    "front": "什么是雷诺现象（Raynaud 现象）？典型三相颜色改变及核心护理措施？",
+    "back": "定义：肢端细小动脉阵发性痉挛（寒冷或情绪激动诱发，上肢为主很少过腕）。\n三相顺序：① {{苍白}}（细小动脉痉挛）→ ② {{青紫}}（毛细血管缺氧）→ ③ {{潮红}}（温暖后血管充血）。\n护理：{{末梢保暖、不用冷水洗手洗脚}}；{{戒烟、忌饮咖啡}}；避免情绪激动；遵医嘱用扩血管及抗血小板药。"
+  },
+  {
+    "id": "fc-rh-2",
+    "chapter": "总论",
+    "tier": 60,
+    "red": true,
+    "isEn": false,
+    "tag": "总论 · 用药必背",
+    "front": "风湿病患者长期口服「糖皮质激素（GC）」与「NSAIDs」的饮食及用药指导铁律？",
+    "back": "• {{糖皮质激素（GC）}}：{{低盐、高蛋白、高钾、高钙饮食}}（补钙+Vit D；临床注：肾不全/高钾者忌机械高钾）；饭后服；定期监测{{血压、血糖、尿糖}}；注意皮肤黏膜清洁；{{严禁自行停药或减量}}（防撤药反跳）。\n• {{NSAIDs}}（抑 COX 对症止痛）：{{饭后服用}}减胃肠反应；观察胃肠道出血及肝肾损害，监测肝肾功能。"
+  },
+  {
+    "id": "fc-rh-3",
+    "chapter": "总论",
+    "tier": 60,
+    "red": false,
+    "isEn": false,
+    "tag": "总论 · 掌握体位",
+    "front": "风湿病关节肿痛、晨僵及皮肤受损的三项核心护理要点？",
+    "back": "• 关节肿痛：急性期卧床，{{保持关节功能位}}（必要时石膏托/小夹板固定），可配合理疗（蜡疗/水疗/超短波/红外线）；\n• 晨僵：{{关节保暖}}、肿痛期限制活动、防肌萎缩与压疮；\n• 皮肤受损：{{温水擦洗、忌用碱性肥皂}}，避阳光直射与日光浴，避诱发药（普鲁卡因胺、肼屈嗪）。"
+  },
+  {
+    "id": "fc-rh-4",
+    "chapter": "总论",
+    "tier": 80,
+    "red": false,
+    "isEn": false,
+    "tag": "总论 · 熟悉检查",
+    "front": "弥漫性结缔组织病（CTD）诊断鉴别最关键的检查是什么？五大自身抗体速配？",
+    "back": "关键检查：{{自身抗体检测}}。\n• {{ANA}}：SLE {{最佳筛选试验}}（高敏感、低特异）；ANA 谱中抗 Sm/抗 dsDNA 具高诊断特异性；\n• {{RF}}：RA 辅助诊断与预后（PPT 传统口径写判断活动性；2024 指南不作常规动态活动度指标）；\n• {{抗角蛋白抗体谱 / 抗 CCP（ACPA）}}：{{早期诊断 RA}}（特异性高）；\n• {{ANCA}}：{{血管炎}}诊断与活动判定；\n• {{抗磷脂抗体（aPL/aPLs，PPT 写 APL）}}：抗磷脂综合征、SLE 凝血异常。"
+  },
+  {
+    "id": "fc-rh-5",
+    "chapter": "总论",
+    "tier": 80,
+    "red": false,
+    "isEn": true,
+    "tag": "总论 · 英译中",
+    "front": "rheumatic disease / connective tissue disease (CTD) / Raynaud's phenomenon / NSAIDs / DMARDs",
+    "back": "• rheumatic disease：{{风湿性疾病}}；CTD：{{弥漫性结缔组织病}}；\n• Raynaud's phenomenon：{{雷诺现象}}；\n• NSAIDs：{{非甾体类抗炎药}}；\n• DMARDs：{{缓解病情抗风湿药}}（起效慢、长期维持、延缓骨破坏）。"
+  },
+  {
+    "id": "fc-rh-6",
+    "chapter": "系统性红斑狼疮",
+    "tier": 60,
+    "red": true,
+    "isEn": false,
+    "tag": "SLE · 全红字必背",
+    "front": "SLE 六大致病性自身抗体（PPT 全标红！）分别对应哪种靶损害？",
+    "back": "• 抗 DNA 抗体 → {{直接导致组织损伤}}；\n• 抗血小板抗体 → {{血小板减少}}；\n• 抗红细胞抗体 → {{红细胞破坏、溶血性贫血}}（Coombs+）；\n• {{抗 SSA 抗体（Ro）}} → {{新生儿心脏传导阻滞}}；\n• 抗磷脂抗体 → {{抗磷脂抗体综合征}}；\n• {{抗核糖抗体（核糖体 P）}} → {{神经精神狼疮}}。"
+  },
+  {
+    "id": "fc-rh-7",
+    "chapter": "系统性红斑狼疮",
+    "tier": 60,
+    "red": true,
+    "isEn": false,
+    "tag": "SLE · 红字临表",
+    "front": "SLE 最具特征性的皮肤损害、口腔表现、关节表现（vs RA）及三大特征病理？",
+    "back": "• 皮肤：暴露部位对称皮疹，典型为两面颊及鼻梁{{蝶形红斑}}；\n• 口腔：{{无痛性口腔溃疡}}（冰硼散/锡类散涂敷）；\n• 关节：对称性多关节痛，{{少伴红肿及不可逆畸形}}（与 RA 鉴别）；\n• 病理：{{苏木紫小体}}（特异诊断）、脾小动脉{{洋葱皮样病变}}、狼疮肾炎{{满堂亮}}。"
+  },
+  {
+    "id": "fc-rh-8",
+    "chapter": "系统性红斑狼疮",
+    "tier": 60,
+    "red": true,
+    "isEn": false,
+    "tag": "SLE · 核心抗体鉴别",
+    "front": "SLE 免疫学检查「最佳筛选」「高特异性标记」「诊断+判断活动性」「提示活动补体」分别是？",
+    "back": "• 最佳筛选（敏感高、特异低）：{{抗核抗体（ANA）}}；\n• 高特异性标记抗体：{{抗 Sm 抗体}}；\n• 诊断 + {{判断疾病活动性}}：{{抗 dsDNA 抗体}}；\n• 提示狼疮活动：{{补体 C3、C4、CH50 降低}} + 免疫复合物↑ + ESR↑。"
+  },
+  {
+    "id": "fc-rh-9",
+    "chapter": "系统性红斑狼疮",
+    "tier": 60,
+    "red": false,
+    "isEn": false,
+    "tag": "SLE · 诱因与饮食",
+    "front": "SLE 常见诱因及 PPT 重点列出的三大类诱发/光敏食物成分是什么？",
+    "back": "• 诱因：{{阳光/紫外线}}、病毒感染、妊娠分娩、精神刺激、药物（普鲁卡因胺、异烟肼、氯丙嗪）；\n• 三类食物（PPT P1）：{{芹菜、无花果（补骨脂素）}}；{{烟熏食物、蘑菇（联胺基团）}}；{{苜蓿类种子/豆菜（L-刀豆素）}}。\n• 肾不全饮食：{{低盐、优质低蛋白、限水钠}}（肾功正常予高蛋白高维软食）。"
+  },
+  {
+    "id": "fc-rh-10",
+    "chapter": "系统性红斑狼疮",
+    "tier": 60,
+    "red": true,
+    "isEn": false,
+    "tag": "SLE · 用药不良反应",
+    "front": "SLE 四大核心药物（糖皮质激素、羟氯喹、环磷酰胺 CTX、霉酚酸酯 MMF）的标志性不良反应？",
+    "back": "• {{糖皮质激素}}：库欣、感染、消化道出血、骨质疏松、撤药反跳；\n• {{羟氯喹（HCQ，背景治疗）}}：{{视网膜退行性变}}（定期查眼底；临床注：≤5 mg/(kg·d) 实际体重，OCT+FAF 筛查）、心肌损害；\n• {{环磷酰胺（CTX）}}：胃肠反应、脱发、肝损、{{白细胞减少（骨髓抑制）}}、{{出血性膀胱炎}}（水化+勤排尿+查尿沉渣）；\n• {{霉酚酸酯（MMF）}}：胃肠、骨髓抑制、感染、{{致畸}}。"
+  },
+  {
+    "id": "fc-rh-11",
+    "chapter": "系统性红斑狼疮",
+    "tier": 60,
+    "red": false,
+    "isEn": false,
+    "tag": "SLE · 生育与疫苗指导",
+    "front": "SLE 女性患者的生育条件、停药时间窗、妊娠抗凝及疫苗接种原则？",
+    "back": "• 妊娠条件：无中枢/肾/心严重损害，且{{病情缓解达半年以上}}一般可安全妊娠；非缓解期避孕；\n• 致畸药停药窗：{{CTX、MTX 须孕前停用}}（PPT 口径停 {{6 个月以上}}；中国 2022 指南 CTX≥6 月、MTX≥3 月）；{{羟氯喹（HCQ）与硫唑嘌呤（AZA）妊娠兼容}}，必要时可继续（注：PPT P6 曾误将 AZA 并列停 6 月，临床切勿混同）；\n• 抗磷脂抗体阳性/习惯流产：孕期服{{小剂量阿司匹林}}（产科/血栓 APS 常联用肝素）；\n• 哺乳与疫苗：PPT 考纲写{{产后避免哺乳}}（临床安全注：SLE 非一律禁哺乳，HCQ/AZA/激素兼容，CTX/MMF 避免）；{{避免接种减毒活疫苗}}（非活疫苗按病情个体化安排）。"
+  },
+  {
+    "id": "fc-rh-12",
+    "chapter": "系统性红斑狼疮",
+    "tier": 60,
+    "red": false,
+    "isEn": true,
+    "tag": "SLE · 英译中",
+    "front": "systemic lupus erythematosus (SLE) / lupus nephritis (LN) / NPSLE / aPL / HCQ / CTX / MMF / AZA",
+    "back": "• SLE：{{系统性红斑狼疮}}；LN：{{狼疮性肾炎}}；\n• NPSLE（PPT 简称 NP）：{{神经精神系统性红斑狼疮}}；\n• aPL（PPT 写 APL）：{{抗磷脂抗体}}；\n• HCQ：{{羟氯喹}}；CTX：{{环磷酰胺}}；MMF：{{霉酚酸酯}}；AZA：{{硫唑嘌呤}}。"
+  },
+  {
+    "id": "fc-rh-13",
+    "chapter": "类风湿关节炎",
+    "tier": 60,
+    "red": true,
+    "isEn": false,
+    "tag": "RA · 红字病理",
+    "front": "类风湿关节炎（RA）的基本病理改变及「造成关节破坏的病理基础」是什么？",
+    "back": "• 基本病理改变：{{滑膜炎}}和{{血管炎}}（血管炎可发生于关节外任何组织）；\n• 关节破坏的病理基础：慢性期滑膜肥厚形成绒毛样突起，称{{血管翳}}，侵蚀软骨与骨质；\n• {{类风湿结节}}：复旦 PPT 传统口径写「血管炎的一种表现」（临床病理注：现代病理归为肉芽肿性关节外表现，与类风湿血管炎分列）。"
+  },
+  {
+    "id": "fc-rh-14",
+    "chapter": "类风湿关节炎",
+    "tier": 60,
+    "red": true,
+    "isEn": false,
+    "tag": "RA · 典型关节表现",
+    "front": "RA 的核心临床特点、最早症状、最常累及关节、晨僵标准及最常见畸形？",
+    "back": "• 特点：{{慢性、对称性、周围性多关节炎}}（35～50 岁女多见）；\n• 最早症状：{{关节痛与压痛}}；最常累及：{{四肢小关节（腕、掌指、近端指间关节）}}，呈{{梭形肿胀}}；\n• 晨僵：持续 {{≥1 小时（≥6 周）}}，时间与炎症程度成正比；\n• 晚期最常见畸形：{{掌指关节半脱位、手指尺侧偏斜}}。"
+  },
+  {
+    "id": "fc-rh-15",
+    "chapter": "类风湿关节炎",
+    "tier": 80,
+    "red": false,
+    "isEn": false,
+    "tag": "RA · 关节外表现",
+    "front": "速背 RA 五大经典关节外表现：类风湿结节、肺、心、腕管综合征、Felty 综合征。",
+    "back": "• {{类风湿结节}}（20%～30%）：肘鹰嘴突等受压部皮下，质硬无压痛，{{提示病情活动}}；\n• 肺：{{肺间质病变}}最常见（30%，HRCT）；\n• 心：{{心包炎}}最常见（30%）；\n• {{腕管综合征}}：滑膜增生压迫{{正中神经}}（第 1～3 指及第 4 指桡侧麻木刺痛、鱼际肌萎缩）；\n• {{Felty 综合征}}：{{RA + 脾肿大 + 中性粒细胞减少}}。"
+  },
+  {
+    "id": "fc-rh-16",
+    "chapter": "类风湿关节炎",
+    "tier": 60,
+    "red": true,
+    "isEn": false,
+    "tag": "RA · 掌握护理",
+    "front": "RA 晨僵护理及预防关节失用的核心措施是什么？",
+    "back": "• 常用护理诊断：{{有失用综合征的危险}}、疼痛、躯体移动障碍、预感性悲哀；\n• 晨僵护理：{{早晨温水浴或热水浸泡僵硬关节}}；{{夜间睡眠戴弹力手套保暖}}；\n• 防失用与畸形：急性期卧床、{{保持关节功能位}}（必要时夹板固定）；缓解期尽早下床，被动→主动运动循序渐进，善用辅助工具。"
+  },
+  {
+    "id": "fc-rh-17",
+    "chapter": "类风湿关节炎",
+    "tier": 80,
+    "red": false,
+    "isEn": false,
+    "tag": "RA · 检查与药物",
+    "front": "RA 早期特异性最高的抗体、DMARDs 首选药物、生物制剂与雷公藤关键副作用？",
+    "back": "• 早期高特异抗体：{{抗角蛋白抗体谱}}（特异性 >90%；现代临床常用{{抗 CCP / ACPA}}）；\n• DMARDs 首选：{{甲氨蝶呤（MTX）}}（副作用：肝损、胃肠、骨髓抑制、口炎；临床安全注：{{每周给药}}切勿误服每日，并补叶酸）；\n• 糖皮质激素：{{小剂量、短疗程}}桥接，同时合用 DMARDs；\n• 生物制剂（TNF-α/IL-6 拮抗剂）：用药前严密筛查{{潜伏结核感染}}（IGRA/TST+胸片）及乙肝；\n• {{雷公藤总苷}}：明显{{性腺抑制}}、骨髓抑制、肝损。"
+  },
+  {
+    "id": "fc-rh-18",
+    "chapter": "类风湿关节炎",
+    "tier": 80,
+    "red": false,
+    "isEn": true,
+    "tag": "RA · 英译中",
+    "front": "rheumatoid arthritis (RA) / Felty syndrome / MTX / TNF-α",
+    "back": "• rheumatoid arthritis (RA)：{{类风湿关节炎}}；\n• Felty syndrome：{{费尔蒂综合征（RA+脾大+中性粒细胞减少）}}；\n• MTX：{{甲氨蝶呤}}（RA 首选 DMARDs）；\n• TNF-α：{{肿瘤坏死因子-α}}（促滑膜慢性炎症与骨破坏）。"
+  }
+];
+    const FEYNMAN_ITEMS = [
+  {
+    "id": "fm-rh-1",
+    "chapter": "总论",
+    "tier": 60,
+    "tag": "总论 · 首页掌握简答",
+    "prompt": "简述雷诺现象（Raynaud 现象）的典型三相皮肤颜色变化及「外周组织灌注无效」的护理措施。",
+    "answer": "1. 定义与诱因：肢端细小动脉阵发性痉挛，常由{{寒冷刺激}}或{{情绪激动}}诱发，以上肢手指为主（很少超过手腕）。\n2. 典型三相改变：\n   - 早期{{苍白}}（细小动脉痉挛、血流量骤减，伴皮温降、麻木刺痛）；\n   - 数分钟后{{青紫}}（毛细血管丛缺氧）；\n   - 温暖后{{潮红}}（血管充血，局部温升、轻度搏动痛）。\n3. 护理措施：\n   - 避免寒冷刺激，{{注意肢体末梢保暖，不用冷水洗手洗脚}}；\n   - {{避免吸烟、饮咖啡}}（防血管痉挛）；\n   - 保持良好心态，{{避免情绪激动}}；\n   - 遵医嘱使用{{血管扩张剂}}及{{抗血小板聚集药}}。"
+  },
+  {
+    "id": "fm-rh-2",
+    "chapter": "总论",
+    "tier": 60,
+    "tag": "总论 · 高频用药指导",
+    "prompt": "简述风湿性疾病患者长期使用糖皮质激素（GC）及非甾体抗炎药（NSAIDs）的用药指导要点。",
+    "answer": "1. 肾上腺糖皮质激素（GC）：\n   - 饮食：{{低盐、高蛋白、高钾、高钙饮食}}，遵医嘱补充{{钙剂和维生素 D}}；\n   - 服法：{{饭后服用}}保护胃黏膜，{{不可自行停药或减量}}（防撤药“反跳”）；\n   - 监测与观察：定期监测{{血压、血糖、尿糖}}；观察库欣综合征、感染、消化道出血、骨质疏松、股骨头无菌性坏死等不良反应；注意皮肤黏膜清洁防感染。\n2. 非甾体抗炎药（NSAIDs）：\n   - 一般普通片宜{{饭后服用}}以减轻胃肠道不适（选择性 COX-2 抑制剂胃肠反应少）；\n   - 观察胃肠道反应、神经症状、抗凝倾向及{{肝肾功能损害}}（定期查尿常规及肝肾功能）。"
+  },
+  {
+    "id": "fm-rh-3",
+    "chapter": "系统性红斑狼疮",
+    "tier": 60,
+    "tag": "SLE · 红字抗体必背",
+    "prompt": "写出 SLE 六大致病性自身抗体（PPT 红字）对应的靶损害，并简述 ANA、抗 Sm、抗 dsDNA 与补体的临床意义。",
+    "answer": "1. 六大致病性自身抗体：\n   - 抗 DNA 抗体 → {{直接导致组织损伤}}；\n   - 抗血小板抗体 → {{血小板减少}}；\n   - 抗红细胞抗体 → {{红细胞破坏、溶血性贫血}}；\n   - {{抗 SSA 抗体（Ro）}} → {{新生儿心脏传导阻滞}}；\n   - 抗磷脂抗体 → {{抗磷脂抗体综合征}}；\n   - {{抗核糖抗体}} → {{神经精神狼疮}}。\n2. 实验室诊断与活动判断：\n   - {{ANA}}：目前最佳 SLE {{筛选试验}}（敏感高、特异低）；\n   - {{抗 Sm 抗体}}：SLE 诊断{{特异性极高}}；\n   - {{抗 dsDNA 抗体}}：既助诊断又可{{判断疾病活动性}}；\n   - {{补体 C3、C4、CH50 降低}}及免疫复合物升高：提示{{狼疮活动}}。"
+  },
+  {
+    "id": "fm-rh-4",
+    "chapter": "系统性红斑狼疮",
+    "tier": 60,
+    "tag": "SLE · 掌握护理简答",
+    "prompt": "简述 SLE 病人的饮食、口腔溃疡护理及常用药物（羟氯喹、环磷酰胺 CTX、霉酚酸酯 MMF）的不良反应观察。",
+    "answer": "1. 饮食护理：鼓励{{高蛋白、高维生素}}软食、少食多餐；肾功能不全者改{{低盐、优质低蛋白饮食，限水钠}}；避免光敏及刺激性食物（{{芹菜、无花果、蘑菇、烟熏}}及辛辣食物）。\n2. 口腔护理：保持口腔清洁，黏膜破损时每日晨起、睡前及进餐前后用漱口液漱口；溃疡面涂敷中药{{冰硼散或锡类散}}促愈合；合并感染局部用抗生素。\n3. 用药不良反应观察：\n   - {{羟氯喹（HCQ）}}：{{视网膜退行性变}}（定期查眼底）、心肌损害；\n   - {{环磷酰胺（CTX）}}：胃肠反应、脱发、肝损、{{白细胞减少（骨髓抑制）}}、{{出血性膀胱炎}}；\n   - {{霉酚酸酯（MMF）}}：胃肠反应、骨髓抑制、感染、{{致畸}}。"
+  },
+  {
+    "id": "fm-rh-5",
+    "chapter": "系统性红斑狼疮",
+    "tier": 60,
+    "tag": "SLE · 🇬🇧 英文命题中文作答",
+    "prompt": "Describe the skin protection, vaccination, and pregnancy guidance for patients with systemic lupus erythematosus (SLE).",
+    "answer": "（题干译：简述 SLE 病人的皮肤防护、疫苗接种及生育指导）\n1. 皮肤防护：避免阳光暴晒和紫外线照射，外出{{戴宽边帽、穿长袖衣和长裤}}；{{温水洗脸，忌用碱性肥皂}}及刺激性化妆品；避免寒冷刺激与诱发药物（普鲁卡因胺、异烟肼、氯丙嗪）。\n2. 疫苗接种：{{避免接种减毒活疫苗}}；非活疫苗可结合病情活动与用药个体化安排（PPT 口径写缓解期方考虑防疫注射）。\n3. 生育与哺乳指导：\n   - 无中枢神经、肾或心脏严重损害，且{{病情缓解达半年以上}}者一般可安全妊娠；非缓解期严格避孕；\n   - 致畸药停药：{{CTX、MTX 须孕前停用 6 个月以上}}（PPT 口径；中国 2022 指南 CTX≥6 月、MTX≥3 月）；{{羟氯喹（HCQ）与硫唑嘌呤（AZA）妊娠兼容}}，必要时可继续使用（勘误注：PPT P6 曾误将 AZA 并列停 6 月）；\n   - 有习惯性流产史或抗磷脂抗体（aPL）阳性者，孕期服{{小剂量阿司匹林}}（APS 患者常联用肝素）；\n   - 哺乳：PPT 考试口径写{{产后避免哺乳}}（临床安全注：SLE 非一律禁哺乳，HCQ/AZA/激素兼容，CTX/MMF 避免）。"
+  },
+  {
+    "id": "fm-rh-6",
+    "chapter": "类风湿关节炎",
+    "tier": 60,
+    "tag": "RA · 病理与鉴别简答",
+    "prompt": "简述类风湿关节炎（RA）的基本病理改变、典型关节表现及与 SLE 关节表现的鉴别要点。",
+    "answer": "1. 基本病理：{{滑膜炎}}和{{血管炎}}；慢性期滑膜肥厚形成{{血管翳}}，是造成关节软骨和骨破坏的病理基础。\n2. 典型关节表现：\n   - 特点：{{慢性、对称性、周围性多关节炎}}，最常累及{{腕、掌指、近端指间关节}}等四肢小关节；\n   - {{痛与压痛}}（最早症状）；\n   - {{晨僵}}（占 95% 以上，持续 {{≥1 小时}}且 ≥6 周，时间与炎症程度成正比）；\n   - {{关节肿胀}}（近端指间关节呈{{梭形肿胀}}）；\n   - 晚期{{关节畸形}}（{{掌指关节半脱位、尺侧偏斜}}最常见）。\n3. 与 SLE 鉴别：SLE 虽也对称性多关节痛，但{{很少伴红肿及不可逆关节畸形}}，且晨僵不突出。"
+  },
+  {
+    "id": "fm-rh-7",
+    "chapter": "类风湿关节炎",
+    "tier": 80,
+    "tag": "RA · 熟悉简答",
+    "prompt": "简述类风湿关节炎（RA）常见的五大关节外表现。",
+    "answer": "1. {{类风湿结节}}（特异表现，20%～30%）：好发于肘部鹰嘴突等关节隆突及受压部皮下，质硬无压痛，{{提示病情活动}}；\n2. 肺部：{{肺间质病变}}最常见（占 30%，活动后气短、纤维化，HRCT 诊断），另可见肺内类风湿结节；\n3. 心脏：{{心包炎}}最常见（约 30%）；\n4. 神经受压：颈椎半脱位致脊髓受压；{{腕管综合征}}（滑膜增生压迫{{正中神经}}，第 1～3 指及第 4 指桡侧麻木刺痛、鱼际肌萎缩）；\n5. 血液与腺体：正细胞正色素贫血；{{Felty 综合征}}（RA + {{脾肿大}} + {{中性粒细胞减少}}）；继发性干燥综合征（口干、眼干）。"
+  },
+  {
+    "id": "fm-rh-8",
+    "chapter": "类风湿关节炎",
+    "tier": 60,
+    "tag": "RA · 🇬🇧 英文命题中文作答",
+    "prompt": "What are the nursing measures for morning stiffness and prevention of joint disuse in patients with rheumatoid arthritis (RA)?",
+    "answer": "（题干译：简述 RA 病人晨僵及预防关节失用的护理措施）\n1. 晨僵护理：\n   - {{早晨行温水浴或热水浸泡僵硬关节}}；\n   - {{夜间睡眠时戴弹力手套保暖}}；平时注意防寒防潮湿。\n2. 休息与体位：\n   - 急性活动期卧床休息，限制关节活动，{{保持关节功能位}}（预防关节畸形最基本措施，必要时使用夹板固定）。\n3. 预防关节失用：\n   - 病情缓解后{{尽早下床活动}}，必要时使用辅助工具；\n   - 坚持{{被动运动→主动运动}}功能锻炼，做到因人而异、循序渐进，配合理疗和按摩防肌肉萎缩。"
+  },
+  {
+    "id": "fm-rh-9",
+    "chapter": "类风湿关节炎",
+    "tier": 80,
+    "tag": "RA · 治疗用药简答",
+    "prompt": "简述 RA 缓解病情抗风湿药（DMARDs）首选药物、激素应用原则及生物制剂/植物药的关键不良反应观察。",
+    "answer": "1. DMARDs 首选：{{甲氨蝶呤（MTX）}}，可控制病情进展、防止关节骨破坏（起效慢需长期维持；临床安全注：{{每周给药}}严防误服成每日，联用叶酸）；主要不良反应：{{肝损、胃肠道反应、骨髓抑制、口炎}}。\n2. 糖皮质激素（泼尼松）：用于迅速控制肿痛和全身炎症，原则为{{小剂量、短疗程，同时合用 DMARDs}}，注意补钙+Vit D 及防感染/高血糖/高血压。\n3. 生物制剂（TNF-α / IL-6 拮抗剂）：用药前须先筛查{{潜伏结核感染}}（IGRA/TST+胸片）及乙肝，用药期间密切观察感染及过敏反应。\n4. 植物药（{{雷公藤总苷}}）：重点观察明显{{性腺抑制}}、骨髓抑制及肝损伤。"
+  }
+];
+    const POISON_QUIZ = [
+  {
+    "id": "pq-rh-gen-p1",
+    "chapter": "总论",
+    "tier": 60,
+    "tag": "总论 · 雷诺现象毒药",
+    "question": "关于风湿病患者雷诺现象（Raynaud 现象）的典型三相皮肤颜色演变顺序及护理措施，下列哪项正确？",
+    "options": [
+      "潮红 → 青紫 → 苍白；发作时用冷水湿敷收缩血管",
+      "苍白 → 青紫 → 潮红；注意末梢保暖、不用冷水洗手洗脚、戒烟忌咖啡",
+      "青紫 → 苍白 → 潮红；鼓励多饮浓咖啡促进外周循环",
+      "苍白 → 潮红 → 青紫；多见于双下肢膝关节以下",
+      "潮红 → 苍白 → 青紫；仅与外伤有关与寒冷无关"
+    ],
+    "answer": 1,
+    "compare": [
+      [
+        "三相顺序",
+        "苍白（细小动脉痉挛）→ 青紫（毛细血管缺氧）→ 潮红（温暖后充血）（总论 P5）"
+      ],
+      [
+        "核心护理",
+        "保暖、忌冷水、戒烟忌咖啡、避情绪激动（总论 P6）"
+      ]
+    ]
+  },
+  {
+    "id": "pq-rh-gen-p2",
+    "chapter": "总论",
+    "tier": 80,
+    "tag": "总论 · 四大药物对比",
+    "question": "关于风湿性疾病四大类治疗药物的特点与用药护理，下列哪项描述错误？",
+    "options": [
+      "NSAIDs 通过抑制 COX 起抗炎镇痛作用，属对症治疗，普通片宜饭后服",
+      "DMARDs 起效慢需长期维持，能延缓特别是 RA 的关节骨结构破坏",
+      "长期使用糖皮质激素应指导低盐、高蛋白、高钾、高钙饮食，不可骤停防反跳",
+      "使用生物制剂（如 TNF-α 拮抗剂）前及用药期间须重点筛查结核等感染",
+      "皮肤受损患者日常应使用碱性肥皂反复搓洗，并多行日光浴增强皮肤抵抗力"
+    ],
+    "answer": 4,
+    "compare": [
+      [
+        "皮肤护理禁忌",
+        "温水擦洗、忌用碱性肥皂；避免阳光直射与日光浴（总论 P6）"
+      ],
+      [
+        "四大药定位",
+        "NSAIDs 对症；DMARDs 延缓骨破坏；GC 强抗炎防反跳；生物制剂查结核"
+      ]
+    ]
+  },
+  {
+    "id": "pq-rh-sle-p1",
+    "chapter": "系统性红斑狼疮",
+    "tier": 60,
+    "tag": "SLE · 红字抗体毒药",
+    "question": "在 SLE 致病性自身抗体（PPT 标红考点）中，与「新生儿心脏传导阻滞」及「神经精神狼疮」分别密切相关的是？",
+    "options": [
+      "抗血小板抗体；抗红细胞抗体",
+      "抗 SSA 抗体（Ro）；抗核糖抗体（核糖体 P）",
+      "抗 Sm 抗体；抗中性粒细胞胞浆抗体（ANCA）",
+      "抗磷脂抗体；抗角蛋白抗体",
+      "抗 dsDNA 抗体；类风湿因子（RF）"
+    ],
+    "answer": 1,
+    "compare": [
+      [
+        "红字抗体配对",
+        "抗 SSA → 新生儿心脏传导阻滞；抗核糖抗体 → 神经精神狼疮（SLE P1）"
+      ],
+      [
+        "其余红字",
+        "抗 DNA → 直接损伤组织；抗磷脂 → 抗磷脂综合征；抗 RBC → 溶贫；抗 PLT → 血小板减少"
+      ]
+    ]
+  },
+  {
+    "id": "pq-rh-sle-p2",
+    "chapter": "系统性红斑狼疮",
+    "tier": 60,
+    "tag": "SLE · 生育与免疫抑制剂",
+    "question": "关于育龄期 SLE 女性患者的生育与用药指导，下列哪项符合复旦课件要点？",
+    "options": [
+      "SLE 患者终身绝对禁止妊娠，即使长期缓解也不允许怀孕",
+      "无中枢/肾/心严重损害且病情缓解达半年以上者，停用 CTX/MTX 达规定洗脱期（PPT 口径 6 个月以上）一般可安全妊娠，HCQ 与硫唑嘌呤妊娠兼容",
+      "使用环磷酰胺（CTX）期间只需观察脱发，无需关注白细胞及出血性膀胱炎",
+      "SLE 患者在急性活动期可常规接种减毒活疫苗预防感染",
+      "抗磷脂抗体阳性且有习惯性流产史者，妊娠期应绝对禁用小剂量阿司匹林"
+    ],
+    "answer": 1,
+    "compare": [
+      [
+        "生育双轨要点",
+        "缓解 ≥ 半年 + 无重要脏器重损 + CTX/MTX 停药（PPT 写 ≥6 月；中国 2022 指南 CTX≥6 月、MTX≥3 月）；HCQ 与 AZA 妊娠兼容（勘误 PPT P6 内部矛盾）"
+      ],
+      [
+        "哺乳与疫苗",
+        "PPT 考试口径写产后避免哺乳（临床注：HCQ/AZA/激素可哺乳，CTX/MMF 避免）；避免接种减毒活疫苗；aPL 阳性孕期用小剂量阿司匹林（APS 常联用肝素）"
+      ]
+    ]
+  },
+  {
+    "id": "pq-rh-sle-p3",
+    "chapter": "系统性红斑狼疮",
+    "tier": 80,
+    "tag": "SLE · 病理与口腔护理",
+    "question": "下列关于 SLE 特征性病理改变与护理措施的叙述，哪项错误？",
+    "options": [
+      "苏木紫小体（狼疮小体）是 SLE 特异性诊断依据",
+      "脾中央动脉可见“洋葱皮样病变”，狼疮肾炎免疫荧光呈“满堂亮”",
+      "抗核抗体（ANA）是目前最佳 SLE 筛选试验，但特异性较低",
+      "口腔溃疡漱口后可用中药冰硼散或锡类散涂敷溃疡面促进愈合",
+      "补体 C3、C4、CH50 明显升高提示 SLE 处于急性高度活动期"
+    ],
+    "answer": 4,
+    "compare": [
+      [
+        "补体方向陷阱",
+        "SLE 活动期免疫复合物大量消耗补体 → C3、C4、CH50 降低（不是升高！）（SLE P3）"
+      ],
+      [
+        "病理与口腔",
+        "苏木紫小体/洋葱皮/满堂亮（SLE P2）；口腔溃疡涂冰硼散或锡类散（SLE P5）"
+      ]
+    ]
+  },
+  {
+    "id": "pq-rh-ra-p1",
+    "chapter": "类风湿关节炎",
+    "tier": 60,
+    "tag": "RA · 红字病理毒药",
+    "question": "类风湿关节炎（RA）的基本病理改变以及直接造成关节软骨与骨质破坏的病理基础分别是？",
+    "options": [
+      "滑膜炎和血管炎；血管翳（滑膜绒毛样突起）",
+      "尿酸盐结晶沉积；痛风石形成",
+      "骨质增生硬化；骨赘形成",
+      "肌纤维坏死；纤维瘢痕化",
+      "肾小球基底膜增厚；苏木紫小体"
+    ],
+    "answer": 0,
+    "compare": [
+      [
+        "RA 红字病理",
+        "基本病理：滑膜炎和血管炎；关节破坏病理基础：慢性期滑膜绒毛（血管翳）（RA P2）"
+      ]
+    ]
+  },
+  {
+    "id": "pq-rh-ra-p2",
+    "chapter": "类风湿关节炎",
+    "tier": 60,
+    "tag": "RA · 首选药与不良反应",
+    "question": "关于类风湿关节炎（RA）的药物治疗及护理观察，下列哪项正确？",
+    "options": [
+      "缓解病情抗风湿药（DMARDs）首选甲氨蝶呤（MTX），需监测肝功、血象及口炎",
+      "糖皮质激素可单独大剂量长期替代 DMARDs 根治 RA",
+      "抗角蛋白抗体谱特异性低于 RF，仅用于晚期 RA 诊断",
+      "雷公藤总苷属于植物药，无性腺抑制及骨髓抑制风险",
+      "为减轻晨僵，应嘱患者早晨冷水浸泡关节、夜间裸露关节降温"
+    ],
+    "answer": 0,
+    "compare": [
+      [
+        "RA 用药铁律",
+        "DMARDs 首选 MTX；激素小剂量短疗程且合用 DMARDs；雷公藤致性腺/骨髓抑制（RA P6）"
+      ],
+      [
+        "晨僵与抗体",
+        "早晨温水浴/热水浸泡+夜间戴弹力手套保暖；抗角蛋白抗体谱特异性 >90% 助早期诊断"
+      ]
+    ]
+  },
+  {
+    "id": "pq-rh-ra-p3",
+    "chapter": "类风湿关节炎",
+    "tier": 80,
+    "tag": "RA · 关节外表现毒药",
+    "question": "关于 RA 关节外表现中「腕管综合征」与「Felty 综合征」的描述，正确的是？",
+    "options": [
+      "腕管综合征系尺神经受压，引起小指麻木；Felty 综合征为 RA 伴血小板增多",
+      "腕管综合征系正中神经受压，引起第 1～3 指及第 4 指桡侧麻木刺痛；Felty 综合征为 RA 伴脾大及中性粒细胞减少",
+      "腕管综合征系桡神经受压引起垂腕；Felty 综合征为 RA 伴心包填塞",
+      "肺部最常见表现为大叶性肺炎；心脏最常见为感染性心内膜炎",
+      "类风湿结节多位于关节屈侧柔软有剧痛，提示病情完全缓解"
+    ],
+    "answer": 1,
+    "compare": [
+      [
+        "两大综合征",
+        "腕管综合征 = 压迫正中神经（1～3 指及 4 指桡侧麻痛、鱼际萎缩）；Felty = RA + 脾大 + 中性粒细胞↓（RA P4-P5）"
+      ],
+      [
+        "常见受累",
+        "肺最常见肺间质病变（30%），心最常见心包炎（30%）；皮下结节质硬无压痛提示活动"
+      ]
+    ]
+  },
+  {
+    "id": "pq-rh-gen-1",
+    "chapter": "总论",
+    "tier": 80,
+    "tag": "总论 · 课后原题",
+    "question": "关于风湿性疾病的临床特点不正确的是:",
+    "options": [
+      "常累及关节及周围软组织",
+      "多呈慢性发病过程",
+      "同一疾病临床表现大致相同",
+      "病情发作与缓解交替",
+      "对治疗反应的个体差异较大"
+    ],
+    "answer": 2,
+    "compare": [
+      [
+        "风湿共同特点",
+        "同一疾病临床表现和治疗反应个体差异很大（非大致相同）；呈慢性发作与缓解交替（总论 P2）"
+      ]
+    ]
+  },
+  {
+    "id": "pq-rh-gen-2",
+    "chapter": "总论",
+    "tier": 60,
+    "tag": "总论 · 课后原题",
+    "question": "关节肿胀时患者的体位应是:",
+    "options": [
+      "仰卧位",
+      "半卧位",
+      "保持关节功能位",
+      "健侧卧位",
+      "患侧卧位"
+    ],
+    "answer": 2,
+    "compare": [
+      [
+        "体位原则",
+        "关节肿胀疼痛急性期卧床并保持关节功能位，预防畸形与挛缩（总论 P3）"
+      ]
+    ]
+  },
+  {
+    "id": "pq-rh-gen-3",
+    "chapter": "总论",
+    "tier": 60,
+    "tag": "总论 · 课后原题（V2纠错）",
+    "question": "对弥漫性结缔组织病的诊断和鉴别诊断至关重要的检查是:",
+    "options": [
+      "血、尿、粪常规",
+      "血液生化检查",
+      "肝功能检查",
+      "肾功能检查",
+      "自身抗体检测"
+    ],
+    "answer": 4,
+    "compare": [
+      [
+        "诊断关键",
+        "自身抗体检测（ANA/RF/ANCA/aPL 等）对弥漫性 CTD 诊断与鉴别至关重要（总论 P2）"
+      ],
+      [
+        "校订注",
+        "原学习通汇总错录为 C（肝功能检查），对照总论 P2 实锤为平台错录，已校订为 E；ANA 为高敏感筛查试验，高特异在抗 Sm 等 ANA 谱"
+      ]
+    ]
+  },
+  {
+    "id": "pq-rh-gen-4",
+    "chapter": "总论",
+    "tier": 60,
+    "tag": "总论 · 课后原题",
+    "question": "一般口服非甾体类抗炎药（如布洛芬普通片）时，为减轻胃肠道不适，较适宜的服用时间为:",
+    "options": [
+      "饭前30分钟服用",
+      "饭后服用",
+      "空腹服用",
+      "任何时间服用",
+      "临睡前服用"
+    ],
+    "answer": 1,
+    "compare": [
+      [
+        "NSAIDs 用药",
+        "普通片如布洛芬宜饭后/随餐服用减轻胃肠道刺激（总论 P6）"
+      ]
+    ]
+  },
+  {
+    "id": "pq-rh-gen-5",
+    "chapter": "总论",
+    "tier": 60,
+    "tag": "总论 · 课后原题",
+    "question": "患者,女性,28岁,2年前无明显诱因下出现双手腕、双手指关节肿痛,伴有晨僵,每次约15分钟,疼痛明显,影响行动。实验室检查:血沉40 mm/h,RF(+)。针对日常晨僵的护理，应告知患者注意:",
+    "options": [
+      "关节保暖",
+      "关节冷敷",
+      "关节制动",
+      "口服止痛药物",
+      "加强关节运动"
+    ],
+    "answer": 0,
+    "compare": [
+      [
+        "晨僵护理",
+        "晨僵护理核心为关节保暖（温水浴/弹力手套），ESR 单位已校订为 mm/h（总论 P4, RA P6）"
+      ]
+    ]
+  },
+  {
+    "id": "pq-rh-gen-6",
+    "chapter": "总论",
+    "tier": 60,
+    "tag": "总论 · 课后原题",
+    "question": "患者,女,34岁,低热伴乏力3月余,面颊部蝶形红斑,诊断为系统性红斑狼疮,泼尼松龙口服治疗。护士对其进行健康指导,错误的是:",
+    "options": [
+      "定期监测血压、血糖、尿糖变化",
+      "低盐、低蛋白、低热量清淡饮食",
+      "补充钙剂和维生素D",
+      "注意皮肤、黏膜清洁",
+      "不能自行停药或减量"
+    ],
+    "answer": 1,
+    "compare": [
+      [
+        "激素饮食红线",
+        "长期服糖皮质激素应予低盐、高蛋白、高钾、高钙饮食（非低蛋白低热量！），补钙+Vit D，禁擅停（总论 P6）"
+      ]
+    ]
+  },
+  {
+    "id": "pq-rh-sle-1",
+    "chapter": "系统性红斑狼疮",
+    "tier": 60,
+    "tag": "SLE · 课后原题（V2校订）",
+    "question": "诱发或加重SLE病情的因素，下列哪项应除外:",
+    "options": [
+      "阳光照射",
+      "妊娠",
+      "药物",
+      "规律作息、保证充足睡眠",
+      "感染"
+    ],
+    "answer": 3,
+    "compare": [
+      [
+        "SLE 诱因",
+        "日光紫外线、感染、妊娠、药物（普鲁卡因胺/异烟肼/氯丙嗪）、精神刺激均可诱发或加重（SLE P1, P5）"
+      ],
+      [
+        "校订注",
+        "原选项 D“情绪激动”与 PPT 冲突，V2.0 替换为“规律作息、保证充足睡眠”，答案仍 D"
+      ]
+    ]
+  },
+  {
+    "id": "pq-rh-sle-2",
+    "chapter": "系统性红斑狼疮",
+    "tier": 60,
+    "tag": "SLE · 课后原题",
+    "question": "SLE患者最具特征性的皮肤损害是:",
+    "options": [
+      "面部蝶形红斑",
+      "皮下结节",
+      "皮肤瘀点、瘀斑",
+      "口腔黏膜病变",
+      "血管炎"
+    ],
+    "answer": 0,
+    "compare": [
+      [
+        "特征皮损",
+        "暴露部位对称皮疹，典型为两面颊及鼻梁面部蝶形红斑（SLE P3 红字）"
+      ]
+    ]
+  },
+  {
+    "id": "pq-rh-sle-3",
+    "chapter": "系统性红斑狼疮",
+    "tier": 60,
+    "tag": "SLE · 课后原题",
+    "question": "SLE患者关节受累的典型表现是:",
+    "options": [
+      "常伴随1小时以上晨僵",
+      "多见于腰骶髂关节",
+      "对称性多关节受累",
+      "伴随不可逆的关节畸形",
+      "多伴随关节红肿"
+    ],
+    "answer": 2,
+    "compare": [
+      [
+        "SLE vs RA 关节",
+        "SLE 典型为对称性多关节痛，但很少伴红肿、>1h 晨僵或不可逆畸形（SLE P3）"
+      ]
+    ]
+  },
+  {
+    "id": "pq-rh-sle-4",
+    "chapter": "系统性红斑狼疮",
+    "tier": 60,
+    "tag": "SLE · 课后原题",
+    "question": "下列哪项自身抗体既有助于SLE的诊断，又可辅助判断其疾病活动性:",
+    "options": [
+      "抗SSA抗体",
+      "抗SSB抗体",
+      "抗RNP抗体",
+      "抗Sm抗体",
+      "抗dsDNA抗体"
+    ],
+    "answer": 4,
+    "compare": [
+      [
+        "抗体鉴别",
+        "ANA 最佳筛选；抗 Sm 高特异性；抗 dsDNA 既助诊断又能判断 SLE 活动性（SLE P3）"
+      ]
+    ]
+  },
+  {
+    "id": "pq-rh-sle-5",
+    "chapter": "系统性红斑狼疮",
+    "tier": 60,
+    "tag": "SLE · 课后原题（V2校订）",
+    "question": "患者,女性,20岁。面部蝶形红斑,严重关节疼痛,诊断为系统性红斑狼疮。进行光敏性食物相关健康教育时，下列哪种食物含有补骨脂素类光敏物质:",
+    "options": [
+      "豆浆",
+      "牛奶",
+      "鸡蛋",
+      "芹菜",
+      "海带"
+    ],
+    "answer": 3,
+    "compare": [
+      [
+        "光敏食物成分",
+        "PPT P1/P5：芹菜、无花果含补骨脂素；烟熏、蘑菇含联胺基团；苜蓿、豆菜含 L-刀豆素"
+      ],
+      [
+        "临床注",
+        "传统护考口径记芹菜/无花果为代表；现代指南不要求所有无光敏诱发者一律禁食"
+      ]
+    ]
+  },
+  {
+    "id": "pq-rh-sle-6",
+    "chapter": "系统性红斑狼疮",
+    "tier": 60,
+    "tag": "SLE · 课后原题（V2校订）",
+    "question": "患者,女性,25岁,公司职员,新婚3月。因面部红斑就诊,诊断为系统性红斑狼疮。护士针对光敏感进行健康指导，正确的是:",
+    "options": [
+      "不宜妊娠,严格避孕",
+      "避免接种各类疫苗",
+      "有明确光敏性食物诱发症状者，应避免相关食物",
+      "加强运动锻炼,增强体质",
+      "低蛋白低热量饮食"
+    ],
+    "answer": 2,
+    "compare": [
+      [
+        "SLE 健康指导",
+        "缓解达半年无重损可计划妊娠（A 错）；避接种减毒活疫苗而非所有疫苗（B 错）；肾功正常宜高蛋白高维（E 错）"
+      ]
+    ]
+  },
+  {
+    "id": "pq-rh-sle-7",
+    "chapter": "系统性红斑狼疮",
+    "tier": 60,
+    "tag": "SLE · 课后原题",
+    "question": "治疗SLE的药物中，可引起视网膜退行性变的药物是:",
+    "options": [
+      "非甾体类抗炎药",
+      "肾上腺糖皮质激素",
+      "雷公藤",
+      "羟氯喹",
+      "青霉素"
+    ],
+    "answer": 3,
+    "compare": [
+      [
+        "羟氯喹毒性",
+        "抗疟药羟氯喹/氯喹为 SLE 背景治疗，主要不良反应为视网膜退行性变（定期查眼底）及心肌损害（SLE P5）"
+      ]
+    ]
+  },
+  {
+    "id": "pq-rh-ra-1",
+    "chapter": "类风湿关节炎",
+    "tier": 60,
+    "tag": "RA · 课后原题",
+    "question": "类风湿关节炎的特点是:",
+    "options": [
+      "急性、非对称性、大关节病变",
+      "慢性、非对称性、大关节病变",
+      "慢性、对称性、大关节病变",
+      "慢性、非对称性、周围性关节病变",
+      "慢性、对称性、周围性关节病变"
+    ],
+    "answer": 4,
+    "compare": [
+      [
+        "RA 病变特征",
+        "慢性、对称性、周围性多关节炎，以滑膜炎与血管翳破坏为病理基础（RA P1-P3）"
+      ]
+    ]
+  },
+  {
+    "id": "pq-rh-ra-2",
+    "chapter": "类风湿关节炎",
+    "tier": 60,
+    "tag": "RA · 课后原题",
+    "question": "观察类风湿关节炎病情活动时，下列哪项症状常通过记录晨起后的持续时间来辅助评估:",
+    "options": [
+      "晨僵",
+      "关节疼痛",
+      "关节畸形",
+      "关节肿胀",
+      "关节功能障碍"
+    ],
+    "answer": 0,
+    "compare": [
+      [
+        "晨僵意义",
+        "晨僵占 95% 以上，持续 ≥1 h（≥6 周），持续时间与炎症程度成正比（RA P2）"
+      ]
+    ]
+  },
+  {
+    "id": "pq-rh-ra-3",
+    "chapter": "类风湿关节炎",
+    "tier": 60,
+    "tag": "RA · 课后原题",
+    "question": "类风湿关节炎最常累及的关节为:",
+    "options": [
+      "肘关节",
+      "四肢小关节",
+      "脊柱小关节",
+      "肩关节",
+      "膝关节"
+    ],
+    "answer": 1,
+    "compare": [
+      [
+        "好发关节",
+        "最常累及四肢小关节：腕关节、掌指关节、近端指间关节（梭形肿胀）（RA P2-P3）"
+      ]
+    ]
+  },
+  {
+    "id": "pq-rh-ra-4",
+    "chapter": "类风湿关节炎",
+    "tier": 60,
+    "tag": "RA · 课后原题（双口径必看）",
+    "question": "患者,女性,35岁。两侧手指小关节肿胀酸痛2年,半月来加重,并伴有低热、纳差。体检发现两侧近端指间关节呈梭形肿胀,肘关节鹰嘴突处触及一鸽蛋大小的结节,质硬。诊断为类风湿性关节炎。以下哪项实验室指标主要用于辅助诊断和预后评估，不宜作为常规动态监测疾病活动度的指标:",
+    "options": [
+      "贫血貌",
+      "血小板升高",
+      "类风湿因子(RF)滴度显著升高",
+      "皮下类风湿结节",
+      "手指关节肿胀"
+    ],
+    "answer": 2,
+    "compare": [
+      [
+        "V2.0 现代口径",
+        "RF 主要用于辅助诊断和预后评估，不宜作常规动态活动度监测（动态看关节计数/ESR/CRP），故校订题选 C"
+      ],
+      [
+        "⚠️ 复旦 PPT 口径提醒",
+        "谢老师 PPT（RA P5 & 总论 P2）沿用传统口径写「RF 滴度与 RA 活动性成正比」「皮下结节提示活动」（原题汇总 B 实测 0 分）；考场注意审清题干是否有限定！"
+      ]
+    ]
+  },
+  {
+    "id": "pq-rh-ra-5",
+    "chapter": "类风湿关节炎",
+    "tier": 60,
+    "tag": "RA · 课后原题（V2校订）",
+    "question": "患者,男性,30岁,农民。因发热、膝关节疼痛,拟诊为类风湿关节炎收治入院。患者休息时，为预防关节畸形，最基本的体位护理措施是:",
+    "options": [
+      "进行关节功能锻炼",
+      "保持关节功能位",
+      "绝对卧床休息",
+      "膝关节保持伸直位",
+      "必要时膝关节使用夹板固定"
+    ],
+    "answer": 1,
+    "compare": [
+      [
+        "防畸形体位",
+        "急性期卧床休息、保持关节功能位是最基本体位护理，必要时配合夹板固定（RA P6, 总论 P3）"
+      ],
+      [
+        "校订注",
+        "原学习通未限定“最基本体位”时原汇总为 E，V2.0 限定后 B 唯一最佳，两项均见于 PPT"
+      ]
+    ]
+  }
+];
+
+    // 常规轮播淡灰提示池（克制不啰嗦，始终提醒轻点揭晓）
+    const DAILY_HINTS = [
+      '先思考 3 秒，再轻点空白处看采分点',
+      '脑中主动提取一次，胜过干看十遍 · 轻点揭晓',
+      '试着说出 2 个关键词，点此核对答案',
+      '卡壳也没关系，翻开标红就是提分点',
+      '先做完再做好，想好再轻点翻面'
+    ];
+
+    const STORAGE_KEY = "fudan_rheum_study_v2";
+    const LEGACY_STORAGE_KEYS = ["fudan_rheum_study_v1"];
+    const saved = (() => {
+      try {
+        let raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) {
+          for (const k of LEGACY_STORAGE_KEYS) {
+            raw = localStorage.getItem(k);
+            if (raw) break;
+          }
+        }
+        return JSON.parse(raw || '{}');
+      } catch { return {}; }
+    })();
+
+    const state = {
+      mode: saved.mode || 'flashcard',
+      chapter: CHAPTERS.includes(saved.chapter) ? saved.chapter : '全部',
+      tier: [60, 80, 90].includes(saved.tier) ? saved.tier : 60,
+      onlyWrong: false,
+      mastered: new Set(saved.mastered || []),
+      wrong: new Set(saved.wrong || []),
+      fmMarks: new Set(saved.fmMarks || []),
+      tourDone: Boolean(saved.tourDone),
+      index: { flashcard: 0, feynman: 0, poison: 0 },
+      fcRevealed: false,
+      fmViewState: {},
+      fmCardInitId: null,
+      fmAllOpen: false,
+      pqSelected: null,
+      pqMultiPicks: new Set()
+    };
+
+    function persist() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify({
+          mode: state.mode,
+          chapter: state.chapter,
+          tier: state.tier,
+          mastered: [...state.mastered],
+          wrong: [...state.wrong],
+          fmMarks: [...state.fmMarks],
+          tourDone: state.tourDone
+        }));
+      } catch {}
+    }
+
+    function escapeHtml(s) {
+      return String(s)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;');
+    }
+
+    function renderHighlighted(text) {
+      return escapeHtml(text).replace(/\{\{(.*?)\}\}/g, '<span class="hl">$1</span>');
+    }
+
+    function getFeynmanClozeKeys(item) {
+      const keys = [];
+      let idx = 0;
+      String(item.answer).replace(/\{\{(.*?)\}\}/g, () => {
+        keys.push(`${item.id}:${idx++}`);
+        return '';
+      });
+      return keys;
+    }
+
+    function getItemWrongMarksCount(itemId) {
+      const prefix = `${itemId}:`;
+      let n = 0;
+      state.fmMarks.forEach(k => { if (k.startsWith(prefix)) n++; });
+      return n;
+    }
+
+    function syncFeynmanWrongSet(itemId) {
+      const count = getItemWrongMarksCount(itemId);
+      if (count > 0) {
+        state.wrong.add(itemId);
+        state.mastered.delete(itemId);
+      } else {
+        state.wrong.delete(itemId);
+      }
+    }
+
+    function getClozeClass(key) {
+      const v = state.fmViewState[key] || 'hidden';
+      const isMarked = state.fmMarks.has(key);
+      if (v === 'yellow') return 'cloze-yellow';
+      if (v === 'revealed') return 'cloze-revealed';
+      if (v === 'soft-open') return 'cloze-revealed soft-open';
+      return 'cloze-hidden' + (isMarked ? ' has-mark' : '');
+    }
+
+    function initFeynmanCardView(item) {
+      const sig = `${item.id}@${state.onlyWrong ? 'W' : 'N'}`;
+      if (state.fmCardInitId === sig) return;
+      state.fmCardInitId = sig;
+      state.fmViewState = {};
+      state.fmAllOpen = false;
+      const keys = getFeynmanClozeKeys(item);
+      const hasAnyMark = getItemWrongMarksCount(item.id) > 0;
+      keys.forEach(k => {
+        const isMarked = state.fmMarks.has(k);
+        if (state.onlyWrong && hasAnyMark) {
+          state.fmViewState[k] = isMarked ? 'hidden' : 'soft-open';
+        } else {
+          state.fmViewState[k] = 'hidden';
+        }
+      });
+    }
+
+    function renderCloze(item) {
+      initFeynmanCardView(item);
+      let idx = 0;
+      return escapeHtml(item.answer).split('\n').map(line => {
+        if (!line.trim()) return '<div class="fm-gap"></div>';
+        const html = line.replace(/\{\{(.*?)\}\}/g, (_, word) => {
+          const key = `${item.id}:${idx++}`;
+          return `<span data-cloze="${key}" class="${getClozeClass(key)}">${word}</span>`;
+        });
+        return `<p>${html}</p>`;
+      }).join('');
+    }
+
+    // 真实进度 + 卡片情境联动提示语（14条）
+    function getFlashcardHint(item, idx, list) {
+      const tierObj = TIERS.find(t => t.id === state.tier) || TIERS[0];
+      const tierName = tierObj.short;
+      const masteredCount = list.filter(x => state.mastered.has(x.id)).length;
+      const pct = list.length ? Math.round((masteredCount / list.length) * 100) : 0;
+
+      if (state.onlyWrong) return '专程来消灭错题了，先回忆再轻点揭晓';
+      if (item.isEn) return '看懂英文题眼就能拿分，试着直译中文再轻点核对';
+      if (pct === 100 && list.length > 0) return `「${tierName}」已全部打卡，轻点卡片二刷巩固`;
+      if (pct >= 90 && pct < 100) return `只剩最后几张就能刷穿「${tierName}」了，点此验证`;
+      if (pct >= 72 && pct <= 82) return `继续加油！你已完成「${tierName}」${pct}% 的内容，点击看答案`;
+      if (pct >= 48 && pct <= 56) return `「${tierName}」进度过半啦，先回忆再轻点核对`;
+      if (pct >= 22 && pct <= 30) return `已经啃下「${tierName}」约 1/4 了，轻点翻面`;
+      if (masteredCount === 0 && idx === 0) return '先在脑海里过一遍，轻点卡片看答案';
+      if (item.pptRed && idx % 2 === 1) return '老师 PPT 标红高频点，想清关键词再轻点查看';
+      return DAILY_HINTS[idx % DAILY_HINTS.length];
+    }
+
+    function getSourceList(mode) {
+      if (mode === 'flashcard') return FLASHCARDS;
+      if (mode === 'feynman') return FEYNMAN_ITEMS;
+      return POISON_QUIZ;
+    }
+
+    function getFilteredList(mode = state.mode) {
+      return getSourceList(mode).filter(item => {
+        const chOk = state.chapter === '全部' || item.chapter === state.chapter;
+        const tierOk = item.tier <= state.tier;
+        const wrongOk = !state.onlyWrong || state.wrong.has(item.id);
+        return chOk && tierOk && wrongOk;
+      });
+    }
+
+    function resetCardView() {
+      state.index[state.mode] = 0;
+      state.fcRevealed = false;
+      state.fmCardInitId = null;
+      state.fmViewState = {};
+      state.fmAllOpen = false;
+      state.pqSelected = null;
+      state.pqMultiPicks = new Set();
+    }
+
+    function stepIndex(delta, list) {
+      if (!list.length) return;
+      state.fcRevealed = false;
+      state.fmCardInitId = null;
+      state.fmViewState = {};
+      state.fmAllOpen = false;
+      state.pqSelected = null;
+      state.pqMultiPicks = new Set();
+      state.index[state.mode] = (state.index[state.mode] + delta + list.length) % list.length;
+      renderAll(true);
+    }
+
+    function judgeItem(item, isPass) {
+      if (isPass) {
+        state.mastered.add(item.id);
+        state.wrong.delete(item.id);
+      } else {
+        state.wrong.add(item.id);
+        state.mastered.delete(item.id);
+      }
+      persist();
+      const nextList = getFilteredList();
+      state.fcRevealed = false;
+      state.fmCardInitId = null;
+      state.fmViewState = {};
+      state.fmAllOpen = false;
+      state.pqSelected = null;
+      state.pqMultiPicks = new Set();
+      if (nextList.length > 0) {
+        if (state.onlyWrong && isPass) {
+          state.index[state.mode] = state.index[state.mode] % nextList.length;
+        } else {
+          state.index[state.mode] = (state.index[state.mode] + 1) % nextList.length;
+        }
+      }
+      renderAll(true);
+    }
+
+    // 轻量局部刷新顶栏数字与进度条（不重绘按钮列表，彻底消除闪烁）
+    function updateChromeMetrics() {
+      const wrongCount = [...state.wrong].filter(id =>
+        getSourceList(state.mode).some(x => x.id === id)
+      ).length;
+      document.getElementById('wrong-count').textContent = wrongCount;
+
+      const list = getFilteredList();
+      const masteredCount = list.filter(x => state.mastered.has(x.id)).length;
+      const pct = list.length ? Math.round((masteredCount / list.length) * 100) : 0;
+      document.getElementById('progress-label').textContent = `${masteredCount}/${list.length}`;
+      document.getElementById('progress-bar').style.width = `${pct}%`;
+    }
+
+    function renderChrome() {
+      const chEl = document.getElementById('chapter-tabs');
+      chEl.innerHTML = CHAPTERS.map(ch => {
+        const active = state.chapter === ch ? 'active' : '';
+        return `<button type="button" data-ch="${ch}" class="chip ${active}">${ch}</button>`;
+      }).join('');
+      chEl.querySelectorAll('button').forEach(btn => {
+        btn.onclick = () => {
+          state.chapter = btn.dataset.ch;
+          resetCardView();
+          persist();
+          renderAll(true);
+        };
+      });
+
+      const wrongBtn = document.getElementById('wrong-filter-btn');
+      wrongBtn.className = 'wrong-btn' + (state.onlyWrong ? ' active' : '');
+      wrongBtn.onclick = () => {
+        state.onlyWrong = !state.onlyWrong;
+        resetCardView();
+        renderAll(true);
+      };
+
+      document.getElementById('help-btn').onclick = () => startTour();
+
+      const tierEl = document.getElementById('tier-tabs');
+      tierEl.innerHTML = TIERS.map(t => {
+        const active = state.tier === t.id ? 'active' : '';
+        return `<button type="button" data-tier="${t.id}" class="tier-btn ${active}">${t.label}</button>`;
+      }).join('');
+      tierEl.querySelectorAll('button').forEach(btn => {
+        btn.onclick = () => {
+          state.tier = Number(btn.dataset.tier);
+          resetCardView();
+          persist();
+          renderAll(true);
+        };
+      });
+
+      updateChromeMetrics();
+
+      const modes = [
+        { id: 'flashcard', label: '题眼闪卡' },
+        { id: 'feynman', label: '涂黑费曼' },
+        { id: 'poison', label: '题库刷题' }
+      ];
+      const modeEl = document.getElementById('mode-tabs');
+      modeEl.innerHTML = modes.map(m => {
+        const active = state.mode === m.id ? 'active' : '';
+        return `<button type="button" data-mode="${m.id}" class="mode-btn ${active}">
+          <span>${m.label}</span>
+          <span class="mode-bar"></span>
+        </button>`;
+      }).join('');
+      modeEl.querySelectorAll('button').forEach(btn => {
+        btn.onclick = () => {
+          state.mode = btn.dataset.mode;
+          resetCardView();
+          persist();
+          renderAll(true);
+        };
+      });
+    }
+
+    function pagerHtml(idx, total) {
+      return `<div class="pager">
+        <button type="button" data-step="-1" class="pager-btn" aria-label="上一题">‹</button>
+        <span>${idx + 1}/${total}</span>
+        <button type="button" data-step="1" class="pager-btn" aria-label="下一题">›</button>
+      </div>`;
+    }
+
+    function bindPager(stage, list) {
+      stage.querySelectorAll('[data-step]').forEach(btn => {
+        btn.onclick = (e) => {
+          e.stopPropagation();
+          stepIndex(Number(btn.dataset.step), list);
+        };
+      });
+    }
+
+    function renderStage(animate = false) {
+      const stage = document.getElementById('main-stage');
+      const list = getFilteredList();
+
+      if (list.length === 0) {
+        stage.innerHTML = `<div class="empty">
+          <div class="empty-title">${state.onlyWrong ? '当前筛选下已无错题' : '当前分层暂无题目'}</div>
+          <button type="button" id="reset-filter-btn" class="empty-btn">
+            ${state.onlyWrong ? '返回全部题目' : (state.tier < 80 ? '切换到 80% 熟悉' : '切换到 90% 了解')}
+          </button>
+        </div>`;
+        document.getElementById('reset-filter-btn').onclick = () => {
+          if (state.onlyWrong) state.onlyWrong = false;
+          else state.tier = state.tier < 80 ? 80 : 90;
+          resetCardView();
+          persist();
+          renderAll(true);
+        };
+        return;
+      }
+
+      if (state.index[state.mode] >= list.length) state.index[state.mode] = 0;
+      const idx = state.index[state.mode];
+      const item = list[idx];
+
+      if (state.mode === 'flashcard') renderFlashcard(stage, item, idx, list, animate);
+      else if (state.mode === 'feynman') renderFeynman(stage, item, idx, list, animate);
+      else renderPoison(stage, item, idx, list, animate);
+    }
+
+    // ==================== 模式 1：题眼闪卡（极简无蓝色揭晓键 + 动态进度提示 + 原地展开） ====================
+    function renderFlashcard(stage, item, idx, list, animate) {
+      const tierText = item.tier === 60 ? '掌握' : item.tier === 80 ? '熟悉' : '了解';
+      const isWrong = state.wrong.has(item.id);
+      const isMastered = state.mastered.has(item.id);
+      const hintText = getFlashcardHint(item, idx, list);
+
+      stage.innerHTML = `<div class="card-wrap ${animate ? 'card-enter' : ''}">
+        <div id="fc-card" class="card ${state.fcRevealed ? '' : 'clickable'}">
+          <div class="meta-row">
+            <div class="meta-left">
+              <span>${escapeHtml(item.chapter)} · ${tierText}</span>
+              ${item.pptRed ? '<span class="badge badge-red">标红</span>' : ''}
+              ${isWrong ? '<span class="badge badge-wrong">错题</span>' : ''}
+              ${isMastered ? '<span class="badge badge-pass">已过</span>' : ''}
+            </div>
+            ${pagerHtml(idx, list.length)}
+          </div>
+
+          <div class="fc-front">${escapeHtml(item.front)}</div>
+
+          <div id="fc-tap-zone" class="fc-tap-zone ${state.fcRevealed ? 'is-hidden' : ''}">
+            <div class="fc-tap-dot"></div>
+            <div class="fc-hint-text">${escapeHtml(hintText)}</div>
+          </div>
+
+          <div id="fc-back" class="fc-back ${state.fcRevealed ? '' : 'is-hidden'}">
+            <div class="fc-disease">${escapeHtml(item.disease)}</div>
+            <ul class="fc-list">
+              ${item.points.map(p => `<li><span class="bullet">•</span><span>${renderHighlighted(p)}</span></li>`).join('')}
+            </ul>
+          </div>
+        </div>
+
+        <div id="fc-actions" class="sticky-actions ${state.fcRevealed ? '' : 'is-hidden'}">
+          <div class="actions cols-2">
+            <button type="button" id="btn-wrong" class="btn btn-danger">卡壳 · 标红</button>
+            <button type="button" id="btn-pass" class="btn btn-primary">秒杀 · 过</button>
+          </div>
+        </div>
+      </div>`;
+
+      bindPager(stage, list);
+
+      function revealFlashcardInPlace() {
+        if (state.fcRevealed) return;
+        state.fcRevealed = true;
+        const card = document.getElementById('fc-card');
+        const tapZone = document.getElementById('fc-tap-zone');
+        const back = document.getElementById('fc-back');
+        const actions = document.getElementById('fc-actions');
+        if (card) card.classList.remove('clickable');
+        if (tapZone) tapZone.classList.add('is-hidden');
+        if (back) {
+          back.classList.remove('is-hidden');
+          back.classList.add('reveal-anim');
+        }
+        if (actions) {
+          actions.classList.remove('is-hidden');
+          actions.classList.add('reveal-anim');
+        }
+      }
+
+      document.getElementById('fc-card').onclick = revealFlashcardInPlace;
+      document.getElementById('btn-wrong').onclick = () => judgeItem(item, false);
+      document.getElementById('btn-pass').onclick = () => judgeItem(item, true);
+    }
+
+    // ==================== 模式 2：涂黑费曼（全原地局部更新，0 闪白） ====================
+    function updateFeynmanLocalUI(item) {
+      const wrongMarks = getItemWrongMarksCount(item.id);
+      const isMastered = state.mastered.has(item.id);
+
+      const badgeSlot = document.getElementById('fm-status-badges');
+      if (badgeSlot) {
+        badgeSlot.innerHTML =
+          (wrongMarks > 0 ? `<span class="badge badge-warn">错点 ${wrongMarks}</span>` : '') +
+          (isMastered && wrongMarks === 0 ? '<span class="badge badge-pass">已过</span>' : '');
+      }
+
+      const hintEl = document.getElementById('fm-state-hint');
+      if (hintEl) {
+        hintEl.textContent = state.onlyWrong && wrongMarks > 0
+          ? '错题模式：仅重测黄边错点'
+          : '点1下揭晓 · 再点变荧光黄入错题';
+      }
+
+      const toggleEl = document.getElementById('toggle-all-cloze');
+      if (toggleEl) {
+        toggleEl.textContent = state.fmAllOpen ? '全部遮住' : '全部揭晓';
+      }
+
+      const btn = document.getElementById('fm-main-btn');
+      if (btn) {
+        if (wrongMarks > 0) {
+          btn.className = 'btn btn-warn';
+          btn.textContent = `保留 ${wrongMarks} 处错点 · 下一题`;
+          btn.dataset.action = 'keep';
+        } else {
+          btn.className = 'btn btn-primary';
+          btn.textContent = '能默写 · 下一题';
+          btn.dataset.action = 'pass';
+        }
+      }
+
+      updateChromeMetrics();
+    }
+
+    function renderFeynman(stage, item, idx, list, animate) {
+      initFeynmanCardView(item);
+
+      stage.innerHTML = `<div class="card-wrap ${animate ? 'card-enter' : ''}">
+        <div class="card">
+          <div class="meta-row">
+            <div class="meta-left">
+              <span>${escapeHtml(item.chapter)} · ${escapeHtml(item.qType)}</span>
+              <span id="fm-status-badges" style="display:inline-flex;gap:5px;align-items:center"></span>
+            </div>
+            ${pagerHtml(idx, list.length)}
+          </div>
+
+          <div class="fm-q">${escapeHtml(item.question)}</div>
+
+          <div class="fm-tools">
+            <span id="fm-state-hint" class="fm-state-hint"></span>
+            <button type="button" id="toggle-all-cloze" class="fm-toggle"></button>
+          </div>
+
+          <div id="cloze-body" class="fm-body">
+            ${renderCloze(item)}
+          </div>
+        </div>
+
+        <div class="sticky-actions">
+          <div class="actions cols-1">
+            <button type="button" id="fm-main-btn" class="btn btn-primary"></button>
+          </div>
+        </div>
+      </div>`;
+
+      bindPager(stage, list);
+      updateFeynmanLocalUI(item);
+
+      const bodyEl = document.getElementById('cloze-body');
+      bodyEl.querySelectorAll('[data-cloze]').forEach(el => {
+        el.onclick = () => {
+          const k = el.dataset.cloze;
+          const cur = state.fmViewState[k] || 'hidden';
+
+          if (cur === 'hidden') {
+            state.fmViewState[k] = 'revealed';
+            if (state.onlyWrong && state.fmMarks.has(k)) {
+              state.fmMarks.delete(k);
+              syncFeynmanWrongSet(item.id);
+              persist();
+            }
+          } else if (cur === 'revealed' || cur === 'soft-open') {
+            state.fmViewState[k] = 'yellow';
+            state.fmMarks.add(k);
+            syncFeynmanWrongSet(item.id);
+            persist();
+          } else {
+            state.fmViewState[k] = 'hidden';
+            state.fmMarks.delete(k);
+            syncFeynmanWrongSet(item.id);
+            persist();
+          }
+
+          // 原地仅更新被点中词块的样式类，整张卡片 0 闪白、滚动位置纹丝不动
+          el.className = getClozeClass(k);
+          updateFeynmanLocalUI(item);
+        };
+      });
+
+      document.getElementById('toggle-all-cloze').onclick = () => {
+        state.fmAllOpen = !state.fmAllOpen;
+        const keys = getFeynmanClozeKeys(item);
+        keys.forEach(k => {
+          state.fmViewState[k] = state.fmAllOpen
+            ? (state.fmMarks.has(k) ? 'yellow' : 'revealed')
+            : 'hidden';
+        });
+        bodyEl.querySelectorAll('[data-cloze]').forEach(el => {
+          el.className = getClozeClass(el.dataset.cloze);
+        });
+        updateFeynmanLocalUI(item);
+      };
+
+      document.getElementById('fm-main-btn').onclick = (e) => {
+        if (e.currentTarget.dataset.action === 'keep') {
+          syncFeynmanWrongSet(item.id);
+          persist();
+          stepIndex(1, getFilteredList());
+        } else {
+          judgeItem(item, true);
+        }
+      };
+    }
+
+    // ==================== 模式 3：题库刷题（支持单选/多选 · 原地标色展开对比，0 闪白） ====================
+    function renderPoison(stage, item, idx, list, animate) {
+      const isMulti = Array.isArray(item.answer);
+      const ansSet = new Set(isMulti ? item.answer : [item.answer]);
+      const answered = state.pqSelected !== null;
+      const isWrong = state.wrong.has(item.id);
+      const isMastered = state.mastered.has(item.id);
+
+      stage.innerHTML = `<div class="card-wrap ${animate ? 'card-enter' : ''}">
+        <div class="card">
+          <div class="meta-row">
+            <div class="meta-left">
+              <span>${escapeHtml(item.chapter)} · ${escapeHtml(item.tag)}</span>
+              ${isMulti ? '<span class="badge badge-multi">多选</span>' : ''}
+              <span id="pq-status-badges" style="display:inline-flex;gap:5px;align-items:center">
+                ${isWrong ? '<span class="badge badge-wrong">错题</span>' : ''}
+                ${isMastered ? '<span class="badge badge-pass">已过</span>' : ''}
+              </span>
+            </div>
+            ${pagerHtml(idx, list.length)}
+          </div>
+
+          <div class="pq-q">${escapeHtml(item.question)}</div>
+
+          <div id="pq-opts" class="opts">
+            ${item.options.map((opt, i) => {
+              let cls = 'opt-btn';
+              if (answered) {
+                const picked = isMulti ? state.pqSelected.includes(i) : state.pqSelected === i;
+                if (ansSet.has(i) && picked) cls += ' correct';
+                else if (ansSet.has(i) && !picked) cls += (isMulti ? ' missed' : ' correct');
+                else if (picked) cls += ' wrong';
+                else cls += ' dim';
+              } else if (isMulti && state.pqMultiPicks.has(i)) {
+                cls += ' selected';
+              }
+              return `<button type="button" data-opt="${i}" class="${cls}">
+                <span class="opt-key">${String.fromCharCode(65 + i)}.</span>
+                <span>${escapeHtml(opt)}</span>
+              </button>`;
+            }).join('')}
+          </div>
+
+          <div id="pq-compare" class="compare-box ${answered ? '' : 'is-hidden'}">
+            ${item.compare.map(([k, v]) => `
+              <div class="compare-row">
+                <span class="compare-k">${escapeHtml(k)}</span>
+                <span class="compare-v">${escapeHtml(v)}</span>
+              </div>
+            `).join('')}
+          </div>
+        </div>
+
+        ${isMulti ? `<div id="pq-submit-wrap" class="sticky-actions ${answered ? 'is-hidden' : ''}">
+          <div class="actions cols-1">
+            <button type="button" id="pq-submit" class="btn btn-primary" ${state.pqMultiPicks.size ? '' : 'style="opacity:0.5"'}>
+              ${state.pqMultiPicks.size ? `确认提交（已选 ${state.pqMultiPicks.size} 项）` : '请点选所有正确项'}
+            </button>
+          </div>
+        </div>` : ''}
+
+        <div id="pq-actions" class="sticky-actions ${answered ? '' : 'is-hidden'}">
+          <div class="actions cols-1">
+            <button type="button" id="pq-next" class="btn btn-primary">下一题</button>
+          </div>
+        </div>
+      </div>`;
+
+      bindPager(stage, list);
+
+      const optBtns = [...document.getElementById('pq-opts').querySelectorAll('[data-opt]')];
+      const finalizeAnswer = (pickedArr) => {
+        state.pqSelected = isMulti ? pickedArr : pickedArr[0];
+        const ok = pickedArr.length === ansSet.size && pickedArr.every(x => ansSet.has(x));
+        if (ok) {
+          state.mastered.add(item.id);
+          state.wrong.delete(item.id);
+        } else {
+          state.wrong.add(item.id);
+          state.mastered.delete(item.id);
+        }
+        persist();
+
+        // 原地更新选项高亮与对比框，0 闪白
+        const pickSet = new Set(pickedArr);
+        optBtns.forEach((b, i) => {
+          if (ansSet.has(i) && pickSet.has(i)) b.className = 'opt-btn correct';
+          else if (ansSet.has(i) && !pickSet.has(i)) b.className = isMulti ? 'opt-btn missed' : 'opt-btn correct';
+          else if (pickSet.has(i)) b.className = 'opt-btn wrong';
+          else b.className = 'opt-btn dim';
+        });
+        const badges = document.getElementById('pq-status-badges');
+        if (badges) {
+          badges.innerHTML = ok
+            ? '<span class="badge badge-pass">已过</span>'
+            : '<span class="badge badge-wrong">错题</span>';
+        }
+        const subWrap = document.getElementById('pq-submit-wrap');
+        if (subWrap) subWrap.classList.add('is-hidden');
+        const cmp = document.getElementById('pq-compare');
+        if (cmp) { cmp.classList.remove('is-hidden'); cmp.classList.add('reveal-anim'); }
+        const act = document.getElementById('pq-actions');
+        if (act) { act.classList.remove('is-hidden'); act.classList.add('reveal-anim'); }
+        updateChromeMetrics();
+      };
+
+      optBtns.forEach(btn => {
+        btn.onclick = () => {
+          if (state.pqSelected !== null) return;
+          const pick = Number(btn.dataset.opt);
+          if (!isMulti) {
+            finalizeAnswer([pick]);
+          } else {
+            if (state.pqMultiPicks.has(pick)) {
+              state.pqMultiPicks.delete(pick);
+              btn.className = 'opt-btn';
+            } else {
+              state.pqMultiPicks.add(pick);
+              btn.className = 'opt-btn selected';
+            }
+            const subBtn = document.getElementById('pq-submit');
+            if (subBtn) {
+              const n = state.pqMultiPicks.size;
+              subBtn.style.opacity = n ? '1' : '0.5';
+              subBtn.textContent = n ? `确认提交（已选 ${n} 项）` : '请点选所有正确项';
+            }
+          }
+        };
+      });
+
+      const subBtn = document.getElementById('pq-submit');
+      if (subBtn) {
+        subBtn.onclick = () => {
+          if (state.pqSelected !== null || state.pqMultiPicks.size === 0) return;
+          finalizeAnswer([...state.pqMultiPicks].sort((a, b) => a - b));
+        };
+      }
+
+      document.getElementById('pq-next').onclick = () => {
+        const nextList = getFilteredList();
+        state.pqSelected = null;
+        state.pqMultiPicks = new Set();
+        if (nextList.length > 0) {
+          const removed = state.onlyWrong && !state.wrong.has(item.id);
+          state.index[state.mode] = removed
+            ? state.index[state.mode] % nextList.length
+            : (state.index[state.mode] + 1) % nextList.length;
+        }
+        renderAll(true);
+      };
+    }
+
+    // ==================== 聚光灯 + 奶油白毛玻璃新手向导 ====================
+    const tourState = { active: false, step: 0, restoreMode: null, restoreWrong: false };
+
+    const TOUR_STEPS = [
+      {
+        selector: '#tier-row',
+        pad: 6,
+        radius: 12,
+        title: '先刷 60% 掌握，分层递进',
+        desc: '顶部按章节定向切换；建议先吃透「60% 掌握」标红必考点，再进阶 80% 熟悉与 90% 了解。'
+      },
+      {
+        selector: '#bottom-nav',
+        pad: 2,
+        radius: 14,
+        title: '三种刷分模式自由切换',
+        desc: `碎片时间轻点「题眼闪卡」看答案，大题与英文题用「涂黑费曼」，单选直刷 ${POISON_QUIZ.length} 道高频与课后题。`
+      },
+      {
+        selector: '#cloze-body',
+        pad: 8,
+        radius: 14,
+        beforeShow: () => {
+          state.onlyWrong = false;
+          state.mode = 'feynman';
+          state.fmCardInitId = null;
+          renderAll(false);
+        },
+        title: '涂黑三态 · 0 闪白精准标错',
+        desc: '默背答案后点 1 下揭晓；背错了再点 1 下亮起 <span class="pill-y">荧光黄</span> 自动入错题；再点 1 下回黑块。'
+      },
+      {
+        selector: '#wrong-filter-btn',
+        pad: 5,
+        radius: 999,
+        title: '错题开关 · 只重考标黄错点',
+        desc: '开启「错题」二刷费曼题时，会背的空默认敞开，只把荧光黄错点收成黄边黑块定向重测。点旁边的 ? 可随时重播。'
+      }
+    ];
+
+    function positionTour() {
+      if (!tourState.active) return;
+      const step = TOUR_STEPS[tourState.step];
+      const target = document.querySelector(step.selector);
+      const spot = document.getElementById('tour-spot');
+      const card = document.getElementById('tour-card');
+      if (!target) return;
+
+      const rect = target.getBoundingClientRect();
+      const pad = step.pad ?? 6;
+      const vw = window.innerWidth;
+      const vh = window.innerHeight;
+
+      const sLeft = Math.max(6, rect.left - pad);
+      const sTop = Math.max(6, rect.top - pad);
+      const sWidth = Math.min(vw - 12, rect.width + pad * 2);
+      const sHeight = Math.min(vh - 12, Math.min(rect.height + pad * 2, vh * 0.44));
+
+      spot.style.left = `${sLeft}px`;
+      spot.style.top = `${sTop}px`;
+      spot.style.width = `${sWidth}px`;
+      spot.style.height = `${sHeight}px`;
+      spot.style.borderRadius = `${step.radius || 14}px`;
+
+      const cardRect = card.getBoundingClientRect();
+      const cardH = cardRect.height || 180;
+      const cardW = cardRect.width || Math.min(332, vw - 28);
+      const spaceBelow = vh - (sTop + sHeight);
+      const spaceAbove = sTop;
+
+      let cTop;
+      if (spaceBelow >= cardH + 22) {
+        cTop = sTop + sHeight + 14;
+      } else if (spaceAbove >= cardH + 22) {
+        cTop = sTop - cardH - 14;
+      } else {
+        cTop = Math.max(16, Math.min(vh - cardH - 16, (vh - cardH) / 2));
+      }
+      const cLeft = Math.max(14, Math.min(vw - cardW - 14, (vw - cardW) / 2));
+      card.style.top = `${cTop}px`;
+      card.style.left = `${cLeft}px`;
+    }
+
+    function renderTourStep() {
+      const step = TOUR_STEPS[tourState.step];
+      if (step.beforeShow) step.beforeShow();
+
+      document.getElementById('tour-step-pill').textContent = `${tourState.step + 1} / ${TOUR_STEPS.length}`;
+      document.getElementById('tour-title').textContent = step.title;
+      document.getElementById('tour-desc').innerHTML = step.desc;
+      document.getElementById('tour-prev').style.display = tourState.step === 0 ? 'none' : 'inline-block';
+      document.getElementById('tour-next').textContent =
+        tourState.step === TOUR_STEPS.length - 1 ? '开始刷分' : '下一步';
+      document.getElementById('tour-dots').innerHTML = TOUR_STEPS.map((_, i) =>
+        `<span class="tour-dot ${i === tourState.step ? 'active' : ''}"></span>`
+      ).join('');
+
+      requestAnimationFrame(() => positionTour());
+    }
+
+    function startTour() {
+      tourState.active = true;
+      tourState.step = 0;
+      tourState.restoreMode = state.mode;
+      tourState.restoreWrong = state.onlyWrong;
+      document.getElementById('tour-root').classList.add('open');
+      renderTourStep();
+    }
+
+    function endTour() {
+      tourState.active = false;
+      state.tourDone = true;
+      document.getElementById('tour-root').classList.remove('open');
+      if (tourState.restoreMode) {
+        state.mode = tourState.restoreMode;
+        state.onlyWrong = tourState.restoreWrong;
+        state.fmCardInitId = null;
+      }
+      persist();
+      renderAll(false);
+    }
+
+    document.getElementById('tour-skip').onclick = endTour;
+    document.getElementById('tour-blocker').onclick = () => {
+      if (tourState.step < TOUR_STEPS.length - 1) {
+        tourState.step++;
+        renderTourStep();
+      } else {
+        endTour();
+      }
+    };
+    document.getElementById('tour-prev').onclick = () => {
+      if (tourState.step > 0) {
+        tourState.step--;
+        renderTourStep();
+      }
+    };
+    document.getElementById('tour-next').onclick = () => {
+      if (tourState.step < TOUR_STEPS.length - 1) {
+        tourState.step++;
+        renderTourStep();
+      } else {
+        endTour();
+      }
+    };
+    window.addEventListener('resize', positionTour);
+
+    document.addEventListener('keydown', (e) => {
+      if (tourState.active) {
+        if (e.key === 'Escape') endTour();
+        else if (e.key === 'ArrowRight' || e.key === 'Enter') {
+          if (tourState.step < TOUR_STEPS.length - 1) { tourState.step++; renderTourStep(); }
+          else endTour();
+        } else if (e.key === 'ArrowLeft' && tourState.step > 0) {
+          tourState.step--; renderTourStep();
+        }
+        return;
+      }
+      const list = getFilteredList();
+      if (!list.length) return;
+      if (e.key === 'ArrowLeft') {
+        stepIndex(-1, list);
+        return;
+      }
+      if (e.key === 'ArrowRight') {
+        stepIndex(1, list);
+        return;
+      }
+      if (state.mode !== 'flashcard') return;
+      const item = list[state.index.flashcard % list.length];
+      if (e.code === 'Space') {
+        e.preventDefault();
+        const card = document.getElementById('fc-card');
+        if (!state.fcRevealed && card) card.click();
+      } else if (state.fcRevealed && e.key === '1') {
+        judgeItem(item, false);
+      } else if (state.fcRevealed && e.key === '2') {
+        judgeItem(item, true);
+      }
+    });
+
+    function renderAll(animate = false) {
+      renderChrome();
+      renderStage(animate);
+    }
+
+    renderAll(false);
+    if (!state.tourDone) {
+      setTimeout(startTour, 260);
+    }
+  </script>
+</body>
+</html>
