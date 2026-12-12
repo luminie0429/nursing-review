@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="内护刷分" />
+  <title>内科护理学 · 分层刷分</title>
+  <style>
+    :root {
+      --bg: #f7f8fa;
+      --card: #ffffff;
+      --fg: #18181b;
+      --muted: #64748b;
+      --border: #e4e7ec;
+      --secondary: #eef1f5;
+      --primary: #2563eb;
+      --primary-soft: rgba(37, 99, 235, 0.10);
+      --error: #dc2626;
+      --error-bg: rgba(220, 38, 38, 0.10);
+      --success: #16a34a;
+      --shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #0f1115;
+        --card: #181b21;
+        --fg: #f1f5f9;
+        --muted: #94a3b8;
+        --border: #2a2f3a;
+        --secondary: #222630;
+        --primary: #3b82f6;
+        --primary-soft: rgba(59, 130, 246, 0.16);
+        --error: #f87171;
+        --error-bg: rgba(248, 113, 113, 0.15);
+        --success: #4ade80;
+        --shadow: 0 2px 10px rgba(0, 0, 0, 0.32);
+      }
+    }
+    *, *::before, *::after {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg);
+      color: var(--fg);
+      font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Segoe UI", Roboto, sans-serif;
+      -webkit-font-smoothing: antialiased;
+      min-height: 100vh;
+      min-height: 100dvh;
+    }
+    .wrap {
+      max-width: 512px;
+      margin: 0 auto;
+      padding: calc(20px + env(safe-area-inset-top)) 14px calc(28px + env(safe-area-inset-bottom));
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .hero {
+      padding: 4px 2px 2px;
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .hero-title {
+      font-size: 21px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      line-height: 1.25;
+    }
+    .hero-sub {
+      margin-top: 4px;
+      font-size: 12.5px;
+      color: var(--muted);
+    }
+    .hero-pill {
+      flex-shrink: 0;
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--primary);
+      background: var(--primary-soft);
+      padding: 4px 9px;
+      border-radius: 999px;
+      font-variant-numeric: tabular-nums;
+    }
+    .list {
+      display: flex;
+      flex-direction: column;
+      gap: 11px;
+    }
+    .sys-card {
+      display: block;
+      text-decoration: none;
+      color: inherit;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 15px 15px 13px;
+      box-shadow: var(--shadow);
+      transition: transform 0.12s ease, border-color 0.15s ease;
+    }
+    .sys-card:active {
+      transform: scale(0.985);
+      border-color: var(--primary);
+    }
+    .sys-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .sys-left {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      min-width: 0;
+    }
+    .sys-num {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--primary);
+      background: var(--primary-soft);
+      padding: 3px 7px;
+      border-radius: 7px;
+      font-variant-numeric: tabular-nums;
+    }
+    .sys-name {
+      font-size: 16.5px;
+      font-weight: 700;
+    }
+    .sys-ver {
+      font-size: 11px;
+      color: var(--muted);
+      font-weight: 500;
+    }
+    .sys-right {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+    .badge-err {
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--error);
+      background: var(--error-bg);
+      padding: 3px 8px;
+      border-radius: 999px;
+      font-variant-numeric: tabular-nums;
+    }
+    .sys-arrow {
+      font-size: 18px;
+      color: var(--muted);
+      line-height: 1;
+    }
+    .sys-sub {
+      margin-top: 7px;
+      font-size: 12px;
+      line-height: 1.5;
+      color: var(--muted);
+    }
+    .sys-meta {
+      margin-top: 11px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 11.5px;
+      color: var(--muted);
+      font-variant-numeric: tabular-nums;
+    }
+    .sys-pct {
+      font-weight: 600;
+      color: var(--fg);
+    }
+    .bar-track {
+      margin-top: 6px;
+      height: 4px;
+      border-radius: 999px;
+      background: var(--secondary);
+      overflow: hidden;
+    }
+    .bar-fill {
+      height: 100%;
+      width: 0%;
+      border-radius: 999px;
+      background: var(--primary);
+      transition: width 0.3s ease;
+    }
+    .bar-fill.done { background: var(--success); }
+    .upcoming {
+      margin-top: 2px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      align-items: center;
+    }
+    .up-label {
+      font-size: 11.5px;
+      color: var(--muted);
+      margin-right: 2px;
+    }
+    .up-chip {
+      font-size: 11.5px;
+      color: var(--muted);
+      background: var(--secondary);
+      padding: 5px 10px;
+      border-radius: 999px;
+      opacity: 0.72;
+    }
+    .foot {
+      margin-top: 8px;
+      text-align: center;
+      font-size: 11.5px;
+      line-height: 1.6;
+      color: var(--muted);
+      opacity: 0.85;
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header class="hero">
+      <div>
+        <div class="hero-title">内科护理学 · 分层刷分</div>
+        <div class="hero-sub">60% 掌握 → 80% 熟悉 → 90% 了解 · 本地自动存进度</div>
+      </div>
+      <span id="total-pill" class="hero-pill">已上线 3 系统</span>
+    </header>
+
+    <main id="sys-list" class="list"></main>
+
+    <section id="upcoming-row" class="upcoming"></section>
+
+    <footer class="foot">
+      iPhone 点 Safari 底部「分享 → 添加到主屏幕」即可像 App 一样全屏刷题
+    </footer>
+  </div>
+
+  <script>
+    const SYSTEMS = [
+  {
+    "num": "01",
+    "name": "呼吸系统",
+    "ver": "v3",
+    "slug": "resp",
+    "src_file": "呼吸系统_分层刷分_v3.html",
+    "out_file": "resp.html",
+    "subtitle": "总论 · COPD · 哮喘 · 肺炎 · 肺结核 · 呼衰/ARDS · 机械通气 · 肺癌",
+    "storage_keys": [
+      "fudan_resp_study_v3",
+      "fudan_resp_study_v2",
+      "fudan_resp_study_v1"
+    ],
+    "counts": {
+      "fc": 56,
+      "fm": 27,
+      "pq": 83
+    },
+    "total": 166
+  },
+  {
+    "num": "02",
+    "name": "循环系统",
+    "ver": "v2",
+    "slug": "cv",
+    "src_file": "循环系统_分层刷分_v2.html",
+    "out_file": "cv.html",
+    "subtitle": "总论 · 心力衰竭 · 心律失常 · 冠心病 · 高血压 · 心肌疾病",
+    "storage_keys": [
+      "fudan_cv_study_v2",
+      "fudan_cv_study_v1"
+    ],
+    "counts": {
+      "fc": 29,
+      "fm": 14,
+      "pq": 85
+    },
+    "total": 128
+  },
+  {
+    "num": "03",
+    "name": "消化系统",
+    "ver": "v2",
+    "slug": "gi",
+    "src_file": "消化系统_分层刷分_v2.html",
+    "out_file": "gi.html",
+    "subtitle": "总论 · 胃炎 · 消化性溃疡 · 上消化道出血 · IBD · 肝硬化 · 肝性脑病 · 胰腺炎 · 肝癌",
+    "storage_keys": [
+      "fudan_gi_study_v2",
+      "fudan_gi_study_v1"
+    ],
+    "counts": {
+      "fc": 33,
+      "fm": 13,
+      "pq": 92
+    },
+    "total": 138
+  },
+  {
+    "num": "04",
+    "name": "泌尿系统",
+    "ver": "v2",
+    "slug": "urinary",
+    "src_file": "泌尿系统_分层刷分_v2.html",
+    "out_file": "urinary.html",
+    "subtitle": "总论与肾活检 · 肾小球肾炎 · 肾病综合征 · 尿路感染 · AKI · CKD · 血透与腹透",
+    "storage_keys": [
+      "fudan_urinary_study_v2",
+      "fudan_urinary_study_v1"
+    ],
+    "counts": {
+      "fc": 22,
+      "fm": 12,
+      "pq": 65
+    },
+    "total": 99
+  }
+];
+    const UPCOMING = ["05 血液系统", "06 内分泌系统", "07 神经系统"];
+
+    function readProgress(keys) {
+      try {
+        for (const k of keys) {
+          const raw = localStorage.getItem(k);
+          if (raw) {
+            const obj = JSON.parse(raw);
+            return {
+              mastered: Array.isArray(obj.mastered) ? obj.mastered.length : 0,
+              wrong: Array.isArray(obj.wrong) ? obj.wrong.length : 0
+            };
+          }
+        }
+      } catch {}
+      return { mastered: 0, wrong: 0 };
+    }
+
+    function render() {
+      const listEl = document.getElementById('sys-list');
+      let sumMastered = 0;
+      let sumTotal = 0;
+
+      listEl.innerHTML = SYSTEMS.map(s => {
+        const p = readProgress(s.storage_keys);
+        const pct = s.total ? Math.min(100, Math.round((p.mastered / s.total) * 100)) : 0;
+        sumMastered += p.mastered;
+        sumTotal += s.total;
+        return `<a class="sys-card" href="./${s.out_file}">
+          <div class="sys-top">
+            <div class="sys-left">
+              <span class="sys-num">${s.num}</span>
+              <span class="sys-name">${s.name}</span>
+              <span class="sys-ver">${s.ver}</span>
+            </div>
+            <div class="sys-right">
+              ${p.wrong > 0 ? `<span class="badge-err">错题 ${p.wrong}</span>` : ''}
+              <span class="sys-arrow">›</span>
+            </div>
+          </div>
+          <div class="sys-sub">${s.subtitle}</div>
+          <div class="sys-meta">
+            <span>闪卡 ${s.counts.fc} · 费曼 ${s.counts.fm} · 原题 ${s.counts.pq}</span>
+            <span class="sys-pct">${p.mastered}/${s.total}（${pct}%）</span>
+          </div>
+          <div class="bar-track">
+            <div class="bar-fill ${pct === 100 ? 'done' : ''}" style="width:${pct}%"></div>
+          </div>
+        </a>`;
+      }).join('');
+
+      document.getElementById('total-pill').textContent =
+        sumMastered > 0 ? `总已过 ${sumMastered}/${sumTotal}` : `共 ${sumTotal} 题`;
+
+      const upEl = document.getElementById('upcoming-row');
+      upEl.innerHTML = '<span class="up-label">待上线：</span>' +
+        UPCOMING.map(u => `<span class="up-chip">${u}</span>`).join('');
+    }
+
+    render();
+    window.addEventListener('pageshow', render);
+  </script>
+</body>
+</html>

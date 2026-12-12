@@ -1,0 +1,3784 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <title>内科护理学 · 泌尿系统分层刷分 v2</title>
+  <style>
+    :root {
+      --bg: #f7f8fa;
+      --bg-bar: rgba(247, 248, 250, 0.88);
+      --card: #ffffff;
+      --fg: #18181b;
+      --muted: #64748b;
+      --hint: rgba(24, 24, 27, 0.44);
+      --border: #e4e7ec;
+      --secondary: #eef1f5;
+      --primary: #2563eb;
+      --primary-fg: #ffffff;
+      --error: #dc2626;
+      --error-bg: rgba(220, 38, 38, 0.10);
+      --error-bd: rgba(220, 38, 38, 0.35);
+      --success: #16a34a;
+      --success-bg: rgba(22, 163, 74, 0.12);
+      --warn-bg: #fef08a;
+      --warn-fg: #713f12;
+      --warn-bd: #eab308;
+      --warn-soft: rgba(234, 179, 8, 0.18);
+      --glass-bg: rgba(255, 253, 249, 0.84);
+      --glass-bd: rgba(255, 255, 255, 0.92);
+      --glass-fg: #1e293b;
+      --glass-muted: #475569;
+      --shadow: 0 1px 3px rgba(15, 23, 42, 0.05);
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #0f1115;
+        --bg-bar: rgba(15, 17, 21, 0.88);
+        --card: #181b21;
+        --fg: #f1f5f9;
+        --muted: #94a3b8;
+        --hint: rgba(241, 245, 249, 0.45);
+        --border: #2a2f3a;
+        --secondary: #222630;
+        --primary: #3b82f6;
+        --primary-fg: #ffffff;
+        --error: #f87171;
+        --error-bg: rgba(248, 113, 113, 0.15);
+        --error-bd: rgba(248, 113, 113, 0.40);
+        --success: #4ade80;
+        --success-bg: rgba(74, 222, 128, 0.14);
+        --warn-bg: #fde047;
+        --warn-fg: #422006;
+        --warn-bd: #facc15;
+        --warn-soft: rgba(250, 204, 21, 0.22);
+        --glass-bg: rgba(248, 250, 252, 0.88);
+        --glass-bd: rgba(255, 255, 255, 0.92);
+        --glass-fg: #0f172a;
+        --glass-muted: #475569;
+        --shadow: 0 1px 3px rgba(0, 0, 0, 0.35);
+      }
+    }
+    *, *::before, *::after {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg);
+      color: var(--fg);
+      font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Segoe UI", Roboto, sans-serif;
+      -webkit-font-smoothing: antialiased;
+      min-height: 100vh;
+      min-height: 100dvh;
+    }
+    button {
+      font: inherit;
+      color: inherit;
+      background: none;
+      border: none;
+      padding: 0;
+      cursor: pointer;
+    }
+    .app {
+      max-width: 512px;
+      margin: 0 auto;
+      min-height: 100vh;
+      min-height: 100dvh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* 顶栏两行极简结构 */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: var(--bg);
+      border-bottom: 1px solid var(--border);
+      padding: 8px 12px 8px;
+      padding-top: calc(8px + env(safe-area-inset-top));
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+    .row-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+    }
+    .chapter-tabs {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      overflow-x: auto;
+      min-width: 0;
+      padding: 2px 0;
+      scrollbar-width: none;
+      -ms-overflow-style: none;
+    }
+    .chapter-tabs::-webkit-scrollbar { display: none; }
+    .chip {
+      flex-shrink: 0;
+      font-size: 12px;
+      line-height: 1;
+      padding: 7px 10px;
+      border-radius: 999px;
+      font-weight: 500;
+      background: var(--secondary);
+      color: var(--muted);
+      transition: background 0.15s, color 0.15s;
+    }
+    .chip.active {
+      background: var(--primary);
+      color: var(--primary-fg);
+    }
+    .top-right-tools {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      flex-shrink: 0;
+    }
+    .wrong-btn {
+      flex-shrink: 0;
+      font-size: 12px;
+      font-weight: 500;
+      padding: 5px 9px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--muted);
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      transition: all 0.15s;
+    }
+    .wrong-btn.active {
+      background: var(--error-bg);
+      border-color: var(--error);
+      color: var(--error);
+    }
+    .dot-err {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--error);
+      display: inline-block;
+    }
+    .help-btn {
+      width: 26px;
+      height: 26px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.15s;
+    }
+    .help-btn:active {
+      background: var(--secondary);
+      color: var(--fg);
+    }
+    .row-tier {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+    }
+    .tier-group {
+      flex: 1;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      padding: 2px;
+      border-radius: 9px;
+      background: var(--secondary);
+      border: 1px solid var(--border);
+    }
+    .tier-btn {
+      font-size: 12px;
+      font-weight: 500;
+      padding: 5px 4px;
+      border-radius: 7px;
+      color: var(--muted);
+      transition: all 0.15s;
+    }
+    .tier-btn.active {
+      background: var(--card);
+      color: var(--fg);
+      box-shadow: var(--shadow);
+    }
+    .progress-label {
+      flex-shrink: 0;
+      font-size: 12px;
+      font-variant-numeric: tabular-nums;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      color: var(--muted);
+    }
+    .progress-track {
+      width: 100%;
+      height: 3px;
+      border-radius: 999px;
+      background: var(--secondary);
+      overflow: hidden;
+    }
+    .progress-fill {
+      height: 100%;
+      background: var(--primary);
+      width: 0%;
+      transition: width 0.25s ease;
+    }
+
+    /* 主内容区 */
+    .stage {
+      flex: 1;
+      padding: 11px 12px calc(66px + env(safe-area-inset-bottom));
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .card-wrap {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .card-wrap.card-enter {
+      animation: fadeSlide 0.16s ease-out;
+    }
+    @keyframes fadeSlide {
+      from { opacity: 0; transform: translateY(5px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes revealIn {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .reveal-anim {
+      animation: revealIn 0.16s ease-out;
+    }
+    .card {
+      flex: 1;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 15px;
+      padding: 14px 14px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+    }
+    .card.clickable {
+      cursor: pointer;
+      user-select: none;
+    }
+    .card.clickable:active {
+      background: var(--card);
+    }
+    .meta-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 12px;
+      color: var(--muted);
+      margin-bottom: 10px;
+    }
+    .meta-left {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 5px;
+    }
+    .badge {
+      font-size: 11px;
+      padding: 2px 6px;
+      border-radius: 5px;
+      font-weight: 500;
+    }
+    .badge-red { color: var(--error); font-weight: 600; padding: 0; }
+    .badge-wrong { background: var(--error-bg); color: var(--error); }
+    .badge-warn { background: var(--warn-bg); color: var(--warn-fg); font-weight: 600; }
+    .badge-pass { background: var(--success-bg); color: var(--success); }
+    .pager {
+      display: inline-flex;
+      align-items: center;
+      gap: 2px;
+      flex-shrink: 0;
+      font-variant-numeric: tabular-nums;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    }
+    .pager-btn {
+      width: 26px;
+      height: 26px;
+      border-radius: 6px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--muted);
+      font-size: 16px;
+    }
+    .pager-btn:active { background: var(--secondary); }
+
+    /* 题眼闪卡（极简动态提示区） */
+    .fc-front {
+      font-size: 16.5px;
+      font-weight: 600;
+      line-height: 1.55;
+      color: var(--fg);
+    }
+    .fc-tap-zone {
+      flex: 1;
+      min-height: 180px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 24px 18px;
+      gap: 8px;
+    }
+    .fc-hint-text {
+      font-size: 13.5px;
+      line-height: 1.65;
+      color: var(--hint);
+      max-width: 260px;
+      font-weight: 450;
+    }
+    .fc-tap-dot {
+      width: 28px;
+      height: 3px;
+      border-radius: 999px;
+      background: var(--border);
+      opacity: 0.85;
+    }
+    .fc-back {
+      margin-top: 13px;
+      padding-top: 12px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+    .fc-disease {
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--primary);
+    }
+    .fc-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      font-size: 14px;
+      line-height: 1.55;
+    }
+    .fc-list li {
+      display: flex;
+      gap: 7px;
+    }
+    .bullet { color: var(--muted); user-select: none; }
+    .hl { color: var(--error); font-weight: 600; }
+
+    /* 涂黑费曼三态（0闪白平滑微过渡） */
+    .fm-q {
+      font-size: 14.5px;
+      font-weight: 600;
+      line-height: 1.55;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--border);
+      white-space: pre-line;
+    }
+    .fm-tools {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 6px 0 3px;
+    }
+    .fm-state-hint {
+      font-size: 11px;
+      color: var(--muted);
+    }
+    .fm-toggle {
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--primary);
+      padding: 3px 4px;
+    }
+    .fm-body {
+      font-size: 14px;
+      line-height: 1.82;
+      flex: 1;
+    }
+    .fm-body p { margin: 0 0 3px; }
+    .fm-gap { height: 7px; }
+    .cloze-hidden {
+      background: var(--fg);
+      color: transparent;
+      border-radius: 5px;
+      padding: 1px 7px;
+      margin: 0 2px;
+      cursor: pointer;
+      user-select: none;
+      display: inline-block;
+      line-height: 1.38;
+      border: 1.5px solid transparent;
+      transition: background-color 0.16s ease, color 0.16s ease, border-color 0.16s ease, box-shadow 0.16s ease;
+    }
+    .cloze-hidden.has-mark {
+      border-color: var(--warn-bd);
+      box-shadow: 0 0 0 2px var(--warn-soft);
+    }
+    .cloze-revealed {
+      background: transparent;
+      color: var(--primary);
+      font-weight: 600;
+      padding: 1px 3px;
+      margin: 0 1px;
+      border-bottom: 1.5px solid var(--primary);
+      border-radius: 2px;
+      cursor: pointer;
+      display: inline;
+      transition: background-color 0.16s ease, color 0.16s ease, border-color 0.16s ease;
+    }
+    .cloze-revealed.soft-open {
+      color: var(--muted);
+      font-weight: 500;
+      border-bottom-color: var(--border);
+    }
+    .cloze-yellow {
+      background: var(--warn-bg);
+      color: var(--warn-fg);
+      font-weight: 700;
+      padding: 1px 5px;
+      margin: 0 1px;
+      border-radius: 5px;
+      box-shadow: inset 0 -1.5px 0 var(--warn-bd);
+      cursor: pointer;
+      display: inline;
+      transition: background-color 0.16s ease, color 0.16s ease, box-shadow 0.16s ease;
+    }
+
+    /* 单选题库与毒药对比 */
+    .pq-q {
+      font-size: 14.5px;
+      font-weight: 600;
+      line-height: 1.55;
+      margin-bottom: 12px;
+    }
+    .opts {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .opt-btn {
+      width: 100%;
+      text-align: left;
+      font-size: 14px;
+      line-height: 1.42;
+      padding: 11px 12px;
+      min-height: 46px;
+      border-radius: 11px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--fg);
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+      transition: background-color 0.16s ease, border-color 0.16s ease, color 0.16s ease, opacity 0.16s ease;
+    }
+    .opt-btn:active { transform: scale(0.99); }
+    .opt-key {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      opacity: 0.65;
+      flex-shrink: 0;
+    }
+    .opt-btn.correct {
+      background: var(--success-bg);
+      border-color: var(--success);
+      color: var(--success);
+      font-weight: 600;
+    }
+    .opt-btn.wrong {
+      background: var(--error-bg);
+      border-color: var(--error);
+      color: var(--error);
+    }
+    .opt-btn.selected {
+      background: rgba(37, 99, 235, 0.10);
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+    .opt-btn.missed {
+      background: var(--warn-soft);
+      border-color: var(--warn-bd);
+      color: var(--warn-fg);
+    }
+    .badge-multi {
+      background: rgba(37, 99, 235, 0.12);
+      color: var(--primary);
+    }
+    .opt-btn.dim {
+      color: var(--muted);
+      opacity: 0.6;
+    }
+    .compare-box {
+      margin-top: 12px;
+      padding-top: 10px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+    .compare-row {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 10px;
+      font-size: 12.5px;
+      line-height: 1.42;
+      padding: 2px 0;
+    }
+    .compare-k {
+      font-weight: 600;
+      color: var(--fg);
+      flex-shrink: 0;
+    }
+    .compare-v {
+      text-align: right;
+      color: var(--muted);
+    }
+
+    /* 底部操作按钮（粘底悬浮，长答案无需下拉寻找） */
+    .sticky-actions {
+      position: sticky;
+      bottom: calc(58px + env(safe-area-inset-bottom));
+      z-index: 15;
+      padding: 6px 0 2px;
+      background: linear-gradient(to bottom, transparent, var(--bg) 28%);
+    }
+    .actions {
+      display: grid;
+      gap: 10px;
+    }
+    .actions.cols-1 { grid-template-columns: 1fr; }
+    .actions.cols-2 { grid-template-columns: 1fr 1fr; }
+    .btn {
+      min-height: 48px;
+      border-radius: 12px;
+      font-size: 14px;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: transform 0.1s, background-color 0.16s, color 0.16s, border-color 0.16s;
+    }
+    .btn:active { transform: scale(0.98); }
+    .btn-primary {
+      background: var(--primary);
+      color: var(--primary-fg);
+    }
+    .btn-danger {
+      background: var(--card);
+      border: 1px solid var(--error-bd);
+      color: var(--error);
+      box-shadow: inset 0 0 0 100px var(--error-bg);
+    }
+    .btn-warn {
+      background: var(--warn-bg);
+      border: 1px solid var(--warn-bd);
+      color: var(--warn-fg);
+    }
+    .is-hidden { display: none !important; }
+
+    /* 空态 */
+    .empty {
+      margin: auto 0;
+      padding: 56px 16px;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 14px;
+    }
+    .empty-title { font-size: 15px; font-weight: 600; }
+    .empty-btn {
+      font-size: 13px;
+      font-weight: 500;
+      padding: 10px 18px;
+      border-radius: 10px;
+      background: var(--secondary);
+      color: var(--fg);
+    }
+
+    /* 底部三模式导航栏 */
+    .bottom-nav {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 20;
+      background: var(--card);
+      border-top: 1px solid var(--border);
+      padding-bottom: env(safe-area-inset-bottom);
+    }
+    .mode-tabs {
+      max-width: 512px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      height: 52px;
+    }
+    .mode-btn {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 3px;
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--muted);
+    }
+    .mode-btn.active { color: var(--primary); font-weight: 600; }
+    .mode-bar {
+      width: 22px;
+      height: 2.5px;
+      border-radius: 999px;
+      background: var(--primary);
+      opacity: 0;
+      transition: opacity 0.15s;
+    }
+    .mode-btn.active .mode-bar { opacity: 1; }
+
+    /* ==================== 聚光灯 + 奶油白毛玻璃新手向导 ==================== */
+    .tour-root {
+      position: fixed;
+      inset: 0;
+      z-index: 90;
+      display: none;
+    }
+    .tour-root.open {
+      display: block;
+    }
+    .tour-blocker {
+      position: fixed;
+      inset: 0;
+      z-index: 91;
+      background: transparent;
+    }
+    .tour-spot {
+      position: fixed;
+      z-index: 92;
+      pointer-events: none;
+      border-radius: 14px;
+      border: 1.5px solid rgba(255, 255, 255, 0.9);
+      box-shadow:
+        0 0 0 9999px rgba(15, 23, 42, 0.56),
+        0 0 0 5px rgba(255, 255, 255, 0.18);
+      transition:
+        top 0.36s cubic-bezier(0.22, 1, 0.36, 1),
+        left 0.36s cubic-bezier(0.22, 1, 0.36, 1),
+        width 0.36s cubic-bezier(0.22, 1, 0.36, 1),
+        height 0.36s cubic-bezier(0.22, 1, 0.36, 1),
+        border-radius 0.36s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .tour-card {
+      position: fixed;
+      z-index: 95;
+      width: min(332px, calc(100vw - 28px));
+      padding: 16px 16px 14px;
+      border-radius: 20px;
+      background: var(--glass-bg);
+      backdrop-filter: blur(16px) saturate(160%);
+      -webkit-backdrop-filter: blur(16px) saturate(160%);
+      border: 1px solid var(--glass-bd);
+      box-shadow:
+        0 14px 36px rgba(15, 23, 42, 0.24),
+        inset 0 1px 0 rgba(255, 255, 255, 0.95);
+      color: var(--glass-fg);
+      transition:
+        top 0.32s cubic-bezier(0.22, 1, 0.36, 1),
+        left 0.32s cubic-bezier(0.22, 1, 0.36, 1),
+        opacity 0.22s ease;
+    }
+    .tour-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 8px;
+    }
+    .tour-step-pill {
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--primary);
+      background: rgba(37, 99, 235, 0.10);
+      padding: 3px 8px;
+      border-radius: 999px;
+      font-variant-numeric: tabular-nums;
+    }
+    .tour-skip {
+      font-size: 12px;
+      color: var(--glass-muted);
+      padding: 3px 4px;
+    }
+    .tour-title {
+      font-size: 15px;
+      font-weight: 700;
+      margin-bottom: 5px;
+      color: var(--glass-fg);
+    }
+    .tour-desc {
+      font-size: 13px;
+      line-height: 1.6;
+      color: var(--glass-muted);
+      margin-bottom: 13px;
+    }
+    .tour-desc .pill-y {
+      background: var(--warn-bg);
+      color: var(--warn-fg);
+      font-weight: 700;
+      padding: 0 5px;
+      border-radius: 4px;
+    }
+    .tour-foot {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .tour-dots {
+      display: flex;
+      gap: 5px;
+      align-items: center;
+    }
+    .tour-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 999px;
+      background: rgba(100, 116, 139, 0.32);
+      transition: all 0.2s;
+    }
+    .tour-dot.active {
+      width: 18px;
+      background: var(--primary);
+    }
+    .tour-btns {
+      display: flex;
+      gap: 7px;
+      align-items: center;
+    }
+    .tour-prev {
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--glass-muted);
+      padding: 7px 11px;
+      border-radius: 10px;
+      background: rgba(15, 23, 42, 0.06);
+    }
+    .tour-next {
+      font-size: 12.5px;
+      font-weight: 600;
+      color: #ffffff;
+      background: var(--primary);
+      padding: 7px 14px;
+      border-radius: 10px;
+      box-shadow: 0 4px 12px rgba(37, 99, 235, 0.28);
+    }
+
+    .home-back-btn {
+      width: 28px;
+      height: 28px;
+      border-radius: 999px;
+      background: var(--secondary);
+      color: var(--muted);
+      font-size: 16px;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      text-decoration: none;
+      flex-shrink: 0;
+      line-height: 1;
+      transition: background 0.15s, color 0.15s;
+    }
+    .home-back-btn:active { background: var(--border); color: var(--fg); }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <header id="topbar" class="topbar">
+      <div class="row-top">
+        <a href="./index.html" class="home-back-btn" aria-label="返回系统列表" title="返回主页">‹</a>
+        <div id="chapter-tabs" class="chapter-tabs"></div>
+        <div class="top-right-tools">
+          <button id="wrong-filter-btn" class="wrong-btn" type="button">
+            <span class="dot-err"></span>
+            <span>错题</span>
+            <span id="wrong-count" style="font-variant-numeric:tabular-nums">0</span>
+          </button>
+          <button id="help-btn" class="help-btn" type="button" aria-label="使用向导">?</button>
+        </div>
+      </div>
+      <div id="tier-row" class="row-tier">
+        <div id="tier-tabs" class="tier-group"></div>
+        <div id="progress-label" class="progress-label">0/0</div>
+      </div>
+      <div class="progress-track">
+        <div id="progress-bar" class="progress-fill"></div>
+      </div>
+    </header>
+
+    <main id="main-stage" class="stage"></main>
+
+    <nav id="bottom-nav" class="bottom-nav">
+      <div id="mode-tabs" class="mode-tabs"></div>
+    </nav>
+  </div>
+
+  <!-- 聚光灯 + 奶油白毛玻璃向导层 -->
+  <div id="tour-root" class="tour-root" aria-modal="true" role="dialog">
+    <div id="tour-blocker" class="tour-blocker"></div>
+    <div id="tour-spot" class="tour-spot"></div>
+    <div id="tour-card" class="tour-card">
+      <div class="tour-head">
+        <span id="tour-step-pill" class="tour-step-pill">1 / 4</span>
+        <button id="tour-skip" class="tour-skip" type="button">跳过</button>
+      </div>
+      <div id="tour-title" class="tour-title"></div>
+      <div id="tour-desc" class="tour-desc"></div>
+      <div class="tour-foot">
+        <div id="tour-dots" class="tour-dots"></div>
+        <div class="tour-btns">
+          <button id="tour-prev" class="tour-prev" type="button">上一步</button>
+          <button id="tour-next" class="tour-next" type="button">下一步</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const CHAPTERS = [
+  "全部",
+  "总论与症状",
+  "肾小球肾炎",
+  "肾病综合征",
+  "尿路感染",
+  "急性肾损伤",
+  "慢性肾衰竭",
+  "透析护理"
+];
+    const TIERS = [
+      { id: 60, label: '60% 掌握', short: '掌握' },
+      { id: 80, label: '80% 熟悉', short: '熟悉' },
+      { id: 90, label: '90% 了解', short: '了解' }
+    ];
+
+    const FLASHCARDS = [
+  {
+    "id": "fc-ur-1",
+    "chapter": "总论与症状",
+    "tier": 60,
+    "pptRed": true,
+    "front": "肾单位组成 + 早期反映 GFR / 近端肾小管功能的检查 + 尿细菌培养留取要求",
+    "disease": "肾功能与尿液检查要点",
+    "points": [
+      "肾单位 = {{肾小体 + 肾小管}}；五大内分泌激素：{{肾素}}、前列腺素、激肽释放酶、{{1α-羟化酶}}、{{EPO（90% 来自肾）}}。",
+      "早期反映肾小球滤过功能受损：{{内生肌酐清除率（Ccr）}}；反映近端肾小管功能：{{尿 β₂ 微球蛋白}}、NAG。",
+      "清洁中段尿培养：{{用抗菌药前或停药 7 天后}}留清晨第 1 次中段尿，膀胱停留 {{≥4 h}}，{{1 h 内送检}}。"
+    ]
+  },
+  {
+    "id": "fc-ur-2",
+    "chapter": "总论与症状",
+    "tier": 60,
+    "pptRed": false,
+    "front": "【23级原题】肾穿刺活组织检查（RB）术后核心护理（制动时长/监测/饮水/运动限制）",
+    "disease": "肾穿刺活检术后护理（必背）",
+    "points": [
+      "穿刺点加压 {{3～5 min}}、腹带包扎；{{卧床 24 h}}，前 {{4～6 h 仰卧（腰部严格制动 6 h）}}严禁翻身扭腰。",
+      "{{6 h 内}}密切监测 BP、P、尿色（肉眼血尿）及腹痛腰痛；嘱{{多饮水}}防血块梗阻；防便秘/腹泻/剧咳。",
+      "5% 碳酸氢钠静滴，必要时止血/抗感染；{{3 周内禁止剧烈运动或重体力劳动}}。"
+    ]
+  },
+  {
+    "id": "fc-ur-3",
+    "chapter": "总论与症状",
+    "tier": 60,
+    "pptRed": true,
+    "front": "肾炎性水肿 vs 肾病性水肿（机制 / 首发部位 / 凹陷性 / 血压）+ 量出为入公式",
+    "disease": "两类肾源性水肿鉴别",
+    "points": [
+      "肾炎性水肿：{{GFR 下降}}致球-管失衡、水钠潴留；早期{{晨起眼睑/颜面水肿}}，凹陷不明显，常伴高血压。",
+      "肾病性水肿：{{长期大量蛋白尿}}致低白蛋白、血浆胶体渗透压↓；较重、{{从下肢开始}}、全身凹陷性，可无高血压。",
+      "严重水肿少尿（<500 ml/d）限水，{{每日入液量 = 前一日尿量 + 不显性失水 500 ml}}；少盐 2～3 g/d。"
+    ]
+  },
+  {
+    "id": "fc-ur-4",
+    "chapter": "总论与症状",
+    "tier": 60,
+    "pptRed": true,
+    "front": "少尿 / 无尿 / 多尿 / 夜尿增多阈值 + 四种管型对应疾病（毒药必背）",
+    "disease": "尿量异常与管型意义（全红）",
+    "points": [
+      "{{少尿 <400 ml/24h}}；{{无尿 <100 ml/24h}}；{{多尿 >2500 ml/24h}}；{{夜尿增多 >750 ml}} 或超白天尿量。",
+      "蛋白尿 >150 mg/24h（大量 >3.5 g/24h）；镜下血尿 {{RBC >3/HP}}；白细胞尿 {{WBC >5/HP}}；真性菌尿培养 {{≥10⁵/ml}}。",
+      "管型对应：{{白细胞管型→活动性肾盂肾炎}}；{{上皮细胞管型→ATN}}；{{红细胞管型→急性肾小球肾炎}}；{{蜡样管型→慢肾衰}}。"
+    ]
+  },
+  {
+    "id": "fc-ur-5",
+    "chapter": "肾小球肾炎",
+    "tier": 60,
+    "pptRed": false,
+    "front": "【21级原题】急性肾小球肾炎（AGN）前驱感染、必具症状、C3 规律与休息原则",
+    "disease": "急性肾小球肾炎核心考点",
+    "points": [
+      "病因：乙型溶血性链球菌前驱感染 {{1～3 周}}；表现：{{血尿（必具）}}、晨起眼睑水肿（常首发）、一过性高血压（水钠潴留血容量扩张）；{{补体 C3 病初降、8 周内恢复}}。",
+      "治疗以{{休息和对症处理}}为主；三大并发症：心衰（老人）、高血压脑病（儿童）、AKI（主要死因）。",
+      "【21级真题休息原则】：{{急性期卧床休息，至肉眼血尿消失、水肿消退、血压恢复正常后逐步增加活动；1～2 年内避免重体力活动和劳累}}。"
+    ]
+  },
+  {
+    "id": "fc-ur-6",
+    "chapter": "肾小球肾炎",
+    "tier": 60,
+    "pptRed": true,
+    "front": "急进性肾小球肾炎（RPGN）病理特征、突出表现、监测核心与 Ⅰ/Ⅱ/Ⅲ 型治疗",
+    "disease": "急进性肾小球肾炎（RPGN）",
+    "points": [
+      "病理特征：{{肾小球囊腔内广泛新月体形成}}；最突出表现：{{进行性肾功能恶化}}（重点监测 {{血肌酐 Scr}}、尿量、高钾），B 超双肾增大。",
+      "Ⅰ型（抗基膜抗体+）首选{{血浆置换}}；Ⅱ型（循环免疫复合物+）用{{甲泼尼龙冲击}}；Ⅲ型（ANCA+）冲击/血浆置换。",
+      "预后 Ⅲ>Ⅱ>Ⅰ，{{休息时间长于急性肾炎}}，多数{{转为慢性并发展为慢性肾衰竭}}。"
+    ]
+  },
+  {
+    "id": "fc-ur-7",
+    "chapter": "肾小球肾炎",
+    "tier": 60,
+    "pptRed": true,
+    "front": "慢性肾小球肾炎（CGN）治疗原则、血压控制双目标、饮食与恶化诱因",
+    "disease": "慢性肾小球肾炎核心要点",
+    "points": [
+      "多数并非急性肾炎慢性化，B 超双肾缩小，{{最终发展为硬化性肾小球肾炎}}（固缩肾）；蛋白尿必有，无镜下脓尿。",
+      "治疗原则：{{防止或延缓肾功能减退}}；降压目标：尿蛋白 <1 g/d 控制 {{<130/80 mmHg}}，>1 g/d 控制 {{<125/75 mmHg}}，首选 {{ACEI/ARB}}（具肾保护作用）。",
+      "饮食：优质低蛋白 {{0.6～0.8 g/kg·d}}（{{动物优质蛋白为主，非植物蛋白}}）、低磷 <600 mg/d、低盐 <3 g/d；忌肾毒性药（氨基糖苷类/磺胺/抗真菌药）。"
+    ]
+  },
+  {
+    "id": "fc-ur-8",
+    "chapter": "肾病综合征",
+    "tier": 60,
+    "pptRed": true,
+    "front": "肾病综合征（NS）两条诊断必需条件 + 三大并发症 + 利尿与激素原则",
+    "disease": "肾病综合征核心必背",
+    "points": [
+      "诊断必需：① {{大量蛋白尿（>3.5 g/d）}}；② {{低白蛋白血症（<30 g/L）}}；伴{{水肿（最突出体征）}}、{{高脂血症（高胆固醇最常见）}}（不含细菌尿）。",
+      "三大并发症：{{感染（最常见）}}、{{血栓栓塞（肾静脉血栓最常见）}}、{{急性肾损伤（最严重）}}。",
+      "利尿原则：{{不宜过快过猛}}（防血液高黏诱发血栓）；免疫抑制首选{{糖皮质激素}}（{{足量、慢减、长期}}，全天量顿服、维持隔日顿服）；蛋白 0.8～1.0 g/kg·d。"
+    ]
+  },
+  {
+    "id": "fc-ur-9",
+    "chapter": "尿路感染",
+    "tier": 60,
+    "pptRed": true,
+    "front": "尿路感染最常见菌/途径/易感因素/类型 + 急性肾盂肾炎 vs 膀胱炎鉴别",
+    "disease": "尿路感染核心与分型",
+    "points": [
+      "最常见致病菌：{{大肠埃希菌}}（留置导尿警惕铜绿假单胞菌）；最常见途径：{{上行感染}}；最重要易感因素：{{尿路梗阻}}。",
+      "最常见类型：{{膀胱炎}}（仅尿频尿急尿痛，无全身发热腰痛）；急性肾盂肾炎（上尿路）：寒战高热 + 尿路刺激征 + 腰痛/肋脊角叩痛 + 白细胞管型（一般不致肾衰）。",
+      "确诊：中段尿细菌定量培养 {{≥10⁵/ml}}（查前须停药 7 天）。"
+    ]
+  },
+  {
+    "id": "fc-ur-10",
+    "chapter": "尿路感染",
+    "tier": 60,
+    "pptRed": true,
+    "front": "尿路感染抗菌疗程 + 无症状细菌尿哪类人必治 + 治愈标准与健康指导",
+    "disease": "尿路感染治疗与随访",
+    "points": [
+      "急性膀胱炎：短程 {{3 天}}（妊娠/老年/糖尿病/男性/免疫低用 {{7 天}}）；急性肾盂肾炎：{{14 天}}（重型热退续用 3 天改口服满 2 周）。",
+      "无症状细菌尿：非妊娠女性/老人不治，{{妊娠妇女与学龄前儿童必须治疗}}（PPT/教材口径；临床注：IDSA 国际指南儿童不常规治）。",
+      "治愈标准：停药后 {{2 周、6 周}}复查尿菌均阴性；核心预防：{{多饮水、勤排尿}}，{{不主张常规预防性服抗生素}}。"
+    ]
+  },
+  {
+    "id": "fc-ur-11",
+    "chapter": "急性肾损伤",
+    "tier": 60,
+    "pptRed": true,
+    "front": "AKI 48 h 诊断标准 + 肾性 AKI 最常见病因 + 器质性 vs 功能性尿液鉴别",
+    "disease": "AKI 诊断与病因鉴别",
+    "points": [
+      "AKIN 48 h 诊断标准（PPT 红字，满足之一）：Scr {{上升 >26.5 μmol/L（0.3 mg/dl）}}；Scr {{升超基础值 50%}}；尿量 {{<0.5 ml/(kg·h) 持续 >6 h}}（注：KDIGO 2012 为 7 d 内 ≥1.5 倍）。",
+      "肾性 AKI 最常见原因：{{急性肾小管坏死（ATN，占 75%～80%）}}（机制为血流动力学异常/缺氧代谢障碍/管型堵塞滤液回漏，非免疫复合物沉积）。",
+      "器质性维持期尿检：{{尿比重固定 <1.015}}、{{尿渗透压降低 <350 mOsm/kg H₂O}}（PPT 写作 mmol/L，绝不增高）、尿钠 >40 mmol/L。"
+    ]
+  },
+  {
+    "id": "fc-ur-12",
+    "chapter": "急性肾损伤",
+    "tier": 60,
+    "pptRed": true,
+    "front": "AKI 维持期“死亡三角”+ 首位死因 + 低钠原因 + 恢复期最慢恢复的功能",
+    "disease": "AKI 维持期与恢复期要点",
+    "points": [
+      "三高三低二中毒：{{高钾}}高镁高磷、{{低钙}}低钠（{{水过多致稀释性低钠}}）低氯、{{代谢性酸中毒}}、{{水中毒}}；“死亡三角”= 高钾 + 代酸 + 水中毒。",
+      "少尿期首位死因：{{高钾血症}}（主因{{肾排钾减少}}；危急值 {{>6.5 mmol/L}}）；首要护理：{{严格控制液体与钾摄入}}、{{避免输库存血}}（必须输血选新鲜血/洗涤红细胞）。",
+      "多尿期 {{仍未脱离危险}}；恢复期 {{肾小管浓缩功能恢复最慢}}（需 1 年左右，绝非最早恢复）。"
+    ]
+  },
+  {
+    "id": "fc-ur-13",
+    "chapter": "急性肾损伤",
+    "tier": 60,
+    "pptRed": true,
+    "front": "AKI 重度高钾血症紧急抢救 5 招（vs 轻度处理）+ 急诊透析指征",
+    "disease": "高钾血症急救与透析指征",
+    "points": [
+      "重度高钾急救（PPT 5 招）：① {{10% 葡萄糖酸钙 10～20 ml 静注}}（稳心肌）；② {{5% NaHCO₃ 100～200 ml 静滴}}；③ {{50% GS 50 ml + RI 10 U 静注}}；④ 11.2% 乳酸钠；⑤ {{透析疗法（最根本）}}（临床注：不将乳酸钠/NaHCO₃ 作常规降钾）。",
+      "毒药陷阱：{{口服降钾树脂}}起效慢，仅用于轻度高钾（5.2～6.0），**不属于紧急抢救措施**！",
+      "透析指征（PPT）：急性肺水肿、{{血 K⁺ >6.5 mmol/L}}、pH <7.25/CO₂ <13、Cr >442/BUN >21.4、高分解、无尿 2 d 或少尿 >4 d（临床结合整体危象综合决策）。"
+    ]
+  },
+  {
+    "id": "fc-ur-14",
+    "chapter": "慢性肾衰竭",
+    "tier": 60,
+    "pptRed": true,
+    "front": "CKD 5 期 GFR 数值分界 + 我国最常见病因 + 最早症状与主要死因",
+    "disease": "CKD 分期与临床总览",
+    "points": [
+      "CKD 5 期 GFR：{{1 期 ≥90}}、{{2 期 60～89}}、{{3 期 30～59（3a 45-59/3b 30-44）}}、{{4 期 15～29}}、{{5 期 <15 或透析}}。",
+      "我国最常见病因：{{慢性肾小球肾炎}}（国外为糖尿病肾病）；最早最突出症状：{{胃肠道症状（食欲减退）}}。",
+      "主要死因：{{心血管并发症（心衰、动脉硬化）}}与{{感染}}；尿毒症期心前区心包摩擦音提示{{尿毒症性心包炎}}（积液多血性）。"
+    ]
+  },
+  {
+    "id": "fc-ur-15",
+    "chapter": "慢性肾衰竭",
+    "tier": 60,
+    "pptRed": true,
+    "front": "CKD 贫血/出血/肾性骨病机制 + 尿比重与皮肤瘙痒护理禁忌",
+    "disease": "CKD 典型机制与护理陷阱",
+    "points": [
+      "贫血（{{正细胞正色素性}}）主因 {{EPO 生成减少}}（Hb 目标 110～120 g/L）；出血倾向主因 {{血小板质的变化而非数量减少}}。",
+      "钙磷代谢：{{高磷、低钙（绝非高钙！）}}；肾性骨病主因 {{活性 VitD₃ 不足 + 继发性甲旁亢（PTH 增多）}}。",
+      "CKD 5 期尿检：{{等比重尿（固定在 1.010 左右）}}、蜡样管型；皮肤瘙痒用温水洗+润肤霜，{{严禁用碱性肥皂彻底清洗}}。"
+    ]
+  },
+  {
+    "id": "fc-ur-16",
+    "chapter": "慢性肾衰竭",
+    "tier": 60,
+    "pptRed": true,
+    "front": "CKD 限蛋白目的、优质蛋白选择（米面陷阱！）及 GFR 不同阶段蛋白摄入量",
+    "disease": "CKD 营养与饮食护理",
+    "points": [
+      "限蛋白目的：{{减少含氮代谢产物潴留}}；以{{优质动物蛋白（精瘦肉/鱼/蛋）}}占 ≥50%，{{米、面含劣质蛋白不宜过多}}，改麦淀粉/红薯/藕粉供能（30～35 kcal/kg·d）。",
+      "GFR ≥60 给 0.8；GFR <60 给 {{0.6 g/kg·d + 必需氨基酸/α-酮酸}}；GFR <25 给 0.4；血透 1.0～1.2、腹透 1.2～1.3。",
+      "控水：前一日尿量 + 500 ml；低磷 <600 mg/d（水煮去磷）；尿量 <1000 ml/d 限钾。"
+    ]
+  },
+  {
+    "id": "fc-ur-17",
+    "chapter": "透析护理",
+    "tier": 60,
+    "pptRed": true,
+    "front": "血液透析清除原理、最常用永久通路 + 自体动静脉内瘘（AVF）保护铁律",
+    "disease": "血透原理与内瘘保护（红字）",
+    "points": [
+      "原理：{{弥散和对流}}，主要清除{{小分子毒素}}（超滤脱水）；维持性血透最常用通路：{{自体动静脉内瘘（AVF）}}，术后 {{4～8 周成熟}}。",
+      "内瘘保护红字：术侧抬高 30°；{{不要穿紧袖衣、不可戴手表、不可测血压、不可负重、不能静脉注射或输液}}；每日自查震颤/搏动与吹风样杂音。",
+      "穿刺点：动脉距吻合口 >3 cm，动静脉相距 {{8～10 cm}}；血透间期体重增长 ≤ 干体重 {{4%～5%}}。"
+    ]
+  },
+  {
+    "id": "fc-ur-18",
+    "chapter": "透析护理",
+    "tier": 60,
+    "pptRed": true,
+    "front": "血透最常见并发症（低血压）急救 + 失衡综合征 / 肌肉痉挛 / A 型透析器反应处理",
+    "disease": "血透并发症观察与抢救",
+    "points": [
+      "{{低血压（最常见）}}：先兆打哈欠/便意/背酸 → {{头低脚高位、停止超滤、减慢血泵、吸氧、快补 NS 100～200 ml 或 50% GS 20 ml}}（临床注：首选等渗盐水，高糖仅用于低血糖）。",
+      "{{失衡综合征}}（毒素骤降致脑水肿）：重者补高渗钠/葡萄糖，初透缩短时间；{{肌肉痉挛}}：{{减慢超滤、静注 NS/高渗盐水、低钙补钙}}。",
+      "{{透析器反应 A 型（过敏，5～30 min）}}：{{立即终止透析、严禁回血}}，予肾上腺素/激素/抗组胺（用 ACEI 避用 AN69 膜）。"
+    ]
+  },
+  {
+    "id": "fc-ur-19",
+    "chapter": "透析护理",
+    "tier": 60,
+    "pptRed": true,
+    "front": "腹膜透析（PD）饮食陷阱（蛋白 vs 糖脂）+ 最严重并发症（腹膜炎）表现与处理",
+    "disease": "腹膜透析饮食与腹膜炎护理",
+    "points": [
+      "腹透饮食：{{严禁低蛋白！}}需 {{1.2～1.3 g/kg·d}} 优质动物蛋白（{{腹腔感染增至 1.4～1.6 g/kg·d}}）；因腹透液含糖，{{避免吃糖、甜食与高脂}}；重点补水溶性维生素。",
+      "最严重并发症：{{腹膜炎}}（常见病原 {{革兰氏阳性球菌}}）；典型症状（PPT）：{{腹痛、发热、透析液混浊}}（临床 ISPD 诊断三选二：症状/混浊、WBC >100 且 PMN >50%、培养阳性）。",
+      "腹膜炎处理（PPT）：摇匀透出液立送检 → 碘伏无菌换短管 → 加肝素 500～1000 U/L 冲洗 2～4 次 → {{腹腔内给药}}（临床注：采样后即启抗菌治疗，勿因冲洗延误）；腹透液干热至 {{37℃}}。"
+    ]
+  },
+  {
+    "id": "fc-ur-en1",
+    "chapter": "总论与症状",
+    "tier": 60,
+    "pptRed": false,
+    "isEn": true,
+    "front": "Renal biopsy (RB) / Oliguria (Oliguresis) / Anuria (Anuresis) / Polyuria (Hyperdiuresis) / Nocturia / Proteinuria / Albuminuria / Hematuria / Pyuria",
+    "disease": "🇬🇧 泌尿总论高频英文术语（双轨防雷：标准词 + PPT 原词）",
+    "points": [
+      "Renal biopsy (RB) = {{肾穿刺活组织检查}}；Glomerular filtration rate (GFR) = {{肾小球滤过率}}。",
+      "Oliguria / Oliguresis = {{少尿}}；Anuria / Anuresis = {{无尿}}；Polyuria / Hyperdiuresis = {{多尿}}；Nocturia / Nocturnal polyuria = {{夜尿 / 夜间多尿（PPT作夜尿增多）}}。",
+      "Proteinuria = {{蛋白尿}}；Albuminuria = {{白蛋白尿（PPT译蛋白尿）}}；Hematuria = {{血尿}}；Pyuria = {{脓尿}}；Bacteriuria = {{菌尿}}；Cylindruria / Urinary casts = {{管型尿 / 尿管型}}。"
+    ]
+  },
+  {
+    "id": "fc-ur-en2",
+    "chapter": "肾小球肾炎",
+    "tier": 60,
+    "pptRed": false,
+    "isEn": true,
+    "front": "Acute / Rapidly progressive / Chronic glomerulonephritis (AGN / RPGN / CGN) / Nephrotic syndrome (NS) / Pyelonephritis / Cystitis",
+    "disease": "🇬🇧 肾小球疾病与尿感英文术语（英→中）",
+    "points": [
+      "AGN / RPGN / CGN = {{急性 / 急进性 / 慢性肾小球肾炎}}。",
+      "Nephrotic syndrome (NS) = {{肾病综合征}}；Urinary tract infection (UTI) = {{尿路感染}}。",
+      "Pyelonephritis = {{肾盂肾炎}}；Cystitis = {{膀胱炎}}；Urethritis = {{尿道炎}}。"
+    ]
+  },
+  {
+    "id": "fc-ur-en3",
+    "chapter": "急性肾损伤",
+    "tier": 60,
+    "pptRed": false,
+    "isEn": true,
+    "front": "Acute kidney injury (AKI) / Acute tubular necrosis (ATN) / Hyperkalemia / Chronic kidney disease (CKD) / Hemodialysis (HD) / Peritoneal dialysis (PD)",
+    "disease": "🇬🇧 肾衰与透析高频英文术语（英→中）",
+    "points": [
+      "Acute kidney injury (AKI) = {{急性肾损伤}}；Acute tubular necrosis (ATN) = {{急性肾小管坏死}}。",
+      "Hyperkalemia = {{高钾血症}}；Metabolic acidosis = {{代谢性酸中毒}}；Water intoxication = {{水中毒}}。",
+      "Chronic kidney disease (CKD) = {{慢性肾脏病}}；Hemodialysis (HD) = {{血液透析}}；Peritoneal dialysis (PD) = {{腹膜透析}}。"
+    ]
+  }
+];
+    const FEYNMAN_ITEMS = [
+  {
+    "id": "fm-ur-1",
+    "chapter": "总论与症状",
+    "tier": 60,
+    "qType": "23级真题 · 简答",
+    "question": "【23级期末原题】简述肾穿刺活组织检查（肾穿刺活检）术后的护理措施。",
+    "answer": "1. 压迫包扎：穿刺点局部加压 {{3～5 分钟}}，{{腹带包扎}}。\n2. 体位与制动：{{卧床休息 24 小时}}，前 {{4～6 小时仰卧（腰部严格制动 6 小时）}}，严禁翻身和扭转腰部。\n3. 病情监测：术后 {{6 小时内}}严密监测{{血压、脉搏}}，观察{{尿色（有无肉眼血尿）}}及有无腹痛、腰痛。\n4. 饮水与防腹压增高：嘱{{多饮水}}（促血块排出防梗阻）；避免或及时处理{{便秘、腹泻和剧烈咳嗽}}。\n5. 用药与活动限制：遵医嘱静滴 5% 碳酸氢钠，必要时用止血药和抗生素；{{3 周内禁止剧烈运动或重体力劳动}}。"
+  },
+  {
+    "id": "fm-ur-2",
+    "chapter": "肾小球肾炎",
+    "tier": 60,
+    "qType": "21级真题 · 简答",
+    "question": "【21级期末原题】简述急性肾小球肾炎的休息原则与饮食护理要点。",
+    "answer": "1. 休息原则（核心采分）：\n- {{急性期卧床休息}}，直至{{肉眼血尿消失}}、{{水肿消退}}、{{血压恢复正常}}后，方可逐步增加活动量；\n- 病情稳定后，{{1～2 年内避免重体力活动和劳累}}。\n2. 饮食护理：{{低盐饮食（<3 g/d）}}，明显少尿者限水，高血钾者限钾；蛋白质视肾功能而定；高热量、高维生素。"
+  },
+  {
+    "id": "fm-ur-3",
+    "chapter": "肾病综合征",
+    "tier": 60,
+    "qType": "简答 · 高频核心",
+    "question": "简述肾病综合征的诊断标准、三大主要并发症、利尿原则及糖皮质激素应用原则。",
+    "answer": "1. 诊断标准：前两条必需——① {{大量蛋白尿（>3.5 g/d）}}；② {{低白蛋白血症（<30 g/L）}}；伴③ 水肿（最突出体征）与④ 高脂血症（高胆固醇最常见）。\n2. 三大并发症：{{感染（最常见）}}、{{血栓与栓塞（肾静脉血栓最常见）}}、{{急性肾损伤（最严重）}}。\n3. 利尿原则：{{不宜过快、过猛}}，防有效血容量不足、加重血液高黏倾向诱发血栓栓塞。\n4. 糖皮质激素原则：{{足量、慢减、长期}}（全天量顿服，维持期两天量隔日顿服；饭后服，监测血糖/血压/感染，补钙与 VitD）。"
+  },
+  {
+    "id": "fm-ur-4",
+    "chapter": "尿路感染",
+    "tier": 60,
+    "qType": "简答 · 标本与健康指导",
+    "question": "简述清洁中段尿细菌培养的标本留取要求及尿路感染的健康指导要点。",
+    "answer": "1. 中段尿细菌培养留取要求：\n- 在{{用抗菌药之前或停药 7 天后}}留取清晨第 1 次清洁中段尿；\n- 确保尿液在膀胱内停留 {{≥4 小时}}；\n- 严格无菌操作，标本 {{1 小时内送检}}（否则冷藏）；菌落计数 {{≥10⁵/ml}} 为真性菌尿。\n2. 健康指导：核心为{{多饮水、勤排尿}}；注意会阴个人卫生；性生活相关者{{性生活后立即排尿}}；膀胱-输尿管反流者行{{“二次排尿”}}；{{不主张常规预防性服抗生素}}；停药后 2 周、6 周复查均阴性为治愈。"
+  },
+  {
+    "id": "fm-ur-5",
+    "chapter": "急性肾损伤",
+    "tier": 60,
+    "qType": "简答 · 急救高频",
+    "question": "简述急性肾损伤（AKI）维持期“死亡三角”、重度高钾血症的紧急抢救措施及预防护理。",
+    "answer": "1. 死亡三角：{{高钾血症}}（少尿期首位死因，危急值 >6.5 mmol/L）+ {{代谢性酸中毒}} + {{水中毒}}。\n2. 重度高钾血症紧急处理（PPT 5 招，口服降钾树脂非急救）：\n- ① {{10% 葡萄糖酸钙 10～20 ml}} 静注（拮抗心肌毒性）；\n- ② {{5% 碳酸氢钠 100～200 ml}} 静滴；\n- ③ {{50% 葡萄糖 50 ml + 普通胰岛素 10 U}} 静注（促钾入胞）；\n- ④ 11.2% 乳酸钠静注；\n- ⑤ {{透析疗法}}（最根本有效措施）。\n（临床注：现代指南以钙剂+胰岛素/糖+雾化沙丁胺醇+透析为主，不将乳酸钠/NaHCO₃列为常规降钾）\n3. 预防护理：严格限钾（忌香蕉、菠菜、香菇等）、{{避免输库存血}}（必须输血选新鲜血/洗涤红细胞）、积极纠酸控感染、严格“量出为入”控液。"
+  },
+  {
+    "id": "fm-ur-6",
+    "chapter": "慢性肾衰竭",
+    "tier": 60,
+    "qType": "病例分析 · 三连问",
+    "question": "【病例三连问】男，56岁，慢性肾炎病史12年，近1月食欲减退、恶心呕吐、皮肤瘙痒、夜尿增多，查体贫血貌、双下肢浮肿、BP 168/100mmHg、心前区可闻及心包摩擦音；Hb 72g/L，GFR 10ml/(min·1.73m²)，血钾 6.1mmol/L，血磷 2.2mmol/L，血钙 1.8mmol/L，尿比重固定 1.010。请答：①主要医疗诊断及CKD分期 ②主要护理诊断2个 ③饮食与皮肤护理要点。",
+    "answer": "① 主要医疗诊断：{{慢性肾脏病（CKD 5 期 / 尿毒症期）}}；伴{{肾性贫血}}、{{尿毒症性心包炎}}、肾性高血压、高钾/高磷/低钙血症。\n② 主要护理诊断（规范 NANDA）：\n1) {{营养失调：低于机体需要量}}：与长期限蛋白、胃肠道毒素刺激及贫血有关。\n2) {{潜在并发症：高钾血症、心力衰竭、上消化道出血}}（亦可写有皮肤完整性受损的危险）。\n③ 饮食与皮肤护理：\n- 饮食：{{优质低蛋白}}（动物优质蛋白占 ≥50%，减少含氮废物潴留；米面劣质蛋白不宜多，透析后需增至 1.0～1.3 g/kg·d）、{{充足热量（30～35 kcal/kg·d）}}、{{低盐、低钾、低磷（<600 mg/d，水煮去磷）}}，控水为前一日尿量 + 500 ml；\n- 皮肤：{{温水擦洗后涂润肤霜}}，修剪指甲勿搔抓，{{严禁用碱性肥皂彻底清洗}}。"
+  },
+  {
+    "id": "fm-ur-7",
+    "chapter": "透析护理",
+    "tier": 60,
+    "qType": "简答 · 红字高频",
+    "question": "简述血液透析自体动静脉内瘘（AVF）的保护护理要点及透析中发生低血压的紧急处理。",
+    "answer": "1. 内瘘保护护理：\n- 术后早期抬高术侧肢体 {{30°}}，穿宽松袖口，术后 {{4～8 周成熟}}后使用；\n- 严禁受压：{{不要穿紧袖衣、不可戴手表、不可测血压、不可负重、不能用内瘘静脉注射或输液}}；\n- 每日自行检查通畅度：触摸有{{搏动和震颤}}，听诊有{{吹风样杂音}}；穿刺动脉点距吻合口 >3 cm，动静脉相距 {{8～10 cm}}。\n2. 透析中低血压处理：立即取{{头低脚高位}}、{{停止超滤}}、{{减慢血泵流速}}、吸氧，必要时快补{{生理盐水 100～200 ml 或 50% 葡萄糖 20 ml}}；预防包括控间期体重增幅 ≤4%～5%、透前停/减降压药、透中禁食或少食。"
+  },
+  {
+    "id": "fm-ur-8",
+    "chapter": "透析护理",
+    "tier": 60,
+    "qType": "简答 · 腹透核心",
+    "question": "简述腹膜透析（PD）患者的饮食特点及腹膜炎的临床表现与护理配合。",
+    "answer": "1. 腹透饮食：{{严禁低蛋白饮食}}，蛋白质需 {{1.2～1.3 g/(kg·d)}} 优质动物蛋白（{{腹腔感染增至 1.4～1.6 g/kg·d}}）；因透析液含糖易高脂肥胖，{{尽量避免吃糖、甜食及高脂食物}}；重点补充{{水溶性维生素}}。\n2. 腹膜炎典型症状（PPT，常见病原为{{革兰氏阳性球菌}}）：{{腹痛、发热、透析液混浊}}（临床 ISPD 诊断需三项占二：症状/混浊、WBC >100 且 PMN >50%、培养阳性）。\n3. 护理配合（PPT 流程）：摇匀透出液立即送常规/涂片/细菌及真菌培养 → 碘伏无菌更换短管 → 新鲜腹透液加{{肝素 500～1000 U/L}}冲洗腹腔 2～4 次至转清 → 遵医嘱{{腹腔内给予抗生素}}（公认途径；临床注：采样后即启经验性抗菌治疗，勿因冲洗延误）。"
+  },
+  {
+    "id": "fm-ur-en1",
+    "chapter": "总论与症状",
+    "tier": 60,
+    "qType": "🇬🇧 23级英文变体 · 中文作答",
+    "question": "Describe the post-procedure nursing care for a patient undergoing renal biopsy.",
+    "answer": "【题意识别】简述肾穿刺活组织检查（肾活检）术后护理措施：\n1. 穿刺点加压 {{3～5 min}}，{{腹带包扎}}；\n2. {{卧床 24 h}}，前 {{4～6 h 仰卧（腰部严格制动 6 h）}}严禁翻身扭腰；\n3. 术后 {{6 h 内}}密切监测{{血压、脉搏、尿色}}及腹痛腰痛；\n4. 嘱{{多饮水}}，避免便秘、腹泻和剧烈咳嗽；必要时止血/抗感染/碳酸氢钠；\n5. {{3 周内禁止剧烈运动或重体力劳动}}。"
+  },
+  {
+    "id": "fm-ur-en2",
+    "chapter": "肾小球肾炎",
+    "tier": 60,
+    "qType": "🇬🇧 21级英文变体 · 中文作答",
+    "question": "State the rest and activity principles for patients with acute glomerulonephritis (AGN).",
+    "answer": "【题意识别】简述急性肾小球肾炎患者的休息与活动原则：\n1. {{急性期绝对卧床休息}}，直至{{肉眼血尿消失}}、{{水肿消退}}、{{血压恢复正常}}后，方可逐步增加活动量；\n2. 病情稳定出院后，{{1～2 年内避免重体力活动和劳累}}，定期随访。"
+  },
+  {
+    "id": "fm-ur-en3",
+    "chapter": "急性肾损伤",
+    "tier": 60,
+    "qType": "🇬🇧 英文命题 · 中文作答",
+    "question": "List the emergency management measures for severe hyperkalemia in patients with acute kidney injury (AKI).",
+    "answer": "【题意识别】简述急性肾损伤重度高钾血症的紧急抢救措施：\n1. {{10% 葡萄糖酸钙 10～20 ml}} 静注拮抗心肌毒性；\n2. {{5% 碳酸氢钠 100～200 ml}} 静滴纠酸促钾入胞；\n3. {{50% 葡萄糖 50 ml + 普通胰岛素 10 U}} 静注促钾入胞；\n4. 11.2% 乳酸钠静注；\n5. {{透析疗法}}（最根本有效措施）；日常限钾、{{避免输库存血}}。"
+  },
+  {
+    "id": "fm-ur-en4",
+    "chapter": "透析护理",
+    "tier": 60,
+    "qType": "🇬🇧 英文命题 · 中文作答",
+    "question": "What are the key nursing points for protecting an autologous arteriovenous fistula (AVF) in hemodialysis patients?",
+    "answer": "【题意识别】简述血液透析患者自体动静脉内瘘的保护护理要点：\n1. 术后抬高术侧肢体 {{30°}}，{{4～8 周成熟}}后使用；\n2. 严禁患肢受压：{{不穿紧袖衣、不戴手表、不测血压、不负重、不用内瘘静脉注射或输液}}；\n3. 每日自查通畅度：触摸{{搏动/震颤}}、听诊{{吹风样杂音}}；\n4. 穿刺严格无菌，动脉点距吻合口 >3 cm，动静脉两点相距 {{8～10 cm}}。"
+  }
+];
+    const POISON_QUIZ = [
+  {
+    "id": "pq-gen-1",
+    "chapter": "总论与症状",
+    "tier": 60,
+    "tag": "课后原题",
+    "question": "肾单位的组成包括：",
+    "options": [
+      "肾小球、肾小管",
+      "肾小球、肾小囊",
+      "肾小体、集合管",
+      "肾小囊、集合管",
+      "肾小体、肾小管"
+    ],
+    "answer": 4,
+    "compare": [
+      [
+        "肾单位组成",
+        "肾小体（肾小球+肾小囊）+ 肾小管"
+      ],
+      [
+        "终尿量",
+        "原尿 180 L/d → 终尿约 1500 ml/d"
+      ]
+    ]
+  },
+  {
+    "id": "pq-gen-2",
+    "chapter": "总论与症状",
+    "tier": 60,
+    "tag": "课后原题",
+    "question": "下列检查中能反映近端肾小管功能的是：",
+    "options": [
+      "内生肌酐清除率测定",
+      "血尿素氮测定",
+      "血肌酐测定",
+      "尿β2微球蛋白测定",
+      "尿浓缩稀释试验"
+    ],
+    "answer": 3,
+    "compare": [
+      [
+        "近端肾小管功能",
+        "尿 β₂ 微球蛋白、α₁ 微球蛋白、NAG、尿氨基酸"
+      ],
+      [
+        "远端肾小管功能",
+        "尿浓缩稀释试验、尿渗量"
+      ]
+    ]
+  },
+  {
+    "id": "pq-gen-3",
+    "chapter": "总论与症状",
+    "tier": 60,
+    "tag": "课后原题",
+    "question": "可早期反映肾小球滤过功能受损的实验室检查为：",
+    "options": [
+      "血尿素氮测定",
+      "血肌酐测定",
+      "酚红排泄试验",
+      "内生肌酐清除率测定",
+      "尿β2微球蛋白测定"
+    ],
+    "answer": 3,
+    "compare": [
+      [
+        "早期反映 GFR 受损",
+        "内生肌酐清除率（Ccr）测定"
+      ],
+      [
+        "BUN / Scr",
+        "GFR 下降 >50% 后才显著升高"
+      ]
+    ]
+  },
+  {
+    "id": "pq-gen-4",
+    "chapter": "总论与症状",
+    "tier": 60,
+    "tag": "课后原题",
+    "question": "肾炎性水肿的主要发生机制是：",
+    "options": [
+      "肾小球滤过率降低",
+      "肾小管重吸收增加",
+      "尿中丢失大量蛋白质",
+      "继发性醛固酮增多",
+      "抗利尿激素分泌增多"
+    ],
+    "answer": 0,
+    "compare": [
+      [
+        "肾炎性水肿主因",
+        "GFR 降低致球-管失衡、水钠潴留（晨起眼睑水肿）"
+      ],
+      [
+        "肾病性水肿主因",
+        "大量蛋白尿→血浆胶体渗透压下降（下肢凹陷性）"
+      ]
+    ]
+  },
+  {
+    "id": "pq-gen-5",
+    "chapter": "总论与症状",
+    "tier": 60,
+    "tag": "课后原题 · 红字",
+    "question": "无尿是指24小时尿量少于：",
+    "options": [
+      "0 mL",
+      "50 mL",
+      "100 mL",
+      "150 mL",
+      "200 mL"
+    ],
+    "answer": 2,
+    "compare": [
+      [
+        "无尿 / 少尿",
+        "无尿 <100 ml/24h；少尿 <400 ml/24h"
+      ],
+      [
+        "多尿 / 夜尿",
+        "多尿 >2500 ml/24h；夜尿 >750 ml"
+      ]
+    ]
+  },
+  {
+    "id": "pq-gn-1",
+    "chapter": "肾小球肾炎",
+    "tier": 60,
+    "tag": "课后原题",
+    "question": "原发性肾小球疾病是一组以下列何项为主要临床表现的肾脏疾病：",
+    "options": [
+      "血尿、蛋白尿、菌尿、高血压",
+      "血尿、低渗尿、水肿、高血压",
+      "蛋白尿、低渗尿、水肿、高血压",
+      "血尿、菌尿、水肿、高血压",
+      "血尿、蛋白尿、水肿、高血压"
+    ],
+    "answer": 4,
+    "compare": [
+      [
+        "原发性肾小球疾病四主征",
+        "血尿、蛋白尿、水肿、高血压"
+      ],
+      [
+        "非核心表现",
+        "尿路刺激征/脓尿（多见于尿感）"
+      ]
+    ]
+  },
+  {
+    "id": "pq-gn-2",
+    "chapter": "肾小球肾炎",
+    "tier": 60,
+    "tag": "课后原题",
+    "question": "肾小球疾病的发病机制是：",
+    "options": [
+      "免疫介导性炎症",
+      "矫枉失衡",
+      "肾小球高滤过",
+      "肾小管高代谢",
+      "内分泌紊乱"
+    ],
+    "answer": 0,
+    "compare": [
+      [
+        "基本发病机制",
+        "免疫介导性炎症（循环/原位免疫复合物）"
+      ],
+      [
+        "非免疫加重",
+        "健存肾单位三高、高脂、大量蛋白尿"
+      ]
+    ]
+  },
+  {
+    "id": "pq-gn-3",
+    "chapter": "肾小球肾炎",
+    "tier": 60,
+    "tag": "课后原题",
+    "question": "下列符合急性肾炎临床表现的是：",
+    "options": [
+      "全身严重水肿",
+      "血尿",
+      "血胆固醇增高",
+      "血浆白蛋白下降",
+      "血清补体正常"
+    ],
+    "answer": 1,
+    "compare": [
+      [
+        "急性肾炎必具表现",
+        "血尿（100% 均有镜下或肉眼血尿）"
+      ],
+      [
+        "常首发症状",
+        "晨起眼睑水肿"
+      ]
+    ]
+  },
+  {
+    "id": "pq-gn-4",
+    "chapter": "肾小球肾炎",
+    "tier": 60,
+    "tag": "课后原题",
+    "question": "急性肾炎患者发生高血压主要是由于：",
+    "options": [
+      "水钠潴留所致血容量扩张",
+      "全身毛细血管通透性增加",
+      "抗利尿激素分泌增多",
+      "肾素-血管紧张素-醛固酮系统活动增加",
+      "肾小动脉痉挛"
+    ],
+    "answer": 0,
+    "compare": [
+      [
+        "急性肾炎高血压主因",
+        "水钠潴留所致血容量扩张（容量依赖性）"
+      ],
+      [
+        "治疗",
+        "限盐、利尿消肿后血压多随之下降"
+      ]
+    ]
+  },
+  {
+    "id": "pq-gn-5",
+    "chapter": "肾小球肾炎",
+    "tier": 60,
+    "tag": "课后原题",
+    "question": "急性肾炎患者的主要治疗措施是：",
+    "options": [
+      "应用大剂量激素",
+      "应用免疫抑制剂",
+      "抗感染",
+      "休息和对症处理",
+      "透析治疗"
+    ],
+    "answer": 3,
+    "compare": [
+      [
+        "急性肾炎主要治疗",
+        "休息和对症处理（自限性，无需常规激素）"
+      ],
+      [
+        "抗生素",
+        "仅用于清除残存链球菌感染灶"
+      ]
+    ]
+  },
+  {
+    "id": "pq-gn-6",
+    "chapter": "肾小球肾炎",
+    "tier": 60,
+    "tag": "课后原题 · 21级真题",
+    "question": "急性肾炎患者病情稳定后仍需在多少时间内避免重体力活动和劳累：",
+    "options": [
+      "1个月",
+      "3个月",
+      "3-6个月",
+      "6-12个月",
+      "1-2年"
+    ],
+    "answer": 4,
+    "compare": [
+      [
+        "急性肾炎远期限制",
+        "病情稳定后 1～2 年内避免重体力活动和劳累"
+      ],
+      [
+        "急性期",
+        "卧床至肉眼血尿消失、水肿消退、血压正常"
+      ]
+    ]
+  },
+  {
+    "id": "pq-gn-7",
+    "chapter": "肾小球肾炎",
+    "tier": 60,
+    "tag": "课后原题 · 23级真题",
+    "question": "一名疑似急进性肾炎的患者为明确诊断接受了肾穿刺活组织检查，术后他需腰部严格制动：",
+    "options": [
+      "2小时",
+      "6小时",
+      "10小时",
+      "12小时",
+      "24小时"
+    ],
+    "answer": 1,
+    "compare": [
+      [
+        "肾穿刺术后腰部制动",
+        "严格仰卧腰部制动 6 小时（PPT 4～6 h），总卧床 24 h"
+      ],
+      [
+        "远期",
+        "3 周内禁止剧烈运动与重体力劳动"
+      ]
+    ]
+  },
+  {
+    "id": "pq-gn-8",
+    "chapter": "肾小球肾炎",
+    "tier": 60,
+    "tag": "课后原题",
+    "question": "急进性肾炎的病理特点是：",
+    "options": [
+      "系膜细胞增生",
+      "肾小球毛细血管内皮细胞增生",
+      "局灶性节段性肾小球硬化",
+      "肾小球囊腔内广泛新月体形成",
+      "膜性肾病"
+    ],
+    "answer": 3,
+    "compare": [
+      [
+        "急进性肾炎病理",
+        "肾小球囊腔内广泛新月体形成（新月体性肾炎）"
+      ],
+      [
+        "急性肾炎病理",
+        "毛细血管内增生性肾炎"
+      ]
+    ]
+  },
+  {
+    "id": "pq-gn-9",
+    "chapter": "肾小球肾炎",
+    "tier": 60,
+    "tag": "课后原题",
+    "question": "急进性肾炎最突出的临床表现是：",
+    "options": [
+      "水肿",
+      "高血压",
+      "肉眼血尿",
+      "蛋白尿",
+      "进行性肾功能恶化"
+    ],
+    "answer": 4,
+    "compare": [
+      [
+        "RPGN 最突出表现",
+        "早期少尿无尿、进行性肾功能恶化（迅速至尿毒症）"
+      ],
+      [
+        "B 超",
+        "双肾增大（慢肾炎双肾缩小）"
+      ]
+    ]
+  },
+  {
+    "id": "pq-gn-10",
+    "chapter": "肾小球肾炎",
+    "tier": 60,
+    "tag": "课后原题",
+    "question": "对于急进性肾炎患者，应重点监测：",
+    "options": [
+      "血红蛋白浓度",
+      "尿红细胞计数",
+      "尿比重",
+      "血肌酐",
+      "ASO滴度"
+    ],
+    "answer": 3,
+    "compare": [
+      [
+        "RPGN 重点监测",
+        "血肌酐（Scr）、BUN、尿量、血钾（警惕 AKI）"
+      ],
+      [
+        "强化治疗",
+        "Ⅰ型血浆置换；Ⅱ/Ⅲ型甲泼尼龙冲击"
+      ]
+    ]
+  },
+  {
+    "id": "pq-gn-11",
+    "chapter": "肾小球肾炎",
+    "tier": 60,
+    "tag": "课后原题 · 红字",
+    "question": "急进性肾炎远期常见的转归是：",
+    "options": [
+      "痊愈",
+      "长期缓解维持",
+      "复发",
+      "发展为慢性肾衰竭",
+      "发展为急性肾损伤"
+    ],
+    "answer": 3,
+    "compare": [
+      [
+        "RPGN 远期常见转归",
+        "多数转为慢性并发展为慢性肾衰竭"
+      ],
+      [
+        "预后排序",
+        "Ⅲ型 > Ⅱ型 > Ⅰ型"
+      ]
+    ]
+  },
+  {
+    "id": "pq-gn-12",
+    "chapter": "肾小球肾炎",
+    "tier": 60,
+    "tag": "课后原题 · 毒药",
+    "question": "下列关于慢性肾炎的描述，错误的是：",
+    "options": [
+      "病程长",
+      "有不同程度蛋白尿、血尿、高血压、水肿",
+      "多数患者起病隐匿",
+      "多数为急性肾炎慢性化",
+      "预后较差"
+    ],
+    "answer": 3,
+    "compare": [
+      [
+        "慢性肾炎误区",
+        "多数并非急性肾炎慢性化，而是起病即呈慢性隐匿进展"
+      ],
+      [
+        "最终结局",
+        "硬化性肾小球肾炎（固缩肾）→ 慢肾衰"
+      ]
+    ]
+  },
+  {
+    "id": "pq-gn-13",
+    "chapter": "肾小球肾炎",
+    "tier": 60,
+    "tag": "课后原题",
+    "question": "下列除哪项外都是慢性肾炎的临床表现：",
+    "options": [
+      "蛋白尿",
+      "水肿",
+      "高血压",
+      "镜下脓尿",
+      "血尿"
+    ],
+    "answer": 3,
+    "compare": [
+      [
+        "慢性肾炎基本表现",
+        "蛋白尿（必有）、镜下血尿、水肿、高血压"
+      ],
+      [
+        "除外",
+        "镜下脓尿（提示尿路感染）"
+      ]
+    ]
+  },
+  {
+    "id": "pq-gn-14",
+    "chapter": "肾小球肾炎",
+    "tier": 60,
+    "tag": "课后原题",
+    "question": "慢性肾炎的治疗原则是：",
+    "options": [
+      "以消除蛋白尿、血尿为目的",
+      "防止或延缓肾功能减退",
+      "休息为主",
+      "使用激素治疗为主",
+      "早期透析治疗"
+    ],
+    "answer": 1,
+    "compare": [
+      [
+        "慢性肾炎治疗原则",
+        "防止或延缓肾功能进行性恶化、改善症状防并发症"
+      ],
+      [
+        "关键措施",
+        "控制血压（<130/80 或 <125/75）+ 优质低蛋白"
+      ]
+    ]
+  },
+  {
+    "id": "pq-gn-15",
+    "chapter": "肾小球肾炎",
+    "tier": 60,
+    "tag": "课后原题 · 毒药",
+    "question": "下列都是导致慢性肾炎患者肾功能急剧恶化的因素，除外：",
+    "options": [
+      "感染",
+      "劳累",
+      "妊娠",
+      "使用氨基糖苷类抗生素",
+      "使用ARB类药物"
+    ],
+    "answer": 4,
+    "compare": [
+      [
+        "肾保护药物",
+        "ACEI / ARB 降压减蛋白尿，延缓肾功能恶化！"
+      ],
+      [
+        "急剧恶化诱因",
+        "感染、劳累、妊娠、氨基糖苷类等肾毒药"
+      ]
+    ]
+  },
+  {
+    "id": "pq-gn-16",
+    "chapter": "肾小球肾炎",
+    "tier": 60,
+    "tag": "课后原题 · 毒药",
+    "question": "下列对于慢性肾炎患者的健康指导内容中，错误的是：",
+    "options": [
+      "避免劳累",
+      "低蛋白、低磷饮食",
+      "蛋白以植物蛋白为主",
+      "避免着凉",
+      "定期随访"
+    ],
+    "answer": 2,
+    "compare": [
+      [
+        "慢性肾炎蛋白选择",
+        "应以优质动物蛋白为主（占 ≥50%），非植物蛋白！"
+      ],
+      [
+        "植物蛋白",
+        "必需氨基酸少、含氮废物多，加重肾负担"
+      ]
+    ]
+  },
+  {
+    "id": "pq-gn-17",
+    "chapter": "肾小球肾炎",
+    "tier": 60,
+    "tag": "课后原题",
+    "question": "典型肾病综合征的临床表现不包括",
+    "options": [
+      "大量蛋白尿",
+      "低蛋白血症",
+      "水肿",
+      "高脂血症",
+      "细菌尿"
+    ],
+    "answer": 4,
+    "compare": [
+      [
+        "肾病综合征四大表现",
+        "大量蛋白尿（>3.5 g/d）、低白蛋白（<30 g/L）、水肿、高脂血症"
+      ],
+      [
+        "不包括",
+        "细菌尿（尿路感染表现）"
+      ]
+    ]
+  },
+  {
+    "id": "pq-gn-18",
+    "chapter": "肾小球肾炎",
+    "tier": 60,
+    "tag": "课后原题",
+    "question": "肾病综合征最常见的并发症是：",
+    "options": [
+      "感染",
+      "血栓、栓塞",
+      "急性肾损伤",
+      "冠心病",
+      "营养不良"
+    ],
+    "answer": 0,
+    "compare": [
+      [
+        "NS 最常见并发症",
+        "感染（呼吸道、泌尿道、皮肤；复发主因）"
+      ],
+      [
+        "血栓 / AKI",
+        "肾静脉血栓最常见；AKI 最严重"
+      ]
+    ]
+  },
+  {
+    "id": "pq-gn-19",
+    "chapter": "肾小球肾炎",
+    "tier": 60,
+    "tag": "课后原题",
+    "question": "肾病综合征患者的血浆白蛋白通常低于：",
+    "options": [
+      "10g/L",
+      "20g/L",
+      "30g/L",
+      "40g/L",
+      "50g/L"
+    ],
+    "answer": 2,
+    "compare": [
+      [
+        "NS 诊断必需阈值",
+        "血浆白蛋白 <30 g/L 且 24 h 尿蛋白 >3.5 g"
+      ],
+      [
+        "两者缺一不可",
+        "水肿和高脂血症为伴随表现"
+      ]
+    ]
+  },
+  {
+    "id": "pq-gn-20",
+    "chapter": "肾小球肾炎",
+    "tier": 60,
+    "tag": "课后原题",
+    "question": "肾病综合征患者免疫抑制治疗首选的药物是：",
+    "options": [
+      "糖皮质激素",
+      "环磷酰胺",
+      "环孢素",
+      "吗替麦考酚酯（又名霉酚酸酯）",
+      "来氟米特"
+    ],
+    "answer": 0,
+    "compare": [
+      [
+        "NS 免疫抑制首选",
+        "糖皮质激素（足量、慢减、长期）"
+      ],
+      [
+        "细胞毒药物",
+        "仅用于激素依赖/抵抗型，不作首选或单用"
+      ]
+    ]
+  },
+  {
+    "id": "pq-uti-1",
+    "chapter": "尿路感染",
+    "tier": 60,
+    "tag": "课后原题",
+    "question": "尿路感染最常见的致病菌是：",
+    "options": [
+      "大肠埃希菌",
+      "铜绿假单胞菌",
+      "肠球菌",
+      "金黄色葡萄球菌",
+      "变形杆菌"
+    ],
+    "answer": 0,
+    "compare": [
+      [
+        "最常见致病菌",
+        "大肠埃希菌（G⁻ 杆菌为主）"
+      ],
+      [
+        "留置导尿/器械",
+        "警惕铜绿假单胞菌"
+      ]
+    ]
+  },
+  {
+    "id": "pq-uti-2",
+    "chapter": "尿路感染",
+    "tier": 60,
+    "tag": "课后原题 · 红字",
+    "question": "尿路感染最常见的感染途径是：",
+    "options": [
+      "血行感染",
+      "上行感染",
+      "邻近器官蔓延",
+      "下行感染",
+      "淋巴管感染"
+    ],
+    "answer": 1,
+    "compare": [
+      [
+        "最常见感染途径",
+        "上行感染（经尿道→膀胱→输尿管→肾盂）"
+      ],
+      [
+        "少见途径",
+        "血行感染"
+      ]
+    ]
+  },
+  {
+    "id": "pq-uti-3",
+    "chapter": "尿路感染",
+    "tier": 60,
+    "tag": "课后原题 · 红字",
+    "question": "尿路感染最主要的易感因素是：",
+    "options": [
+      "女性",
+      "尿路梗阻",
+      "使用尿道插入性器械",
+      "机体免疫力低下",
+      "遗传因素"
+    ],
+    "answer": 1,
+    "compare": [
+      [
+        "最重要易感因素",
+        "尿路梗阻（结石/前列腺增生致尿液淤积）"
+      ],
+      [
+        "其余",
+        "女性解剖、尿道器械、免疫低下"
+      ]
+    ]
+  },
+  {
+    "id": "pq-uti-4",
+    "chapter": "尿路感染",
+    "tier": 60,
+    "tag": "课后原题",
+    "question": "尿路感染最突出的临床表现是：",
+    "options": [
+      "发热",
+      "腰痛",
+      "尿路刺激征",
+      "血尿",
+      "脓尿"
+    ],
+    "answer": 2,
+    "compare": [
+      [
+        "最突出临床表现",
+        "尿路刺激征（尿频、尿急、尿痛）"
+      ],
+      [
+        "机制",
+        "膀胱颈和膀胱三角区受炎症刺激"
+      ]
+    ]
+  },
+  {
+    "id": "pq-uti-5",
+    "chapter": "尿路感染",
+    "tier": 60,
+    "tag": "课后原题",
+    "question": "尿路感染最常见的临床类型是：",
+    "options": [
+      "膀胱炎",
+      "急性肾盂肾炎",
+      "慢性肾盂肾炎",
+      "无症状细菌尿",
+      "急性肾炎"
+    ],
+    "answer": 0,
+    "compare": [
+      [
+        "最常见临床类型",
+        "膀胱炎（下尿路感染，无全身高热腰痛）"
+      ],
+      [
+        "上尿路感染",
+        "急性肾盂肾炎（寒战高热+腰痛+白细胞管型）"
+      ]
+    ]
+  },
+  {
+    "id": "pq-uti-6",
+    "chapter": "尿路感染",
+    "tier": 60,
+    "tag": "课后原题",
+    "question": "下列实验室检查中，有助于确诊尿路感染的是：",
+    "options": [
+      "尿常规检查",
+      "血常规检查",
+      "中段尿细菌培养",
+      "腹部B超",
+      "静脉肾盂造影"
+    ],
+    "answer": 2,
+    "compare": [
+      [
+        "确诊依据",
+        "清洁中段尿细菌定量培养（菌落计数 ≥10⁵/ml）"
+      ],
+      [
+        "辅助",
+        "尿 WBC >5/HP、白细胞管型提示肾盂肾炎"
+      ]
+    ]
+  },
+  {
+    "id": "pq-uti-7",
+    "chapter": "尿路感染",
+    "tier": 60,
+    "tag": "课后原题 · 毒药",
+    "question": "护士要对患者小王进行尿细菌学培养，下列措施错误的是：",
+    "options": [
+      "选取清晨第一次尿",
+      "选取中段尿",
+      "若患者已服用抗生素，无需停药",
+      "严格无菌操作",
+      "标本1小时内送检"
+    ],
+    "answer": 2,
+    "compare": [
+      [
+        "尿培养停药要求",
+        "须在用抗菌药前或停药 7 天后留取，否则假阴性！"
+      ],
+      [
+        "送检",
+        "膀胱停留 ≥4 h，1 h 内送检"
+      ]
+    ]
+  },
+  {
+    "id": "pq-uti-8",
+    "chapter": "尿路感染",
+    "tier": 60,
+    "tag": "课后原题 · 毒药",
+    "question": "下列关于尿路感染的治疗，错误的是：",
+    "options": [
+      "首选对革兰阴性杆菌有效的抗生素",
+      "服用碳酸氢钠以碱化尿液",
+      "无症状细菌尿无需治疗",
+      "复发性尿路感染应寻找易感因素",
+      "再发性尿路感染应采用长程低剂量抑菌疗法"
+    ],
+    "answer": 2,
+    "compare": [
+      [
+        "无症状细菌尿处理",
+        "非妊娠妇女/老人不治，但妊娠妇女和学龄前儿童必须治疗！"
+      ],
+      [
+        "切忌绝对化",
+        "不能笼统说“无症状细菌尿均无需治疗”"
+      ]
+    ]
+  },
+  {
+    "id": "pq-uti-9",
+    "chapter": "尿路感染",
+    "tier": 80,
+    "tag": "课后原题",
+    "question": "急性肾盂肾炎的护理诊断/问题一般不包括：",
+    "options": [
+      "体温过高",
+      "排尿障碍：尿频、尿急、尿痛",
+      "舒适改变",
+      "潜在并发症：肾周围脓肿",
+      "潜在并发症：肾衰竭"
+    ],
+    "answer": 4,
+    "compare": [
+      [
+        "急性肾盂肾炎常见诊断",
+        "排尿障碍、体温过高、知识缺乏（90% 以上可治愈）"
+      ],
+      [
+        "一般不包括",
+        "潜在并发症：肾衰竭（非急性肾盂肾炎常规结局）"
+      ]
+    ]
+  },
+  {
+    "id": "pq-uti-10",
+    "chapter": "尿路感染",
+    "tier": 60,
+    "tag": "课后原题 · 毒药",
+    "question": "以下对于急性肾盂肾炎患者的健康指导，错误的是：",
+    "options": [
+      "保持规律生活，避免劳累",
+      "注意个人卫生",
+      "多饮水，勤排尿",
+      "增强抵抗力",
+      "预防性服用抗生素"
+    ],
+    "answer": 4,
+    "compare": [
+      [
+        "错误健康指导",
+        "常规预防性服用抗生素（易致耐药与菌群失调）"
+      ],
+      [
+        "核心预防",
+        "多饮水、勤排尿、会阴清洁、性生活后即排尿"
+      ]
+    ]
+  },
+  {
+    "id": "pq-aki-1",
+    "chapter": "急性肾损伤",
+    "tier": 60,
+    "tag": "课后原题 · 毒药",
+    "question": "下列关于急性肾损伤恢复期的临床表现，错误的是：",
+    "options": [
+      "易发生心血管并发症",
+      "进行性尿量增多",
+      "血肌酐、尿素氮仍可上升",
+      "易发生感染",
+      "肾小管浓缩功能最早恢复"
+    ],
+    "answer": 4,
+    "compare": [
+      [
+        "AKI 恢复期错误表述",
+        "肾小管浓缩功能最早恢复（错！是最慢恢复，需 1 年左右）"
+      ],
+      [
+        "GFR 恢复",
+        "肾小球滤过功能先恢复（3～12 月）"
+      ]
+    ]
+  },
+  {
+    "id": "pq-aki-2",
+    "chapter": "急性肾损伤",
+    "tier": 80,
+    "tag": "课后原题",
+    "question": "下列关于急性肾小管坏死的发病机制，错误的是：",
+    "options": [
+      "肾小管上皮细胞损伤",
+      "脱落的上皮细胞阻塞肾小管管腔",
+      "肾血流动力学改变，肾血流量下降",
+      "免疫复合物沉积在肾小管管腔",
+      "肾小球滤过液反漏至肾间质"
+    ],
+    "answer": 3,
+    "compare": [
+      [
+        "ATN 三大机制",
+        "血流动力学异常、肾小管缺氧代谢障碍、上皮脱落管型阻塞滤液回漏"
+      ],
+      [
+        "非 ATN 机制",
+        "免疫复合物沉积（那是肾小球肾炎机制）"
+      ]
+    ]
+  },
+  {
+    "id": "pq-aki-3",
+    "chapter": "急性肾损伤",
+    "tier": 60,
+    "tag": "课后原题 · 毒药",
+    "question": "下列都是纠正高钾血症可采取的紧急处理措施，除外：",
+    "options": [
+      "血透",
+      "静注50%葡萄糖溶液加胰岛素",
+      "静注10%葡萄糖酸钙",
+      "静滴5%碳酸氢钠",
+      "口服降钾树脂"
+    ],
+    "answer": 4,
+    "compare": [
+      [
+        "高钾紧急处理",
+        "10% 葡萄糖酸钙、5% 碳酸氢钠、50% GS+胰岛素、透析"
+      ],
+      [
+        "非紧急措施",
+        "口服降钾树脂（起效慢，仅用于轻度高钾）"
+      ]
+    ]
+  },
+  {
+    "id": "pq-aki-4",
+    "chapter": "急性肾损伤",
+    "tier": 60,
+    "tag": "课后原题 · 红字",
+    "question": "急性肾损伤维持期最常见且有生命危险的电解质紊乱是：",
+    "options": [
+      "低钠血症",
+      "低氯血症",
+      "低钙血症",
+      "高钾血症",
+      "高磷血症"
+    ],
+    "answer": 3,
+    "compare": [
+      [
+        "维持期最致命电解质紊乱",
+        "高钾血症（少尿期首位死因，危急值 >6.5 mmol/L）"
+      ],
+      [
+        "死亡三角",
+        "高钾 + 代谢性酸中毒 + 水中毒"
+      ]
+    ]
+  },
+  {
+    "id": "pq-aki-5",
+    "chapter": "急性肾损伤",
+    "tier": 60,
+    "tag": "课后原题",
+    "question": "肾性AKI最常见的原因是：",
+    "options": [
+      "肾大血管疾病",
+      "肾小球疾病",
+      "急性肾小管坏死",
+      "肾移植排斥",
+      "急性间质性肾炎"
+    ],
+    "answer": 2,
+    "compare": [
+      [
+        "肾性 AKI 最常见原因",
+        "急性肾小管坏死（ATN，占 75%～80%）"
+      ],
+      [
+        "广义三类",
+        "肾前性 55%、肾性 45%、肾后性 5%"
+      ]
+    ]
+  },
+  {
+    "id": "pq-aki-6",
+    "chapter": "急性肾损伤",
+    "tier": 60,
+    "tag": "课后原题 · 毒药",
+    "question": "急性肾损伤维持期不可能出现的实验室检查结果是：",
+    "options": [
+      "尿钠增高",
+      "蛋白尿、白细胞尿、管型尿",
+      "尿外观混浊、色深",
+      "尿渗透压增高",
+      "尿比重降低"
+    ],
+    "answer": 3,
+    "compare": [
+      [
+        "器质性 AKI 维持期尿检",
+        "尿比重 <1.015、尿渗透压降低（<350 mOsm/kg H₂O；PPT 原作 mmol/L），绝不增高！"
+      ],
+      [
+        "尿渗 >700",
+        "见于肾前性功能性肾衰"
+      ]
+    ]
+  },
+  {
+    "id": "pq-aki-7",
+    "chapter": "急性肾损伤",
+    "tier": 60,
+    "tag": "课后原题 · 毒药",
+    "question": "下列针对急性肾损伤患者的护理措施中正确的是：",
+    "options": [
+      "嘱患者多食香菇、坚果等，保持营养均衡",
+      "增加蛋白质摄入",
+      "及时补充钠盐，促进食欲",
+      "禁用库存血",
+      "大量补钾"
+    ],
+    "answer": 3,
+    "compare": [
+      [
+        "AKI 输血原则",
+        "避免输库存血（库存血含钾高易诱发致命高钾）"
+      ],
+      [
+        "必须输血时",
+        "选用新鲜血/洗涤红细胞并监测血钾与 ECG"
+      ]
+    ]
+  },
+  {
+    "id": "pq-aki-8",
+    "chapter": "急性肾损伤",
+    "tier": 60,
+    "tag": "课后原题",
+    "question": "急性肾损伤易发生高钾血症的主要原因是：",
+    "options": [
+      "代谢性碱中毒",
+      "保钾利尿剂的使用",
+      "患者发生呕吐、腹泻",
+      "肾排钾减少",
+      "输血治疗"
+    ],
+    "answer": 3,
+    "compare": [
+      [
+        "AKI 高钾最主要原因",
+        "少尿/无尿致肾排钾显著减少"
+      ],
+      [
+        "加重因素",
+        "组织分解、酸中毒 H⁺-K⁺ 交换、含钾摄入"
+      ]
+    ]
+  },
+  {
+    "id": "pq-aki-9",
+    "chapter": "急性肾损伤",
+    "tier": 60,
+    "tag": "课后原题",
+    "question": "急性肾损伤低钠血症的主要原因是：",
+    "options": [
+      "水过多致稀释性低钠血症",
+      "钠离子从细胞外转移至细胞内",
+      "钠摄入量不足",
+      "钠泵作用消失",
+      "过度使用利尿剂"
+    ],
+    "answer": 0,
+    "compare": [
+      [
+        "AKI 低钠主因",
+        "水排出障碍/入液过多 → 稀释性低钠血症"
+      ],
+      [
+        "护理",
+        "严格执行“量出为入”控液"
+      ]
+    ]
+  },
+  {
+    "id": "pq-aki-10",
+    "chapter": "急性肾损伤",
+    "tier": 60,
+    "tag": "课后原题 · 急救",
+    "question": "患者，女性，50岁。5天前服用自行煎制的中药后出现头晕、恶心、呕吐，尿量100ml/d，诊断为急性中毒、急性肾损伤。该患者此时最重要的护理措施是：",
+    "options": [
+      "控制液体、钾摄入",
+      "吸氧",
+      "卧床休息",
+      "保证总热量的摄入",
+      "限制蛋白质摄入"
+    ],
+    "answer": 0,
+    "compare": [
+      [
+        "少尿 100 ml/d 最重要护理",
+        "严格控制液体与钾摄入（防水中毒与致命高钾）"
+      ],
+      [
+        "同时监测",
+        "血钾、ECG、24 h 出入量与体重"
+      ]
+    ]
+  },
+  {
+    "id": "pq-ckd-1",
+    "chapter": "慢性肾衰竭",
+    "tier": 60,
+    "tag": "课后原题 · 红字",
+    "question": "血液透析最常见的并发症是：",
+    "options": [
+      "失衡综合征",
+      "低血压",
+      "心律失常",
+      "感染",
+      "肌肉痉挛"
+    ],
+    "answer": 1,
+    "compare": [
+      [
+        "血透最常见并发症",
+        "低血压（头低脚高、停超滤、减血泵、快补 NS/高糖）"
+      ],
+      [
+        "腹透最严重并发症",
+        "腹膜炎（腹痛、发热、透出液混浊）"
+      ]
+    ]
+  },
+  {
+    "id": "pq-ckd-2",
+    "chapter": "慢性肾衰竭",
+    "tier": 60,
+    "tag": "课后原题 · 红字",
+    "question": "尿毒症患者可在心前区闻及心包摩擦音，主要是由于：",
+    "options": [
+      "胸膜炎",
+      "心包炎",
+      "胸腔积液",
+      "心包积液",
+      "肋骨炎"
+    ],
+    "answer": 1,
+    "compare": [
+      [
+        "尿毒症心前区心包摩擦音",
+        "尿毒症性心包炎（心包积液多为血性）"
+      ],
+      [
+        "机制",
+        "尿毒症毒素刺激 + 血小板功能障碍"
+      ]
+    ]
+  },
+  {
+    "id": "pq-ckd-3",
+    "chapter": "慢性肾衰竭",
+    "tier": 60,
+    "tag": "课后原题 · 红字",
+    "question": "一名慢性肾炎患者1周前出现食欲减退、夜尿增多，实验室检查发现GFR为30ml/min。该患者的饮食应选择：",
+    "options": [
+      "大量植物蛋白",
+      "少量动物蛋白",
+      "大量动物蛋白",
+      "少量植物蛋白",
+      "禁食蛋白质"
+    ],
+    "answer": 1,
+    "compare": [
+      [
+        "GFR 30 ml/min 饮食",
+        "优质低蛋白（少量动物蛋白如瘦肉/鱼/蛋，0.6 g/kg·d）"
+      ],
+      [
+        "劣质蛋白",
+        "米面豆类植物蛋白不宜过多"
+      ]
+    ]
+  },
+  {
+    "id": "pq-ckd-4",
+    "chapter": "慢性肾衰竭",
+    "tier": 60,
+    "tag": "课后原题",
+    "question": "慢性肾衰竭患者发生肾性骨病的主要原因是：",
+    "options": [
+      "甲状旁腺素增多",
+      "尿磷排泄增多",
+      "低钠血症",
+      "维生素C缺乏",
+      "营养不良"
+    ],
+    "answer": 0,
+    "compare": [
+      [
+        "肾性骨病主因",
+        "高磷低钙 + 活性 VitD₃↓ → 继发性甲状旁腺素（PTH）增多"
+      ],
+      [
+        "防治",
+        "低磷 <600 mg/d、磷结合剂、活性 VitD₃"
+      ]
+    ]
+  },
+  {
+    "id": "pq-ckd-5",
+    "chapter": "慢性肾衰竭",
+    "tier": 60,
+    "tag": "课后原题",
+    "question": "血液透析主要能清除血液中的：",
+    "options": [
+      "大分子毒素",
+      "小分子毒素",
+      "所有毒素",
+      "中分子毒素",
+      "微小分子毒素"
+    ],
+    "answer": 1,
+    "compare": [
+      [
+        "血液透析主要清除",
+        "小分子水溶性毒素（尿素、肌酐、钾、磷）"
+      ],
+      [
+        "原理",
+        "弥散和对流"
+      ]
+    ]
+  },
+  {
+    "id": "pq-ckd-6",
+    "chapter": "慢性肾衰竭",
+    "tier": 60,
+    "tag": "课后原题 · 毒药",
+    "question": "腹膜透析患者的饮食原则中，不妥的是：",
+    "options": [
+      "低蛋白",
+      "丰富维生素",
+      "高热量",
+      "优质蛋白",
+      "控制液体摄入"
+    ],
+    "answer": 0,
+    "compare": [
+      [
+        "腹透饮食错误选项",
+        "低蛋白饮食（错！腹透丢蛋白多，需 1.2～1.3 g/kg·d 优质蛋白）"
+      ],
+      [
+        "应限制",
+        "糖、甜食与高脂（防腹透液吸糖致高脂肥胖）"
+      ]
+    ]
+  },
+  {
+    "id": "pq-ckd-7",
+    "chapter": "慢性肾衰竭",
+    "tier": 60,
+    "tag": "课后原题 · 红字",
+    "question": "慢性肾衰竭最早期和最常见的症状是：",
+    "options": [
+      "皮肤黏膜出血",
+      "高血压",
+      "食欲减退",
+      "定向力障碍",
+      "呼吸困难"
+    ],
+    "answer": 2,
+    "compare": [
+      [
+        "CRF 最早期最常见症状",
+        "胃肠道症状——食欲减退、恶心呕吐"
+      ],
+      [
+        "后期特征",
+        "口中氨味、口腔溃疡、消化道出血"
+      ]
+    ]
+  },
+  {
+    "id": "pq-ckd-8",
+    "chapter": "慢性肾衰竭",
+    "tier": 60,
+    "tag": "课后原题",
+    "question": "一名患者的GFR为 95ml/min，处于慢性肾脏病第几期：",
+    "options": [
+      "1",
+      "3",
+      "4",
+      "5",
+      "2"
+    ],
+    "answer": 0,
+    "compare": [
+      [
+        "GFR 95 ml/min",
+        "CKD 1 期（≥90：肾损害伴 GFR 正常或稍高）"
+      ],
+      [
+        "CKD 2 期",
+        "GFR 60～89"
+      ]
+    ]
+  },
+  {
+    "id": "pq-ckd-9",
+    "chapter": "慢性肾衰竭",
+    "tier": 60,
+    "tag": "课后原题 · 红字",
+    "question": "血液透析主要是利用哪种作用原理来工作的：",
+    "options": [
+      "置换",
+      "超滤",
+      "渗透",
+      "吸附",
+      "弥散对流"
+    ],
+    "answer": 4,
+    "compare": [
+      [
+        "血液透析核心原理",
+        "弥散、对流（加超滤脱水）"
+      ],
+      [
+        "结构",
+        "中空纤维半透膜，血液与透析液逆向流动"
+      ]
+    ]
+  },
+  {
+    "id": "pq-ckd-10",
+    "chapter": "慢性肾衰竭",
+    "tier": 60,
+    "tag": "课后原题 · 红字",
+    "question": "腹膜透析的严重并发症是：",
+    "options": [
+      "腹痛、腹胀",
+      "营养不良",
+      "腹膜炎",
+      "透析导管出口处感染",
+      "透析液引流不畅"
+    ],
+    "answer": 2,
+    "compare": [
+      [
+        "腹膜透析严重并发症",
+        "腹膜炎（腹痛、发热、透析液混浊）"
+      ],
+      [
+        "抗生素给药途径",
+        "腹腔内给药为公认途径"
+      ]
+    ]
+  },
+  {
+    "id": "pq-ckd-11",
+    "chapter": "慢性肾衰竭",
+    "tier": 60,
+    "tag": "课后原题",
+    "question": "一名老年尿毒症患者突然惊醒端坐，烦躁不安、气促，首先考虑并发：",
+    "options": [
+      "心包炎",
+      "胸膜炎",
+      "心力衰竭",
+      "心肌炎",
+      "肺炎"
+    ],
+    "answer": 2,
+    "compare": [
+      [
+        "尿毒症夜间惊醒端坐气促",
+        "并发急性左心衰竭（心血管并发症是 CKD 主要死因）"
+      ],
+      [
+        "机制",
+        "水钠潴留+高血压+贫血酸中毒心肌损害"
+      ]
+    ]
+  },
+  {
+    "id": "pq-ckd-12",
+    "chapter": "慢性肾衰竭",
+    "tier": 60,
+    "tag": "课后原题 · 毒药",
+    "question": "一名CKD 5期患者主诉皮肤瘙痒，下列护理措施错误的是：",
+    "options": [
+      "用碱性强的肥皂彻底清洗皮肤",
+      "勤换内衣",
+      "修剪指甲",
+      "洗澡后涂抹润肤霜",
+      "用温水擦洗皮肤"
+    ],
+    "answer": 0,
+    "compare": [
+      [
+        "CKD 皮肤瘙痒禁忌",
+        "禁用碱性强的肥皂彻底清洗（加重皮肤干燥瘙痒破损）"
+      ],
+      [
+        "正确护理",
+        "温水擦洗、涂润肤霜/炉甘石、修指甲勿抓"
+      ]
+    ]
+  },
+  {
+    "id": "pq-ckd-13",
+    "chapter": "慢性肾衰竭",
+    "tier": 60,
+    "tag": "课后原题",
+    "question": "慢性肾衰竭患者限制蛋白质摄入的目的是：",
+    "options": [
+      "控制体重",
+      "避免血脂异常",
+      "避免血糖升高",
+      "改善膳食结构",
+      "减少含氮代谢产物的潴留"
+    ],
+    "answer": 4,
+    "compare": [
+      [
+        "CRF 限蛋白核心目的",
+        "减少含氮代谢产物（BUN/尿毒症毒素）潴留，减轻高滤过"
+      ],
+      [
+        "配伍",
+        "加必需氨基酸或 α-酮酸"
+      ]
+    ]
+  },
+  {
+    "id": "pq-ckd-14",
+    "chapter": "慢性肾衰竭",
+    "tier": 60,
+    "tag": "课后原题",
+    "question": "腹膜透析相关腹膜炎的常见病原体为：",
+    "options": [
+      "革兰氏阳性球菌",
+      "变形杆菌",
+      "真菌",
+      "革兰氏阴性杆菌",
+      "铜绿假单胞菌"
+    ],
+    "answer": 0,
+    "compare": [
+      [
+        "腹透相关腹膜炎常见菌",
+        "革兰氏阳性球菌（葡萄球菌等，换液手/口鼻污染）"
+      ],
+      [
+        "预防",
+        "戴口罩、严格洗手、碘伏规范无菌换液"
+      ]
+    ]
+  },
+  {
+    "id": "pq-ckd-15",
+    "chapter": "慢性肾衰竭",
+    "tier": 60,
+    "tag": "课后原题 · 红字",
+    "question": "维持性血液透析患者最常用的血管通路是：",
+    "options": [
+      "动静脉插管",
+      "中心静脉导管",
+      "移植物血管内瘘",
+      "自体动静脉外瘘",
+      "自体动静脉内瘘"
+    ],
+    "answer": 4,
+    "compare": [
+      [
+        "维持性血透最常用通路",
+        "自体动静脉内瘘（AVF，通畅率高、感染少）"
+      ],
+      [
+        "紧急临时通路",
+        "中心静脉留置导管"
+      ]
+    ]
+  },
+  {
+    "id": "pq-ckd-16",
+    "chapter": "慢性肾衰竭",
+    "tier": 60,
+    "tag": "课后原题 · 毒药",
+    "question": "下列都是慢性肾衰竭常见的电解质紊乱，除外：",
+    "options": [
+      "高钙血症",
+      "高镁血症",
+      "高磷血症",
+      "高钠血症",
+      "高钾血症"
+    ],
+    "answer": 0,
+    "compare": [
+      [
+        "CRF 电解质特点",
+        "高钾、高磷、高镁、低钙（绝非高钙血症！）"
+      ],
+      [
+        "低钙机制",
+        "高磷结合钙排出 + 1α-羟化酶缺致活性 VitD₃↓"
+      ]
+    ]
+  },
+  {
+    "id": "pq-ckd-17",
+    "chapter": "慢性肾衰竭",
+    "tier": 60,
+    "tag": "课后原题",
+    "question": "CKD 5期患者的尿液检查结果最可能出现：",
+    "options": [
+      "尿中大量细胞管型",
+      "24小时尿蛋白>3.5g",
+      "尿中大量白细胞",
+      "尿比重固定在1.010左右",
+      "尿中大量红细胞"
+    ],
+    "answer": 3,
+    "compare": [
+      [
+        "CKD 5 期尿比重",
+        "等比重尿，固定在 1.010 左右（浓缩稀释功能丧失）"
+      ],
+      [
+        "特征管型",
+        "蜡样管型"
+      ]
+    ]
+  },
+  {
+    "id": "pq-ckd-18",
+    "chapter": "慢性肾衰竭",
+    "tier": 60,
+    "tag": "课后原题",
+    "question": "慢性肾衰竭患者发生贫血的主要原因是：",
+    "options": [
+      "叶酸缺乏",
+      "维生素B12缺乏",
+      "EPO减少",
+      "红细胞寿命缩短",
+      "食欲差导致营养不良"
+    ],
+    "answer": 2,
+    "compare": [
+      [
+        "CRF 贫血最主要原因",
+        "肾脏分泌促红细胞生成素（EPO）减少"
+      ],
+      [
+        "类型与目标",
+        "正细胞正色素性贫血；rHuEPO 治疗目标 Hb 110～120 g/L"
+      ]
+    ]
+  },
+  {
+    "id": "pq-ckd-19",
+    "chapter": "慢性肾衰竭",
+    "tier": 60,
+    "tag": "课后原题",
+    "question": "一名患者的GFR为 8ml/min，处于慢性肾脏病第几期：",
+    "options": [
+      "4",
+      "5",
+      "1",
+      "2",
+      "3"
+    ],
+    "answer": 1,
+    "compare": [
+      [
+        "GFR 8 ml/min",
+        "CKD 5 期（<15 ml/min，肾衰竭/尿毒症期，需替代治疗）"
+      ],
+      [
+        "CKD 4 期",
+        "GFR 15～29"
+      ]
+    ]
+  },
+  {
+    "id": "pq-ckd-20",
+    "chapter": "慢性肾衰竭",
+    "tier": 60,
+    "tag": "课后原题",
+    "question": "在我国，导致慢性肾衰竭的最常见原因是：",
+    "options": [
+      "糖尿病肾病",
+      "肾盂肾炎",
+      "慢性肾小球肾炎",
+      "狼疮性肾炎",
+      "高血压肾病"
+    ],
+    "answer": 2,
+    "compare": [
+      [
+        "我国 CRF 最常见病因",
+        "慢性肾小球肾炎"
+      ],
+      [
+        "国外最常见病因",
+        "糖尿病肾病"
+      ]
+    ]
+  }
+];
+
+    // 常规轮播淡灰提示池（克制不啰嗦，始终提醒轻点揭晓）
+    const DAILY_HINTS = [
+      '先思考 3 秒，再轻点空白处看采分点',
+      '脑中主动提取一次，胜过干看十遍 · 轻点揭晓',
+      '试着说出 2 个关键词，点此核对答案',
+      '卡壳也没关系，翻开标红就是提分点',
+      '先做完再做好，想好再轻点翻面'
+    ];
+
+    const STORAGE_KEY = "fudan_urinary_study_v2";
+    const LEGACY_STORAGE_KEYS = ["fudan_urinary_study_v1"];
+    const saved = (() => {
+      try {
+        let raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) {
+          for (const k of LEGACY_STORAGE_KEYS) {
+            raw = localStorage.getItem(k);
+            if (raw) break;
+          }
+        }
+        return JSON.parse(raw || '{}');
+      } catch { return {}; }
+    })();
+
+    const state = {
+      mode: saved.mode || 'flashcard',
+      chapter: CHAPTERS.includes(saved.chapter) ? saved.chapter : '全部',
+      tier: [60, 80, 90].includes(saved.tier) ? saved.tier : 60,
+      onlyWrong: false,
+      mastered: new Set(saved.mastered || []),
+      wrong: new Set(saved.wrong || []),
+      fmMarks: new Set(saved.fmMarks || []),
+      tourDone: Boolean(saved.tourDone),
+      index: { flashcard: 0, feynman: 0, poison: 0 },
+      fcRevealed: false,
+      fmViewState: {},
+      fmCardInitId: null,
+      fmAllOpen: false,
+      pqSelected: null,
+      pqMultiPicks: new Set()
+    };
+
+    function persist() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify({
+          mode: state.mode,
+          chapter: state.chapter,
+          tier: state.tier,
+          mastered: [...state.mastered],
+          wrong: [...state.wrong],
+          fmMarks: [...state.fmMarks],
+          tourDone: state.tourDone
+        }));
+      } catch {}
+    }
+
+    function escapeHtml(s) {
+      return String(s)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;');
+    }
+
+    function renderHighlighted(text) {
+      return escapeHtml(text).replace(/\{\{(.*?)\}\}/g, '<span class="hl">$1</span>');
+    }
+
+    function getFeynmanClozeKeys(item) {
+      const keys = [];
+      let idx = 0;
+      String(item.answer).replace(/\{\{(.*?)\}\}/g, () => {
+        keys.push(`${item.id}:${idx++}`);
+        return '';
+      });
+      return keys;
+    }
+
+    function getItemWrongMarksCount(itemId) {
+      const prefix = `${itemId}:`;
+      let n = 0;
+      state.fmMarks.forEach(k => { if (k.startsWith(prefix)) n++; });
+      return n;
+    }
+
+    function syncFeynmanWrongSet(itemId) {
+      const count = getItemWrongMarksCount(itemId);
+      if (count > 0) {
+        state.wrong.add(itemId);
+        state.mastered.delete(itemId);
+      } else {
+        state.wrong.delete(itemId);
+      }
+    }
+
+    function getClozeClass(key) {
+      const v = state.fmViewState[key] || 'hidden';
+      const isMarked = state.fmMarks.has(key);
+      if (v === 'yellow') return 'cloze-yellow';
+      if (v === 'revealed') return 'cloze-revealed';
+      if (v === 'soft-open') return 'cloze-revealed soft-open';
+      return 'cloze-hidden' + (isMarked ? ' has-mark' : '');
+    }
+
+    function initFeynmanCardView(item) {
+      const sig = `${item.id}@${state.onlyWrong ? 'W' : 'N'}`;
+      if (state.fmCardInitId === sig) return;
+      state.fmCardInitId = sig;
+      state.fmViewState = {};
+      state.fmAllOpen = false;
+      const keys = getFeynmanClozeKeys(item);
+      const hasAnyMark = getItemWrongMarksCount(item.id) > 0;
+      keys.forEach(k => {
+        const isMarked = state.fmMarks.has(k);
+        if (state.onlyWrong && hasAnyMark) {
+          state.fmViewState[k] = isMarked ? 'hidden' : 'soft-open';
+        } else {
+          state.fmViewState[k] = 'hidden';
+        }
+      });
+    }
+
+    function renderCloze(item) {
+      initFeynmanCardView(item);
+      let idx = 0;
+      return escapeHtml(item.answer).split('\n').map(line => {
+        if (!line.trim()) return '<div class="fm-gap"></div>';
+        const html = line.replace(/\{\{(.*?)\}\}/g, (_, word) => {
+          const key = `${item.id}:${idx++}`;
+          return `<span data-cloze="${key}" class="${getClozeClass(key)}">${word}</span>`;
+        });
+        return `<p>${html}</p>`;
+      }).join('');
+    }
+
+    // 真实进度 + 卡片情境联动提示语（14条）
+    function getFlashcardHint(item, idx, list) {
+      const tierObj = TIERS.find(t => t.id === state.tier) || TIERS[0];
+      const tierName = tierObj.short;
+      const masteredCount = list.filter(x => state.mastered.has(x.id)).length;
+      const pct = list.length ? Math.round((masteredCount / list.length) * 100) : 0;
+
+      if (state.onlyWrong) return '专程来消灭错题了，先回忆再轻点揭晓';
+      if (item.isEn) return '看懂英文题眼就能拿分，试着直译中文再轻点核对';
+      if (pct === 100 && list.length > 0) return `「${tierName}」已全部打卡，轻点卡片二刷巩固`;
+      if (pct >= 90 && pct < 100) return `只剩最后几张就能刷穿「${tierName}」了，点此验证`;
+      if (pct >= 72 && pct <= 82) return `继续加油！你已完成「${tierName}」${pct}% 的内容，点击看答案`;
+      if (pct >= 48 && pct <= 56) return `「${tierName}」进度过半啦，先回忆再轻点核对`;
+      if (pct >= 22 && pct <= 30) return `已经啃下「${tierName}」约 1/4 了，轻点翻面`;
+      if (masteredCount === 0 && idx === 0) return '先在脑海里过一遍，轻点卡片看答案';
+      if (item.pptRed && idx % 2 === 1) return '老师 PPT 标红高频点，想清关键词再轻点查看';
+      return DAILY_HINTS[idx % DAILY_HINTS.length];
+    }
+
+    function getSourceList(mode) {
+      if (mode === 'flashcard') return FLASHCARDS;
+      if (mode === 'feynman') return FEYNMAN_ITEMS;
+      return POISON_QUIZ;
+    }
+
+    function getFilteredList(mode = state.mode) {
+      return getSourceList(mode).filter(item => {
+        const chOk = state.chapter === '全部' || item.chapter === state.chapter;
+        const tierOk = item.tier <= state.tier;
+        const wrongOk = !state.onlyWrong || state.wrong.has(item.id);
+        return chOk && tierOk && wrongOk;
+      });
+    }
+
+    function resetCardView() {
+      state.index[state.mode] = 0;
+      state.fcRevealed = false;
+      state.fmCardInitId = null;
+      state.fmViewState = {};
+      state.fmAllOpen = false;
+      state.pqSelected = null;
+      state.pqMultiPicks = new Set();
+    }
+
+    function stepIndex(delta, list) {
+      if (!list.length) return;
+      state.fcRevealed = false;
+      state.fmCardInitId = null;
+      state.fmViewState = {};
+      state.fmAllOpen = false;
+      state.pqSelected = null;
+      state.pqMultiPicks = new Set();
+      state.index[state.mode] = (state.index[state.mode] + delta + list.length) % list.length;
+      renderAll(true);
+    }
+
+    function judgeItem(item, isPass) {
+      if (isPass) {
+        state.mastered.add(item.id);
+        state.wrong.delete(item.id);
+      } else {
+        state.wrong.add(item.id);
+        state.mastered.delete(item.id);
+      }
+      persist();
+      const nextList = getFilteredList();
+      state.fcRevealed = false;
+      state.fmCardInitId = null;
+      state.fmViewState = {};
+      state.fmAllOpen = false;
+      state.pqSelected = null;
+      state.pqMultiPicks = new Set();
+      if (nextList.length > 0) {
+        if (state.onlyWrong && isPass) {
+          state.index[state.mode] = state.index[state.mode] % nextList.length;
+        } else {
+          state.index[state.mode] = (state.index[state.mode] + 1) % nextList.length;
+        }
+      }
+      renderAll(true);
+    }
+
+    // 轻量局部刷新顶栏数字与进度条（不重绘按钮列表，彻底消除闪烁）
+    function updateChromeMetrics() {
+      const wrongCount = [...state.wrong].filter(id =>
+        getSourceList(state.mode).some(x => x.id === id)
+      ).length;
+      document.getElementById('wrong-count').textContent = wrongCount;
+
+      const list = getFilteredList();
+      const masteredCount = list.filter(x => state.mastered.has(x.id)).length;
+      const pct = list.length ? Math.round((masteredCount / list.length) * 100) : 0;
+      document.getElementById('progress-label').textContent = `${masteredCount}/${list.length}`;
+      document.getElementById('progress-bar').style.width = `${pct}%`;
+    }
+
+    function renderChrome() {
+      const chEl = document.getElementById('chapter-tabs');
+      chEl.innerHTML = CHAPTERS.map(ch => {
+        const active = state.chapter === ch ? 'active' : '';
+        return `<button type="button" data-ch="${ch}" class="chip ${active}">${ch}</button>`;
+      }).join('');
+      chEl.querySelectorAll('button').forEach(btn => {
+        btn.onclick = () => {
+          state.chapter = btn.dataset.ch;
+          resetCardView();
+          persist();
+          renderAll(true);
+        };
+      });
+
+      const wrongBtn = document.getElementById('wrong-filter-btn');
+      wrongBtn.className = 'wrong-btn' + (state.onlyWrong ? ' active' : '');
+      wrongBtn.onclick = () => {
+        state.onlyWrong = !state.onlyWrong;
+        resetCardView();
+        renderAll(true);
+      };
+
+      document.getElementById('help-btn').onclick = () => startTour();
+
+      const tierEl = document.getElementById('tier-tabs');
+      tierEl.innerHTML = TIERS.map(t => {
+        const active = state.tier === t.id ? 'active' : '';
+        return `<button type="button" data-tier="${t.id}" class="tier-btn ${active}">${t.label}</button>`;
+      }).join('');
+      tierEl.querySelectorAll('button').forEach(btn => {
+        btn.onclick = () => {
+          state.tier = Number(btn.dataset.tier);
+          resetCardView();
+          persist();
+          renderAll(true);
+        };
+      });
+
+      updateChromeMetrics();
+
+      const modes = [
+        { id: 'flashcard', label: '题眼闪卡' },
+        { id: 'feynman', label: '涂黑费曼' },
+        { id: 'poison', label: '题库刷题' }
+      ];
+      const modeEl = document.getElementById('mode-tabs');
+      modeEl.innerHTML = modes.map(m => {
+        const active = state.mode === m.id ? 'active' : '';
+        return `<button type="button" data-mode="${m.id}" class="mode-btn ${active}">
+          <span>${m.label}</span>
+          <span class="mode-bar"></span>
+        </button>`;
+      }).join('');
+      modeEl.querySelectorAll('button').forEach(btn => {
+        btn.onclick = () => {
+          state.mode = btn.dataset.mode;
+          resetCardView();
+          persist();
+          renderAll(true);
+        };
+      });
+    }
+
+    function pagerHtml(idx, total) {
+      return `<div class="pager">
+        <button type="button" data-step="-1" class="pager-btn" aria-label="上一题">‹</button>
+        <span>${idx + 1}/${total}</span>
+        <button type="button" data-step="1" class="pager-btn" aria-label="下一题">›</button>
+      </div>`;
+    }
+
+    function bindPager(stage, list) {
+      stage.querySelectorAll('[data-step]').forEach(btn => {
+        btn.onclick = (e) => {
+          e.stopPropagation();
+          stepIndex(Number(btn.dataset.step), list);
+        };
+      });
+    }
+
+    function renderStage(animate = false) {
+      const stage = document.getElementById('main-stage');
+      const list = getFilteredList();
+
+      if (list.length === 0) {
+        stage.innerHTML = `<div class="empty">
+          <div class="empty-title">${state.onlyWrong ? '当前筛选下已无错题' : '当前分层暂无题目'}</div>
+          <button type="button" id="reset-filter-btn" class="empty-btn">
+            ${state.onlyWrong ? '返回全部题目' : (state.tier < 80 ? '切换到 80% 熟悉' : '切换到 90% 了解')}
+          </button>
+        </div>`;
+        document.getElementById('reset-filter-btn').onclick = () => {
+          if (state.onlyWrong) state.onlyWrong = false;
+          else state.tier = state.tier < 80 ? 80 : 90;
+          resetCardView();
+          persist();
+          renderAll(true);
+        };
+        return;
+      }
+
+      if (state.index[state.mode] >= list.length) state.index[state.mode] = 0;
+      const idx = state.index[state.mode];
+      const item = list[idx];
+
+      if (state.mode === 'flashcard') renderFlashcard(stage, item, idx, list, animate);
+      else if (state.mode === 'feynman') renderFeynman(stage, item, idx, list, animate);
+      else renderPoison(stage, item, idx, list, animate);
+    }
+
+    // ==================== 模式 1：题眼闪卡（极简无蓝色揭晓键 + 动态进度提示 + 原地展开） ====================
+    function renderFlashcard(stage, item, idx, list, animate) {
+      const tierText = item.tier === 60 ? '掌握' : item.tier === 80 ? '熟悉' : '了解';
+      const isWrong = state.wrong.has(item.id);
+      const isMastered = state.mastered.has(item.id);
+      const hintText = getFlashcardHint(item, idx, list);
+
+      stage.innerHTML = `<div class="card-wrap ${animate ? 'card-enter' : ''}">
+        <div id="fc-card" class="card ${state.fcRevealed ? '' : 'clickable'}">
+          <div class="meta-row">
+            <div class="meta-left">
+              <span>${escapeHtml(item.chapter)} · ${tierText}</span>
+              ${item.pptRed ? '<span class="badge badge-red">标红</span>' : ''}
+              ${isWrong ? '<span class="badge badge-wrong">错题</span>' : ''}
+              ${isMastered ? '<span class="badge badge-pass">已过</span>' : ''}
+            </div>
+            ${pagerHtml(idx, list.length)}
+          </div>
+
+          <div class="fc-front">${escapeHtml(item.front)}</div>
+
+          <div id="fc-tap-zone" class="fc-tap-zone ${state.fcRevealed ? 'is-hidden' : ''}">
+            <div class="fc-tap-dot"></div>
+            <div class="fc-hint-text">${escapeHtml(hintText)}</div>
+          </div>
+
+          <div id="fc-back" class="fc-back ${state.fcRevealed ? '' : 'is-hidden'}">
+            <div class="fc-disease">${escapeHtml(item.disease)}</div>
+            <ul class="fc-list">
+              ${item.points.map(p => `<li><span class="bullet">•</span><span>${renderHighlighted(p)}</span></li>`).join('')}
+            </ul>
+          </div>
+        </div>
+
+        <div id="fc-actions" class="sticky-actions ${state.fcRevealed ? '' : 'is-hidden'}">
+          <div class="actions cols-2">
+            <button type="button" id="btn-wrong" class="btn btn-danger">卡壳 · 标红</button>
+            <button type="button" id="btn-pass" class="btn btn-primary">秒杀 · 过</button>
+          </div>
+        </div>
+      </div>`;
+
+      bindPager(stage, list);
+
+      function revealFlashcardInPlace() {
+        if (state.fcRevealed) return;
+        state.fcRevealed = true;
+        const card = document.getElementById('fc-card');
+        const tapZone = document.getElementById('fc-tap-zone');
+        const back = document.getElementById('fc-back');
+        const actions = document.getElementById('fc-actions');
+        if (card) card.classList.remove('clickable');
+        if (tapZone) tapZone.classList.add('is-hidden');
+        if (back) {
+          back.classList.remove('is-hidden');
+          back.classList.add('reveal-anim');
+        }
+        if (actions) {
+          actions.classList.remove('is-hidden');
+          actions.classList.add('reveal-anim');
+        }
+      }
+
+      document.getElementById('fc-card').onclick = revealFlashcardInPlace;
+      document.getElementById('btn-wrong').onclick = () => judgeItem(item, false);
+      document.getElementById('btn-pass').onclick = () => judgeItem(item, true);
+    }
+
+    // ==================== 模式 2：涂黑费曼（全原地局部更新，0 闪白） ====================
+    function updateFeynmanLocalUI(item) {
+      const wrongMarks = getItemWrongMarksCount(item.id);
+      const isMastered = state.mastered.has(item.id);
+
+      const badgeSlot = document.getElementById('fm-status-badges');
+      if (badgeSlot) {
+        badgeSlot.innerHTML =
+          (wrongMarks > 0 ? `<span class="badge badge-warn">错点 ${wrongMarks}</span>` : '') +
+          (isMastered && wrongMarks === 0 ? '<span class="badge badge-pass">已过</span>' : '');
+      }
+
+      const hintEl = document.getElementById('fm-state-hint');
+      if (hintEl) {
+        hintEl.textContent = state.onlyWrong && wrongMarks > 0
+          ? '错题模式：仅重测黄边错点'
+          : '点1下揭晓 · 再点变荧光黄入错题';
+      }
+
+      const toggleEl = document.getElementById('toggle-all-cloze');
+      if (toggleEl) {
+        toggleEl.textContent = state.fmAllOpen ? '全部遮住' : '全部揭晓';
+      }
+
+      const btn = document.getElementById('fm-main-btn');
+      if (btn) {
+        if (wrongMarks > 0) {
+          btn.className = 'btn btn-warn';
+          btn.textContent = `保留 ${wrongMarks} 处错点 · 下一题`;
+          btn.dataset.action = 'keep';
+        } else {
+          btn.className = 'btn btn-primary';
+          btn.textContent = '能默写 · 下一题';
+          btn.dataset.action = 'pass';
+        }
+      }
+
+      updateChromeMetrics();
+    }
+
+    function renderFeynman(stage, item, idx, list, animate) {
+      initFeynmanCardView(item);
+
+      stage.innerHTML = `<div class="card-wrap ${animate ? 'card-enter' : ''}">
+        <div class="card">
+          <div class="meta-row">
+            <div class="meta-left">
+              <span>${escapeHtml(item.chapter)} · ${escapeHtml(item.qType)}</span>
+              <span id="fm-status-badges" style="display:inline-flex;gap:5px;align-items:center"></span>
+            </div>
+            ${pagerHtml(idx, list.length)}
+          </div>
+
+          <div class="fm-q">${escapeHtml(item.question)}</div>
+
+          <div class="fm-tools">
+            <span id="fm-state-hint" class="fm-state-hint"></span>
+            <button type="button" id="toggle-all-cloze" class="fm-toggle"></button>
+          </div>
+
+          <div id="cloze-body" class="fm-body">
+            ${renderCloze(item)}
+          </div>
+        </div>
+
+        <div class="sticky-actions">
+          <div class="actions cols-1">
+            <button type="button" id="fm-main-btn" class="btn btn-primary"></button>
+          </div>
+        </div>
+      </div>`;
+
+      bindPager(stage, list);
+      updateFeynmanLocalUI(item);
+
+      const bodyEl = document.getElementById('cloze-body');
+      bodyEl.querySelectorAll('[data-cloze]').forEach(el => {
+        el.onclick = () => {
+          const k = el.dataset.cloze;
+          const cur = state.fmViewState[k] || 'hidden';
+
+          if (cur === 'hidden') {
+            state.fmViewState[k] = 'revealed';
+            if (state.onlyWrong && state.fmMarks.has(k)) {
+              state.fmMarks.delete(k);
+              syncFeynmanWrongSet(item.id);
+              persist();
+            }
+          } else if (cur === 'revealed' || cur === 'soft-open') {
+            state.fmViewState[k] = 'yellow';
+            state.fmMarks.add(k);
+            syncFeynmanWrongSet(item.id);
+            persist();
+          } else {
+            state.fmViewState[k] = 'hidden';
+            state.fmMarks.delete(k);
+            syncFeynmanWrongSet(item.id);
+            persist();
+          }
+
+          // 原地仅更新被点中词块的样式类，整张卡片 0 闪白、滚动位置纹丝不动
+          el.className = getClozeClass(k);
+          updateFeynmanLocalUI(item);
+        };
+      });
+
+      document.getElementById('toggle-all-cloze').onclick = () => {
+        state.fmAllOpen = !state.fmAllOpen;
+        const keys = getFeynmanClozeKeys(item);
+        keys.forEach(k => {
+          state.fmViewState[k] = state.fmAllOpen
+            ? (state.fmMarks.has(k) ? 'yellow' : 'revealed')
+            : 'hidden';
+        });
+        bodyEl.querySelectorAll('[data-cloze]').forEach(el => {
+          el.className = getClozeClass(el.dataset.cloze);
+        });
+        updateFeynmanLocalUI(item);
+      };
+
+      document.getElementById('fm-main-btn').onclick = (e) => {
+        if (e.currentTarget.dataset.action === 'keep') {
+          syncFeynmanWrongSet(item.id);
+          persist();
+          stepIndex(1, getFilteredList());
+        } else {
+          judgeItem(item, true);
+        }
+      };
+    }
+
+    // ==================== 模式 3：题库刷题（支持单选/多选 · 原地标色展开对比，0 闪白） ====================
+    function renderPoison(stage, item, idx, list, animate) {
+      const isMulti = Array.isArray(item.answer);
+      const ansSet = new Set(isMulti ? item.answer : [item.answer]);
+      const answered = state.pqSelected !== null;
+      const isWrong = state.wrong.has(item.id);
+      const isMastered = state.mastered.has(item.id);
+
+      stage.innerHTML = `<div class="card-wrap ${animate ? 'card-enter' : ''}">
+        <div class="card">
+          <div class="meta-row">
+            <div class="meta-left">
+              <span>${escapeHtml(item.chapter)} · ${escapeHtml(item.tag)}</span>
+              ${isMulti ? '<span class="badge badge-multi">多选</span>' : ''}
+              <span id="pq-status-badges" style="display:inline-flex;gap:5px;align-items:center">
+                ${isWrong ? '<span class="badge badge-wrong">错题</span>' : ''}
+                ${isMastered ? '<span class="badge badge-pass">已过</span>' : ''}
+              </span>
+            </div>
+            ${pagerHtml(idx, list.length)}
+          </div>
+
+          <div class="pq-q">${escapeHtml(item.question)}</div>
+
+          <div id="pq-opts" class="opts">
+            ${item.options.map((opt, i) => {
+              let cls = 'opt-btn';
+              if (answered) {
+                const picked = isMulti ? state.pqSelected.includes(i) : state.pqSelected === i;
+                if (ansSet.has(i) && picked) cls += ' correct';
+                else if (ansSet.has(i) && !picked) cls += (isMulti ? ' missed' : ' correct');
+                else if (picked) cls += ' wrong';
+                else cls += ' dim';
+              } else if (isMulti && state.pqMultiPicks.has(i)) {
+                cls += ' selected';
+              }
+              return `<button type="button" data-opt="${i}" class="${cls}">
+                <span class="opt-key">${String.fromCharCode(65 + i)}.</span>
+                <span>${escapeHtml(opt)}</span>
+              </button>`;
+            }).join('')}
+          </div>
+
+          <div id="pq-compare" class="compare-box ${answered ? '' : 'is-hidden'}">
+            ${item.compare.map(([k, v]) => `
+              <div class="compare-row">
+                <span class="compare-k">${escapeHtml(k)}</span>
+                <span class="compare-v">${escapeHtml(v)}</span>
+              </div>
+            `).join('')}
+          </div>
+        </div>
+
+        ${isMulti ? `<div id="pq-submit-wrap" class="sticky-actions ${answered ? 'is-hidden' : ''}">
+          <div class="actions cols-1">
+            <button type="button" id="pq-submit" class="btn btn-primary" ${state.pqMultiPicks.size ? '' : 'style="opacity:0.5"'}>
+              ${state.pqMultiPicks.size ? `确认提交（已选 ${state.pqMultiPicks.size} 项）` : '请点选所有正确项'}
+            </button>
+          </div>
+        </div>` : ''}
+
+        <div id="pq-actions" class="sticky-actions ${answered ? '' : 'is-hidden'}">
+          <div class="actions cols-1">
+            <button type="button" id="pq-next" class="btn btn-primary">下一题</button>
+          </div>
+        </div>
+      </div>`;
+
+      bindPager(stage, list);
+
+      const optBtns = [...document.getElementById('pq-opts').querySelectorAll('[data-opt]')];
+      const finalizeAnswer = (pickedArr) => {
+        state.pqSelected = isMulti ? pickedArr : pickedArr[0];
+        const ok = pickedArr.length === ansSet.size && pickedArr.every(x => ansSet.has(x));
+        if (ok) {
+          state.mastered.add(item.id);
+          state.wrong.delete(item.id);
+        } else {
+          state.wrong.add(item.id);
+          state.mastered.delete(item.id);
+        }
+        persist();
+
+        // 原地更新选项高亮与对比框，0 闪白
+        const pickSet = new Set(pickedArr);
+        optBtns.forEach((b, i) => {
+          if (ansSet.has(i) && pickSet.has(i)) b.className = 'opt-btn correct';
+          else if (ansSet.has(i) && !pickSet.has(i)) b.className = isMulti ? 'opt-btn missed' : 'opt-btn correct';
+          else if (pickSet.has(i)) b.className = 'opt-btn wrong';
+          else b.className = 'opt-btn dim';
+        });
+        const badges = document.getElementById('pq-status-badges');
+        if (badges) {
+          badges.innerHTML = ok
+            ? '<span class="badge badge-pass">已过</span>'
+            : '<span class="badge badge-wrong">错题</span>';
+        }
+        const subWrap = document.getElementById('pq-submit-wrap');
+        if (subWrap) subWrap.classList.add('is-hidden');
+        const cmp = document.getElementById('pq-compare');
+        if (cmp) { cmp.classList.remove('is-hidden'); cmp.classList.add('reveal-anim'); }
+        const act = document.getElementById('pq-actions');
+        if (act) { act.classList.remove('is-hidden'); act.classList.add('reveal-anim'); }
+        updateChromeMetrics();
+      };
+
+      optBtns.forEach(btn => {
+        btn.onclick = () => {
+          if (state.pqSelected !== null) return;
+          const pick = Number(btn.dataset.opt);
+          if (!isMulti) {
+            finalizeAnswer([pick]);
+          } else {
+            if (state.pqMultiPicks.has(pick)) {
+              state.pqMultiPicks.delete(pick);
+              btn.className = 'opt-btn';
+            } else {
+              state.pqMultiPicks.add(pick);
+              btn.className = 'opt-btn selected';
+            }
+            const subBtn = document.getElementById('pq-submit');
+            if (subBtn) {
+              const n = state.pqMultiPicks.size;
+              subBtn.style.opacity = n ? '1' : '0.5';
+              subBtn.textContent = n ? `确认提交（已选 ${n} 项）` : '请点选所有正确项';
+            }
+          }
+        };
+      });
+
+      const subBtn = document.getElementById('pq-submit');
+      if (subBtn) {
+        subBtn.onclick = () => {
+          if (state.pqSelected !== null || state.pqMultiPicks.size === 0) return;
+          finalizeAnswer([...state.pqMultiPicks].sort((a, b) => a - b));
+        };
+      }
+
+      document.getElementById('pq-next').onclick = () => {
+        const nextList = getFilteredList();
+        state.pqSelected = null;
+        state.pqMultiPicks = new Set();
+        if (nextList.length > 0) {
+          const removed = state.onlyWrong && !state.wrong.has(item.id);
+          state.index[state.mode] = removed
+            ? state.index[state.mode] % nextList.length
+            : (state.index[state.mode] + 1) % nextList.length;
+        }
+        renderAll(true);
+      };
+    }
+
+    // ==================== 聚光灯 + 奶油白毛玻璃新手向导 ====================
+    const tourState = { active: false, step: 0, restoreMode: null, restoreWrong: false };
+
+    const TOUR_STEPS = [
+      {
+        selector: '#tier-row',
+        pad: 6,
+        radius: 12,
+        title: '先刷 60% 掌握，分层递进',
+        desc: '顶部按章节定向切换；建议先吃透「60% 掌握」标红必考点，再进阶 80% 熟悉与 90% 了解。'
+      },
+      {
+        selector: '#bottom-nav',
+        pad: 2,
+        radius: 14,
+        title: '三种刷分模式自由切换',
+        desc: `碎片时间轻点「题眼闪卡」看答案，大题与英文题用「涂黑费曼」，单选直刷 ${POISON_QUIZ.length} 道高频与课后题。`
+      },
+      {
+        selector: '#cloze-body',
+        pad: 8,
+        radius: 14,
+        beforeShow: () => {
+          state.onlyWrong = false;
+          state.mode = 'feynman';
+          state.fmCardInitId = null;
+          renderAll(false);
+        },
+        title: '涂黑三态 · 0 闪白精准标错',
+        desc: '默背答案后点 1 下揭晓；背错了再点 1 下亮起 <span class="pill-y">荧光黄</span> 自动入错题；再点 1 下回黑块。'
+      },
+      {
+        selector: '#wrong-filter-btn',
+        pad: 5,
+        radius: 999,
+        title: '错题开关 · 只重考标黄错点',
+        desc: '开启「错题」二刷费曼题时，会背的空默认敞开，只把荧光黄错点收成黄边黑块定向重测。点旁边的 ? 可随时重播。'
+      }
+    ];
+
+    function positionTour() {
+      if (!tourState.active) return;
+      const step = TOUR_STEPS[tourState.step];
+      const target = document.querySelector(step.selector);
+      const spot = document.getElementById('tour-spot');
+      const card = document.getElementById('tour-card');
+      if (!target) return;
+
+      const rect = target.getBoundingClientRect();
+      const pad = step.pad ?? 6;
+      const vw = window.innerWidth;
+      const vh = window.innerHeight;
+
+      const sLeft = Math.max(6, rect.left - pad);
+      const sTop = Math.max(6, rect.top - pad);
+      const sWidth = Math.min(vw - 12, rect.width + pad * 2);
+      const sHeight = Math.min(vh - 12, Math.min(rect.height + pad * 2, vh * 0.44));
+
+      spot.style.left = `${sLeft}px`;
+      spot.style.top = `${sTop}px`;
+      spot.style.width = `${sWidth}px`;
+      spot.style.height = `${sHeight}px`;
+      spot.style.borderRadius = `${step.radius || 14}px`;
+
+      const cardRect = card.getBoundingClientRect();
+      const cardH = cardRect.height || 180;
+      const cardW = cardRect.width || Math.min(332, vw - 28);
+      const spaceBelow = vh - (sTop + sHeight);
+      const spaceAbove = sTop;
+
+      let cTop;
+      if (spaceBelow >= cardH + 22) {
+        cTop = sTop + sHeight + 14;
+      } else if (spaceAbove >= cardH + 22) {
+        cTop = sTop - cardH - 14;
+      } else {
+        cTop = Math.max(16, Math.min(vh - cardH - 16, (vh - cardH) / 2));
+      }
+      const cLeft = Math.max(14, Math.min(vw - cardW - 14, (vw - cardW) / 2));
+      card.style.top = `${cTop}px`;
+      card.style.left = `${cLeft}px`;
+    }
+
+    function renderTourStep() {
+      const step = TOUR_STEPS[tourState.step];
+      if (step.beforeShow) step.beforeShow();
+
+      document.getElementById('tour-step-pill').textContent = `${tourState.step + 1} / ${TOUR_STEPS.length}`;
+      document.getElementById('tour-title').textContent = step.title;
+      document.getElementById('tour-desc').innerHTML = step.desc;
+      document.getElementById('tour-prev').style.display = tourState.step === 0 ? 'none' : 'inline-block';
+      document.getElementById('tour-next').textContent =
+        tourState.step === TOUR_STEPS.length - 1 ? '开始刷分' : '下一步';
+      document.getElementById('tour-dots').innerHTML = TOUR_STEPS.map((_, i) =>
+        `<span class="tour-dot ${i === tourState.step ? 'active' : ''}"></span>`
+      ).join('');
+
+      requestAnimationFrame(() => positionTour());
+    }
+
+    function startTour() {
+      tourState.active = true;
+      tourState.step = 0;
+      tourState.restoreMode = state.mode;
+      tourState.restoreWrong = state.onlyWrong;
+      document.getElementById('tour-root').classList.add('open');
+      renderTourStep();
+    }
+
+    function endTour() {
+      tourState.active = false;
+      state.tourDone = true;
+      document.getElementById('tour-root').classList.remove('open');
+      if (tourState.restoreMode) {
+        state.mode = tourState.restoreMode;
+        state.onlyWrong = tourState.restoreWrong;
+        state.fmCardInitId = null;
+      }
+      persist();
+      renderAll(false);
+    }
+
+    document.getElementById('tour-skip').onclick = endTour;
+    document.getElementById('tour-blocker').onclick = () => {
+      if (tourState.step < TOUR_STEPS.length - 1) {
+        tourState.step++;
+        renderTourStep();
+      } else {
+        endTour();
+      }
+    };
+    document.getElementById('tour-prev').onclick = () => {
+      if (tourState.step > 0) {
+        tourState.step--;
+        renderTourStep();
+      }
+    };
+    document.getElementById('tour-next').onclick = () => {
+      if (tourState.step < TOUR_STEPS.length - 1) {
+        tourState.step++;
+        renderTourStep();
+      } else {
+        endTour();
+      }
+    };
+    window.addEventListener('resize', positionTour);
+
+    document.addEventListener('keydown', (e) => {
+      if (tourState.active) {
+        if (e.key === 'Escape') endTour();
+        else if (e.key === 'ArrowRight' || e.key === 'Enter') {
+          if (tourState.step < TOUR_STEPS.length - 1) { tourState.step++; renderTourStep(); }
+          else endTour();
+        } else if (e.key === 'ArrowLeft' && tourState.step > 0) {
+          tourState.step--; renderTourStep();
+        }
+        return;
+      }
+      const list = getFilteredList();
+      if (!list.length) return;
+      if (e.key === 'ArrowLeft') {
+        stepIndex(-1, list);
+        return;
+      }
+      if (e.key === 'ArrowRight') {
+        stepIndex(1, list);
+        return;
+      }
+      if (state.mode !== 'flashcard') return;
+      const item = list[state.index.flashcard % list.length];
+      if (e.code === 'Space') {
+        e.preventDefault();
+        const card = document.getElementById('fc-card');
+        if (!state.fcRevealed && card) card.click();
+      } else if (state.fcRevealed && e.key === '1') {
+        judgeItem(item, false);
+      } else if (state.fcRevealed && e.key === '2') {
+        judgeItem(item, true);
+      }
+    });
+
+    function renderAll(animate = false) {
+      renderChrome();
+      renderStage(animate);
+    }
+
+    renderAll(false);
+    if (!state.tourDone) {
+      setTimeout(startTour, 260);
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,4657 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <title>内科护理学 · 消化系统分层刷分 v2</title>
+  <style>
+    :root {
+      --bg: #f7f8fa;
+      --bg-bar: rgba(247, 248, 250, 0.88);
+      --card: #ffffff;
+      --fg: #18181b;
+      --muted: #64748b;
+      --hint: rgba(24, 24, 27, 0.44);
+      --border: #e4e7ec;
+      --secondary: #eef1f5;
+      --primary: #2563eb;
+      --primary-fg: #ffffff;
+      --error: #dc2626;
+      --error-bg: rgba(220, 38, 38, 0.10);
+      --error-bd: rgba(220, 38, 38, 0.35);
+      --success: #16a34a;
+      --success-bg: rgba(22, 163, 74, 0.12);
+      --warn-bg: #fef08a;
+      --warn-fg: #713f12;
+      --warn-bd: #eab308;
+      --warn-soft: rgba(234, 179, 8, 0.18);
+      --glass-bg: rgba(255, 253, 249, 0.84);
+      --glass-bd: rgba(255, 255, 255, 0.92);
+      --glass-fg: #1e293b;
+      --glass-muted: #475569;
+      --shadow: 0 1px 3px rgba(15, 23, 42, 0.05);
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #0f1115;
+        --bg-bar: rgba(15, 17, 21, 0.88);
+        --card: #181b21;
+        --fg: #f1f5f9;
+        --muted: #94a3b8;
+        --hint: rgba(241, 245, 249, 0.45);
+        --border: #2a2f3a;
+        --secondary: #222630;
+        --primary: #3b82f6;
+        --primary-fg: #ffffff;
+        --error: #f87171;
+        --error-bg: rgba(248, 113, 113, 0.15);
+        --error-bd: rgba(248, 113, 113, 0.40);
+        --success: #4ade80;
+        --success-bg: rgba(74, 222, 128, 0.14);
+        --warn-bg: #fde047;
+        --warn-fg: #422006;
+        --warn-bd: #facc15;
+        --warn-soft: rgba(250, 204, 21, 0.22);
+        --glass-bg: rgba(248, 250, 252, 0.88);
+        --glass-bd: rgba(255, 255, 255, 0.92);
+        --glass-fg: #0f172a;
+        --glass-muted: #475569;
+        --shadow: 0 1px 3px rgba(0, 0, 0, 0.35);
+      }
+    }
+    *, *::before, *::after {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg);
+      color: var(--fg);
+      font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Segoe UI", Roboto, sans-serif;
+      -webkit-font-smoothing: antialiased;
+      min-height: 100vh;
+      min-height: 100dvh;
+    }
+    button {
+      font: inherit;
+      color: inherit;
+      background: none;
+      border: none;
+      padding: 0;
+      cursor: pointer;
+    }
+    .app {
+      max-width: 512px;
+      margin: 0 auto;
+      min-height: 100vh;
+      min-height: 100dvh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* 顶栏两行极简结构 */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: var(--bg);
+      border-bottom: 1px solid var(--border);
+      padding: 8px 12px 8px;
+      padding-top: calc(8px + env(safe-area-inset-top));
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+    .row-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+    }
+    .chapter-tabs {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      overflow-x: auto;
+      min-width: 0;
+      padding: 2px 0;
+      scrollbar-width: none;
+      -ms-overflow-style: none;
+    }
+    .chapter-tabs::-webkit-scrollbar { display: none; }
+    .chip {
+      flex-shrink: 0;
+      font-size: 12px;
+      line-height: 1;
+      padding: 7px 10px;
+      border-radius: 999px;
+      font-weight: 500;
+      background: var(--secondary);
+      color: var(--muted);
+      transition: background 0.15s, color 0.15s;
+    }
+    .chip.active {
+      background: var(--primary);
+      color: var(--primary-fg);
+    }
+    .top-right-tools {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      flex-shrink: 0;
+    }
+    .wrong-btn {
+      flex-shrink: 0;
+      font-size: 12px;
+      font-weight: 500;
+      padding: 5px 9px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--muted);
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      transition: all 0.15s;
+    }
+    .wrong-btn.active {
+      background: var(--error-bg);
+      border-color: var(--error);
+      color: var(--error);
+    }
+    .dot-err {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--error);
+      display: inline-block;
+    }
+    .help-btn {
+      width: 26px;
+      height: 26px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.15s;
+    }
+    .help-btn:active {
+      background: var(--secondary);
+      color: var(--fg);
+    }
+    .row-tier {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+    }
+    .tier-group {
+      flex: 1;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      padding: 2px;
+      border-radius: 9px;
+      background: var(--secondary);
+      border: 1px solid var(--border);
+    }
+    .tier-btn {
+      font-size: 12px;
+      font-weight: 500;
+      padding: 5px 4px;
+      border-radius: 7px;
+      color: var(--muted);
+      transition: all 0.15s;
+    }
+    .tier-btn.active {
+      background: var(--card);
+      color: var(--fg);
+      box-shadow: var(--shadow);
+    }
+    .progress-label {
+      flex-shrink: 0;
+      font-size: 12px;
+      font-variant-numeric: tabular-nums;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      color: var(--muted);
+    }
+    .progress-track {
+      width: 100%;
+      height: 3px;
+      border-radius: 999px;
+      background: var(--secondary);
+      overflow: hidden;
+    }
+    .progress-fill {
+      height: 100%;
+      background: var(--primary);
+      width: 0%;
+      transition: width 0.25s ease;
+    }
+
+    /* 主内容区 */
+    .stage {
+      flex: 1;
+      padding: 11px 12px calc(66px + env(safe-area-inset-bottom));
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .card-wrap {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .card-wrap.card-enter {
+      animation: fadeSlide 0.16s ease-out;
+    }
+    @keyframes fadeSlide {
+      from { opacity: 0; transform: translateY(5px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes revealIn {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .reveal-anim {
+      animation: revealIn 0.16s ease-out;
+    }
+    .card {
+      flex: 1;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 15px;
+      padding: 14px 14px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+    }
+    .card.clickable {
+      cursor: pointer;
+      user-select: none;
+    }
+    .card.clickable:active {
+      background: var(--card);
+    }
+    .meta-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 12px;
+      color: var(--muted);
+      margin-bottom: 10px;
+    }
+    .meta-left {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 5px;
+    }
+    .badge {
+      font-size: 11px;
+      padding: 2px 6px;
+      border-radius: 5px;
+      font-weight: 500;
+    }
+    .badge-red { color: var(--error); font-weight: 600; padding: 0; }
+    .badge-wrong { background: var(--error-bg); color: var(--error); }
+    .badge-warn { background: var(--warn-bg); color: var(--warn-fg); font-weight: 600; }
+    .badge-pass { background: var(--success-bg); color: var(--success); }
+    .pager {
+      display: inline-flex;
+      align-items: center;
+      gap: 2px;
+      flex-shrink: 0;
+      font-variant-numeric: tabular-nums;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    }
+    .pager-btn {
+      width: 26px;
+      height: 26px;
+      border-radius: 6px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--muted);
+      font-size: 16px;
+    }
+    .pager-btn:active { background: var(--secondary); }
+
+    /* 题眼闪卡（极简动态提示区） */
+    .fc-front {
+      font-size: 16.5px;
+      font-weight: 600;
+      line-height: 1.55;
+      color: var(--fg);
+    }
+    .fc-tap-zone {
+      flex: 1;
+      min-height: 180px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 24px 18px;
+      gap: 8px;
+    }
+    .fc-hint-text {
+      font-size: 13.5px;
+      line-height: 1.65;
+      color: var(--hint);
+      max-width: 260px;
+      font-weight: 450;
+    }
+    .fc-tap-dot {
+      width: 28px;
+      height: 3px;
+      border-radius: 999px;
+      background: var(--border);
+      opacity: 0.85;
+    }
+    .fc-back {
+      margin-top: 13px;
+      padding-top: 12px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+    .fc-disease {
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--primary);
+    }
+    .fc-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      font-size: 14px;
+      line-height: 1.55;
+    }
+    .fc-list li {
+      display: flex;
+      gap: 7px;
+    }
+    .bullet { color: var(--muted); user-select: none; }
+    .hl { color: var(--error); font-weight: 600; }
+
+    /* 涂黑费曼三态（0闪白平滑微过渡） */
+    .fm-q {
+      font-size: 14.5px;
+      font-weight: 600;
+      line-height: 1.55;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--border);
+      white-space: pre-line;
+    }
+    .fm-tools {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 6px 0 3px;
+    }
+    .fm-state-hint {
+      font-size: 11px;
+      color: var(--muted);
+    }
+    .fm-toggle {
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--primary);
+      padding: 3px 4px;
+    }
+    .fm-body {
+      font-size: 14px;
+      line-height: 1.82;
+      flex: 1;
+    }
+    .fm-body p { margin: 0 0 3px; }
+    .fm-gap { height: 7px; }
+    .cloze-hidden {
+      background: var(--fg);
+      color: transparent;
+      border-radius: 5px;
+      padding: 1px 7px;
+      margin: 0 2px;
+      cursor: pointer;
+      user-select: none;
+      display: inline-block;
+      line-height: 1.38;
+      border: 1.5px solid transparent;
+      transition: background-color 0.16s ease, color 0.16s ease, border-color 0.16s ease, box-shadow 0.16s ease;
+    }
+    .cloze-hidden.has-mark {
+      border-color: var(--warn-bd);
+      box-shadow: 0 0 0 2px var(--warn-soft);
+    }
+    .cloze-revealed {
+      background: transparent;
+      color: var(--primary);
+      font-weight: 600;
+      padding: 1px 3px;
+      margin: 0 1px;
+      border-bottom: 1.5px solid var(--primary);
+      border-radius: 2px;
+      cursor: pointer;
+      display: inline;
+      transition: background-color 0.16s ease, color 0.16s ease, border-color 0.16s ease;
+    }
+    .cloze-revealed.soft-open {
+      color: var(--muted);
+      font-weight: 500;
+      border-bottom-color: var(--border);
+    }
+    .cloze-yellow {
+      background: var(--warn-bg);
+      color: var(--warn-fg);
+      font-weight: 700;
+      padding: 1px 5px;
+      margin: 0 1px;
+      border-radius: 5px;
+      box-shadow: inset 0 -1.5px 0 var(--warn-bd);
+      cursor: pointer;
+      display: inline;
+      transition: background-color 0.16s ease, color 0.16s ease, box-shadow 0.16s ease;
+    }
+
+    /* 单选题库与毒药对比 */
+    .pq-q {
+      font-size: 14.5px;
+      font-weight: 600;
+      line-height: 1.55;
+      margin-bottom: 12px;
+    }
+    .opts {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .opt-btn {
+      width: 100%;
+      text-align: left;
+      font-size: 14px;
+      line-height: 1.42;
+      padding: 11px 12px;
+      min-height: 46px;
+      border-radius: 11px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--fg);
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+      transition: background-color 0.16s ease, border-color 0.16s ease, color 0.16s ease, opacity 0.16s ease;
+    }
+    .opt-btn:active { transform: scale(0.99); }
+    .opt-key {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      opacity: 0.65;
+      flex-shrink: 0;
+    }
+    .opt-btn.correct {
+      background: var(--success-bg);
+      border-color: var(--success);
+      color: var(--success);
+      font-weight: 600;
+    }
+    .opt-btn.wrong {
+      background: var(--error-bg);
+      border-color: var(--error);
+      color: var(--error);
+    }
+    .opt-btn.selected {
+      background: rgba(37, 99, 235, 0.10);
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+    .opt-btn.missed {
+      background: var(--warn-soft);
+      border-color: var(--warn-bd);
+      color: var(--warn-fg);
+    }
+    .badge-multi {
+      background: rgba(37, 99, 235, 0.12);
+      color: var(--primary);
+    }
+    .opt-btn.dim {
+      color: var(--muted);
+      opacity: 0.6;
+    }
+    .compare-box {
+      margin-top: 12px;
+      padding-top: 10px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+    .compare-row {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 10px;
+      font-size: 12.5px;
+      line-height: 1.42;
+      padding: 2px 0;
+    }
+    .compare-k {
+      font-weight: 600;
+      color: var(--fg);
+      flex-shrink: 0;
+    }
+    .compare-v {
+      text-align: right;
+      color: var(--muted);
+    }
+
+    /* 底部操作按钮（粘底悬浮，长答案无需下拉寻找） */
+    .sticky-actions {
+      position: sticky;
+      bottom: calc(58px + env(safe-area-inset-bottom));
+      z-index: 15;
+      padding: 6px 0 2px;
+      background: linear-gradient(to bottom, transparent, var(--bg) 28%);
+    }
+    .actions {
+      display: grid;
+      gap: 10px;
+    }
+    .actions.cols-1 { grid-template-columns: 1fr; }
+    .actions.cols-2 { grid-template-columns: 1fr 1fr; }
+    .btn {
+      min-height: 48px;
+      border-radius: 12px;
+      font-size: 14px;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: transform 0.1s, background-color 0.16s, color 0.16s, border-color 0.16s;
+    }
+    .btn:active { transform: scale(0.98); }
+    .btn-primary {
+      background: var(--primary);
+      color: var(--primary-fg);
+    }
+    .btn-danger {
+      background: var(--card);
+      border: 1px solid var(--error-bd);
+      color: var(--error);
+      box-shadow: inset 0 0 0 100px var(--error-bg);
+    }
+    .btn-warn {
+      background: var(--warn-bg);
+      border: 1px solid var(--warn-bd);
+      color: var(--warn-fg);
+    }
+    .is-hidden { display: none !important; }
+
+    /* 空态 */
+    .empty {
+      margin: auto 0;
+      padding: 56px 16px;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 14px;
+    }
+    .empty-title { font-size: 15px; font-weight: 600; }
+    .empty-btn {
+      font-size: 13px;
+      font-weight: 500;
+      padding: 10px 18px;
+      border-radius: 10px;
+      background: var(--secondary);
+      color: var(--fg);
+    }
+
+    /* 底部三模式导航栏 */
+    .bottom-nav {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 20;
+      background: var(--card);
+      border-top: 1px solid var(--border);
+      padding-bottom: env(safe-area-inset-bottom);
+    }
+    .mode-tabs {
+      max-width: 512px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      height: 52px;
+    }
+    .mode-btn {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 3px;
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--muted);
+    }
+    .mode-btn.active { color: var(--primary); font-weight: 600; }
+    .mode-bar {
+      width: 22px;
+      height: 2.5px;
+      border-radius: 999px;
+      background: var(--primary);
+      opacity: 0;
+      transition: opacity 0.15s;
+    }
+    .mode-btn.active .mode-bar { opacity: 1; }
+
+    /* ==================== 聚光灯 + 奶油白毛玻璃新手向导 ==================== */
+    .tour-root {
+      position: fixed;
+      inset: 0;
+      z-index: 90;
+      display: none;
+    }
+    .tour-root.open {
+      display: block;
+    }
+    .tour-blocker {
+      position: fixed;
+      inset: 0;
+      z-index: 91;
+      background: transparent;
+    }
+    .tour-spot {
+      position: fixed;
+      z-index: 92;
+      pointer-events: none;
+      border-radius: 14px;
+      border: 1.5px solid rgba(255, 255, 255, 0.9);
+      box-shadow:
+        0 0 0 9999px rgba(15, 23, 42, 0.56),
+        0 0 0 5px rgba(255, 255, 255, 0.18);
+      transition:
+        top 0.36s cubic-bezier(0.22, 1, 0.36, 1),
+        left 0.36s cubic-bezier(0.22, 1, 0.36, 1),
+        width 0.36s cubic-bezier(0.22, 1, 0.36, 1),
+        height 0.36s cubic-bezier(0.22, 1, 0.36, 1),
+        border-radius 0.36s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .tour-card {
+      position: fixed;
+      z-index: 95;
+      width: min(332px, calc(100vw - 28px));
+      padding: 16px 16px 14px;
+      border-radius: 20px;
+      background: var(--glass-bg);
+      backdrop-filter: blur(16px) saturate(160%);
+      -webkit-backdrop-filter: blur(16px) saturate(160%);
+      border: 1px solid var(--glass-bd);
+      box-shadow:
+        0 14px 36px rgba(15, 23, 42, 0.24),
+        inset 0 1px 0 rgba(255, 255, 255, 0.95);
+      color: var(--glass-fg);
+      transition:
+        top 0.32s cubic-bezier(0.22, 1, 0.36, 1),
+        left 0.32s cubic-bezier(0.22, 1, 0.36, 1),
+        opacity 0.22s ease;
+    }
+    .tour-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 8px;
+    }
+    .tour-step-pill {
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--primary);
+      background: rgba(37, 99, 235, 0.10);
+      padding: 3px 8px;
+      border-radius: 999px;
+      font-variant-numeric: tabular-nums;
+    }
+    .tour-skip {
+      font-size: 12px;
+      color: var(--glass-muted);
+      padding: 3px 4px;
+    }
+    .tour-title {
+      font-size: 15px;
+      font-weight: 700;
+      margin-bottom: 5px;
+      color: var(--glass-fg);
+    }
+    .tour-desc {
+      font-size: 13px;
+      line-height: 1.6;
+      color: var(--glass-muted);
+      margin-bottom: 13px;
+    }
+    .tour-desc .pill-y {
+      background: var(--warn-bg);
+      color: var(--warn-fg);
+      font-weight: 700;
+      padding: 0 5px;
+      border-radius: 4px;
+    }
+    .tour-foot {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .tour-dots {
+      display: flex;
+      gap: 5px;
+      align-items: center;
+    }
+    .tour-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 999px;
+      background: rgba(100, 116, 139, 0.32);
+      transition: all 0.2s;
+    }
+    .tour-dot.active {
+      width: 18px;
+      background: var(--primary);
+    }
+    .tour-btns {
+      display: flex;
+      gap: 7px;
+      align-items: center;
+    }
+    .tour-prev {
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--glass-muted);
+      padding: 7px 11px;
+      border-radius: 10px;
+      background: rgba(15, 23, 42, 0.06);
+    }
+    .tour-next {
+      font-size: 12.5px;
+      font-weight: 600;
+      color: #ffffff;
+      background: var(--primary);
+      padding: 7px 14px;
+      border-radius: 10px;
+      box-shadow: 0 4px 12px rgba(37, 99, 235, 0.28);
+    }
+
+    .home-back-btn {
+      width: 28px;
+      height: 28px;
+      border-radius: 999px;
+      background: var(--secondary);
+      color: var(--muted);
+      font-size: 16px;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      text-decoration: none;
+      flex-shrink: 0;
+      line-height: 1;
+      transition: background 0.15s, color 0.15s;
+    }
+    .home-back-btn:active { background: var(--border); color: var(--fg); }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <header id="topbar" class="topbar">
+      <div class="row-top">
+        <a href="./index.html" class="home-back-btn" aria-label="返回系统列表" title="返回主页">‹</a>
+        <div id="chapter-tabs" class="chapter-tabs"></div>
+        <div class="top-right-tools">
+          <button id="wrong-filter-btn" class="wrong-btn" type="button">
+            <span class="dot-err"></span>
+            <span>错题</span>
+            <span id="wrong-count" style="font-variant-numeric:tabular-nums">0</span>
+          </button>
+          <button id="help-btn" class="help-btn" type="button" aria-label="使用向导">?</button>
+        </div>
+      </div>
+      <div id="tier-row" class="row-tier">
+        <div id="tier-tabs" class="tier-group"></div>
+        <div id="progress-label" class="progress-label">0/0</div>
+      </div>
+      <div class="progress-track">
+        <div id="progress-bar" class="progress-fill"></div>
+      </div>
+    </header>
+
+    <main id="main-stage" class="stage"></main>
+
+    <nav id="bottom-nav" class="bottom-nav">
+      <div id="mode-tabs" class="mode-tabs"></div>
+    </nav>
+  </div>
+
+  <!-- 聚光灯 + 奶油白毛玻璃向导层 -->
+  <div id="tour-root" class="tour-root" aria-modal="true" role="dialog">
+    <div id="tour-blocker" class="tour-blocker"></div>
+    <div id="tour-spot" class="tour-spot"></div>
+    <div id="tour-card" class="tour-card">
+      <div class="tour-head">
+        <span id="tour-step-pill" class="tour-step-pill">1 / 4</span>
+        <button id="tour-skip" class="tour-skip" type="button">跳过</button>
+      </div>
+      <div id="tour-title" class="tour-title"></div>
+      <div id="tour-desc" class="tour-desc"></div>
+      <div class="tour-foot">
+        <div id="tour-dots" class="tour-dots"></div>
+        <div class="tour-btns">
+          <button id="tour-prev" class="tour-prev" type="button">上一步</button>
+          <button id="tour-next" class="tour-next" type="button">下一步</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const CHAPTERS = [
+  "全部",
+  "总论",
+  "胃炎",
+  "消化性溃疡",
+  "上消化道出血",
+  "炎症性肠病",
+  "肝硬化",
+  "肝性脑病",
+  "急性胰腺炎",
+  "原发性肝癌"
+];
+    const TIERS = [
+      { id: 60, label: '60% 掌握', short: '掌握' },
+      { id: 80, label: '80% 熟悉', short: '熟悉' },
+      { id: 90, label: '90% 了解', short: '了解' }
+    ];
+
+    const FLASHCARDS = [
+  {
+    "id": "fc-gi-1",
+    "chapter": "总论",
+    "tier": 60,
+    "pptRed": true,
+    "front": "肝脏血供特点 + 食管下括约肌（LES）静息压 + 混合食物胃排空时间",
+    "disease": "消化系统解剖生理核心数值",
+    "points": [
+      "肝脏：{{双重供血}}（门静脉供营养素及有害物质占比高 + 肝动脉供氧）；灭活雌激素、抗利尿激素、醛固酮。",
+      "食管下括约肌（LES）静息压：{{10～30 mmHg}}；食管壁无浆膜层，全长约 25 cm。",
+      "混合食物（糖、蛋白、脂肪）胃排空时间：{{4～6 小时}}。"
+    ]
+  },
+  {
+    "id": "fc-gi-2",
+    "chapter": "总论",
+    "tier": 60,
+    "pptRed": true,
+    "front": "胃镜检查术前须询问的 4 类高危病史 + 禁食时间 + 胃肠钡剂造影禁食时间",
+    "disease": "胃镜检查术前与钡餐准备",
+    "points": [
+      "必问病史：{{青光眼}}、{{高血压}}、{{是否装有心脏起搏器}}、是否服用{{抗凝药}}。",
+      "胃镜术前：{{禁食 6～8 小时}}（幽门梗阻术前 2～3 天进流质，必要时胃管减压）。",
+      "胃十二指肠钡剂造影：{{禁食 12 h}}。"
+    ]
+  },
+  {
+    "id": "fc-gi-3",
+    "chapter": "总论",
+    "tier": 60,
+    "pptRed": true,
+    "front": "胃镜检查术中关键动作 + 术后饮食与活检后禁食要求",
+    "disease": "胃镜检查术中与术后护理",
+    "points": [
+      "术中：{{检查前 5～10 min 口服 2% 利多卡因}}及消泡剂、取义齿、左侧卧位；插至 {{15 cm 咽喉处嘱吞咽}}；{{恶心时嘱深呼吸}}。",
+      "术后：{{麻醉消失后先少量饮水}}无呛咳再进食，{{当天流质/半流质}}。",
+      "活检术后：{{禁食 4 小时后进食凉饮食}}；咽痛勿用力咳嗽。"
+    ]
+  },
+  {
+    "id": "fc-gi-4",
+    "chapter": "总论",
+    "tier": 60,
+    "pptRed": true,
+    "front": "无痛内镜检查术中监护与术后观察时长 + 结肠镜肠道准备方案",
+    "disease": "无痛内镜与结肠镜护理",
+    "points": [
+      "无痛内镜：术中{{给予持续吸氧}}，监测 BP/HR/SpO₂；{{术后应在医院观察 30 分钟}}，坐起防头晕无力。",
+      "结肠镜术前：术前 3 天低渣饮食，{{术前 1 天进食清流质饮食}}。",
+      "肠道准备：{{复方聚乙二醇电解质散剂（PEG-ELS）+ 2000 ml 温水}}分次服用。"
+    ]
+  },
+  {
+    "id": "fc-gi-5",
+    "chapter": "总论",
+    "tier": 80,
+    "pptRed": false,
+    "front": "急性腹泻 vs 慢性腹泻护理评估侧重点 + 剧烈腹痛急诊禁忌",
+    "disease": "常见消化症状护理要点",
+    "points": [
+      "急性腹泻重点评估{{失水情况}}与电解质（尤其{{血钾}}）；慢性腹泻重点评估{{营养状况}}。",
+      "频繁腹泻肛周护理：保持清洁干燥，局部涂凡士林或抗生素软膏防破损感染。",
+      "急诊急性剧烈腹痛未明确诊断前：{{严禁立即使用止痛药}}（防掩盖病情）。"
+    ]
+  },
+  {
+    "id": "fc-gi-6",
+    "chapter": "胃炎",
+    "tier": 60,
+    "pptRed": true,
+    "front": "急性糜烂出血性胃炎三大病因、应激发病机制与胃镜确诊时机",
+    "disease": "急性糜烂出血性胃炎",
+    "points": [
+      "特征：胃黏膜{{多发性糜烂}}伴出血（中性粒细胞浸润）。三大病因：应激、药物（最常见{{非甾体类抗炎药 NSAID}}）、酒精。",
+      "应激机制：{{胃黏膜缺血缺氧、黏液减少 → H⁺ 反弥散入黏膜 → 黏膜糜烂出血}}。",
+      "确诊手段：{{胃镜检查}}，宜在出血后 {{24～48 h 内}}进行；早期忌温热饮食，大出血禁食。"
+    ]
+  },
+  {
+    "id": "fc-gi-7",
+    "chapter": "胃炎",
+    "tier": 60,
+    "pptRed": true,
+    "front": "多灶性萎缩性胃炎 vs 自身免疫性胃炎（部位 / 抗体 / 胃泌素 / 胃酸 / 治疗）",
+    "disease": "两型慢性萎缩性胃炎鉴别",
+    "points": [
+      "多灶性萎缩性胃炎：病因 {{Hp}}；部位{{胃小弯/胃窦}}；PCA/IFA（-）；胃泌素正常或减少；胃酸正常或偏低。",
+      "自身免疫性胃炎：部位{{胃底/胃体}}；PCA/IFA{{（+）}}；胃泌素{{增高}}；胃酸明显降低；常致巨幼细胞性/恶性贫血 → {{肌注维生素 B₁₂}}。",
+      "慢性胃炎确诊手段：{{胃镜和活组织检查}}；癌前病变是{{异型增生（不典型增生）}}。"
+    ]
+  },
+  {
+    "id": "fc-gi-8",
+    "chapter": "胃炎",
+    "tier": 80,
+    "pptRed": true,
+    "front": "Hp 检测中反映活动性感染、适合监测疗效的方法 + 慢性胃炎胃酸高低的饮食区别",
+    "disease": "Hp 呼气试验与胃炎饮食",
+    "points": [
+      "{{¹³C/¹⁴C 尿素呼气试验}}：空腹或餐后 2 h、漱口、服胶囊静坐 25 min 吹气，反映活动性感染、适合复查疗效。",
+      "胃酸低者：可予刺激胃酸分泌食物（如{{肉汤、鸡汤}}）；胃酸过多者：忌酸性及多脂肪食物。",
+      "慢性活动性胃炎病理特征：淋巴/浆细胞基础上出现大量{{中性粒细胞}}浸润。"
+    ]
+  },
+  {
+    "id": "fc-gi-9",
+    "chapter": "消化性溃疡",
+    "tier": 60,
+    "pptRed": false,
+    "front": "胃溃疡（GU）vs 十二指肠溃疡（DU）疼痛节律对比 + 三大临床特点",
+    "disease": "消化性溃疡典型腹痛规律",
+    "points": [
+      "三大特点：{{慢性过程、周期性发作、节律性疼痛}}；起决定性作用的是{{胃酸}}与胃蛋白酶自身消化。",
+      "GU（胃溃疡）：{{餐后痛}}，餐后 2 h 缓解 → {{进食-疼痛-缓解}}。",
+      "DU（十二指肠溃疡）：{{空腹痛/夜间痛}}，进食缓解 → {{疼痛-进食-缓解}}（睡前可服抗酸食物或药物）。"
+    ]
+  },
+  {
+    "id": "fc-gi-10",
+    "chapter": "消化性溃疡",
+    "tier": 60,
+    "pptRed": false,
+    "front": "消化性溃疡四大类药物的服药时间、方法与代表副作用",
+    "disease": "消化性溃疡用药护理（高频）",
+    "points": [
+      "抗酸药（氢氧化铝/铝碳酸镁）：{{嚼服，不与奶制品同服}}；铝剂致{{便秘}}、镁剂致{{腹泻}}。",
+      "H₂ 受体拮抗剂（西咪替丁）：{{餐中/餐后即刻/睡前服}}；副作用含男性乳房发育、肝损。",
+      "PPI（奥美拉唑）：{{早餐前吞服}}，常见副作用{{头晕}}。",
+      "铋剂（CBS）：{{餐前半小时服}}，致{{牙齿、舌、粪便发黑}}；根除 Hp 疗程 {{7～14 天}}，停药至少 {{4 周}}后复查。"
+    ]
+  },
+  {
+    "id": "fc-gi-11",
+    "chapter": "消化性溃疡",
+    "tier": 60,
+    "pptRed": false,
+    "front": "消化性溃疡四大并发症及其核心识别体征",
+    "disease": "消化性溃疡并发症",
+    "points": [
+      "{{上消化道出血}}（最常见）：呕血、黑粪、休克。",
+      "{{穿孔}}：前壁致急性穿孔 → 剧烈全腹痛、板状腹（压痛反跳痛肌紧张）；后壁致慢性穿孔 → 痛向背放射。",
+      "{{幽门梗阻}}：餐后腹胀呕吐隔夜宿食，上腹饱满、{{振水音（+）}}；{{癌变}}（主要见于 GU）。"
+    ]
+  },
+  {
+    "id": "fc-gi-12",
+    "chapter": "消化性溃疡",
+    "tier": 80,
+    "pptRed": false,
+    "front": "球后溃疡 vs 幽门管溃疡 vs 老年消化性溃疡特征对比",
+    "disease": "特殊类型消化性溃疡",
+    "points": [
+      "球后溃疡：十二指肠球部以下，痛重向背放射、夜间痛，{{易发生大出血}}。",
+      "幽门管溃疡：幽门前区 2～4 cm，高胃酸、餐后痛、缺典型节律，易梗阻/出血/穿孔，抗酸药差。",
+      "老年 PU：高位/巨大胃溃疡多见，无症状多、不典型、并发症重。"
+    ]
+  },
+  {
+    "id": "fc-gi-13",
+    "chapter": "上消化道出血",
+    "tier": 60,
+    "pptRed": false,
+    "front": "上消化道出血量估算阈值（隐血 / 黑便 / 呕血 / 大出血）+ 输血指征",
+    "disease": "上消化道出血量与循环评估",
+    "points": [
+      "隐血（+）：{{5～10 ml}}；黑粪：{{50～100 ml}}；呕血（胃内积血）：{{250～300 ml}}；大出血：数小时 {{>1000 ml 或 >20% 循环血量}}。",
+      "体位征：卧位→坐位 {{BP 降 >15～20 mmHg、HR 增 >10 次/分}}；休克 {{SBP <80 mmHg、HR >120 次/分}}（首要建静脉通路{{容量复苏与输血}}，复苏后仍低血压方用升压药）。",
+      "输血指征：{{Hb <70 g/L 或 Hct <25%}}；肝硬化患者输{{新鲜血}}（防高血氨）。"
+    ]
+  },
+  {
+    "id": "fc-gi-14",
+    "chapter": "上消化道出血",
+    "tier": 60,
+    "pptRed": false,
+    "front": "【23级原题】判断上消化道活动性出血或再出血的 4 条核心指征",
+    "disease": "上消化道继续出血/再出血指征",
+    "points": [
+      "① 反复呕血或黑粪{{次数增多、粪质稀薄}}转暗红；",
+      "② 充分补液输血后{{周围循环衰竭未改善}}或好转又恶化；",
+      "③ {{Hb、RBC、Hct 继续下降}}，网织红细胞持续增高；",
+      "④ 补液与尿量足够下，{{血尿素氮（BUN）持续或再次增高}}。"
+    ]
+  },
+  {
+    "id": "fc-gi-15",
+    "chapter": "上消化道出血",
+    "tier": 60,
+    "pptRed": true,
+    "front": "三腔二囊管插管深度、充气顺序与压力、定时放气及突发窒息急救",
+    "disease": "三腔二囊管护理（红字数值）",
+    "points": [
+      "插管深度 {{65 cm}} 抽胃液验证；先充{{胃气囊 150～200 ml（50 mmHg）}}，再充{{食管气囊 100 ml（40 mmHg）}}，外牵 {{0.5 kg}}。",
+      "防黏膜坏死：每 {{12～24 h}} 放松牵引并放气 {{15～30 min}}（置管总计 3～4 天）；血止观察 {{24 h}}，拔管前口服石蜡油 20～30 ml 并抽尽气体。",
+      "突发极度呼吸困难与紫绀（气囊滑脱压气道）：立即{{剪断三腔管、排气}}！"
+    ]
+  },
+  {
+    "id": "fc-gi-16",
+    "chapter": "上消化道出血",
+    "tier": 60,
+    "pptRed": false,
+    "front": "非曲张静脉出血 vs 曲张静脉破裂出血的首选止血药物差异",
+    "disease": "两类上消化道大出血止血方案",
+    "points": [
+      "非曲张静脉出血（如 PU）：静脉用抑酸药（{{PPI、H₂ 受体拮抗剂}}）+ 内镜止血。",
+      "曲张静脉破裂出血（肝硬化）：最优选{{生长抑素持续静滴}}（天然 14 肽首量 250 μg、250 μg/h 维持；奥曲肽首量 100 μg、25～50 μg/h）或垂体后叶素（0.2 U/min）。",
+      "肠源性氮质血症：数小时升、1～2 d 达峰、3～4 d 恢复，BUN 一般 {{<14.3 mmol/L}}；吸收热 {{<38.5℃}}。"
+    ]
+  },
+  {
+    "id": "fc-gi-17",
+    "chapter": "炎症性肠病",
+    "tier": 60,
+    "pptRed": true,
+    "front": "溃疡性结肠炎（UC）vs 克罗恩病（CD）核心鉴别（部位/分布/深度/内镜/特征）",
+    "disease": "UC 与 CD 核心鉴别（必背）",
+    "points": [
+      "UC：{{直肠和远端/左侧结肠}}（累及直肠 95%）、{{连续性}}、限{{黏膜与黏膜下层}}、浅溃疡黏液血便、脆性增加、隐窝脓肿、后期{{假性息肉}}。",
+      "CD：{{末端回肠和右侧结肠}}、{{节段跳跃式}}、{{全层性炎症}}、纵行深溃疡、{{铺路石样改变}}、{{非干酪样肉芽肿}}、最具特征体征为{{瘘管形成}}。",
+      "重症/暴发型 UC 严禁做{{X 线钡剂灌肠}}（易诱发中毒性巨结肠及穿孔）。"
+    ]
+  },
+  {
+    "id": "fc-gi-18",
+    "chapter": "炎症性肠病",
+    "tier": 60,
+    "pptRed": true,
+    "front": "重度溃疡性结肠炎（UC）判断数值 + IBD 药物阶梯（5-ASA / 激素 / 免疫抑制剂）",
+    "disease": "UC 严重度分型与用药",
+    "points": [
+      "重度 UC：{{腹泻 >6 次/天}}血多、{{T >37.7℃ 持续 2～4 天}}、{{HR >90 次/分}}、{{Hb ≤100 g/L}}、{{ESR >30 mm/h}}、白蛋白 <30 g/L。",
+      "轻中度/缓解期 UC 首选：{{5-ASA 类}}（{{柳氮磺胺吡啶 SASP}} 4～6 g/d、缓解 2 g/d，副作用含精子减少/肝损/白细胞降；{{美沙拉嗪}}长期注意肾损）。",
+      "活动期中重度 UC/CD：{{糖皮质激素（泼尼松）}}最有效；激素无效/依赖用{{硫唑嘌呤/6-MP/MTX}}；CD 肛周瘘管加环丙沙星+甲硝唑；抗 TNF 单抗 infliximab。"
+    ]
+  },
+  {
+    "id": "fc-gi-19",
+    "chapter": "肝硬化",
+    "tier": 60,
+    "pptRed": false,
+    "front": "【21级病例核心】肝硬化失代偿期两大核心表现（肝功能减退 + 门脉高压三大征）",
+    "disease": "肝硬化失代偿期临床表现",
+    "points": [
+      "病理本质：肝小叶破坏、{{假小叶形成}}；病毒病因是{{乙、丙、丁型肝炎}}（甲、戊型不致肝硬化）。",
+      "肝功能减退：肝病面容/乏力消瘦、消化道症状与黄疸、出血与贫血、内分泌失调（雌激素↑致{{肝掌/蜘蛛痣/男性乳房发育}}；ADH 与醛固酮↑致水钠潴留）。",
+      "门脉高压三大征：① {{脾大脾亢}}（全血细胞减少）；② {{侧支循环开放}}（食管胃底静脉曲张、腹壁静脉曲张、痔核）；③ {{腹水}}（最显著表现）。"
+    ]
+  },
+  {
+    "id": "fc-gi-20",
+    "chapter": "肝硬化",
+    "tier": 60,
+    "pptRed": false,
+    "front": "肝硬化腹水治疗原则（限钠限水、利尿体重目标、放腹水补白蛋白）",
+    "disease": "肝硬化腹水治疗与护理",
+    "points": [
+      "限水钠：氯化钠 {{1.5～2.0 g/d}}，水 {{<1000 ml/d}}。",
+      "利尿剂：{{保钾（螺内酯/氨苯蝶啶）与排钾（呋塞米）联合}}，监测{{血钾}}；理想体重下降：无水肿 {{0.3～0.5 kg/d}}，有下肢水肿 {{0.8～1.0 kg/d}}。",
+      "大量难治性腹水放液：1～2 h 排 4～6 L，放液后补白蛋白 {{8～10 g/L}}；术前排尿、术后{{缚紧腹带}}、溢液用明胶海绵。"
+    ]
+  },
+  {
+    "id": "fc-gi-21",
+    "chapter": "肝硬化",
+    "tier": 60,
+    "pptRed": false,
+    "front": "肝硬化饮食总原则 + 4 种特殊并发症时的饮食动态调整",
+    "disease": "肝硬化饮食护理（病例必背）",
+    "points": [
+      "总原则：{{高热量、高蛋白、高维生素、清淡易消化、禁酒}}。",
+      "① 食管胃底静脉曲张：{{忌粗糙坚硬刺激食物，细嚼慢咽}}；② 血氨升高：{{限制蛋白质}}。",
+      "③ 腹水：限钠 1.5～2.0 g/d、限水 <1000 ml/d；④ 用排钾利尿剂：多食含钾食物。"
+    ]
+  },
+  {
+    "id": "fc-gi-22",
+    "chapter": "肝硬化",
+    "tier": 80,
+    "pptRed": false,
+    "front": "Child-Pugh 肝功能分级 5 项指标与 A/B/C 分值 + 肝硬化实验室核心变化",
+    "disease": "Child-Pugh 分级与肝功化验",
+    "points": [
+      "5 项指标：{{肝性脑病、腹水、总胆红素、血清白蛋白、凝血酶原时间延长}}。",
+      "总分分级：A 级 {{<7 分}}，B 级 {{7～9 分}}，C 级 {{>9 分}}。",
+      "失代偿期蛋白变化：{{白蛋白↓、球蛋白↑、A/G 比例倒置}}（正常 1.5～2:1）；肝肾综合征本质为{{功能性肾衰竭}}（多见于大量腹水者）。"
+    ]
+  },
+  {
+    "id": "fc-gi-23",
+    "chapter": "肝性脑病",
+    "tier": 60,
+    "pptRed": false,
+    "front": "肝性脑病 0～4 期分期特点（哪几期有扑翼样震颤？哪期脑电图开始异常？）",
+    "disease": "肝性脑病临床分期",
+    "points": [
+      "0 期（潜伏期）：无明显临床表现，仅{{心理/简易智力测验异常}}，EEG 正常。",
+      "1 期（前驱期）：{{轻度性格改变、睡眠颠倒}}，{{扑翼样震颤（+）}}，EEG 正常。",
+      "2 期（昏迷前期）：{{嗜睡、行为失常}}，扑翼样震颤（+）、Babinski（+）、肌张力/腱反射↑，{{EEG 异常}}。",
+      "3 期（昏睡期）：昏睡/精神错乱，扑翼样震颤仍可引出；4 期（昏迷期）：神志完全丧失，{{无法引出扑翼样震颤}}。"
+    ]
+  },
+  {
+    "id": "fc-gi-24",
+    "chapter": "肝性脑病",
+    "tier": 60,
+    "pptRed": false,
+    "front": "肝性脑病常见诱因 + 肠道降氨措施 + 急性 vs 慢性蛋白饮食区分",
+    "disease": "肝性脑病诱因、降氨与饮食",
+    "points": [
+      "高频诱因：{{高蛋白饮食、上消化道大出血、大量排钾利尿/放腹水（低钾碱中毒）、镇静麻醉药、感染、便秘、低血糖}}。",
+      "降氨治疗：口服{{乳果糖}}（酸化肠道、保每日 2～3 次软便）、{{弱酸性溶液（如稀醋酸）灌肠}}（pH 5～6，禁肥皂水）；临床最常用降氨药 {{L-鸟氨酸-L-门冬氨酸}}；GABA/BZ 拮抗剂氟马西尼。",
+      "饮食：碳水化合物为主；{{急性/昏迷期首日禁食蛋白}}；{{慢性期无需禁蛋白}}，1.0～1.5 g/(kg·d) 以{{植物蛋白}}为宜。"
+    ]
+  },
+  {
+    "id": "fc-gi-25",
+    "chapter": "急性胰腺炎",
+    "tier": 60,
+    "pptRed": false,
+    "front": "急性胰腺炎国内最常见病因 + 典型腹痛特征 + 止痛禁用药",
+    "disease": "急性胰腺炎病因与腹痛护理",
+    "points": [
+      "国内最常见病因：{{胆道疾病（胆石症，50%）}}；其次酗酒与暴饮暴食（40%）。",
+      "腹痛特点：突发剧烈上腹痛（偏左或偏右），持续性伴阵发性加重，向{{腰背部放射}}，{{弯腰抱膝位}}减轻。",
+      "止痛禁忌：{{禁用吗啡}}（引起 Oddi 括约肌痉挛加重胰管高压疼痛）。"
+    ]
+  },
+  {
+    "id": "fc-gi-26",
+    "chapter": "急性胰腺炎",
+    "tier": 60,
+    "pptRed": false,
+    "front": "血淀粉酶 / 尿淀粉酶 / 血清脂肪酶升高时间窗 + 提示重症坏死的血钙/血糖阈值",
+    "disease": "急性胰腺炎酶学与重症预警",
+    "points": [
+      "血淀粉酶：{{6～12 h 升}}、24～48 h 达峰、持续 3～5 d，{{>正常 3 倍}}可诊断（注意：重症坏死时反而可不高或降低）。",
+      "尿淀粉酶：{{12～24 h 升}}、持续 1～2 周；血清脂肪酶：{{24～72 h 升}}、持续 7～10 d。",
+      "重症坏死指标：{{血钙 <1.75 mmol/L}} 预后不良；{{空腹血糖持续 >11.1 mmol/L}} 提示胰腺坏死；体征见 {{Grey-Turner 征 / Cullen 征}}。"
+    ]
+  },
+  {
+    "id": "fc-gi-27",
+    "chapter": "急性胰腺炎",
+    "tier": 60,
+    "pptRed": false,
+    "front": "急性胰腺炎禁食补液量、开放饮食条件与过渡顺序",
+    "disease": "急性胰腺炎禁食与饮食开放",
+    "points": [
+      "减少胰液分泌：禁食（轻型约 3～5 天/课后题 1～3 天）、胃肠减压、抑酸、生长抑素/奥曲肽；禁食每日补液约 {{3000 ml}}；轻型常规不需静滴抗生素。",
+      "开放饮食条件：{{腹痛消失、发热消退、血淀粉酶和 WBC 恢复正常}}。",
+      "饮食过渡：先{{少量无脂流质}} → 低脂低蛋白流质；重症超 1 周置{{鼻空肠管}}肠内营养（EN）。"
+    ]
+  },
+  {
+    "id": "fc-gi-28",
+    "chapter": "急性胰腺炎",
+    "tier": 80,
+    "pptRed": false,
+    "front": "急性胰腺炎 Ranson 评分重度标准 + CT 分级重度标准",
+    "disease": "AP 严重度评分与 CT 分级",
+    "points": [
+      "Ranson 评分达到 {{≥3 项}}为重度（入院 5 项：年龄>55、血糖>11.1、AST>250、LDH>350、WBC>16×10⁹；48 h 6 项：血钙<2、PaO₂<60、{{碱缺失 Base deficit >4（即 BE <-4）}}、BUN 升>1.79、Hct 降>10%、体液丢失>6 L）。",
+      "CT 分级：A 正常、B 肿大、C 胰周炎、D 单区积液、E 多区积液；{{D、E 级为重度}}。"
+    ]
+  },
+  {
+    "id": "fc-gi-29",
+    "chapter": "原发性肝癌",
+    "tier": 60,
+    "pptRed": true,
+    "front": "原发性肝癌主要病因、小肝癌定义、最早转移途径与典型体征",
+    "disease": "原发性肝癌核心特征",
+    "points": [
+      "病因：{{病毒性肝炎（乙/丙肝）}}、肝硬化、{{黄曲霉素 B₁（AFB1）}}、{{藻类毒素污染的水}}。",
+      "小肝癌定义：{{孤立直径 <3 cm 的癌结节，或相邻两结节直径之和 <3 cm}}。",
+      "最早最常见转移：{{血行转移}}；特征性体征：{{进行性肝肿大（质硬）}}；最严重并发症：{{肝性脑病}}；伴癌综合征：自发性低血糖、红细胞增多症。"
+    ]
+  },
+  {
+    "id": "fc-gi-30",
+    "chapter": "原发性肝癌",
+    "tier": 60,
+    "pptRed": true,
+    "front": "原发性肝癌早期筛查首选、AFP 诊断阈值、肝穿活检定位与 TACE 术后护理",
+    "disease": "肝癌筛查、确诊与 TACE 护理",
+    "points": [
+      "筛查首选：{{B 超}}（AFP + B 超为早期诊断主要方法）；AFP 诊断：{{>400 μg/L}} 或 {{>200 μg/L 持续 8 周}}（排除妊娠与生殖腺胚胎瘤）。",
+      "肝穿刺活检：{{确诊最可靠}}但有出血/针道转移风险，{{不作常规检查}}；首选治疗：{{手术切除}}。",
+      "TACE 护理：术前禁食水 {{4～6 h}}；术后卧床 {{24 h}}、穿刺处沙袋压迫 {{6～8 h}}；重点观察{{栓塞后综合征（腹痛、发热、恶心呕吐、白蛋白降、低血糖）}}。"
+    ]
+  },
+  {
+    "id": "fc-gi-en1",
+    "chapter": "消化性溃疡",
+    "tier": 60,
+    "pptRed": false,
+    "isEn": true,
+    "front": "Peptic ulcer (PU) / Gastric ulcer (GU) / Duodenal ulcer (DU) / Perforation / Pylorus obstruction",
+    "disease": "🇬🇧 消化性溃疡高频英文术语（英→中）",
+    "points": [
+      "Peptic ulcer (PU) = {{消化性溃疡}}；Gastric ulcer (GU) = {{胃溃疡}}；Duodenal ulcer (DU) = {{十二指肠溃疡}}。",
+      "Helicobacter pylori (Hp) = {{幽门螺杆菌}}；Dysplasia = {{异型增生（不典型增生）}}。",
+      "Perforation = {{穿孔}}；Pylorus obstruction = {{幽门梗阻}}。"
+    ]
+  },
+  {
+    "id": "fc-gi-en2",
+    "chapter": "上消化道出血",
+    "tier": 60,
+    "pptRed": false,
+    "isEn": true,
+    "front": "Upper gastrointestinal hemorrhage / Haematemesis / Melaena / Azotemia / Ulcerative colitis / Crohn disease",
+    "disease": "🇬🇧 出血与 IBD 高频英文术语（英→中）",
+    "points": [
+      "Upper gastrointestinal hemorrhage = {{上消化道出血}}；Haematemesis = {{呕血}}；Melaena = {{黑便}}；Azotemia = {{氮质血症}}。",
+      "Inflammatory bowel disease (IBD) = {{炎症性肠病}}。",
+      "Ulcerative colitis (UC) = {{溃疡性结肠炎}}；Crohn disease (CD) = {{克罗恩病}}。"
+    ]
+  },
+  {
+    "id": "fc-gi-en3",
+    "chapter": "肝硬化",
+    "tier": 60,
+    "pptRed": false,
+    "isEn": true,
+    "front": "Cirrhosis of liver / Hepatic dysfunction (Hypohepatia) / Portal hypertension (PHT) / Ascites / Spider nevi / Hepatic encephalopathy (HE) / Acute pancreatitis",
+    "disease": "🇬🇧 肝硬化、肝性脑病与胰腺炎英文术语（英→中）",
+    "points": [
+      "Cirrhosis of liver = {{肝硬化}}；Hepatic dysfunction / Hypohepatia = {{肝功能减退}}；Portal hypertension (PHT) = {{门静脉高压}}。",
+      "Ascites = {{腹水}}；Spider nevi = {{蜘蛛痣}}；Hepatic encephalopathy (HE) / Hepatic coma = {{肝性脑病/肝昏迷}}。",
+      "Hepatorenal syndrome = {{肝肾综合征}}；Acute pancreatitis = {{急性胰腺炎}}；Hepatocellular carcinoma (HCC) = {{肝细胞性肝癌}}。"
+    ]
+  }
+];
+    const FEYNMAN_ITEMS = [
+  {
+    "id": "fm-gi-1",
+    "chapter": "总论",
+    "tier": 60,
+    "qType": "简答 · 红字高频",
+    "question": "简述普通胃镜检查术前、术中及术后的核心护理措施（含活检患者）。",
+    "answer": "1. 术前：询问{{青光眼}}、{{高血压}}、{{心脏起搏器}}及{{抗凝药}}史；术前{{禁食 6～8 小时}}（幽门梗阻术前 2～3 天进流质）。\n2. 术中：检查前 5～10 min 口服{{2% 利多卡因}}局麻及消泡剂、取义齿、左侧卧位；插至 {{15 cm 咽喉处嘱吞咽}}；恶心时嘱{{深呼吸}}。\n3. 术后：麻醉未退勿吞唾液防呛咳；{{麻醉消失后先少量饮水}}无呛咳再进食，当天流质/半流质；行活检者{{禁食 4 小时后进食凉饮食}}。"
+  },
+  {
+    "id": "fm-gi-2",
+    "chapter": "消化性溃疡",
+    "tier": 60,
+    "qType": "简答 · 用药指导",
+    "question": "简述消化性溃疡四类常用药物的服药时间、方法及主要不良反应。",
+    "answer": "1. 抗酸药（氢氧化铝、铝碳酸镁）：{{片剂嚼服，不与奶制品同服}}；铝剂致{{便秘}}，镁剂致{{腹泻}}。\n2. H₂ 受体拮抗剂（西咪替丁）：{{餐中、餐后即刻或睡前服}}；可致{{男性乳房发育}}、一过性肝损。\n3. PPI（奥美拉唑）：{{早餐前吞服}}；常见副作用为{{头晕}}。\n4. 胶体次枸橼酸铋（CBS）：{{餐前半小时}}服；可致{{牙齿、舌、粪便发黑}}。\n5. 根除 Hp 疗程 {{7～14 天}}，治疗结束至少 {{4 周}}后复查 Hp。"
+  },
+  {
+    "id": "fm-gi-3",
+    "chapter": "上消化道出血",
+    "tier": 60,
+    "qType": "23级真题 · 简答",
+    "question": "【23级期末原题】如何判断上消化道大出血仍在活动出血（或反面判断出血停止）？",
+    "answer": "提示继续出血或再出血的 4 条指征（反面即出血停止）：\n1. {{反复呕血}}，或黑粪{{次数增多、粪质稀薄}}转为暗红色；\n2. 经充分补液输血后，{{周围循环衰竭}}表现未见明显改善或好转后又恶化；\n3. {{血红蛋白}}、红细胞计数及血细胞比容继续下降，{{网织红细胞}}持续增高；\n4. 补液与尿量足够情况下，{{血尿素氮（BUN）}}持续或再次增高。"
+  },
+  {
+    "id": "fm-gi-4",
+    "chapter": "上消化道出血",
+    "tier": 60,
+    "qType": "简答 · 导管护理",
+    "question": "简述三腔二囊管压迫止血的充气顺序与压力、定时放气原则、拔管步骤及突发窒息处理。",
+    "answer": "1. 充气与牵引：插入 {{65 cm}} 抽胃液验证后，先充{{胃气囊 150～200 ml（50 mmHg）}}，再充{{食管气囊 100 ml（40 mmHg）}}，外端 {{0.5 kg}} 重物牵引。\n2. 定时减压：每 {{12～24 h}} 放松牵引并放气 {{15～30 min}}（防黏膜缺血坏死），置管一般 3～4 天。\n3. 拔管：血止放气后{{保留管道观察 24 h}}；拔管前口服{{石蜡油 20～30 ml}}并抽尽气体。\n4. 突发极度呼吸困难与紫绀：立即{{剪断三腔管、排气}}。"
+  },
+  {
+    "id": "fm-gi-5",
+    "chapter": "肝硬化",
+    "tier": 60,
+    "qType": "21级真题 · 病例三连问",
+    "question": "【21级病例复现】男，52岁，慢乙肝18年，近3月腹胀、下肢浮肿、纳差，查体面色黝黑，颈部可见蜘蛛痣、肝掌，腹膨隆、移动性浊音（+），脾肋下3cm，血白蛋白26g/L，A/G倒置。请答：①主要医疗诊断 ②主要护理诊断2个 ③腹水治疗与饮食护理原则。",
+    "answer": "① 主要医疗诊断：{{乙型病毒性肝炎后肝硬化（失代偿期）}}伴{{腹水}}、低白蛋白血症。\n② 主要护理诊断（规范 NANDA）：\n1) {{体液过多}}：与肝功能减退、门静脉高压引起水钠潴留及低白蛋白血症有关。\n2) {{营养失调：低于机体需要量}}：与食欲减退、消化吸收功能障碍有关。（亦可写潜在并发症：上消化道出血/肝性脑病）\n③ 腹水治疗与饮食护理：\n- 限制水钠：氯化钠 {{1.5～2.0 g/d}}，水 {{<1000 ml/d}}；\n- 利尿剂：{{保钾与排钾利尿剂联合}}小剂量始，监测{{血钾}}，理想减重无浮肿 {{0.3～0.5 kg/d}}、有水肿 {{0.8～1.0 kg/d}}；必要时输白蛋白或穿刺放液（放后补白蛋白 8～10 g/L）；\n- 饮食：{{高热量、高蛋白、高维生素、清淡易消化、禁酒}}；若伴食管胃底静脉曲张{{忌粗糙坚硬食物}}，血氨高时{{限制蛋白质}}。"
+  },
+  {
+    "id": "fm-gi-6",
+    "chapter": "肝性脑病",
+    "tier": 60,
+    "qType": "简答 · 诱因与饮食",
+    "question": "简述肝性脑病的常见诱因、肠道降氨措施及急/慢性期饮食护理要点。",
+    "answer": "1. 常见诱因：{{高蛋白饮食}}、{{上消化道大出血}}、{{大量排钾利尿和放腹水}}（低钾碱中毒）、{{镇静安眠及麻醉药}}、感染、{{便秘}}、低血糖。\n2. 减少肠内毒物：口服{{乳果糖}}（酸化肠道、每日 2～3 次软便）或 25% 硫酸镁；{{弱酸性溶液（稀醋酸）灌肠}}（维持 pH 5～6，严禁肥皂水）；降氨常用 {{L-鸟氨酸-L-门冬氨酸}}。\n3. 饮食护理：以{{碳水化合物}}为主、少脂肪；急性病例首日{{禁食蛋白质}}；慢性病例无需禁蛋白，保证 {{1.0～1.5 g/(kg·d)}} 且以{{植物蛋白}}为宜。"
+  },
+  {
+    "id": "fm-gi-7",
+    "chapter": "急性胰腺炎",
+    "tier": 60,
+    "qType": "简答 · 病情观察与饮食",
+    "question": "简述急性胰腺炎的腹痛护理、血/尿淀粉酶动态规律及开放饮食的指征与顺序。",
+    "answer": "1. 腹痛护理：卧床取{{弯腰抱膝位}}；{{禁食与胃肠减压}}减少胰液分泌（每日补液约 {{3000 ml}}）；遵医嘱解痉止痛，{{严禁使用吗啡}}（防 Oddi 括约肌痉挛）。\n2. 酶学规律：血淀粉酶 {{6～12 h}} 升高（>正常 {{3 倍}}可诊断）；尿淀粉酶 {{12～24 h}} 升高持续 1～2 周；血钙 {{<1.75 mmol/L}} 提示预后不良，血糖持续 >11.1 mmol/L 提示坏死。\n3. 开放饮食：待{{腹痛消失、发热消退、血淀粉酶和 WBC 恢复正常}}后，从{{少量无脂流质}}开始，逐步过渡至低脂低蛋白流质。"
+  },
+  {
+    "id": "fm-gi-8",
+    "chapter": "原发性肝癌",
+    "tier": 60,
+    "qType": "简答 · 思考题原题",
+    "question": "简述原发性肝癌的早期筛查方法及肝动脉化疗栓塞术（TACE）前后护理要点。",
+    "answer": "1. 早期筛查：{{B 超}}为肝癌筛查首选方法，{{AFP 结合 B 超}}为早期诊断主要手段（AFP {{>400 μg/L}} 或 >200 μg/L 持续 8 周）；肝穿刺活检最可靠但不作常规。\n2. TACE 术前：心理宣教，术前禁食水 {{4～6 h}}。\n3. TACE 术后：卧床休息 {{24 h}}，穿刺处沙袋压迫 {{6～8 h}}；密切监测{{栓塞后综合征}}（{{腹痛、发热、恶心呕吐、白蛋白降低、低血糖}}）。"
+  },
+  {
+    "id": "fm-gi-9",
+    "chapter": "炎症性肠病",
+    "tier": 80,
+    "qType": "简答 · 核心鉴别",
+    "question": "简述溃疡性结肠炎（UC）与克罗恩病（CD）在好发部位、分布特点、病变深度及特征表现上的区别。",
+    "answer": "1. 好发部位：UC 以{{直肠和远端/左侧结肠}}为主；CD 以{{末端回肠和右侧结肠}}为主。\n2. 分布特点：UC 呈{{连续性}}分布；CD 呈{{节段性、跳跃式}}分布。\n3. 病变深度：UC 局限于{{黏膜层和黏膜下层}}；CD 为{{全层性炎症}}。\n4. 特征表现：UC 见黏液血便、隐窝脓肿、后期{{假性息肉}}；CD 见纵行溃疡、{{铺路石样改变}}、{{非干酪样肉芽肿}}及{{瘘管形成}}。"
+  },
+  {
+    "id": "fm-gi-en1",
+    "chapter": "上消化道出血",
+    "tier": 60,
+    "qType": "🇬🇧 英文命题 · 中文作答",
+    "question": "State the clinical indicators of active bleeding or re-bleeding in patients with upper gastrointestinal hemorrhage.",
+    "answer": "【题意识别】判断上消化道出血存在活动性出血或再出血的临床指征：\n1. {{反复呕血}}或黑便次数增多、粪质稀薄转{{暗红色}}；\n2. 充分补液输血后{{周围循环衰竭}}未明显改善或好转又恶化；\n3. {{Hb、RBC、Hct}} 继续下降，{{网织红细胞}}持续升高；\n4. 补液与尿量足够下，{{血尿素氮（BUN）}}持续或再次升高。"
+  },
+  {
+    "id": "fm-gi-en2",
+    "chapter": "消化性溃疡",
+    "tier": 60,
+    "qType": "🇬🇧 英文命题 · 中文作答",
+    "question": "What are the medication instructions (timing, method, and main side effects) for patients with peptic ulcer?",
+    "answer": "【题意识别】消化性溃疡病人的用药指导（服药时机、方法与不良反应）：\n1. 抗酸药（铝碳酸镁/氢氧化铝）：{{嚼服、不与奶制品同服}}，铝剂致{{便秘}}、镁剂致{{腹泻}}；\n2. H₂ 受体拮抗剂：{{餐中/餐后即刻/睡前服}}，西咪替丁可致男性乳房发育与肝损；\n3. PPI（奥美拉唑）：{{早餐前吞服}}，常见副作用{{头晕}}；\n4. 铋剂（CBS）：{{餐前半小时服}}，可致{{牙齿、舌、粪便发黑}}。"
+  },
+  {
+    "id": "fm-gi-en3",
+    "chapter": "肝硬化",
+    "tier": 60,
+    "qType": "🇬🇧 英文命题 · 中文作答",
+    "question": "List the major clinical manifestations of decompensated liver cirrhosis (hepatic dysfunction / hypohepatia and portal hypertension) and the dietary principles.",
+    "answer": "【题意识别】失代偿期肝硬化的主要临床表现（肝功能减退与门脉高压）及饮食原则：\n1. 肝功能减退：肝病面容/乏力消瘦、纳差腹胀黄疸、出血与贫血、内分泌失调（{{肝掌、蜘蛛痣}}、水肿）；\n2. 门静脉高压：{{脾大脾亢}}、{{侧支循环开放}}（食管胃底/腹壁静脉曲张、痔核）、{{腹水}}；\n3. 饮食原则：{{高热量、高蛋白、高维生素、清淡易消化、禁酒}}；静脉曲张忌粗糙，血氨高限蛋白，腹水限钠 {{1.5～2.0 g/d}}、限水 {{<1000 ml/d}}。"
+  },
+  {
+    "id": "fm-gi-en4",
+    "chapter": "肝性脑病",
+    "tier": 60,
+    "qType": "🇬🇧 英文命题 · 中文作答",
+    "question": "Describe the common precipitating factors and nutritional management of patients with hepatic encephalopathy.",
+    "answer": "【题意识别】肝性脑病的常见诱因及饮食护理：\n1. 诱因：{{高蛋白饮食}}、{{上消化道大出血}}、{{大量排钾利尿与放腹水}}、镇静麻醉药、感染、{{便秘}}、低血糖；\n2. 饮食护理：{{碳水化合物}}为主、少脂肪；急性病例首日{{禁食蛋白质}}，慢性病例不需禁蛋白（{{1.0～1.5 g/kg·d}}，以{{植物蛋白}}为宜）。"
+  }
+];
+    const POISON_QUIZ = [
+  {
+    "id": "pq-gen-1",
+    "chapter": "总论",
+    "tier": 60,
+    "tag": "课后原题",
+    "question": "胃腺体上能分泌内因子的细胞是",
+    "options": [
+      "主细胞",
+      "壁细胞",
+      "粘液细胞",
+      "G细胞"
+    ],
+    "answer": 1,
+    "compare": [
+      [
+        "壁细胞",
+        "分泌盐酸与内因子（缺内因子致巨幼贫）"
+      ],
+      [
+        "主细胞",
+        "分泌胃蛋白酶原"
+      ]
+    ]
+  },
+  {
+    "id": "pq-gen-2",
+    "chapter": "总论",
+    "tier": 60,
+    "tag": "课后原题",
+    "question": "食管壁没有下列哪层组织？",
+    "options": [
+      "黏膜层",
+      "黏膜下层",
+      "肌层",
+      "浆膜层"
+    ],
+    "answer": 3,
+    "compare": [
+      [
+        "食管壁特点",
+        "无浆膜层，故食管癌易向外浸润、吻合口易漏"
+      ],
+      [
+        "LES 静息压",
+        "10～30 mmHg"
+      ]
+    ]
+  },
+  {
+    "id": "pq-gen-3",
+    "chapter": "总论",
+    "tier": 60,
+    "tag": "课后原题 · 红字",
+    "question": "关于肝脏血供的叙述，下列正确的是",
+    "options": [
+      "肝动脉和门静脉双重供血，且门静脉供血占比高",
+      "肝动脉和门静脉双重供血，且肝动脉供血占比高",
+      "肝动脉和肝静脉双重供血，且肝静脉供血占比高",
+      "肝动脉和肝静脉双重供血，且肝动脉供血占比高"
+    ],
+    "answer": 0,
+    "compare": [
+      [
+        "双重供血",
+        "门静脉（营养素占比高）+ 肝动脉（供氧）"
+      ],
+      [
+        "肝脏灭活",
+        "雌激素、抗利尿激素、醛固酮"
+      ]
+    ]
+  },
+  {
+    "id": "pq-gen-4",
+    "chapter": "总论",
+    "tier": 80,
+    "tag": "课后原题",
+    "question": "腹部CT检查术前需禁食：",
+    "options": [
+      "0小时",
+      "2小时",
+      "4小时",
+      "8小时"
+    ],
+    "answer": 2,
+    "compare": [
+      [
+        "腹部 CT",
+        "术前禁食 4 小时"
+      ],
+      [
+        "胃镜 / 钡餐",
+        "胃镜禁食 6～8 h；钡餐禁食 12 h"
+      ]
+    ]
+  },
+  {
+    "id": "pq-gen-5",
+    "chapter": "总论",
+    "tier": 60,
+    "tag": "课后原题 · 红字",
+    "question": "胃镜检查术前需禁食：",
+    "options": [
+      "2-4小时",
+      "4-6小时",
+      "6-8小时",
+      "10-12小时"
+    ],
+    "answer": 2,
+    "compare": [
+      [
+        "胃镜术前",
+        "禁食 6～8 h，问青光眼/高血压/起搏器/抗凝药"
+      ],
+      [
+        "幽门梗阻",
+        "术前 2～3 d 流质，必要时胃管减压"
+      ]
+    ]
+  },
+  {
+    "id": "pq-gen-6",
+    "chapter": "总论",
+    "tier": 60,
+    "tag": "课后原题 · 红字",
+    "question": "患者男，65岁。今上午予胃镜检查且行3处活检，检查术后，护士告诉患者最好禁食多长时间？",
+    "options": [
+      "0小时",
+      "2小时",
+      "4小时",
+      "6小时"
+    ],
+    "answer": 2,
+    "compare": [
+      [
+        "普通胃镜术后",
+        "麻醉消退先少量饮水，当天流质/半流"
+      ],
+      [
+        "行活检术后",
+        "禁食 4 小时后进食凉饮食"
+      ]
+    ]
+  },
+  {
+    "id": "pq-gen-7",
+    "chapter": "总论",
+    "tier": 60,
+    "tag": "课后原题",
+    "question": "你作为急诊护士，遇到一位呕血患者来诊，第一时间需要评估下列内容，除外：",
+    "options": [
+      "活动耐力",
+      "呕血量",
+      "血压、脉搏",
+      "呕血颜色"
+    ],
+    "answer": 0,
+    "compare": [
+      [
+        "呕血急诊首要评估",
+        "气道通畅、生命体征、周围循环与出血量"
+      ],
+      [
+        "非首要",
+        "活动耐力（休克期绝对卧床）"
+      ]
+    ]
+  },
+  {
+    "id": "pq-gen-8",
+    "chapter": "总论",
+    "tier": 60,
+    "tag": "课后原题 · 毒药",
+    "question": "一位急性剧烈腹痛患者来院急诊，以下措施错误的是：",
+    "options": [
+      "协助其取舒适体位",
+      "立即测量生命体征",
+      "立即给予止痛药",
+      "立即给予吸氧"
+    ],
+    "answer": 2,
+    "compare": [
+      [
+        "未确诊急腹痛",
+        "严禁立即用止痛药，防掩盖穿孔/腹膜炎体征"
+      ],
+      [
+        "应做",
+        "监测生命体征、疼痛变化与腹部体征"
+      ]
+    ]
+  },
+  {
+    "id": "pq-gen-9",
+    "chapter": "总论",
+    "tier": 60,
+    "tag": "课后原题 · 多选",
+    "question": "对腹痛特点的评估必须包括",
+    "options": [
+      "部位、性质",
+      "血压、脉搏",
+      "程度、起病情况",
+      "持续时间"
+    ],
+    "answer": [
+      0,
+      2,
+      3
+    ],
+    "compare": [
+      [
+        "腹痛评估维度",
+        "起病、部位、性质、程度、持续时间、诱因及缓解方式"
+      ],
+      [
+        "提示",
+        "多选题需选全所有正确项"
+      ]
+    ]
+  },
+  {
+    "id": "pq-gen-10",
+    "chapter": "总论",
+    "tier": 80,
+    "tag": "课后原题 · 多选",
+    "question": "下列哪些物质是由肝脏合成的？",
+    "options": [
+      "白蛋白",
+      "球蛋白",
+      "凝血酶原",
+      "胆碱酯酶"
+    ],
+    "answer": [
+      0,
+      2,
+      3
+    ],
+    "compare": [
+      [
+        "肝脏合成物质",
+        "白蛋白、凝血酶原、胆碱酯酶等"
+      ],
+      [
+        "肝功减退表现",
+        "白蛋白↓、PT 延长、出血倾向"
+      ]
+    ]
+  },
+  {
+    "id": "pq-gas-1",
+    "chapter": "胃炎",
+    "tier": 60,
+    "tag": "课后原题",
+    "question": "下列可引起急性胃炎的是：",
+    "options": [
+      "抽烟",
+      "酗酒",
+      "冷食",
+      "高脂饮食"
+    ],
+    "answer": 1,
+    "compare": [
+      [
+        "急性胃炎三大病因",
+        "应激、药物（NSAID）、酒精（酗酒）"
+      ],
+      [
+        "机制",
+        "破坏胃黏膜屏障、H⁺ 反弥散"
+      ]
+    ]
+  },
+  {
+    "id": "pq-gas-2",
+    "chapter": "胃炎",
+    "tier": 60,
+    "tag": "课后原题 · 红字",
+    "question": "在有可能导致急性胃炎的药物中，最常见的是",
+    "options": [
+      "抗菌药物",
+      "中成药",
+      "非甾体类抗炎药",
+      "降压药"
+    ],
+    "answer": 2,
+    "compare": [
+      [
+        "最常见致病药",
+        "非甾体类抗炎药（NSAID：阿司匹林/吲哚美辛）"
+      ],
+      [
+        "其余药物",
+        "抗肿瘤药、铁剂、氯化钾口服液"
+      ]
+    ]
+  },
+  {
+    "id": "pq-gas-3",
+    "chapter": "胃炎",
+    "tier": 60,
+    "tag": "课后原题 · 毒药",
+    "question": "关于急性糜烂性出血性胃炎患者的早期饮食，下列错误是",
+    "options": [
+      "少渣饮食",
+      "温热饮食",
+      "半流质",
+      "牛奶、米汤等流质"
+    ],
+    "answer": 1,
+    "compare": [
+      [
+        "急性出血性胃炎饮食",
+        "忌温热饮食（热食扩血管易再出血）"
+      ],
+      [
+        "正确过渡",
+        "出血期禁食→温凉少渣半流→软饭"
+      ]
+    ]
+  },
+  {
+    "id": "pq-gas-4",
+    "chapter": "胃炎",
+    "tier": 60,
+    "tag": "课后原题",
+    "question": "急性胃炎的胃粘膜组织学检查，常可发现哪类细胞的浸润？",
+    "options": [
+      "中性粒细胞",
+      "单核细胞",
+      "淋巴细胞",
+      "嗜酸性粒细胞"
+    ],
+    "answer": 0,
+    "compare": [
+      [
+        "急性胃炎浸润细胞",
+        "中性粒细胞为主"
+      ],
+      [
+        "慢性胃炎浸润细胞",
+        "淋巴细胞与浆细胞（活动期见中性粒细胞）"
+      ]
+    ]
+  },
+  {
+    "id": "pq-gas-5",
+    "chapter": "胃炎",
+    "tier": 60,
+    "tag": "课后原题 · 红字",
+    "question": "自身免疫性胃炎的贫血，通常是：",
+    "options": [
+      "失血性贫血",
+      "缺铁性贫血",
+      "巨幼红细胞性贫血",
+      "再生障碍性贫血"
+    ],
+    "answer": 2,
+    "compare": [
+      [
+        "自身免疫性胃炎",
+        "壁细胞/内因子抗体（+）→ VitB₁₂ 吸收障碍 → 巨幼/恶性贫血"
+      ],
+      [
+        "治疗",
+        "肌注维生素 B₁₂"
+      ]
+    ]
+  },
+  {
+    "id": "pq-gas-6",
+    "chapter": "胃炎",
+    "tier": 80,
+    "tag": "课后原题",
+    "question": "张某，慢性胃炎，主述食欲不振，常感饱胀不适，胃液分析显示胃酸低下。护士可建议其多食：",
+    "options": [
+      "辛辣食物",
+      "肉汤、鸡汤",
+      "食醋、酸性食物",
+      "低糖食物"
+    ],
+    "answer": 1,
+    "compare": [
+      [
+        "胃酸低下",
+        "多食肉汤、鸡汤等刺激胃酸分泌食物"
+      ],
+      [
+        "胃酸过多",
+        "忌浓肉汤、酸性及高脂食物"
+      ]
+    ]
+  },
+  {
+    "id": "pq-gas-7",
+    "chapter": "胃炎",
+    "tier": 60,
+    "tag": "课后原题 · 多选",
+    "question": "急性胃炎患者进行胃镜检查，可能发现下列哪些病变？",
+    "options": [
+      "充血",
+      "水肿",
+      "糜烂",
+      "浅表溃疡"
+    ],
+    "answer": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "compare": [
+      [
+        "急性胃炎胃镜表现",
+        "黏膜充血、水肿、多发性糜烂、出血及一过性浅表溃疡"
+      ],
+      [
+        "时机",
+        "出血后 24～48 h 内行胃镜"
+      ]
+    ]
+  },
+  {
+    "id": "pq-gas-8",
+    "chapter": "胃炎",
+    "tier": 80,
+    "tag": "课后原题 · 多选",
+    "question": "下列哪些是急性胃炎的病因？",
+    "options": [
+      "急性肾衰竭",
+      "败血症",
+      "颅脑外伤",
+      "多脏器功能衰竭"
+    ],
+    "answer": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "compare": [
+      [
+        "急性应激病因",
+        "重要脏器衰、严重创伤/颅脑外伤、大手术、休克、败血症"
+      ],
+      [
+        "机制",
+        "黏膜缺血缺氧 → H⁺ 反弥散"
+      ]
+    ]
+  },
+  {
+    "id": "pq-gas-9",
+    "chapter": "胃炎",
+    "tier": 80,
+    "tag": "课后原题 · 多选",
+    "question": "慢性胃炎胃粘膜的病理改变可包括",
+    "options": [
+      "慢性炎症",
+      "萎缩",
+      "化生",
+      "异型增生"
+    ],
+    "answer": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "compare": [
+      [
+        "慢性胃炎 4 大病理",
+        "慢性炎症、腺体萎缩、化生、异型增生"
+      ],
+      [
+        "癌前病变",
+        "异型增生（不典型增生）"
+      ]
+    ]
+  },
+  {
+    "id": "pq-gas-10",
+    "chapter": "胃炎",
+    "tier": 80,
+    "tag": "课后原题 · 多选",
+    "question": "慢性活动性胃炎的胃粘膜组织学检查，可发现哪些细胞的浸润？",
+    "options": [
+      "中性粒细胞",
+      "嗜碱性粒细胞",
+      "淋巴细胞",
+      "浆细胞"
+    ],
+    "answer": [
+      0,
+      2,
+      3
+    ],
+    "compare": [
+      [
+        "慢性活动性胃炎",
+        "既有慢性（淋巴、浆细胞）又有活动（大量中性粒细胞）"
+      ],
+      [
+        "对比",
+        "普通慢性胃炎仅淋巴与浆细胞"
+      ]
+    ]
+  },
+  {
+    "id": "pq-pu-1",
+    "chapter": "消化性溃疡",
+    "tier": 60,
+    "tag": "课后原题",
+    "question": "在消化性溃疡发生发展过程中，起决定性作用的是",
+    "options": [
+      "Hp感染",
+      "胃酸",
+      "胃蛋白酶",
+      "精神因素"
+    ],
+    "answer": 1,
+    "compare": [
+      [
+        "决定性因素",
+        "胃酸（无酸无溃疡）与胃蛋白酶自身消化"
+      ],
+      [
+        "最主要病因",
+        "幽门螺杆菌（Hp）感染"
+      ]
+    ]
+  },
+  {
+    "id": "pq-pu-2",
+    "chapter": "消化性溃疡",
+    "tier": 60,
+    "tag": "课后原题",
+    "question": "可确诊消化性溃疡的检查手段是",
+    "options": [
+      "胃镜检查",
+      "CT检查",
+      "B超检查",
+      "MRI检查"
+    ],
+    "answer": 0,
+    "compare": [
+      [
+        "确诊首选",
+        "胃镜检查 + 黏膜活检"
+      ],
+      [
+        "间接检查",
+        "X 线钡餐（龛影）"
+      ]
+    ]
+  },
+  {
+    "id": "pq-pu-3",
+    "chapter": "消化性溃疡",
+    "tier": 60,
+    "tag": "课后原题",
+    "question": "下列哪种情况提示消化性溃疡穿孔",
+    "options": [
+      "持续性胀痛",
+      "剧烈腹痛波及全腹，伴压痛和反跳痛",
+      "呕吐大量宿食",
+      "出现黑便"
+    ],
+    "answer": 1,
+    "compare": [
+      [
+        "急性穿孔表现",
+        "突发剧烈全腹痛、板状腹（压痛/反跳痛/肌紧张）"
+      ],
+      [
+        "好发",
+        "胃或十二指肠前壁溃疡"
+      ]
+    ]
+  },
+  {
+    "id": "pq-pu-4",
+    "chapter": "消化性溃疡",
+    "tier": 60,
+    "tag": "课后原题",
+    "question": "在中国，降低消化性溃疡患者复发率的关键在于",
+    "options": [
+      "长期使用中和胃酸的药物",
+      "长期使用抑制胃酸的药物",
+      "根治Hp",
+      "注意饮食调整"
+    ],
+    "answer": 2,
+    "compare": [
+      [
+        "降复发关键",
+        "根治 Hp（年复发率由 50%～70% 降至 <5%）"
+      ],
+      [
+        "复查时机",
+        "停药至少 4 周后"
+      ]
+    ]
+  },
+  {
+    "id": "pq-pu-5",
+    "chapter": "消化性溃疡",
+    "tier": 60,
+    "tag": "课后原题",
+    "question": "奥美拉唑较为常见的副作用是",
+    "options": [
+      "头晕",
+      "一过性肝损",
+      "粪便发黑",
+      "便秘"
+    ],
+    "answer": 0,
+    "compare": [
+      [
+        "奥美拉唑（PPI）",
+        "早餐前吞服，常见副作用为头晕"
+      ],
+      [
+        "铋剂（CBS）",
+        "餐前半小时服，齿/舌/粪便发黑"
+      ]
+    ]
+  },
+  {
+    "id": "pq-pu-6",
+    "chapter": "消化性溃疡",
+    "tier": 60,
+    "tag": "课后原题",
+    "question": "典型胃溃疡的疼痛特点为",
+    "options": [
+      "空腹痛",
+      "夜间痛",
+      "餐后痛",
+      "排便后疼痛缓解"
+    ],
+    "answer": 2,
+    "compare": [
+      [
+        "GU（胃溃疡）",
+        "餐后痛：进食-疼痛-缓解"
+      ],
+      [
+        "DU（十二指肠溃疡）",
+        "空腹/夜间痛：疼痛-进食-缓解"
+      ]
+    ]
+  },
+  {
+    "id": "pq-pu-7",
+    "chapter": "消化性溃疡",
+    "tier": 60,
+    "tag": "课后原题 · 多选",
+    "question": "典型消化性溃疡的临床特征包括：",
+    "options": [
+      "慢性过程",
+      "节律性腹痛",
+      "周期性发作",
+      "腹痛节律与进食有关"
+    ],
+    "answer": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "compare": [
+      [
+        "典型 PU 临床特征",
+        "慢性过程、周期性发作、节律性腹痛（与进食相关）"
+      ],
+      [
+        "提示",
+        "四大特征全选"
+      ]
+    ]
+  },
+  {
+    "id": "pq-pu-8",
+    "chapter": "消化性溃疡",
+    "tier": 60,
+    "tag": "课后原题 · 多选",
+    "question": "下列治疗消化性溃疡的药物中，能够抑制胃酸分泌的药物包括：",
+    "options": [
+      "奥美拉唑",
+      "西咪替丁",
+      "枸橼酸铋钾",
+      "氢氧化铝凝胶"
+    ],
+    "answer": [
+      0,
+      1
+    ],
+    "compare": [
+      [
+        "抑酸药",
+        "PPI（奥美拉唑）+ H₂ 受体拮抗剂（西咪替丁）"
+      ],
+      [
+        "保护黏膜药",
+        "铋剂、硫糖铝、米索前列醇"
+      ]
+    ]
+  },
+  {
+    "id": "pq-pu-9",
+    "chapter": "消化性溃疡",
+    "tier": 60,
+    "tag": "课后原题 · 多选",
+    "question": "消化性溃疡的并发症包括",
+    "options": [
+      "消化道出血",
+      "穿孔",
+      "癌变",
+      "幽门梗阻"
+    ],
+    "answer": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "compare": [
+      [
+        "四大并发症",
+        "上消化道出血、穿孔、幽门梗阻、癌变"
+      ],
+      [
+        "最常见",
+        "上消化道出血"
+      ]
+    ]
+  },
+  {
+    "id": "pq-pu-10",
+    "chapter": "消化性溃疡",
+    "tier": 60,
+    "tag": "课后原题 · 多选",
+    "question": "消化性溃疡的三联疗法可以选用下列哪些药物？",
+    "options": [
+      "奥美拉唑",
+      "铝碳酸镁片",
+      "阿莫西林",
+      "克拉霉素"
+    ],
+    "answer": [
+      0,
+      2,
+      3
+    ],
+    "compare": [
+      [
+        "根治 Hp 三联/四联",
+        "PPI（或铋剂）+ 两种抗生素（阿莫西林、克拉霉素等）"
+      ],
+      [
+        "疗程",
+        "7～14 天"
+      ]
+    ]
+  },
+  {
+    "id": "pq-ugib-1",
+    "chapter": "上消化道出血",
+    "tier": 60,
+    "tag": "课后原题",
+    "question": "食管胃底静脉曲张破裂出血的较常见诱因是:",
+    "options": [
+      "饥饿后进食",
+      "情绪激动",
+      "食物粗糙",
+      "高盐饮食"
+    ],
+    "answer": 2,
+    "compare": [
+      [
+        "曲张静脉破裂诱因",
+        "食物粗糙坚硬、腹内压骤增（用力排便/剧咳）"
+      ],
+      [
+        "饮食护理",
+        "细嚼慢咽，严忌粗糙刺激食物"
+      ]
+    ]
+  },
+  {
+    "id": "pq-ugib-2",
+    "chapter": "上消化道出血",
+    "tier": 60,
+    "tag": "课后原题 · 急救",
+    "question": "20．病人李某，男性，33岁，间歇性上腹痛3年，伴嗳气、反酸。近3天来上腹痛加剧，一天来解柏油样便4次，今晨晕倒，急送入院。查体：脉搏128次/分，血压78/50 mmHg。该病人首要的护理措施是",
+    "options": [
+      "安慰病人",
+      "建立静脉通路",
+      "估计出血量",
+      "吸氧"
+    ],
+    "answer": 1,
+    "compare": [
+      [
+        "休克首要措施",
+        "立即建立静脉通路补液扩容（BP 78/50、HR 128）"
+      ],
+      [
+        "急性输血指征",
+        "Hb <70 g/L 或 Hct <25%"
+      ]
+    ]
+  },
+  {
+    "id": "pq-ugib-3",
+    "chapter": "上消化道出血",
+    "tier": 60,
+    "tag": "课后原题",
+    "question": "双气囊三腔管放置24小时后，放气、放松牵引的目的是",
+    "options": [
+      "观察出血是否停止",
+      "增加病人舒适度",
+      "避免粘膜受压过久后缺血坏死",
+      "避免胃扩张"
+    ],
+    "answer": 2,
+    "compare": [
+      [
+        "定时放气目的",
+        "避免食管/胃底黏膜受压过久缺血坏死"
+      ],
+      [
+        "频率",
+        "每 12～24 h 放松牵引放气 15～30 min"
+      ]
+    ]
+  },
+  {
+    "id": "pq-ugib-4",
+    "chapter": "上消化道出血",
+    "tier": 60,
+    "tag": "课后原题 · 毒药",
+    "question": "有关双气囊三腔管的使用，下列哪项不正确:",
+    "options": [
+      "三腔管的牵引重量为0.5kg",
+      "食管气囊注水100-200ml",
+      "拔管前宜服石蜡油",
+      "必要时可持续压迫2-3天"
+    ],
+    "answer": 3,
+    "compare": [
+      [
+        "错误做法",
+        "持续压迫 2～3 天不放气（会致黏膜坏死穿孔）"
+      ],
+      [
+        "正确做法",
+        "每 12～24 h 定时放气，总置管 3～4 天"
+      ]
+    ]
+  },
+  {
+    "id": "pq-ugib-5",
+    "chapter": "上消化道出血",
+    "tier": 60,
+    "tag": "课后原题 · 急救",
+    "question": "应用双气囊三腔管过程中，患者突然出现极度呼吸困难和紫绀，首先应立即:",
+    "options": [
+      "给予吸氧",
+      "气管切开",
+      "给予半卧位",
+      "剪断三腔管、排气"
+    ],
+    "answer": 3,
+    "compare": [
+      [
+        "突发呼吸困难紫绀",
+        "胃气囊滑脱压迫气道 → 立即剪断三腔管、排气！"
+      ],
+      [
+        "防误吸",
+        "床旁备剪刀，呕血头偏一侧"
+      ]
+    ]
+  },
+  {
+    "id": "pq-ugib-6",
+    "chapter": "上消化道出血",
+    "tier": 60,
+    "tag": "课后原题",
+    "question": "食管胃底静脉曲张破裂出血时，最优选的治疗手段是：",
+    "options": [
+      "西咪替丁静滴",
+      "生长抑素持续静滴",
+      "三腔管压迫",
+      "口服冷去甲肾上腺素溶液"
+    ],
+    "answer": 1,
+    "compare": [
+      [
+        "曲张静脉出血优选",
+        "生长抑素（或奥曲肽）持续静滴"
+      ],
+      [
+        "三腔二囊管定位",
+        "不作首选，仅用于药物不能控制的出血"
+      ]
+    ]
+  },
+  {
+    "id": "pq-ugib-7",
+    "chapter": "上消化道出血",
+    "tier": 60,
+    "tag": "课后原题 · 多选",
+    "question": "下列哪些迹象提示上消化道出血未停止：",
+    "options": [
+      "在尿量正常情况下，血尿素氮居高不下",
+      "血红蛋白持续下降",
+      "网织红细胞计数持续下降",
+      "呕吐物转为鲜红色"
+    ],
+    "answer": [
+      0,
+      1,
+      3
+    ],
+    "compare": [
+      [
+        "未停止出血指征",
+        "尿量正常但 BUN 居高不下、Hb 持续降、呕血转鲜红"
+      ],
+      [
+        "真题提示",
+        "23 级期末原题简答！"
+      ]
+    ]
+  },
+  {
+    "id": "pq-ugib-8",
+    "chapter": "上消化道出血",
+    "tier": 60,
+    "tag": "课后原题 · 多选",
+    "question": "肝硬化上消化道大出血患者，血尿素氮升高的主要原因包括",
+    "options": [
+      "肝功能减退",
+      "肠道蛋白分解产物吸收增加",
+      "肾小球滤过率下降",
+      "机体分解代谢增加"
+    ],
+    "answer": [
+      1,
+      2
+    ],
+    "compare": [
+      [
+        "BUN 升高两大机制",
+        "肠道血液蛋白分解吸收（肠源性）+ 肾血流/GFR 降（肾前性）"
+      ],
+      [
+        "规律",
+        "1～2 天达峰，一般 <14.3 mmol/L"
+      ]
+    ]
+  },
+  {
+    "id": "pq-ugib-9",
+    "chapter": "上消化道出血",
+    "tier": 60,
+    "tag": "课后原题 · 多选",
+    "question": "肝硬化食管胃底静脉破裂出血患者可有的临床表现包括",
+    "options": [
+      "呕血与黑粪",
+      "肿大的脾脏缩小",
+      "外周循环障碍",
+      "低热"
+    ],
+    "answer": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "compare": [
+      [
+        "曲张静脉大出血表现",
+        "呕血黑粪、外周循环障碍、吸收热（<38.5℃）、出血后门脉压降致脾脏暂时缩小"
+      ],
+      [
+        "提示",
+        "四项全选"
+      ]
+    ]
+  },
+  {
+    "id": "pq-ugib-10",
+    "chapter": "上消化道出血",
+    "tier": 60,
+    "tag": "课后原题 · 多选",
+    "question": "下述哪些食物不适用于消化性溃疡出血：",
+    "options": [
+      "酸辣的流质",
+      "温热流质",
+      "高蛋白的流质",
+      "清淡流质"
+    ],
+    "answer": [
+      0,
+      1
+    ],
+    "compare": [
+      [
+        "出血饮食禁忌",
+        "忌酸辣刺激及温热流质（热食扩血管诱发再出血）"
+      ],
+      [
+        "适宜饮食",
+        "大出血禁食；少量出血仅黑粪可予温凉流质"
+      ]
+    ]
+  },
+  {
+    "id": "pq-ibd-1",
+    "chapter": "炎症性肠病",
+    "tier": 60,
+    "tag": "课后原题 · 红字",
+    "question": "治疗轻型溃疡性结肠炎的首选药物为:",
+    "options": [
+      "氧氟沙星",
+      "硫唑嘌呤",
+      "氨基水杨酸制剂",
+      "泼尼松"
+    ],
+    "answer": 2,
+    "compare": [
+      [
+        "轻中度 UC 首选",
+        "5-氨基水杨酸制剂（SASP / 美沙拉嗪）"
+      ],
+      [
+        "重度活动期",
+        "糖皮质激素"
+      ]
+    ]
+  },
+  {
+    "id": "pq-ibd-2",
+    "chapter": "炎症性肠病",
+    "tier": 60,
+    "tag": "课后原题",
+    "question": "下列不符合溃疡性结肠特征的是",
+    "options": [
+      "病变大多局限于黏膜和黏膜下层",
+      "脓血便多见",
+      "易并发肠瘘",
+      "病灶连续"
+    ],
+    "answer": 2,
+    "compare": [
+      [
+        "UC vs CD 并发症",
+        "UC 限黏膜/黏膜下层，不易并发肠瘘"
+      ],
+      [
+        "CD",
+        "全层性炎症，易并发瘘管、狭窄、腹块"
+      ]
+    ]
+  },
+  {
+    "id": "pq-ibd-3",
+    "chapter": "炎症性肠病",
+    "tier": 60,
+    "tag": "课后原题",
+    "question": "克隆恩病最具特征性的体征是",
+    "options": [
+      "腹部压痛",
+      "腹部包块",
+      "瘘管形成",
+      "贫血貌"
+    ],
+    "answer": 2,
+    "compare": [
+      [
+        "CD 最具特征体征",
+        "瘘管形成（肛周病变/肠瘘）"
+      ],
+      [
+        "病理特征",
+        "非干酪样肉芽肿、铺路石样改变"
+      ]
+    ]
+  },
+  {
+    "id": "pq-ibd-4",
+    "chapter": "炎症性肠病",
+    "tier": 60,
+    "tag": "课后原题",
+    "question": "下列对活动期克隆恩病最有效的药物是",
+    "options": [
+      "柳氮磺胺吡啶",
+      "泼尼松",
+      "硫唑嘌呤",
+      "抗菌药物"
+    ],
+    "answer": 1,
+    "compare": [
+      [
+        "活动期 CD 最有效药",
+        "糖皮质激素（泼尼松）"
+      ],
+      [
+        "维持/轻症",
+        "SASP / 5-ASA，肛周瘘管用环丙沙星+甲硝唑"
+      ]
+    ]
+  },
+  {
+    "id": "pq-ibd-5",
+    "chapter": "炎症性肠病",
+    "tier": 60,
+    "tag": "课后原题",
+    "question": "溃疡性结肠炎的病变主要累及",
+    "options": [
+      "直肠和乙状结肠",
+      "直肠、乙状结肠和降结肠",
+      "升结肠和回盲部",
+      "全结肠"
+    ],
+    "answer": 0,
+    "compare": [
+      [
+        "UC 好发部位",
+        "直肠和乙状结肠（累及直肠 95%）"
+      ],
+      [
+        "CD 好发部位",
+        "末端回肠和右侧结肠"
+      ]
+    ]
+  },
+  {
+    "id": "pq-ibd-6",
+    "chapter": "炎症性肠病",
+    "tier": 60,
+    "tag": "课后原题 · 多选",
+    "question": "轻型溃疡性结肠炎可有",
+    "options": [
+      "腹泻",
+      "腹痛，便后可缓解",
+      "大量脓血便",
+      "发热"
+    ],
+    "answer": [
+      0,
+      1
+    ],
+    "compare": [
+      [
+        "轻型 UC 表现",
+        "腹泻（<4 次/日）、腹痛且便后可缓解"
+      ],
+      [
+        "重型 UC",
+        "腹泻 >6 次/日血多、发热 >37.7℃、HR >90"
+      ]
+    ]
+  },
+  {
+    "id": "pq-ibd-7",
+    "chapter": "炎症性肠病",
+    "tier": 60,
+    "tag": "课后原题 · 多选",
+    "question": "X线钡剂灌肠造影检查不适用于",
+    "options": [
+      "轻型溃疡性结肠炎",
+      "中度溃疡性结肠炎",
+      "重症溃疡性结肠炎",
+      "暴发型溃疡性结肠炎"
+    ],
+    "answer": [
+      2,
+      3
+    ],
+    "compare": [
+      [
+        "钡剂灌肠禁忌",
+        "重症及暴发型 UC（防诱发中毒性巨结肠或穿孔）"
+      ],
+      [
+        "确诊首选",
+        "结肠镜 + 活检"
+      ]
+    ]
+  },
+  {
+    "id": "pq-ibd-8",
+    "chapter": "炎症性肠病",
+    "tier": 60,
+    "tag": "课后原题 · 多选",
+    "question": "克隆恩病的病理特征包括",
+    "options": [
+      "病变呈阶段性，非连续",
+      "病变以回肠和邻近的右侧结肠多见",
+      "早期可见鹅口疮样溃疡",
+      "肠黏膜呈铺路石样改变"
+    ],
+    "answer": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "compare": [
+      [
+        "CD 病理与内镜特征",
+        "节段非连续、好发回肠/右半结肠、早期口疮样溃疡、铺路石样改变"
+      ],
+      [
+        "提示",
+        "四项全选"
+      ]
+    ]
+  },
+  {
+    "id": "pq-ibd-9",
+    "chapter": "炎症性肠病",
+    "tier": 60,
+    "tag": "课后原题 · 多选",
+    "question": "溃疡性结肠炎患者应避免食用：",
+    "options": [
+      "乳制品",
+      "冷食",
+      "刺激性食物",
+      "粗纤维食物"
+    ],
+    "answer": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "compare": [
+      [
+        "UC 饮食禁忌",
+        "忌乳制品、生冷、刺激性及粗纤维食物"
+      ],
+      [
+        "适宜",
+        "静止期高营养少渣饮食"
+      ]
+    ]
+  },
+  {
+    "id": "pq-ibd-10",
+    "chapter": "炎症性肠病",
+    "tier": 60,
+    "tag": "课后原题 · 多选",
+    "question": "溃疡性结肠炎的病变主要累及",
+    "options": [
+      "直肠",
+      "升结肠",
+      "横结肠",
+      "乙状结肠"
+    ],
+    "answer": [
+      0,
+      3
+    ],
+    "compare": [
+      [
+        "UC 主要累及",
+        "直肠、乙状结肠（连续性自远端向近端蔓延）"
+      ],
+      [
+        "对比 CD",
+        "末端回肠为主"
+      ]
+    ]
+  },
+  {
+    "id": "pq-cir-1",
+    "chapter": "肝硬化",
+    "tier": 60,
+    "tag": "课后原题",
+    "question": "肝硬化失去代偿期病人最显著的表现是",
+    "options": [
+      "电解质紊乱",
+      "脾功能亢进",
+      "腹水",
+      "消化道症状"
+    ],
+    "answer": 2,
+    "compare": [
+      [
+        "失代偿期最显著表现",
+        "腹水（门脉高压突出表现）"
+      ],
+      [
+        "最常见并发症",
+        "上消化道出血"
+      ]
+    ]
+  },
+  {
+    "id": "pq-cir-2",
+    "chapter": "肝硬化",
+    "tier": 60,
+    "tag": "课后原题",
+    "question": "下列哪项肝硬化的临床表现与患者肝功能减退密切相关",
+    "options": [
+      "蜘蛛痣",
+      "血小板减少",
+      "腹壁静脉曲张",
+      "脾脏肿大"
+    ],
+    "answer": 0,
+    "compare": [
+      [
+        "肝功能减退表现",
+        "蜘蛛痣、肝掌、黄疸、出血倾向、男性乳房发育"
+      ],
+      [
+        "门脉高压表现",
+        "脾大、侧支循环开放、腹水"
+      ]
+    ]
+  },
+  {
+    "id": "pq-cir-3",
+    "chapter": "肝硬化",
+    "tier": 60,
+    "tag": "课后原题",
+    "question": "肝硬化腹水患者使用呋塞米时，尤其应注意监测：",
+    "options": [
+      "血钙",
+      "血钠",
+      "血钾",
+      "血磷"
+    ],
+    "answer": 2,
+    "compare": [
+      [
+        "呋塞米（排钾）监测",
+        "血钾（低钾碱中毒极易诱发肝性脑病）"
+      ],
+      [
+        "常用方案",
+        "保钾+排钾联合，减重 0.3～0.5 kg/d"
+      ]
+    ]
+  },
+  {
+    "id": "pq-cir-4",
+    "chapter": "肝硬化",
+    "tier": 60,
+    "tag": "课后原题",
+    "question": "肝硬化患者出现食管-胃底曲张静脉破裂出血，易并发",
+    "options": [
+      "肝性脑病",
+      "急性呼吸窘迫综合征",
+      "急性肝衰竭",
+      "心律失常"
+    ],
+    "answer": 0,
+    "compare": [
+      [
+        "曲张静脉大出血并发症",
+        "肠道积血产氨↑ → 极易诱发肝性脑病"
+      ],
+      [
+        "输血选择",
+        "输新鲜血"
+      ]
+    ]
+  },
+  {
+    "id": "pq-cir-5",
+    "chapter": "肝硬化",
+    "tier": 60,
+    "tag": "课后原题",
+    "question": "肝硬化失代偿期血清蛋白检查常可表现为",
+    "options": [
+      "白蛋白降低，球蛋白降低",
+      "白蛋白升高，球蛋白降低",
+      "白蛋白降低，球蛋白升高",
+      "白蛋白升高，球蛋白升高"
+    ],
+    "answer": 2,
+    "compare": [
+      [
+        "肝硬化蛋白谱",
+        "白蛋白降低、球蛋白升高 → A/G 比例倒置"
+      ],
+      [
+        "正常 A/G",
+        "1.5～2 : 1"
+      ]
+    ]
+  },
+  {
+    "id": "pq-cir-6",
+    "chapter": "肝硬化",
+    "tier": 60,
+    "tag": "课后原题",
+    "question": "肝硬化患者出现哪种情况易诱发肝性脑病",
+    "options": [
+      "营养不良",
+      "腹泻",
+      "上消化道大出血",
+      "腹水"
+    ],
+    "answer": 2,
+    "compare": [
+      [
+        "肝性脑病重要诱因",
+        "上消化道大出血、高蛋白、大量排钾利尿/放腹水、感染便秘"
+      ],
+      [
+        "核心机制",
+        "血氨骤升"
+      ]
+    ]
+  },
+  {
+    "id": "pq-cir-7",
+    "chapter": "肝硬化",
+    "tier": 80,
+    "tag": "课后原题",
+    "question": "肝硬化并发肝肾综合征，常见于",
+    "options": [
+      "大量腹水的患者",
+      "并发出血的患者",
+      "并发严重感染的患者",
+      "明显黄疸的患者"
+    ],
+    "answer": 0,
+    "compare": [
+      [
+        "肝肾综合征（HRS）",
+        "多见于大量腹水者，本质为功能性肾衰竭"
+      ],
+      [
+        "表现",
+        "少尿/无尿、氮质血症、稀释性低钠"
+      ]
+    ]
+  },
+  {
+    "id": "pq-cir-8",
+    "chapter": "肝硬化",
+    "tier": 80,
+    "tag": "课后原题",
+    "question": "肝硬化按Child-Pugh分为A、B、C三级，总分大于多少判为C级?",
+    "options": [
+      "5分",
+      "7分",
+      "9分",
+      "11分"
+    ],
+    "answer": 2,
+    "compare": [
+      [
+        "Child-Pugh 分级",
+        "A 级 <7 分、B 级 7～9 分、C 级 >9 分"
+      ],
+      [
+        "5 项指标",
+        "肝性脑病、腹水、总胆红素、白蛋白、PT"
+      ]
+    ]
+  },
+  {
+    "id": "pq-cir-9",
+    "chapter": "肝硬化",
+    "tier": 60,
+    "tag": "课后原题 · 毒药",
+    "question": "下列哪项不是肝硬化腹水的常规治疗手段？",
+    "options": [
+      "低盐饮食",
+      "使用利尿剂",
+      "补充白蛋白",
+      "放腹水"
+    ],
+    "answer": 3,
+    "compare": [
+      [
+        "常规腹水治疗",
+        "限水钠、利尿剂、提高胶体渗透压"
+      ],
+      [
+        "放腹水定位",
+        "非常规！仅用于难治性大量腹水影响心肺功能者"
+      ]
+    ]
+  },
+  {
+    "id": "pq-cir-10",
+    "chapter": "肝硬化",
+    "tier": 60,
+    "tag": "课后原题",
+    "question": "肝硬化患者全血细胞减少的最可能原因是",
+    "options": [
+      "消化道出血",
+      "脾功能亢进",
+      "营养不良",
+      "肝功能减退"
+    ],
+    "answer": 1,
+    "compare": [
+      [
+        "全血细胞减少机制",
+        "门脉高压 → 脾大、脾功能亢进破坏血细胞"
+      ],
+      [
+        "表现",
+        "WBC、PLT、RBC 均降"
+      ]
+    ]
+  },
+  {
+    "id": "pq-cir-11",
+    "chapter": "肝硬化",
+    "tier": 60,
+    "tag": "课后原题 · 多选",
+    "question": "肝硬化失代偿期，可出现",
+    "options": [
+      "抗利尿激素水平升高",
+      "肾上腺皮质激素水平升高",
+      "醛固酮水平升高",
+      "雌激素水平升高"
+    ],
+    "answer": [
+      0,
+      2,
+      3
+    ],
+    "compare": [
+      [
+        "肝脏灭活减少的激素",
+        "抗利尿激素、醛固酮（致水钠潴留）、雌激素（致肝掌蜘蛛痣）"
+      ],
+      [
+        "记忆",
+        "三种激素全部升高"
+      ]
+    ]
+  },
+  {
+    "id": "pq-cir-12",
+    "chapter": "肝硬化",
+    "tier": 60,
+    "tag": "课后原题 · 多选",
+    "question": "下列哪些是肝硬化患者雌激素增多的表现",
+    "options": [
+      "肝掌",
+      "蜘蛛痣",
+      "水肿",
+      "男性乳房发育"
+    ],
+    "answer": [
+      0,
+      1,
+      3
+    ],
+    "compare": [
+      [
+        "雌激素增多表现",
+        "肝掌、蜘蛛痣、男性乳房发育、女性月经失调"
+      ],
+      [
+        "来源",
+        "肝功能减退灭活雌激素下降"
+      ]
+    ]
+  },
+  {
+    "id": "pq-cir-13",
+    "chapter": "肝硬化",
+    "tier": 80,
+    "tag": "课后原题 · 多选",
+    "question": "肝硬化按Child-Pugh分为A、B、C三级，其评价项目除了腹水之外，还包括：",
+    "options": [
+      "肝性脑病",
+      "转氨酶水平",
+      "血清白蛋白水平",
+      "凝血酶原时间"
+    ],
+    "answer": [
+      0,
+      2,
+      3
+    ],
+    "compare": [
+      [
+        "Child-Pugh 5 指标",
+        "腹水 + 肝性脑病 + 血清白蛋白 + 总胆红素 + 凝血酶原时间"
+      ],
+      [
+        "提示",
+        "三项全选"
+      ]
+    ]
+  },
+  {
+    "id": "pq-cir-14",
+    "chapter": "肝硬化",
+    "tier": 60,
+    "tag": "课后原题 · 多选",
+    "question": "可导致肝硬化的病毒性肝炎：",
+    "options": [
+      "甲型肝炎",
+      "乙型肝炎",
+      "丙型肝炎",
+      "丁型肝炎"
+    ],
+    "answer": [
+      1,
+      2,
+      3
+    ],
+    "compare": [
+      [
+        "致肝硬化病毒",
+        "乙型、丙型、丁型肝炎"
+      ],
+      [
+        "不致肝硬化",
+        "甲型、戊型肝炎"
+      ]
+    ]
+  },
+  {
+    "id": "pq-cir-15",
+    "chapter": "肝硬化",
+    "tier": 60,
+    "tag": "课后原题 · 多选",
+    "question": "下列哪些是保钾类利尿剂",
+    "options": [
+      "氢氯噻嗪",
+      "氨苯喋啶",
+      "呋塞咪",
+      "螺内酯"
+    ],
+    "answer": [
+      1,
+      3
+    ],
+    "compare": [
+      [
+        "保钾利尿剂",
+        "螺内酯（安体舒通）、氨苯蝶啶"
+      ],
+      [
+        "排钾利尿剂",
+        "呋塞米、氢氯噻嗪"
+      ]
+    ]
+  },
+  {
+    "id": "pq-he-1",
+    "chapter": "肝性脑病",
+    "tier": 60,
+    "tag": "课后原题",
+    "question": "目前临床上治疗肝性脑病的最常用药物是：",
+    "options": [
+      "L-鸟氨酸-L-门冬氨酸",
+      "谷氨酸钠",
+      "谷胱甘肽",
+      "氟马西尼"
+    ],
+    "answer": 0,
+    "compare": [
+      [
+        "临床最常用降氨药",
+        "L-鸟氨酸-L-门冬氨酸"
+      ],
+      [
+        "受体拮抗剂",
+        "氟马西尼（GABA/BZ 拮抗）"
+      ]
+    ]
+  },
+  {
+    "id": "pq-he-2",
+    "chapter": "肝性脑病",
+    "tier": 60,
+    "tag": "课后原题",
+    "question": "哪一类电解质紊乱容易诱发肝性脑病?",
+    "options": [
+      "低钠血症",
+      "低钾血症",
+      "高钠血症",
+      "高钾血症"
+    ],
+    "answer": 1,
+    "compare": [
+      [
+        "低钾血症与 HE",
+        "低钾伴代谢性碱中毒 → 促游离 NH₃ 透过血脑屏障"
+      ],
+      [
+        "护理",
+        "排钾利尿剂严密测血钾"
+      ]
+    ]
+  },
+  {
+    "id": "pq-he-3",
+    "chapter": "肝性脑病",
+    "tier": 60,
+    "tag": "课后原题",
+    "question": "在肝性脑病患者的恢复期，以下护理措施中最重要是：",
+    "options": [
+      "卧床休息",
+      "予以高糖饮食",
+      "注意保暖",
+      "防止各种诱发因素"
+    ],
+    "answer": 3,
+    "compare": [
+      [
+        "恢复期核心护理",
+        "识别并防止各种诱发因素（最关键防复发）"
+      ],
+      [
+        "慢性期蛋白",
+        "无需禁蛋白，1.0～1.5 g/kg·d 植物蛋白"
+      ]
+    ]
+  },
+  {
+    "id": "pq-he-4",
+    "chapter": "肝性脑病",
+    "tier": 60,
+    "tag": "课后原题",
+    "question": "肝性脑病昏迷期的患者，其适宜的饮食是",
+    "options": [
+      "高热量、高蛋白",
+      "高碳水化合物、禁食蛋白",
+      "低碳水化合物、适量蛋白",
+      "适量热量、低蛋白"
+    ],
+    "answer": 1,
+    "compare": [
+      [
+        "昏迷期/急性期饮食",
+        "高碳水化合物、禁食蛋白质"
+      ],
+      [
+        "慢性缓解期",
+        "适量植物蛋白保正氮平衡"
+      ]
+    ]
+  },
+  {
+    "id": "pq-he-5",
+    "chapter": "肝性脑病",
+    "tier": 60,
+    "tag": "课后原题 · 毒药",
+    "question": "某肝硬化患者，因进食大量蛋白质后出现意识模糊，为清除其肠内积食，可选用：",
+    "options": [
+      "温开水灌肠",
+      "肥皂水灌肠",
+      "生理盐水灌肠",
+      "醋酸稀释液灌肠"
+    ],
+    "answer": 3,
+    "compare": [
+      [
+        "灌肠液选择",
+        "弱酸性液（稀醋酸/生理盐水，pH 5～6）使 NH₃→NH₄⁺ 排出"
+      ],
+      [
+        "严禁",
+        "肥皂水等碱性液灌肠！"
+      ]
+    ]
+  },
+  {
+    "id": "pq-he-6",
+    "chapter": "肝性脑病",
+    "tier": 80,
+    "tag": "课后原题",
+    "question": "可用于识别0期肝性脑病的检查是",
+    "options": [
+      "血氨检测",
+      "脑电波检查",
+      "心理智力测试",
+      "检查扑翼样震颤"
+    ],
+    "answer": 2,
+    "compare": [
+      [
+        "0 期（隐性/潜伏期）",
+        "仅靠心理/简易智力测验识别，EEG 正常"
+      ],
+      [
+        "1 期开始",
+        "出现性格改变与扑翼样震颤"
+      ]
+    ]
+  },
+  {
+    "id": "pq-he-7",
+    "chapter": "肝性脑病",
+    "tier": 60,
+    "tag": "课后原题 · 多选",
+    "question": "肝硬化患者并发肝性脑病的诱因有：",
+    "options": [
+      "感染",
+      "高蛋白饮食",
+      "高盐饮食",
+      "大量放腹水"
+    ],
+    "answer": [
+      0,
+      1,
+      3
+    ],
+    "compare": [
+      [
+        "HE 常见诱因",
+        "感染、高蛋白饮食、大量放腹水/利尿、出血、便秘、镇静药"
+      ],
+      [
+        "提示",
+        "三项全选"
+      ]
+    ]
+  },
+  {
+    "id": "pq-he-8",
+    "chapter": "肝性脑病",
+    "tier": 60,
+    "tag": "课后原题 · 多选",
+    "question": "肝性脑病可引出扑翼样震颤的分期包括",
+    "options": [
+      "0期",
+      "1期",
+      "2期",
+      "3期"
+    ],
+    "answer": [
+      1,
+      2,
+      3
+    ],
+    "compare": [
+      [
+        "可引出扑翼样震颤",
+        "1 期（前驱）、2 期（昏迷前）、3 期（昏睡）"
+      ],
+      [
+        "无法引出",
+        "0 期（无）与 4 期昏迷期（无法配合引出）"
+      ]
+    ]
+  },
+  {
+    "id": "pq-he-9",
+    "chapter": "肝性脑病",
+    "tier": 60,
+    "tag": "课后原题 · 多选",
+    "question": "肝性脑病患者可存在以下哪些体征？",
+    "options": [
+      "颈项强直",
+      "手足抽搐",
+      "扑翼样震颤",
+      "巴彬斯基征阳性"
+    ],
+    "answer": [
+      2,
+      3
+    ],
+    "compare": [
+      [
+        "HE 神经系统体征",
+        "扑翼样震颤、Babinski 征（+）、肌张力与腱反射亢进"
+      ],
+      [
+        "出现期",
+        "2～3 期最明显"
+      ]
+    ]
+  },
+  {
+    "id": "pq-he-10",
+    "chapter": "肝性脑病",
+    "tier": 60,
+    "tag": "课后原题 · 多选",
+    "question": "肝性脑病患者口服乳果糖的作用",
+    "options": [
+      "保持每日2-3次软便",
+      "杀灭肠菌",
+      "酸化肠道",
+      "减少氨吸收入血"
+    ],
+    "answer": [
+      0,
+      2,
+      3
+    ],
+    "compare": [
+      [
+        "乳果糖三大作用",
+        "酸化肠道（产乳酸/醋酸）、减少氨吸收、保持每日 2～3 次软便"
+      ],
+      [
+        "机制",
+        "NH₃ + H⁺ → NH₄⁺ 不易吸收"
+      ]
+    ]
+  },
+  {
+    "id": "pq-ap-1",
+    "chapter": "急性胰腺炎",
+    "tier": 60,
+    "tag": "课后原题",
+    "question": "我国急性胰腺炎最常见的病因是",
+    "options": [
+      "暴饮暴食",
+      "胰管梗阻",
+      "ERCP",
+      "胆石症"
+    ],
+    "answer": 3,
+    "compare": [
+      [
+        "国内最常见病因",
+        "胆道疾病（胆石症，50%）"
+      ],
+      [
+        "其次",
+        "酗酒与暴饮暴食（40%）"
+      ]
+    ]
+  },
+  {
+    "id": "pq-ap-2",
+    "chapter": "急性胰腺炎",
+    "tier": 60,
+    "tag": "课后原题 · 毒药",
+    "question": "急性胰腺炎患者腹痛剧烈，下列缓解疼痛的处理措施中，错误的是",
+    "options": [
+      "使用解痉药",
+      "使用哌替啶(杜冷丁)",
+      "使用吗啡",
+      "禁食"
+    ],
+    "answer": 2,
+    "compare": [
+      [
+        "急性胰腺炎禁用",
+        "吗啡（引起 Oddi 括约肌痉挛加重胰管高压）"
+      ],
+      [
+        "可选",
+        "哌替啶等解痉止痛药"
+      ]
+    ]
+  },
+  {
+    "id": "pq-ap-3",
+    "chapter": "急性胰腺炎",
+    "tier": 60,
+    "tag": "课后原题",
+    "question": "急性胰腺炎病人恢复饮食的条件是",
+    "options": [
+      "尿淀粉酶恢复正常",
+      "血清脂肪酶恢复正常",
+      "腹痛缓解",
+      "肠蠕动恢复"
+    ],
+    "answer": 2,
+    "compare": [
+      [
+        "恢复饮食条件",
+        "腹痛缓解消失、发热消退、血淀粉酶与 WBC 恢复正常"
+      ],
+      [
+        "起始饮食",
+        "少量无脂流质"
+      ]
+    ]
+  },
+  {
+    "id": "pq-ap-4",
+    "chapter": "急性胰腺炎",
+    "tier": 60,
+    "tag": "课后原题 · 毒药",
+    "question": "列哪项不属于轻型急性水肿型胰腺炎的常规治疗措施",
+    "options": [
+      "禁食",
+      "禁饮",
+      "静脉给予抑制胰液分泌的药物",
+      "静脉给予抗生素抗感染"
+    ],
+    "answer": 3,
+    "compare": [
+      [
+        "轻型水肿性 AP",
+        "化学性炎症，常规不需静脉用抗生素"
+      ],
+      [
+        "必需措施",
+        "禁食禁饮、静脉补液、解痉止痛、监测"
+      ]
+    ]
+  },
+  {
+    "id": "pq-ap-5",
+    "chapter": "急性胰腺炎",
+    "tier": 60,
+    "tag": "课后原题",
+    "question": "多数急性胰腺炎腹痛应禁食",
+    "options": [
+      "0-1天",
+      "1-3天",
+      "3-5天",
+      "5-7天"
+    ],
+    "answer": 1,
+    "compare": [
+      [
+        "禁食时长",
+        "多数禁食 1～3 天（PPT 轻型 3～5 天），以腹痛淀粉酶恢复为准"
+      ],
+      [
+        "补液量",
+        "禁食每日约 3000 ml"
+      ]
+    ]
+  },
+  {
+    "id": "pq-ap-6",
+    "chapter": "急性胰腺炎",
+    "tier": 60,
+    "tag": "课后原题 · 毒药",
+    "question": "与轻症急性胰腺炎相比，重症急性胰腺炎的特点是",
+    "options": [
+      "可出现临床表现严重，但血清淀粉酶降低",
+      "可出现电解质紊乱",
+      "可出现发热",
+      "可出现血糖升高"
+    ],
+    "answer": 0,
+    "compare": [
+      [
+        "重症 AP 酶学陷阱",
+        "胰腺广泛坏死时血淀粉酶可不升反降，不可仅凭淀粉酶判轻重"
+      ],
+      [
+        "重症指标",
+        "血钙 <1.75、血糖 >11.1、CT D/E 级"
+      ]
+    ]
+  },
+  {
+    "id": "pq-ap-7",
+    "chapter": "急性胰腺炎",
+    "tier": 60,
+    "tag": "课后原题 · 多选",
+    "question": "轻症急性型胰腺炎一般不会出现",
+    "options": [
+      "低钙血症",
+      "腹膜炎",
+      "休克",
+      "剧烈腹痛"
+    ],
+    "answer": [
+      0,
+      1,
+      2
+    ],
+    "compare": [
+      [
+        "轻症 AP 一般无",
+        "低钙血症、弥漫性腹膜炎、休克、Grey-Turner/Cullen 征"
+      ],
+      [
+        "重症 AP",
+        "以上均可出现"
+      ]
+    ]
+  },
+  {
+    "id": "pq-ap-8",
+    "chapter": "急性胰腺炎",
+    "tier": 60,
+    "tag": "课后原题 · 多选",
+    "question": "下列哪些因素与急性胰腺炎发病有关:",
+    "options": [
+      "胆道疾病",
+      "酗酒",
+      "高钙血症",
+      "高脂血症"
+    ],
+    "answer": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "compare": [
+      [
+        "AP 病因",
+        "胆道疾病、酗酒暴饮暴食、高钙血症、高脂血症、ERCP/药物"
+      ],
+      [
+        "提示",
+        "四项全选"
+      ]
+    ]
+  },
+  {
+    "id": "pq-ap-9",
+    "chapter": "急性胰腺炎",
+    "tier": 60,
+    "tag": "课后原题 · 多选",
+    "question": "轻症急性胰腺炎必需的处理措施包括",
+    "options": [
+      "禁食禁饮",
+      "静脉补液",
+      "心电监护",
+      "观察生命体征"
+    ],
+    "answer": [
+      0,
+      1,
+      3
+    ],
+    "compare": [
+      [
+        "轻症 AP 必需措施",
+        "禁食禁饮、静脉补液、观察生命体征"
+      ],
+      [
+        "非必需",
+        "常规抗生素"
+      ]
+    ]
+  },
+  {
+    "id": "pq-ap-10",
+    "chapter": "急性胰腺炎",
+    "tier": 60,
+    "tag": "课后原题 · 多选",
+    "question": "以下哪些符合急性胰腺炎腹痛的特点",
+    "options": [
+      "持续性疼痛，可阵发性加剧",
+      "前倾位疼痛加剧",
+      "疼痛常向肩部放射",
+      "疼痛位于中上腹，可偏左或偏右"
+    ],
+    "answer": [
+      0,
+      3
+    ],
+    "compare": [
+      [
+        "AP 腹痛特点",
+        "中上腹（可偏左/偏右）、持续性伴阵发性加剧、向腰背放射、弯腰抱膝缓解"
+      ],
+      [
+        "解痉药",
+        "一般解痉药无效"
+      ]
+    ]
+  },
+  {
+    "id": "pq-hcc-1",
+    "chapter": "原发性肝癌",
+    "tier": 60,
+    "tag": "课后原题",
+    "question": "原发性肝癌最早的转移途径是",
+    "options": [
+      "血行转移",
+      "淋巴转移",
+      "种植转移",
+      "远处转移"
+    ],
+    "answer": 0,
+    "compare": [
+      [
+        "最早最常见转移",
+        "血行转移（肝内转移；肝外肺、骨、脑）"
+      ],
+      [
+        "其次",
+        "淋巴转移、种植转移"
+      ]
+    ]
+  },
+  {
+    "id": "pq-hcc-2",
+    "chapter": "原发性肝癌",
+    "tier": 60,
+    "tag": "课后原题",
+    "question": "原发性肝癌最常见的特征性体征是",
+    "options": [
+      "黄疸",
+      "进行性肝大",
+      "消瘦",
+      "腹水"
+    ],
+    "answer": 1,
+    "compare": [
+      [
+        "最具特征体征",
+        "进行性肝脏肿大（质硬、可有压痛）"
+      ],
+      [
+        "最常见症状",
+        "肝区持续性钝痛或胀痛"
+      ]
+    ]
+  },
+  {
+    "id": "pq-hcc-3",
+    "chapter": "原发性肝癌",
+    "tier": 60,
+    "tag": "课后原题",
+    "question": "TACE术后需卧床休息：",
+    "options": [
+      "8小时",
+      "12小时",
+      "24小时",
+      "48小时"
+    ],
+    "answer": 2,
+    "compare": [
+      [
+        "TACE 术后卧床",
+        "卧床休息 24 小时（术侧下肢制动防穿刺点出血）"
+      ],
+      [
+        "术前禁食水",
+        "4～6 小时"
+      ]
+    ]
+  },
+  {
+    "id": "pq-hcc-4",
+    "chapter": "原发性肝癌",
+    "tier": 60,
+    "tag": "课后原题 · 红字",
+    "question": "目前肝癌筛查的首选检查方法是",
+    "options": [
+      "测AFP",
+      "B超",
+      "CT",
+      "肝血管造影"
+    ],
+    "answer": 1,
+    "compare": [
+      [
+        "肝癌筛查首选",
+        "B 超（AFP + B 超为早期诊断主要方法）"
+      ],
+      [
+        "最可靠但不常规",
+        "肝穿刺活检"
+      ]
+    ]
+  },
+  {
+    "id": "pq-hcc-5",
+    "chapter": "原发性肝癌",
+    "tier": 60,
+    "tag": "课后原题",
+    "question": "TACE术后局部需沙袋压迫：",
+    "options": [
+      "1-2小时",
+      "2-4小时",
+      "6-8小时",
+      "12-24小时"
+    ],
+    "answer": 2,
+    "compare": [
+      [
+        "TACE 穿刺处压迫",
+        "局部沙袋压迫 6～8 小时"
+      ],
+      [
+        "卧床总时长",
+        "24 小时"
+      ]
+    ]
+  },
+  {
+    "id": "pq-hcc-6",
+    "chapter": "原发性肝癌",
+    "tier": 60,
+    "tag": "课后原题 · 多选",
+    "question": "TACE术后，患者可能出现",
+    "options": [
+      "发热",
+      "低蛋白血症",
+      "意识改变",
+      "低血糖"
+    ],
+    "answer": [
+      0,
+      1,
+      2
+    ],
+    "compare": [
+      [
+        "TACE 栓塞后综合征",
+        "腹痛、发热、恶心呕吐、白蛋白降低、低血糖、警惕意识改变（肝性脑病）"
+      ],
+      [
+        "提示",
+        "三项全选"
+      ]
+    ]
+  },
+  {
+    "id": "pq-hcc-7",
+    "chapter": "原发性肝癌",
+    "tier": 60,
+    "tag": "课后原题 · 红字多选",
+    "question": "下列哪些属于小肝癌？",
+    "options": [
+      "孤立的单个癌结节直径为1cm",
+      "孤立的单个癌结节直径为2.5cm",
+      "孤立的单个癌结节直径为4cm",
+      "孤立的单个癌结节直径为5cm"
+    ],
+    "answer": [
+      0,
+      1
+    ],
+    "compare": [
+      [
+        "小肝癌定义",
+        "孤立单个癌结节直径 <3 cm，或相邻两结节直径之和 <3 cm"
+      ],
+      [
+        "故选",
+        "1 cm 与 2.5 cm 均 <3 cm"
+      ]
+    ]
+  }
+];
+
+    // 常规轮播淡灰提示池（克制不啰嗦，始终提醒轻点揭晓）
+    const DAILY_HINTS = [
+      '先思考 3 秒，再轻点空白处看采分点',
+      '脑中主动提取一次，胜过干看十遍 · 轻点揭晓',
+      '试着说出 2 个关键词，点此核对答案',
+      '卡壳也没关系，翻开标红就是提分点',
+      '先做完再做好，想好再轻点翻面'
+    ];
+
+    const STORAGE_KEY = "fudan_gi_study_v2";
+    const LEGACY_STORAGE_KEYS = ["fudan_gi_study_v1"];
+    const saved = (() => {
+      try {
+        let raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) {
+          for (const k of LEGACY_STORAGE_KEYS) {
+            raw = localStorage.getItem(k);
+            if (raw) break;
+          }
+        }
+        return JSON.parse(raw || '{}');
+      } catch { return {}; }
+    })();
+
+    const state = {
+      mode: saved.mode || 'flashcard',
+      chapter: CHAPTERS.includes(saved.chapter) ? saved.chapter : '全部',
+      tier: [60, 80, 90].includes(saved.tier) ? saved.tier : 60,
+      onlyWrong: false,
+      mastered: new Set(saved.mastered || []),
+      wrong: new Set(saved.wrong || []),
+      fmMarks: new Set(saved.fmMarks || []),
+      tourDone: Boolean(saved.tourDone),
+      index: { flashcard: 0, feynman: 0, poison: 0 },
+      fcRevealed: false,
+      fmViewState: {},
+      fmCardInitId: null,
+      fmAllOpen: false,
+      pqSelected: null,
+      pqMultiPicks: new Set()
+    };
+
+    function persist() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify({
+          mode: state.mode,
+          chapter: state.chapter,
+          tier: state.tier,
+          mastered: [...state.mastered],
+          wrong: [...state.wrong],
+          fmMarks: [...state.fmMarks],
+          tourDone: state.tourDone
+        }));
+      } catch {}
+    }
+
+    function escapeHtml(s) {
+      return String(s)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;');
+    }
+
+    function renderHighlighted(text) {
+      return escapeHtml(text).replace(/\{\{(.*?)\}\}/g, '<span class="hl">$1</span>');
+    }
+
+    function getFeynmanClozeKeys(item) {
+      const keys = [];
+      let idx = 0;
+      String(item.answer).replace(/\{\{(.*?)\}\}/g, () => {
+        keys.push(`${item.id}:${idx++}`);
+        return '';
+      });
+      return keys;
+    }
+
+    function getItemWrongMarksCount(itemId) {
+      const prefix = `${itemId}:`;
+      let n = 0;
+      state.fmMarks.forEach(k => { if (k.startsWith(prefix)) n++; });
+      return n;
+    }
+
+    function syncFeynmanWrongSet(itemId) {
+      const count = getItemWrongMarksCount(itemId);
+      if (count > 0) {
+        state.wrong.add(itemId);
+        state.mastered.delete(itemId);
+      } else {
+        state.wrong.delete(itemId);
+      }
+    }
+
+    function getClozeClass(key) {
+      const v = state.fmViewState[key] || 'hidden';
+      const isMarked = state.fmMarks.has(key);
+      if (v === 'yellow') return 'cloze-yellow';
+      if (v === 'revealed') return 'cloze-revealed';
+      if (v === 'soft-open') return 'cloze-revealed soft-open';
+      return 'cloze-hidden' + (isMarked ? ' has-mark' : '');
+    }
+
+    function initFeynmanCardView(item) {
+      const sig = `${item.id}@${state.onlyWrong ? 'W' : 'N'}`;
+      if (state.fmCardInitId === sig) return;
+      state.fmCardInitId = sig;
+      state.fmViewState = {};
+      state.fmAllOpen = false;
+      const keys = getFeynmanClozeKeys(item);
+      const hasAnyMark = getItemWrongMarksCount(item.id) > 0;
+      keys.forEach(k => {
+        const isMarked = state.fmMarks.has(k);
+        if (state.onlyWrong && hasAnyMark) {
+          state.fmViewState[k] = isMarked ? 'hidden' : 'soft-open';
+        } else {
+          state.fmViewState[k] = 'hidden';
+        }
+      });
+    }
+
+    function renderCloze(item) {
+      initFeynmanCardView(item);
+      let idx = 0;
+      return escapeHtml(item.answer).split('\n').map(line => {
+        if (!line.trim()) return '<div class="fm-gap"></div>';
+        const html = line.replace(/\{\{(.*?)\}\}/g, (_, word) => {
+          const key = `${item.id}:${idx++}`;
+          return `<span data-cloze="${key}" class="${getClozeClass(key)}">${word}</span>`;
+        });
+        return `<p>${html}</p>`;
+      }).join('');
+    }
+
+    // 真实进度 + 卡片情境联动提示语（14条）
+    function getFlashcardHint(item, idx, list) {
+      const tierObj = TIERS.find(t => t.id === state.tier) || TIERS[0];
+      const tierName = tierObj.short;
+      const masteredCount = list.filter(x => state.mastered.has(x.id)).length;
+      const pct = list.length ? Math.round((masteredCount / list.length) * 100) : 0;
+
+      if (state.onlyWrong) return '专程来消灭错题了，先回忆再轻点揭晓';
+      if (item.isEn) return '看懂英文题眼就能拿分，试着直译中文再轻点核对';
+      if (pct === 100 && list.length > 0) return `「${tierName}」已全部打卡，轻点卡片二刷巩固`;
+      if (pct >= 90 && pct < 100) return `只剩最后几张就能刷穿「${tierName}」了，点此验证`;
+      if (pct >= 72 && pct <= 82) return `继续加油！你已完成「${tierName}」${pct}% 的内容，点击看答案`;
+      if (pct >= 48 && pct <= 56) return `「${tierName}」进度过半啦，先回忆再轻点核对`;
+      if (pct >= 22 && pct <= 30) return `已经啃下「${tierName}」约 1/4 了，轻点翻面`;
+      if (masteredCount === 0 && idx === 0) return '先在脑海里过一遍，轻点卡片看答案';
+      if (item.pptRed && idx % 2 === 1) return '老师 PPT 标红高频点，想清关键词再轻点查看';
+      return DAILY_HINTS[idx % DAILY_HINTS.length];
+    }
+
+    function getSourceList(mode) {
+      if (mode === 'flashcard') return FLASHCARDS;
+      if (mode === 'feynman') return FEYNMAN_ITEMS;
+      return POISON_QUIZ;
+    }
+
+    function getFilteredList(mode = state.mode) {
+      return getSourceList(mode).filter(item => {
+        const chOk = state.chapter === '全部' || item.chapter === state.chapter;
+        const tierOk = item.tier <= state.tier;
+        const wrongOk = !state.onlyWrong || state.wrong.has(item.id);
+        return chOk && tierOk && wrongOk;
+      });
+    }
+
+    function resetCardView() {
+      state.index[state.mode] = 0;
+      state.fcRevealed = false;
+      state.fmCardInitId = null;
+      state.fmViewState = {};
+      state.fmAllOpen = false;
+      state.pqSelected = null;
+      state.pqMultiPicks = new Set();
+    }
+
+    function stepIndex(delta, list) {
+      if (!list.length) return;
+      state.fcRevealed = false;
+      state.fmCardInitId = null;
+      state.fmViewState = {};
+      state.fmAllOpen = false;
+      state.pqSelected = null;
+      state.pqMultiPicks = new Set();
+      state.index[state.mode] = (state.index[state.mode] + delta + list.length) % list.length;
+      renderAll(true);
+    }
+
+    function judgeItem(item, isPass) {
+      if (isPass) {
+        state.mastered.add(item.id);
+        state.wrong.delete(item.id);
+      } else {
+        state.wrong.add(item.id);
+        state.mastered.delete(item.id);
+      }
+      persist();
+      const nextList = getFilteredList();
+      state.fcRevealed = false;
+      state.fmCardInitId = null;
+      state.fmViewState = {};
+      state.fmAllOpen = false;
+      state.pqSelected = null;
+      state.pqMultiPicks = new Set();
+      if (nextList.length > 0) {
+        if (state.onlyWrong && isPass) {
+          state.index[state.mode] = state.index[state.mode] % nextList.length;
+        } else {
+          state.index[state.mode] = (state.index[state.mode] + 1) % nextList.length;
+        }
+      }
+      renderAll(true);
+    }
+
+    // 轻量局部刷新顶栏数字与进度条（不重绘按钮列表，彻底消除闪烁）
+    function updateChromeMetrics() {
+      const wrongCount = [...state.wrong].filter(id =>
+        getSourceList(state.mode).some(x => x.id === id)
+      ).length;
+      document.getElementById('wrong-count').textContent = wrongCount;
+
+      const list = getFilteredList();
+      const masteredCount = list.filter(x => state.mastered.has(x.id)).length;
+      const pct = list.length ? Math.round((masteredCount / list.length) * 100) : 0;
+      document.getElementById('progress-label').textContent = `${masteredCount}/${list.length}`;
+      document.getElementById('progress-bar').style.width = `${pct}%`;
+    }
+
+    function renderChrome() {
+      const chEl = document.getElementById('chapter-tabs');
+      chEl.innerHTML = CHAPTERS.map(ch => {
+        const active = state.chapter === ch ? 'active' : '';
+        return `<button type="button" data-ch="${ch}" class="chip ${active}">${ch}</button>`;
+      }).join('');
+      chEl.querySelectorAll('button').forEach(btn => {
+        btn.onclick = () => {
+          state.chapter = btn.dataset.ch;
+          resetCardView();
+          persist();
+          renderAll(true);
+        };
+      });
+
+      const wrongBtn = document.getElementById('wrong-filter-btn');
+      wrongBtn.className = 'wrong-btn' + (state.onlyWrong ? ' active' : '');
+      wrongBtn.onclick = () => {
+        state.onlyWrong = !state.onlyWrong;
+        resetCardView();
+        renderAll(true);
+      };
+
+      document.getElementById('help-btn').onclick = () => startTour();
+
+      const tierEl = document.getElementById('tier-tabs');
+      tierEl.innerHTML = TIERS.map(t => {
+        const active = state.tier === t.id ? 'active' : '';
+        return `<button type="button" data-tier="${t.id}" class="tier-btn ${active}">${t.label}</button>`;
+      }).join('');
+      tierEl.querySelectorAll('button').forEach(btn => {
+        btn.onclick = () => {
+          state.tier = Number(btn.dataset.tier);
+          resetCardView();
+          persist();
+          renderAll(true);
+        };
+      });
+
+      updateChromeMetrics();
+
+      const modes = [
+        { id: 'flashcard', label: '题眼闪卡' },
+        { id: 'feynman', label: '涂黑费曼' },
+        { id: 'poison', label: '题库刷题' }
+      ];
+      const modeEl = document.getElementById('mode-tabs');
+      modeEl.innerHTML = modes.map(m => {
+        const active = state.mode === m.id ? 'active' : '';
+        return `<button type="button" data-mode="${m.id}" class="mode-btn ${active}">
+          <span>${m.label}</span>
+          <span class="mode-bar"></span>
+        </button>`;
+      }).join('');
+      modeEl.querySelectorAll('button').forEach(btn => {
+        btn.onclick = () => {
+          state.mode = btn.dataset.mode;
+          resetCardView();
+          persist();
+          renderAll(true);
+        };
+      });
+    }
+
+    function pagerHtml(idx, total) {
+      return `<div class="pager">
+        <button type="button" data-step="-1" class="pager-btn" aria-label="上一题">‹</button>
+        <span>${idx + 1}/${total}</span>
+        <button type="button" data-step="1" class="pager-btn" aria-label="下一题">›</button>
+      </div>`;
+    }
+
+    function bindPager(stage, list) {
+      stage.querySelectorAll('[data-step]').forEach(btn => {
+        btn.onclick = (e) => {
+          e.stopPropagation();
+          stepIndex(Number(btn.dataset.step), list);
+        };
+      });
+    }
+
+    function renderStage(animate = false) {
+      const stage = document.getElementById('main-stage');
+      const list = getFilteredList();
+
+      if (list.length === 0) {
+        stage.innerHTML = `<div class="empty">
+          <div class="empty-title">${state.onlyWrong ? '当前筛选下已无错题' : '当前分层暂无题目'}</div>
+          <button type="button" id="reset-filter-btn" class="empty-btn">
+            ${state.onlyWrong ? '返回全部题目' : (state.tier < 80 ? '切换到 80% 熟悉' : '切换到 90% 了解')}
+          </button>
+        </div>`;
+        document.getElementById('reset-filter-btn').onclick = () => {
+          if (state.onlyWrong) state.onlyWrong = false;
+          else state.tier = state.tier < 80 ? 80 : 90;
+          resetCardView();
+          persist();
+          renderAll(true);
+        };
+        return;
+      }
+
+      if (state.index[state.mode] >= list.length) state.index[state.mode] = 0;
+      const idx = state.index[state.mode];
+      const item = list[idx];
+
+      if (state.mode === 'flashcard') renderFlashcard(stage, item, idx, list, animate);
+      else if (state.mode === 'feynman') renderFeynman(stage, item, idx, list, animate);
+      else renderPoison(stage, item, idx, list, animate);
+    }
+
+    // ==================== 模式 1：题眼闪卡（极简无蓝色揭晓键 + 动态进度提示 + 原地展开） ====================
+    function renderFlashcard(stage, item, idx, list, animate) {
+      const tierText = item.tier === 60 ? '掌握' : item.tier === 80 ? '熟悉' : '了解';
+      const isWrong = state.wrong.has(item.id);
+      const isMastered = state.mastered.has(item.id);
+      const hintText = getFlashcardHint(item, idx, list);
+
+      stage.innerHTML = `<div class="card-wrap ${animate ? 'card-enter' : ''}">
+        <div id="fc-card" class="card ${state.fcRevealed ? '' : 'clickable'}">
+          <div class="meta-row">
+            <div class="meta-left">
+              <span>${escapeHtml(item.chapter)} · ${tierText}</span>
+              ${item.pptRed ? '<span class="badge badge-red">标红</span>' : ''}
+              ${isWrong ? '<span class="badge badge-wrong">错题</span>' : ''}
+              ${isMastered ? '<span class="badge badge-pass">已过</span>' : ''}
+            </div>
+            ${pagerHtml(idx, list.length)}
+          </div>
+
+          <div class="fc-front">${escapeHtml(item.front)}</div>
+
+          <div id="fc-tap-zone" class="fc-tap-zone ${state.fcRevealed ? 'is-hidden' : ''}">
+            <div class="fc-tap-dot"></div>
+            <div class="fc-hint-text">${escapeHtml(hintText)}</div>
+          </div>
+
+          <div id="fc-back" class="fc-back ${state.fcRevealed ? '' : 'is-hidden'}">
+            <div class="fc-disease">${escapeHtml(item.disease)}</div>
+            <ul class="fc-list">
+              ${item.points.map(p => `<li><span class="bullet">•</span><span>${renderHighlighted(p)}</span></li>`).join('')}
+            </ul>
+          </div>
+        </div>
+
+        <div id="fc-actions" class="sticky-actions ${state.fcRevealed ? '' : 'is-hidden'}">
+          <div class="actions cols-2">
+            <button type="button" id="btn-wrong" class="btn btn-danger">卡壳 · 标红</button>
+            <button type="button" id="btn-pass" class="btn btn-primary">秒杀 · 过</button>
+          </div>
+        </div>
+      </div>`;
+
+      bindPager(stage, list);
+
+      function revealFlashcardInPlace() {
+        if (state.fcRevealed) return;
+        state.fcRevealed = true;
+        const card = document.getElementById('fc-card');
+        const tapZone = document.getElementById('fc-tap-zone');
+        const back = document.getElementById('fc-back');
+        const actions = document.getElementById('fc-actions');
+        if (card) card.classList.remove('clickable');
+        if (tapZone) tapZone.classList.add('is-hidden');
+        if (back) {
+          back.classList.remove('is-hidden');
+          back.classList.add('reveal-anim');
+        }
+        if (actions) {
+          actions.classList.remove('is-hidden');
+          actions.classList.add('reveal-anim');
+        }
+      }
+
+      document.getElementById('fc-card').onclick = revealFlashcardInPlace;
+      document.getElementById('btn-wrong').onclick = () => judgeItem(item, false);
+      document.getElementById('btn-pass').onclick = () => judgeItem(item, true);
+    }
+
+    // ==================== 模式 2：涂黑费曼（全原地局部更新，0 闪白） ====================
+    function updateFeynmanLocalUI(item) {
+      const wrongMarks = getItemWrongMarksCount(item.id);
+      const isMastered = state.mastered.has(item.id);
+
+      const badgeSlot = document.getElementById('fm-status-badges');
+      if (badgeSlot) {
+        badgeSlot.innerHTML =
+          (wrongMarks > 0 ? `<span class="badge badge-warn">错点 ${wrongMarks}</span>` : '') +
+          (isMastered && wrongMarks === 0 ? '<span class="badge badge-pass">已过</span>' : '');
+      }
+
+      const hintEl = document.getElementById('fm-state-hint');
+      if (hintEl) {
+        hintEl.textContent = state.onlyWrong && wrongMarks > 0
+          ? '错题模式：仅重测黄边错点'
+          : '点1下揭晓 · 再点变荧光黄入错题';
+      }
+
+      const toggleEl = document.getElementById('toggle-all-cloze');
+      if (toggleEl) {
+        toggleEl.textContent = state.fmAllOpen ? '全部遮住' : '全部揭晓';
+      }
+
+      const btn = document.getElementById('fm-main-btn');
+      if (btn) {
+        if (wrongMarks > 0) {
+          btn.className = 'btn btn-warn';
+          btn.textContent = `保留 ${wrongMarks} 处错点 · 下一题`;
+          btn.dataset.action = 'keep';
+        } else {
+          btn.className = 'btn btn-primary';
+          btn.textContent = '能默写 · 下一题';
+          btn.dataset.action = 'pass';
+        }
+      }
+
+      updateChromeMetrics();
+    }
+
+    function renderFeynman(stage, item, idx, list, animate) {
+      initFeynmanCardView(item);
+
+      stage.innerHTML = `<div class="card-wrap ${animate ? 'card-enter' : ''}">
+        <div class="card">
+          <div class="meta-row">
+            <div class="meta-left">
+              <span>${escapeHtml(item.chapter)} · ${escapeHtml(item.qType)}</span>
+              <span id="fm-status-badges" style="display:inline-flex;gap:5px;align-items:center"></span>
+            </div>
+            ${pagerHtml(idx, list.length)}
+          </div>
+
+          <div class="fm-q">${escapeHtml(item.question)}</div>
+
+          <div class="fm-tools">
+            <span id="fm-state-hint" class="fm-state-hint"></span>
+            <button type="button" id="toggle-all-cloze" class="fm-toggle"></button>
+          </div>
+
+          <div id="cloze-body" class="fm-body">
+            ${renderCloze(item)}
+          </div>
+        </div>
+
+        <div class="sticky-actions">
+          <div class="actions cols-1">
+            <button type="button" id="fm-main-btn" class="btn btn-primary"></button>
+          </div>
+        </div>
+      </div>`;
+
+      bindPager(stage, list);
+      updateFeynmanLocalUI(item);
+
+      const bodyEl = document.getElementById('cloze-body');
+      bodyEl.querySelectorAll('[data-cloze]').forEach(el => {
+        el.onclick = () => {
+          const k = el.dataset.cloze;
+          const cur = state.fmViewState[k] || 'hidden';
+
+          if (cur === 'hidden') {
+            state.fmViewState[k] = 'revealed';
+            if (state.onlyWrong && state.fmMarks.has(k)) {
+              state.fmMarks.delete(k);
+              syncFeynmanWrongSet(item.id);
+              persist();
+            }
+          } else if (cur === 'revealed' || cur === 'soft-open') {
+            state.fmViewState[k] = 'yellow';
+            state.fmMarks.add(k);
+            syncFeynmanWrongSet(item.id);
+            persist();
+          } else {
+            state.fmViewState[k] = 'hidden';
+            state.fmMarks.delete(k);
+            syncFeynmanWrongSet(item.id);
+            persist();
+          }
+
+          // 原地仅更新被点中词块的样式类，整张卡片 0 闪白、滚动位置纹丝不动
+          el.className = getClozeClass(k);
+          updateFeynmanLocalUI(item);
+        };
+      });
+
+      document.getElementById('toggle-all-cloze').onclick = () => {
+        state.fmAllOpen = !state.fmAllOpen;
+        const keys = getFeynmanClozeKeys(item);
+        keys.forEach(k => {
+          state.fmViewState[k] = state.fmAllOpen
+            ? (state.fmMarks.has(k) ? 'yellow' : 'revealed')
+            : 'hidden';
+        });
+        bodyEl.querySelectorAll('[data-cloze]').forEach(el => {
+          el.className = getClozeClass(el.dataset.cloze);
+        });
+        updateFeynmanLocalUI(item);
+      };
+
+      document.getElementById('fm-main-btn').onclick = (e) => {
+        if (e.currentTarget.dataset.action === 'keep') {
+          syncFeynmanWrongSet(item.id);
+          persist();
+          stepIndex(1, getFilteredList());
+        } else {
+          judgeItem(item, true);
+        }
+      };
+    }
+
+    // ==================== 模式 3：题库刷题（支持单选/多选 · 原地标色展开对比，0 闪白） ====================
+    function renderPoison(stage, item, idx, list, animate) {
+      const isMulti = Array.isArray(item.answer);
+      const ansSet = new Set(isMulti ? item.answer : [item.answer]);
+      const answered = state.pqSelected !== null;
+      const isWrong = state.wrong.has(item.id);
+      const isMastered = state.mastered.has(item.id);
+
+      stage.innerHTML = `<div class="card-wrap ${animate ? 'card-enter' : ''}">
+        <div class="card">
+          <div class="meta-row">
+            <div class="meta-left">
+              <span>${escapeHtml(item.chapter)} · ${escapeHtml(item.tag)}</span>
+              ${isMulti ? '<span class="badge badge-multi">多选</span>' : ''}
+              <span id="pq-status-badges" style="display:inline-flex;gap:5px;align-items:center">
+                ${isWrong ? '<span class="badge badge-wrong">错题</span>' : ''}
+                ${isMastered ? '<span class="badge badge-pass">已过</span>' : ''}
+              </span>
+            </div>
+            ${pagerHtml(idx, list.length)}
+          </div>
+
+          <div class="pq-q">${escapeHtml(item.question)}</div>
+
+          <div id="pq-opts" class="opts">
+            ${item.options.map((opt, i) => {
+              let cls = 'opt-btn';
+              if (answered) {
+                const picked = isMulti ? state.pqSelected.includes(i) : state.pqSelected === i;
+                if (ansSet.has(i) && picked) cls += ' correct';
+                else if (ansSet.has(i) && !picked) cls += (isMulti ? ' missed' : ' correct');
+                else if (picked) cls += ' wrong';
+                else cls += ' dim';
+              } else if (isMulti && state.pqMultiPicks.has(i)) {
+                cls += ' selected';
+              }
+              return `<button type="button" data-opt="${i}" class="${cls}">
+                <span class="opt-key">${String.fromCharCode(65 + i)}.</span>
+                <span>${escapeHtml(opt)}</span>
+              </button>`;
+            }).join('')}
+          </div>
+
+          <div id="pq-compare" class="compare-box ${answered ? '' : 'is-hidden'}">
+            ${item.compare.map(([k, v]) => `
+              <div class="compare-row">
+                <span class="compare-k">${escapeHtml(k)}</span>
+                <span class="compare-v">${escapeHtml(v)}</span>
+              </div>
+            `).join('')}
+          </div>
+        </div>
+
+        ${isMulti ? `<div id="pq-submit-wrap" class="sticky-actions ${answered ? 'is-hidden' : ''}">
+          <div class="actions cols-1">
+            <button type="button" id="pq-submit" class="btn btn-primary" ${state.pqMultiPicks.size ? '' : 'style="opacity:0.5"'}>
+              ${state.pqMultiPicks.size ? `确认提交（已选 ${state.pqMultiPicks.size} 项）` : '请点选所有正确项'}
+            </button>
+          </div>
+        </div>` : ''}
+
+        <div id="pq-actions" class="sticky-actions ${answered ? '' : 'is-hidden'}">
+          <div class="actions cols-1">
+            <button type="button" id="pq-next" class="btn btn-primary">下一题</button>
+          </div>
+        </div>
+      </div>`;
+
+      bindPager(stage, list);
+
+      const optBtns = [...document.getElementById('pq-opts').querySelectorAll('[data-opt]')];
+      const finalizeAnswer = (pickedArr) => {
+        state.pqSelected = isMulti ? pickedArr : pickedArr[0];
+        const ok = pickedArr.length === ansSet.size && pickedArr.every(x => ansSet.has(x));
+        if (ok) {
+          state.mastered.add(item.id);
+          state.wrong.delete(item.id);
+        } else {
+          state.wrong.add(item.id);
+          state.mastered.delete(item.id);
+        }
+        persist();
+
+        // 原地更新选项高亮与对比框，0 闪白
+        const pickSet = new Set(pickedArr);
+        optBtns.forEach((b, i) => {
+          if (ansSet.has(i) && pickSet.has(i)) b.className = 'opt-btn correct';
+          else if (ansSet.has(i) && !pickSet.has(i)) b.className = isMulti ? 'opt-btn missed' : 'opt-btn correct';
+          else if (pickSet.has(i)) b.className = 'opt-btn wrong';
+          else b.className = 'opt-btn dim';
+        });
+        const badges = document.getElementById('pq-status-badges');
+        if (badges) {
+          badges.innerHTML = ok
+            ? '<span class="badge badge-pass">已过</span>'
+            : '<span class="badge badge-wrong">错题</span>';
+        }
+        const subWrap = document.getElementById('pq-submit-wrap');
+        if (subWrap) subWrap.classList.add('is-hidden');
+        const cmp = document.getElementById('pq-compare');
+        if (cmp) { cmp.classList.remove('is-hidden'); cmp.classList.add('reveal-anim'); }
+        const act = document.getElementById('pq-actions');
+        if (act) { act.classList.remove('is-hidden'); act.classList.add('reveal-anim'); }
+        updateChromeMetrics();
+      };
+
+      optBtns.forEach(btn => {
+        btn.onclick = () => {
+          if (state.pqSelected !== null) return;
+          const pick = Number(btn.dataset.opt);
+          if (!isMulti) {
+            finalizeAnswer([pick]);
+          } else {
+            if (state.pqMultiPicks.has(pick)) {
+              state.pqMultiPicks.delete(pick);
+              btn.className = 'opt-btn';
+            } else {
+              state.pqMultiPicks.add(pick);
+              btn.className = 'opt-btn selected';
+            }
+            const subBtn = document.getElementById('pq-submit');
+            if (subBtn) {
+              const n = state.pqMultiPicks.size;
+              subBtn.style.opacity = n ? '1' : '0.5';
+              subBtn.textContent = n ? `确认提交（已选 ${n} 项）` : '请点选所有正确项';
+            }
+          }
+        };
+      });
+
+      const subBtn = document.getElementById('pq-submit');
+      if (subBtn) {
+        subBtn.onclick = () => {
+          if (state.pqSelected !== null || state.pqMultiPicks.size === 0) return;
+          finalizeAnswer([...state.pqMultiPicks].sort((a, b) => a - b));
+        };
+      }
+
+      document.getElementById('pq-next').onclick = () => {
+        const nextList = getFilteredList();
+        state.pqSelected = null;
+        state.pqMultiPicks = new Set();
+        if (nextList.length > 0) {
+          const removed = state.onlyWrong && !state.wrong.has(item.id);
+          state.index[state.mode] = removed
+            ? state.index[state.mode] % nextList.length
+            : (state.index[state.mode] + 1) % nextList.length;
+        }
+        renderAll(true);
+      };
+    }
+
+    // ==================== 聚光灯 + 奶油白毛玻璃新手向导 ====================
+    const tourState = { active: false, step: 0, restoreMode: null, restoreWrong: false };
+
+    const TOUR_STEPS = [
+      {
+        selector: '#tier-row',
+        pad: 6,
+        radius: 12,
+        title: '先刷 60% 掌握，分层递进',
+        desc: '顶部按章节定向切换；建议先吃透「60% 掌握」标红必考点，再进阶 80% 熟悉与 90% 了解。'
+      },
+      {
+        selector: '#bottom-nav',
+        pad: 2,
+        radius: 14,
+        title: '三种刷分模式自由切换',
+        desc: `碎片时间轻点「题眼闪卡」看答案，大题与英文题用「涂黑费曼」，单选直刷 ${POISON_QUIZ.length} 道高频与课后题。`
+      },
+      {
+        selector: '#cloze-body',
+        pad: 8,
+        radius: 14,
+        beforeShow: () => {
+          state.onlyWrong = false;
+          state.mode = 'feynman';
+          state.fmCardInitId = null;
+          renderAll(false);
+        },
+        title: '涂黑三态 · 0 闪白精准标错',
+        desc: '默背答案后点 1 下揭晓；背错了再点 1 下亮起 <span class="pill-y">荧光黄</span> 自动入错题；再点 1 下回黑块。'
+      },
+      {
+        selector: '#wrong-filter-btn',
+        pad: 5,
+        radius: 999,
+        title: '错题开关 · 只重考标黄错点',
+        desc: '开启「错题」二刷费曼题时，会背的空默认敞开，只把荧光黄错点收成黄边黑块定向重测。点旁边的 ? 可随时重播。'
+      }
+    ];
+
+    function positionTour() {
+      if (!tourState.active) return;
+      const step = TOUR_STEPS[tourState.step];
+      const target = document.querySelector(step.selector);
+      const spot = document.getElementById('tour-spot');
+      const card = document.getElementById('tour-card');
+      if (!target) return;
+
+      const rect = target.getBoundingClientRect();
+      const pad = step.pad ?? 6;
+      const vw = window.innerWidth;
+      const vh = window.innerHeight;
+
+      const sLeft = Math.max(6, rect.left - pad);
+      const sTop = Math.max(6, rect.top - pad);
+      const sWidth = Math.min(vw - 12, rect.width + pad * 2);
+      const sHeight = Math.min(vh - 12, Math.min(rect.height + pad * 2, vh * 0.44));
+
+      spot.style.left = `${sLeft}px`;
+      spot.style.top = `${sTop}px`;
+      spot.style.width = `${sWidth}px`;
+      spot.style.height = `${sHeight}px`;
+      spot.style.borderRadius = `${step.radius || 14}px`;
+
+      const cardRect = card.getBoundingClientRect();
+      const cardH = cardRect.height || 180;
+      const cardW = cardRect.width || Math.min(332, vw - 28);
+      const spaceBelow = vh - (sTop + sHeight);
+      const spaceAbove = sTop;
+
+      let cTop;
+      if (spaceBelow >= cardH + 22) {
+        cTop = sTop + sHeight + 14;
+      } else if (spaceAbove >= cardH + 22) {
+        cTop = sTop - cardH - 14;
+      } else {
+        cTop = Math.max(16, Math.min(vh - cardH - 16, (vh - cardH) / 2));
+      }
+      const cLeft = Math.max(14, Math.min(vw - cardW - 14, (vw - cardW) / 2));
+      card.style.top = `${cTop}px`;
+      card.style.left = `${cLeft}px`;
+    }
+
+    function renderTourStep() {
+      const step = TOUR_STEPS[tourState.step];
+      if (step.beforeShow) step.beforeShow();
+
+      document.getElementById('tour-step-pill').textContent = `${tourState.step + 1} / ${TOUR_STEPS.length}`;
+      document.getElementById('tour-title').textContent = step.title;
+      document.getElementById('tour-desc').innerHTML = step.desc;
+      document.getElementById('tour-prev').style.display = tourState.step === 0 ? 'none' : 'inline-block';
+      document.getElementById('tour-next').textContent =
+        tourState.step === TOUR_STEPS.length - 1 ? '开始刷分' : '下一步';
+      document.getElementById('tour-dots').innerHTML = TOUR_STEPS.map((_, i) =>
+        `<span class="tour-dot ${i === tourState.step ? 'active' : ''}"></span>`
+      ).join('');
+
+      requestAnimationFrame(() => positionTour());
+    }
+
+    function startTour() {
+      tourState.active = true;
+      tourState.step = 0;
+      tourState.restoreMode = state.mode;
+      tourState.restoreWrong = state.onlyWrong;
+      document.getElementById('tour-root').classList.add('open');
+      renderTourStep();
+    }
+
+    function endTour() {
+      tourState.active = false;
+      state.tourDone = true;
+      document.getElementById('tour-root').classList.remove('open');
+      if (tourState.restoreMode) {
+        state.mode = tourState.restoreMode;
+        state.onlyWrong = tourState.restoreWrong;
+        state.fmCardInitId = null;
+      }
+      persist();
+      renderAll(false);
+    }
+
+    document.getElementById('tour-skip').onclick = endTour;
+    document.getElementById('tour-blocker').onclick = () => {
+      if (tourState.step < TOUR_STEPS.length - 1) {
+        tourState.step++;
+        renderTourStep();
+      } else {
+        endTour();
+      }
+    };
+    document.getElementById('tour-prev').onclick = () => {
+      if (tourState.step > 0) {
+        tourState.step--;
+        renderTourStep();
+      }
+    };
+    document.getElementById('tour-next').onclick = () => {
+      if (tourState.step < TOUR_STEPS.length - 1) {
+        tourState.step++;
+        renderTourStep();
+      } else {
+        endTour();
+      }
+    };
+    window.addEventListener('resize', positionTour);
+
+    document.addEventListener('keydown', (e) => {
+      if (tourState.active) {
+        if (e.key === 'Escape') endTour();
+        else if (e.key === 'ArrowRight' || e.key === 'Enter') {
+          if (tourState.step < TOUR_STEPS.length - 1) { tourState.step++; renderTourStep(); }
+          else endTour();
+        } else if (e.key === 'ArrowLeft' && tourState.step > 0) {
+          tourState.step--; renderTourStep();
+        }
+        return;
+      }
+      const list = getFilteredList();
+      if (!list.length) return;
+      if (e.key === 'ArrowLeft') {
+        stepIndex(-1, list);
+        return;
+      }
+      if (e.key === 'ArrowRight') {
+        stepIndex(1, list);
+        return;
+      }
+      if (state.mode !== 'flashcard') return;
+      const item = list[state.index.flashcard % list.length];
+      if (e.code === 'Space') {
+        e.preventDefault();
+        const card = document.getElementById('fc-card');
+        if (!state.fcRevealed && card) card.click();
+      } else if (state.fcRevealed && e.key === '1') {
+        judgeItem(item, false);
+      } else if (state.fcRevealed && e.key === '2') {
+        judgeItem(item, true);
+      }
+    });
+
+    function renderAll(animate = false) {
+      renderChrome();
+      renderStage(animate);
+    }
+
+    renderAll(false);
+    if (!state.tourDone) {
+      setTimeout(startTour, 260);
+    }
+  </script>
+</body>
+</html>

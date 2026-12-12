@@ -1,0 +1,4803 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <title>内科护理学 · 呼吸系统分层刷分 v3</title>
+  <style>
+    :root {
+      --bg: #f7f8fa;
+      --bg-bar: rgba(247, 248, 250, 0.88);
+      --card: #ffffff;
+      --fg: #18181b;
+      --muted: #64748b;
+      --hint: rgba(24, 24, 27, 0.44);
+      --border: #e4e7ec;
+      --secondary: #eef1f5;
+      --primary: #2563eb;
+      --primary-fg: #ffffff;
+      --error: #dc2626;
+      --error-bg: rgba(220, 38, 38, 0.10);
+      --error-bd: rgba(220, 38, 38, 0.35);
+      --success: #16a34a;
+      --success-bg: rgba(22, 163, 74, 0.12);
+      --warn-bg: #fef08a;
+      --warn-fg: #713f12;
+      --warn-bd: #eab308;
+      --warn-soft: rgba(234, 179, 8, 0.18);
+      --glass-bg: rgba(255, 253, 249, 0.84);
+      --glass-bd: rgba(255, 255, 255, 0.92);
+      --glass-fg: #1e293b;
+      --glass-muted: #475569;
+      --shadow: 0 1px 3px rgba(15, 23, 42, 0.05);
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #0f1115;
+        --bg-bar: rgba(15, 17, 21, 0.88);
+        --card: #181b21;
+        --fg: #f1f5f9;
+        --muted: #94a3b8;
+        --hint: rgba(241, 245, 249, 0.45);
+        --border: #2a2f3a;
+        --secondary: #222630;
+        --primary: #3b82f6;
+        --primary-fg: #ffffff;
+        --error: #f87171;
+        --error-bg: rgba(248, 113, 113, 0.15);
+        --error-bd: rgba(248, 113, 113, 0.40);
+        --success: #4ade80;
+        --success-bg: rgba(74, 222, 128, 0.14);
+        --warn-bg: #fde047;
+        --warn-fg: #422006;
+        --warn-bd: #facc15;
+        --warn-soft: rgba(250, 204, 21, 0.22);
+        --glass-bg: rgba(248, 250, 252, 0.88);
+        --glass-bd: rgba(255, 255, 255, 0.92);
+        --glass-fg: #0f172a;
+        --glass-muted: #475569;
+        --shadow: 0 1px 3px rgba(0, 0, 0, 0.35);
+      }
+    }
+    *, *::before, *::after {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg);
+      color: var(--fg);
+      font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Segoe UI", Roboto, sans-serif;
+      -webkit-font-smoothing: antialiased;
+      min-height: 100vh;
+      min-height: 100dvh;
+    }
+    button {
+      font: inherit;
+      color: inherit;
+      background: none;
+      border: none;
+      padding: 0;
+      cursor: pointer;
+    }
+    .app {
+      max-width: 512px;
+      margin: 0 auto;
+      min-height: 100vh;
+      min-height: 100dvh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* 顶栏两行极简结构 */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: var(--bg);
+      border-bottom: 1px solid var(--border);
+      padding: 8px 12px 8px;
+      padding-top: calc(8px + env(safe-area-inset-top));
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+    .row-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+    }
+    .chapter-tabs {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      overflow-x: auto;
+      min-width: 0;
+      padding: 2px 0;
+      scrollbar-width: none;
+      -ms-overflow-style: none;
+    }
+    .chapter-tabs::-webkit-scrollbar { display: none; }
+    .chip {
+      flex-shrink: 0;
+      font-size: 12px;
+      line-height: 1;
+      padding: 7px 10px;
+      border-radius: 999px;
+      font-weight: 500;
+      background: var(--secondary);
+      color: var(--muted);
+      transition: background 0.15s, color 0.15s;
+    }
+    .chip.active {
+      background: var(--primary);
+      color: var(--primary-fg);
+    }
+    .top-right-tools {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      flex-shrink: 0;
+    }
+    .wrong-btn {
+      flex-shrink: 0;
+      font-size: 12px;
+      font-weight: 500;
+      padding: 5px 9px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--muted);
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      transition: all 0.15s;
+    }
+    .wrong-btn.active {
+      background: var(--error-bg);
+      border-color: var(--error);
+      color: var(--error);
+    }
+    .dot-err {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--error);
+      display: inline-block;
+    }
+    .help-btn {
+      width: 26px;
+      height: 26px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.15s;
+    }
+    .help-btn:active {
+      background: var(--secondary);
+      color: var(--fg);
+    }
+    .row-tier {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+    }
+    .tier-group {
+      flex: 1;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      padding: 2px;
+      border-radius: 9px;
+      background: var(--secondary);
+      border: 1px solid var(--border);
+    }
+    .tier-btn {
+      font-size: 12px;
+      font-weight: 500;
+      padding: 5px 4px;
+      border-radius: 7px;
+      color: var(--muted);
+      transition: all 0.15s;
+    }
+    .tier-btn.active {
+      background: var(--card);
+      color: var(--fg);
+      box-shadow: var(--shadow);
+    }
+    .progress-label {
+      flex-shrink: 0;
+      font-size: 12px;
+      font-variant-numeric: tabular-nums;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      color: var(--muted);
+    }
+    .progress-track {
+      width: 100%;
+      height: 3px;
+      border-radius: 999px;
+      background: var(--secondary);
+      overflow: hidden;
+    }
+    .progress-fill {
+      height: 100%;
+      background: var(--primary);
+      width: 0%;
+      transition: width 0.25s ease;
+    }
+
+    /* 主内容区 */
+    .stage {
+      flex: 1;
+      padding: 11px 12px calc(66px + env(safe-area-inset-bottom));
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .card-wrap {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .card-wrap.card-enter {
+      animation: fadeSlide 0.16s ease-out;
+    }
+    @keyframes fadeSlide {
+      from { opacity: 0; transform: translateY(5px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes revealIn {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .reveal-anim {
+      animation: revealIn 0.16s ease-out;
+    }
+    .card {
+      flex: 1;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 15px;
+      padding: 14px 14px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+    }
+    .card.clickable {
+      cursor: pointer;
+      user-select: none;
+    }
+    .card.clickable:active {
+      background: var(--card);
+    }
+    .meta-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 12px;
+      color: var(--muted);
+      margin-bottom: 10px;
+    }
+    .meta-left {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 5px;
+    }
+    .badge {
+      font-size: 11px;
+      padding: 2px 6px;
+      border-radius: 5px;
+      font-weight: 500;
+    }
+    .badge-red { color: var(--error); font-weight: 600; padding: 0; }
+    .badge-wrong { background: var(--error-bg); color: var(--error); }
+    .badge-warn { background: var(--warn-bg); color: var(--warn-fg); font-weight: 600; }
+    .badge-pass { background: var(--success-bg); color: var(--success); }
+    .pager {
+      display: inline-flex;
+      align-items: center;
+      gap: 2px;
+      flex-shrink: 0;
+      font-variant-numeric: tabular-nums;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    }
+    .pager-btn {
+      width: 26px;
+      height: 26px;
+      border-radius: 6px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--muted);
+      font-size: 16px;
+    }
+    .pager-btn:active { background: var(--secondary); }
+
+    /* 题眼闪卡（极简动态提示区） */
+    .fc-front {
+      font-size: 16.5px;
+      font-weight: 600;
+      line-height: 1.55;
+      color: var(--fg);
+    }
+    .fc-tap-zone {
+      flex: 1;
+      min-height: 180px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 24px 18px;
+      gap: 8px;
+    }
+    .fc-hint-text {
+      font-size: 13.5px;
+      line-height: 1.65;
+      color: var(--hint);
+      max-width: 260px;
+      font-weight: 450;
+    }
+    .fc-tap-dot {
+      width: 28px;
+      height: 3px;
+      border-radius: 999px;
+      background: var(--border);
+      opacity: 0.85;
+    }
+    .fc-back {
+      margin-top: 13px;
+      padding-top: 12px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+    .fc-disease {
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--primary);
+    }
+    .fc-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      font-size: 14px;
+      line-height: 1.55;
+    }
+    .fc-list li {
+      display: flex;
+      gap: 7px;
+    }
+    .bullet { color: var(--muted); user-select: none; }
+    .hl { color: var(--error); font-weight: 600; }
+
+    /* 涂黑费曼三态（0闪白平滑微过渡） */
+    .fm-q {
+      font-size: 14.5px;
+      font-weight: 600;
+      line-height: 1.55;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--border);
+      white-space: pre-line;
+    }
+    .fm-tools {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 6px 0 3px;
+    }
+    .fm-state-hint {
+      font-size: 11px;
+      color: var(--muted);
+    }
+    .fm-toggle {
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--primary);
+      padding: 3px 4px;
+    }
+    .fm-body {
+      font-size: 14px;
+      line-height: 1.82;
+      flex: 1;
+    }
+    .fm-body p { margin: 0 0 3px; }
+    .fm-gap { height: 7px; }
+    .cloze-hidden {
+      background: var(--fg);
+      color: transparent;
+      border-radius: 5px;
+      padding: 1px 7px;
+      margin: 0 2px;
+      cursor: pointer;
+      user-select: none;
+      display: inline-block;
+      line-height: 1.38;
+      border: 1.5px solid transparent;
+      transition: background-color 0.16s ease, color 0.16s ease, border-color 0.16s ease, box-shadow 0.16s ease;
+    }
+    .cloze-hidden.has-mark {
+      border-color: var(--warn-bd);
+      box-shadow: 0 0 0 2px var(--warn-soft);
+    }
+    .cloze-revealed {
+      background: transparent;
+      color: var(--primary);
+      font-weight: 600;
+      padding: 1px 3px;
+      margin: 0 1px;
+      border-bottom: 1.5px solid var(--primary);
+      border-radius: 2px;
+      cursor: pointer;
+      display: inline;
+      transition: background-color 0.16s ease, color 0.16s ease, border-color 0.16s ease;
+    }
+    .cloze-revealed.soft-open {
+      color: var(--muted);
+      font-weight: 500;
+      border-bottom-color: var(--border);
+    }
+    .cloze-yellow {
+      background: var(--warn-bg);
+      color: var(--warn-fg);
+      font-weight: 700;
+      padding: 1px 5px;
+      margin: 0 1px;
+      border-radius: 5px;
+      box-shadow: inset 0 -1.5px 0 var(--warn-bd);
+      cursor: pointer;
+      display: inline;
+      transition: background-color 0.16s ease, color 0.16s ease, box-shadow 0.16s ease;
+    }
+
+    /* 单选题库与毒药对比 */
+    .pq-q {
+      font-size: 14.5px;
+      font-weight: 600;
+      line-height: 1.55;
+      margin-bottom: 12px;
+    }
+    .opts {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .opt-btn {
+      width: 100%;
+      text-align: left;
+      font-size: 14px;
+      line-height: 1.42;
+      padding: 11px 12px;
+      min-height: 46px;
+      border-radius: 11px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--fg);
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+      transition: background-color 0.16s ease, border-color 0.16s ease, color 0.16s ease, opacity 0.16s ease;
+    }
+    .opt-btn:active { transform: scale(0.99); }
+    .opt-key {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      opacity: 0.65;
+      flex-shrink: 0;
+    }
+    .opt-btn.correct {
+      background: var(--success-bg);
+      border-color: var(--success);
+      color: var(--success);
+      font-weight: 600;
+    }
+    .opt-btn.wrong {
+      background: var(--error-bg);
+      border-color: var(--error);
+      color: var(--error);
+    }
+    .opt-btn.dim {
+      color: var(--muted);
+      opacity: 0.6;
+    }
+    .compare-box {
+      margin-top: 12px;
+      padding-top: 10px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+    .compare-row {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 10px;
+      font-size: 12.5px;
+      line-height: 1.42;
+      padding: 2px 0;
+    }
+    .compare-k {
+      font-weight: 600;
+      color: var(--fg);
+      flex-shrink: 0;
+    }
+    .compare-v {
+      text-align: right;
+      color: var(--muted);
+    }
+
+    /* 底部操作按钮（粘底悬浮，长答案无需下拉寻找） */
+    .sticky-actions {
+      position: sticky;
+      bottom: calc(58px + env(safe-area-inset-bottom));
+      z-index: 15;
+      padding: 6px 0 2px;
+      background: linear-gradient(to bottom, transparent, var(--bg) 28%);
+    }
+    .actions {
+      display: grid;
+      gap: 10px;
+    }
+    .actions.cols-1 { grid-template-columns: 1fr; }
+    .actions.cols-2 { grid-template-columns: 1fr 1fr; }
+    .btn {
+      min-height: 48px;
+      border-radius: 12px;
+      font-size: 14px;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: transform 0.1s, background-color 0.16s, color 0.16s, border-color 0.16s;
+    }
+    .btn:active { transform: scale(0.98); }
+    .btn-primary {
+      background: var(--primary);
+      color: var(--primary-fg);
+    }
+    .btn-danger {
+      background: var(--card);
+      border: 1px solid var(--error-bd);
+      color: var(--error);
+      box-shadow: inset 0 0 0 100px var(--error-bg);
+    }
+    .btn-warn {
+      background: var(--warn-bg);
+      border: 1px solid var(--warn-bd);
+      color: var(--warn-fg);
+    }
+    .is-hidden { display: none !important; }
+
+    /* 空态 */
+    .empty {
+      margin: auto 0;
+      padding: 56px 16px;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 14px;
+    }
+    .empty-title { font-size: 15px; font-weight: 600; }
+    .empty-btn {
+      font-size: 13px;
+      font-weight: 500;
+      padding: 10px 18px;
+      border-radius: 10px;
+      background: var(--secondary);
+      color: var(--fg);
+    }
+
+    /* 底部三模式导航栏 */
+    .bottom-nav {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 20;
+      background: var(--card);
+      border-top: 1px solid var(--border);
+      padding-bottom: env(safe-area-inset-bottom);
+    }
+    .mode-tabs {
+      max-width: 512px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      height: 52px;
+    }
+    .mode-btn {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 3px;
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--muted);
+    }
+    .mode-btn.active { color: var(--primary); font-weight: 600; }
+    .mode-bar {
+      width: 22px;
+      height: 2.5px;
+      border-radius: 999px;
+      background: var(--primary);
+      opacity: 0;
+      transition: opacity 0.15s;
+    }
+    .mode-btn.active .mode-bar { opacity: 1; }
+
+    /* ==================== 聚光灯 + 奶油白毛玻璃新手向导 ==================== */
+    .tour-root {
+      position: fixed;
+      inset: 0;
+      z-index: 90;
+      display: none;
+    }
+    .tour-root.open {
+      display: block;
+    }
+    .tour-blocker {
+      position: fixed;
+      inset: 0;
+      z-index: 91;
+      background: transparent;
+    }
+    .tour-spot {
+      position: fixed;
+      z-index: 92;
+      pointer-events: none;
+      border-radius: 14px;
+      border: 1.5px solid rgba(255, 255, 255, 0.9);
+      box-shadow:
+        0 0 0 9999px rgba(15, 23, 42, 0.56),
+        0 0 0 5px rgba(255, 255, 255, 0.18);
+      transition:
+        top 0.36s cubic-bezier(0.22, 1, 0.36, 1),
+        left 0.36s cubic-bezier(0.22, 1, 0.36, 1),
+        width 0.36s cubic-bezier(0.22, 1, 0.36, 1),
+        height 0.36s cubic-bezier(0.22, 1, 0.36, 1),
+        border-radius 0.36s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .tour-card {
+      position: fixed;
+      z-index: 95;
+      width: min(332px, calc(100vw - 28px));
+      padding: 16px 16px 14px;
+      border-radius: 20px;
+      background: var(--glass-bg);
+      backdrop-filter: blur(16px) saturate(160%);
+      -webkit-backdrop-filter: blur(16px) saturate(160%);
+      border: 1px solid var(--glass-bd);
+      box-shadow:
+        0 14px 36px rgba(15, 23, 42, 0.24),
+        inset 0 1px 0 rgba(255, 255, 255, 0.95);
+      color: var(--glass-fg);
+      transition:
+        top 0.32s cubic-bezier(0.22, 1, 0.36, 1),
+        left 0.32s cubic-bezier(0.22, 1, 0.36, 1),
+        opacity 0.22s ease;
+    }
+    .tour-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 8px;
+    }
+    .tour-step-pill {
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--primary);
+      background: rgba(37, 99, 235, 0.10);
+      padding: 3px 8px;
+      border-radius: 999px;
+      font-variant-numeric: tabular-nums;
+    }
+    .tour-skip {
+      font-size: 12px;
+      color: var(--glass-muted);
+      padding: 3px 4px;
+    }
+    .tour-title {
+      font-size: 15px;
+      font-weight: 700;
+      margin-bottom: 5px;
+      color: var(--glass-fg);
+    }
+    .tour-desc {
+      font-size: 13px;
+      line-height: 1.6;
+      color: var(--glass-muted);
+      margin-bottom: 13px;
+    }
+    .tour-desc .pill-y {
+      background: var(--warn-bg);
+      color: var(--warn-fg);
+      font-weight: 700;
+      padding: 0 5px;
+      border-radius: 4px;
+    }
+    .tour-foot {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .tour-dots {
+      display: flex;
+      gap: 5px;
+      align-items: center;
+    }
+    .tour-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 999px;
+      background: rgba(100, 116, 139, 0.32);
+      transition: all 0.2s;
+    }
+    .tour-dot.active {
+      width: 18px;
+      background: var(--primary);
+    }
+    .tour-btns {
+      display: flex;
+      gap: 7px;
+      align-items: center;
+    }
+    .tour-prev {
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--glass-muted);
+      padding: 7px 11px;
+      border-radius: 10px;
+      background: rgba(15, 23, 42, 0.06);
+    }
+    .tour-next {
+      font-size: 12.5px;
+      font-weight: 600;
+      color: #ffffff;
+      background: var(--primary);
+      padding: 7px 14px;
+      border-radius: 10px;
+      box-shadow: 0 4px 12px rgba(37, 99, 235, 0.28);
+    }
+
+    .home-back-btn {
+      width: 28px;
+      height: 28px;
+      border-radius: 999px;
+      background: var(--secondary);
+      color: var(--muted);
+      font-size: 16px;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      text-decoration: none;
+      flex-shrink: 0;
+      line-height: 1;
+      transition: background 0.15s, color 0.15s;
+    }
+    .home-back-btn:active { background: var(--border); color: var(--fg); }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <header id="topbar" class="topbar">
+      <div class="row-top">
+        <a href="./index.html" class="home-back-btn" aria-label="返回系统列表" title="返回主页">‹</a>
+        <div id="chapter-tabs" class="chapter-tabs"></div>
+        <div class="top-right-tools">
+          <button id="wrong-filter-btn" class="wrong-btn" type="button">
+            <span class="dot-err"></span>
+            <span>错题</span>
+            <span id="wrong-count" style="font-variant-numeric:tabular-nums">0</span>
+          </button>
+          <button id="help-btn" class="help-btn" type="button" aria-label="使用向导">?</button>
+        </div>
+      </div>
+      <div id="tier-row" class="row-tier">
+        <div id="tier-tabs" class="tier-group"></div>
+        <div id="progress-label" class="progress-label">0/0</div>
+      </div>
+      <div class="progress-track">
+        <div id="progress-bar" class="progress-fill"></div>
+      </div>
+    </header>
+
+    <main id="main-stage" class="stage"></main>
+
+    <nav id="bottom-nav" class="bottom-nav">
+      <div id="mode-tabs" class="mode-tabs"></div>
+    </nav>
+  </div>
+
+  <!-- 聚光灯 + 奶油白毛玻璃向导层 -->
+  <div id="tour-root" class="tour-root" aria-modal="true" role="dialog">
+    <div id="tour-blocker" class="tour-blocker"></div>
+    <div id="tour-spot" class="tour-spot"></div>
+    <div id="tour-card" class="tour-card">
+      <div class="tour-head">
+        <span id="tour-step-pill" class="tour-step-pill">1 / 4</span>
+        <button id="tour-skip" class="tour-skip" type="button">跳过</button>
+      </div>
+      <div id="tour-title" class="tour-title"></div>
+      <div id="tour-desc" class="tour-desc"></div>
+      <div class="tour-foot">
+        <div id="tour-dots" class="tour-dots"></div>
+        <div class="tour-btns">
+          <button id="tour-prev" class="tour-prev" type="button">上一步</button>
+          <button id="tour-next" class="tour-next" type="button">下一步</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const CHAPTERS = [
+  "全部",
+  "总论",
+  "COPD",
+  "哮喘",
+  "肺炎",
+  "肺结核",
+  "呼衰/ARDS",
+  "机械通气",
+  "肺癌"
+];
+    const TIERS = [
+      { id: 60, label: '60% 掌握', short: '掌握' },
+      { id: 80, label: '80% 熟悉', short: '熟悉' },
+      { id: 90, label: '90% 了解', short: '了解' }
+    ];
+
+    const FLASHCARDS = [
+  {
+    "id": "fc-zl-1",
+    "chapter": "总论",
+    "tier": 60,
+    "pptRed": true,
+    "front": "呼吸系统上、下呼吸道分界标志及肺的双重血供特点",
+    "disease": "呼吸系统解剖生理核心",
+    "points": [
+      "上下呼吸道分界：{{环状软骨}}（上：鼻咽喉；下：气管及各级支气管）",
+      "双重血供：{{肺循环}}（功能型，高容量低阻力低压力）+ {{支气管循环}}（营养型）",
+      "胸膜痛觉：{{壁层胸膜}}有痛觉神经分布；{{脏层胸膜}}无痛觉神经",
+      "胸腔负压意义：维持{{肺扩张状态}} + 促进{{静脉血与淋巴液回流}}"
+    ]
+  },
+  {
+    "id": "fc-zl-2",
+    "chapter": "总论",
+    "tier": 60,
+    "pptRed": true,
+    "front": "吸气性、呼气性、混合性呼吸困难的典型特征与代表疾病",
+    "disease": "肺源性呼吸困难三分型（dyspnea）",
+    "points": [
+      "吸气性：吸气显著费力 + {{三凹征}} + 高调吸气性喉鸣（见于{{喉头水肿、气道异物/上气道梗阻}}）",
+      "呼气性：呼气费力延长 + {{呼气期哮鸣音}}（见于{{支气管哮喘、COPD}}）",
+      "混合性：吸呼均费力、浅快 + 病理性呼吸音（见于{{重症肺炎、大量胸腔积液、气胸、重症肺结核}}）"
+    ]
+  },
+  {
+    "id": "fc-zl-3",
+    "chapter": "总论",
+    "tier": 60,
+    "pptRed": true,
+    "front": "咯血（hemoptysis）的分量标准、最危急并发症及窒息急救体位",
+    "disease": "咯血分级与窒息抢救",
+    "points": [
+      "分级：少量 {{<100 ml/d}}；中等量 {{100～500 ml/d}}；大量 {{>500 ml/d 或 >300 ml/次}}",
+      "窒息先兆：咯血{{突然减少或中止}}、惊恐大汗、双手抓喉、发绀",
+      "窒息抢救体位：立即置{{头低脚高 45° 俯卧位，头偏向一侧}}，轻拍背排血块、吸引、高浓度吸氧",
+      "大咯血平卧护理：{{患侧卧位}}（防血流入健肺，限制患侧活动）"
+    ]
+  },
+  {
+    "id": "fc-zl-4",
+    "chapter": "总论",
+    "tier": 60,
+    "pptRed": true,
+    "front": "机械吸痰、气道湿化与胸部叩击的核心参数与红线",
+    "disease": "促进有效排痰 3 大操作要点",
+    "points": [
+      "机械吸痰：每次 {{<15 秒}}，两次间隔 {{>3 分钟}}，吸痰前中后{{适当提高吸氧浓度}}",
+      "气道湿化：湿化温度 {{35～37 ℃}}，防窒息、防湿化不足/过度、防感染",
+      "胸部叩击：手呈{{背隆掌空覆碗状}}，{{由下而上、由外向内}}，每叶 {{1～3 min}}，{{120～180 次/分}}",
+      "叩击禁忌：{{未经引流的气胸、肋骨骨折、咯血、低血压、肺水肿}}"
+    ]
+  },
+  {
+    "id": "fc-zl-5",
+    "chapter": "总论",
+    "tier": 80,
+    "pptRed": false,
+    "front": "大叶性肺炎、肺不张、气胸、胸腔积液、肺气肿的胸部体征鉴别",
+    "disease": "胸部视触叩听经典五病对比",
+    "points": [
+      "大叶性肺炎：语颤{{增强}}、{{浊音}}、气管居中、啰音",
+      "肺不张：语颤消失、{{气管向患侧移位}}、浊/实音、呼吸音消失",
+      "气胸：语颤减弱/消失、{{气管向健侧移位}}、{{鼓音}}、呼吸音消失",
+      "胸腔积液：语颤减弱/消失、{{气管向健侧移位}}、{{浊音}}；肺气肿：{{过清音}}、气管居中"
+    ]
+  },
+  {
+    "id": "fc-zl-6",
+    "chapter": "总论",
+    "tier": 80,
+    "pptRed": false,
+    "front": "体位引流的原则、最佳时间与绝对禁忌证",
+    "disease": "体位引流护理要点",
+    "points": [
+      "原则：{{抬高患部，使引流支气管开口向下}}；先上叶、再下叶",
+      "时间：{{饭前 1 h 或饭后 1～2 h}}，{{晨起清醒后}}效果最佳；每次 {{15～20 min}}，qd～tid",
+      "禁忌证：{{呼吸衰竭}}、明显呼吸困难发绀、{{近 1～2 周大咯血史}}、严重心血管病或年老体弱不能耐受"
+    ]
+  },
+  {
+    "id": "fc-zl-7",
+    "chapter": "总论",
+    "tier": 80,
+    "pptRed": false,
+    "front": "动脉血气分析正常值与痰标本/血培养留取关键点",
+    "disease": "呼吸常用实验室检查要点",
+    "points": [
+      "血气正常值：pH {{7.35～7.45}}，PaO₂ {{80～100 mmHg}}，PaCO₂ {{35～45 mmHg}}",
+      "自然咳痰法：{{使用/更换抗生素前}}，晨起清水漱口后用力咳出{{深部痰}}",
+      "留痰量：普通细菌 {{>1 ml}}；真菌/寄生虫 {{3～5 ml}}；分枝杆菌 {{5～10 ml}}",
+      "血培养：{{寒战或发热初起、用抗菌药前}}，不同穿刺点采 {{2～3 套}}（每套 8～10 ml，分注需氧+厌氧瓶）"
+    ]
+  },
+  {
+    "id": "fc-zl-8",
+    "chapter": "总论",
+    "tier": 90,
+    "pptRed": false,
+    "front": "阻塞性 vs 限制性通气功能障碍的肺功能指标变化 & 呼吸调节中枢",
+    "disease": "肺功能鉴别与化学调节细节",
+    "points": [
+      "阻塞性（COPD）：{{FEV₁/FVC ↓}}、{{RV/TLC ↑}}、TLC/RV 正常或↑",
+      "限制性（肺纤维化）：{{VC ↓、RV ↓、TLC ↓}}，FEV₁/FVC 正常或↑",
+      "中枢化学感受器：只对脑脊液 {{H⁺}} 敏感（CO₂ 透血脑屏障产 H⁺），{{不感受缺 O₂}}",
+      "浅快呼吸使{{肺泡通气量（VA）显著降低}}；延髓为基本呼吸中枢，脑桥为调节中枢"
+    ]
+  },
+  {
+    "id": "fc-copd-1",
+    "chapter": "COPD",
+    "tier": 60,
+    "pptRed": true,
+    "front": "慢性支气管炎诊断时间标准 & 最危险病因",
+    "disease": "慢性支气管炎（Chronic Bronchitis）",
+    "points": [
+      "诊断要点：以{{咳}}、{{痰}}为主或伴{{喘}}息，{{每年发病持续 3 个月，连续 2 年或以上}}，并排除其他慢性咳嗽疾病",
+      "最危险因素：{{吸烟}}",
+      "首优护理诊断：{{清理呼吸道无效}}（与呼吸道分泌物增多、黏稠有关）",
+      "饮食饮水：高热量高蛋白高维生素低脂易消化，每日饮水不少于 {{1500 ml}}"
+    ]
+  },
+  {
+    "id": "fc-copd-2",
+    "chapter": "COPD",
+    "tier": 60,
+    "pptRed": true,
+    "front": "COPD 诊断必备条件、标志性症状与典型肺气肿体征",
+    "disease": "慢性阻塞性肺疾病（COPD）核心特征",
+    "points": [
+      "必备条件：{{不完全可逆的气流受限}}，呈{{进行性发展}}",
+      "肺功能金标准：吸入支气管舒张剂后 {{FEV₁/FVC < 70%}} 且 {{FEV₁ < 80% 预计值}}",
+      "标志性症状：{{进行性加重的气短或呼吸困难}}（活动后为著）；首发症状为慢性咳嗽",
+      "典型体征：{{桶状胸}}、触觉语颤减弱、叩诊{{过清音}}、心浊音界缩小、肝浊音界下移、呼气延长"
+    ]
+  },
+  {
+    "id": "fc-copd-3",
+    "chapter": "COPD",
+    "tier": 60,
+    "pptRed": true,
+    "front": "COPD 患者氧疗方式、流量浓度、时长及「必须低流量吸氧」的机制",
+    "disease": "COPD 氧疗护理（真题必考大题）",
+    "points": [
+      "参数：{{鼻导管低流量吸氧 1～2 L/min}}，氧浓度 {{25%～29%}}，每天 {{> 15 h}}（LTOT）",
+      "目标：{{PaO₂ ≥ 60 mmHg}} 和（或）{{SaO₂ > 90%}}",
+      "机制：长期 CO₂ 潴留者主要靠{{缺氧刺激外周化学感受器}}维持呼吸；若高浓度吸氧解除缺氧，会{{抑制呼吸中枢}}，加重 CO₂ 潴留",
+      "有效指标：呼吸困难减轻、呼吸频率减慢、发绀减轻、心率减慢、活动耐力增加"
+    ]
+  },
+  {
+    "id": "fc-copd-4",
+    "chapter": "COPD",
+    "tier": 60,
+    "pptRed": true,
+    "front": "COPD 稳定期「缩唇腹式呼吸」完整动作要领与频次",
+    "disease": "呼吸功能锻炼（PPT 标红 + 超星原题）",
+    "points": [
+      "体位：{{立位、平卧位或半卧位}}（并非必须坐位！）",
+      "手位：两手分别放于{{前胸部和上腹部}}",
+      "吸呼动作：闭嘴{{经鼻深吸气}}（腹部凸起），{{经口缩唇缓慢呼气}}（腹肌收缩）",
+      "核心数字：吸呼比 {{1 : 2 或 1 : 3}}；距口唇 {{15～20 cm}} 蜡烛火焰倾斜不灭；每日 {{3～4 次}}，每次 {{8～10 次}}"
+    ]
+  },
+  {
+    "id": "fc-copd-5",
+    "chapter": "COPD",
+    "tier": 60,
+    "pptRed": false,
+    "front": "COPD 最常用的 NANDA 护理诊断及 COPD/慢支/哮喘关系",
+    "disease": "COPD 护理诊断与鉴别",
+    "points": [
+      "最核心两条：{{气体交换受损}}（与气道阻塞、通气不足、肺泡呼吸面积减少有关）；{{清理呼吸道无效}}（与分泌物增多黏稠、无效咳嗽有关）",
+      "其他：活动无耐力、焦虑、营养失调（低于机体需要量）",
+      "关系鉴别：慢支/肺气肿无气流受限不诊 COPD；{{哮喘}}气流受限{{可逆}}，不属于 COPD",
+      "并发症：{{慢性呼吸衰竭、自发性气胸、慢性肺源性心脏病}}"
+    ]
+  },
+  {
+    "id": "fc-copd-6",
+    "chapter": "COPD",
+    "tier": 80,
+    "pptRed": true,
+    "front": "COPD 长期家庭氧疗（LTOT）的具体指征与居家安全要点",
+    "disease": "LTOT 指征与家庭指导",
+    "points": [
+      "指征①：{{PaO₂ < 55 mmHg}} 或 {{SaO₂ < 88%}}",
+      "指征②：PaO₂ {{55～60 mmHg}} 或 SaO₂ < 89%，并伴{{肺动脉高压、心力衰竭、水肿或红细胞增多症}}",
+      "安全要点：供氧装置周围{{严禁烟火}}；定期清洁消毒更换装置；{{严禁随意调高氧流量}}"
+    ]
+  },
+  {
+    "id": "fc-copd-7",
+    "chapter": "COPD",
+    "tier": 80,
+    "pptRed": true,
+    "front": "COPD 肺功能评价两核心指标 & 稳定期/急性加重期常用药物",
+    "disease": "COPD 辅助检查与用药要点",
+    "points": [
+      "敏感指标：{{FEV₁/FVC}}（评价气流受限）；严重度指标：{{FEV₁% 预计值}}",
+      "肺过度充气：TLC、FRC、RV、{{RV/TLC > 40%}} 增高，VC 降低",
+      "支气管舒张剂：SABA（沙丁胺醇）/ LABA（沙美特罗、福莫特罗）；SAMA（异丙托溴铵）/ LAMA（{{噻托溴铵}}）；茶碱类",
+      "吸入激素（ICS）：用于 {{FEV₁ < 50% 预计值}}、有并发症或反复加重者；急性加重最主要诱因为{{感染}}"
+    ]
+  },
+  {
+    "id": "fc-copd-8",
+    "chapter": "COPD",
+    "tier": 90,
+    "pptRed": true,
+    "front": "COPD 肺功能 GOLD 1～4 级、mMRC 分级、肺气肿病理分型及 PANTHEON 研究",
+    "disease": "COPD 冲刺细节与分级",
+    "points": [
+      "GOLD 分级（FEV₁ 预计值）：1 级 {{≥80%}}；2 级 {{50%～79%}}；3 级 {{30%～49%}}；4 级 {{<30%}}",
+      "mMRC 2 级平地行走比同龄人慢；3 级走 {{100 米}}或数分钟需停下喘气；4 级穿脱衣即呼吸困难",
+      "肺气肿病理分型：{{小叶中央型}}（标红）、全小叶型、混合型；世界慢阻肺日：{{每年 11 月第三周周三}}",
+      "PANTHEON 研究：我国中重度 COPD 长期用 {{N-乙酰半胱氨酸（NAC）600 mg bid}} 可预防急性加重"
+    ]
+  },
+  {
+    "id": "fc-as-1",
+    "chapter": "哮喘",
+    "tier": 60,
+    "pptRed": true,
+    "front": "支气管哮喘四大特征、典型临床表现与「沉默肺」警示",
+    "disease": "支气管哮喘（Bronchial Asthma）",
+    "points": [
+      "四大特征：气道慢性炎症、{{气道高反应性（AHR，基本特征）}}、{{多变的可逆性气流受限}}、气道重塑",
+      "典型症状：反复发作性伴有哮鸣音的{{呼气性呼吸困难}}，多于{{夜间及凌晨}}发作或加重，可自行或用药缓解",
+      "典型体征：发作时双肺满布{{呼气相为主的哮鸣音}}；严重发作哮鸣音减弱/消失称{{「沉默肺」}}，提示病情危重",
+      "发作期最佳体位：{{端坐位}}（或强迫坐位）"
+    ]
+  },
+  {
+    "id": "fc-as-2",
+    "chapter": "哮喘",
+    "tier": 60,
+    "pptRed": true,
+    "front": "哮喘急性发作首选药、长期抗炎最有效药及首选给药途径",
+    "disease": "哮喘核心用药对比（极高频！）",
+    "points": [
+      "急性发作缓解首选：吸入{{短效 β₂ 受体激动剂（SABA，如沙丁胺醇、特布他林）}}",
+      "长期控制气道炎症最有效：吸入{{糖皮质激素（ICS，如布地奈德、氟替卡松）}}，规律用药 1～2 周起效",
+      "首选给药途径：{{吸入法}}（直达肺部、用量小、起效快、安全性高）",
+      "除 ICS 外唯一可单独应用的控制药：{{白三烯调节剂}}（孟鲁司特）；LABA {{不可单独使用}}"
+    ]
+  },
+  {
+    "id": "fc-as-3",
+    "chapter": "哮喘",
+    "tier": 60,
+    "pptRed": true,
+    "front": "哮喘三大核心药物（ICS / SABA / 茶碱）不良反应与用药护理红线",
+    "disease": "哮喘用药护理（PPT 标红 + 超星原题）",
+    "points": [
+      "ICS：防声音嘶哑、{{口腔念珠菌感染}} → 每次吸入后必须{{清水漱口并吐出}}；不可自行停药；先用 β₂ 激动剂再用 ICS",
+      "SABA（沙丁胺醇）：不良反应为{{心悸、骨骼肌震颤}}、低血钾；不宜长期单一大量使用",
+      "茶碱类（氨茶碱）：治疗量与中毒量接近！静注须稀释{{缓慢推注（>10 min）}}，每日 {{≤1 g}}，有效血药浓度 {{6～15 μg/ml}}",
+      "茶碱中毒表现：{{心律失常、血压下降、尿量增多、抽搐甚至死亡}}；缓释片（舒弗美）须{{整片吞服，不能嚼服}}"
+    ]
+  },
+  {
+    "id": "fc-as-4",
+    "chapter": "哮喘",
+    "tier": 60,
+    "pptRed": true,
+    "front": "哮喘氧疗护理、饮食/环境避免诱因与常用护理诊断",
+    "disease": "哮喘基础护理与环境管理",
+    "points": [
+      "氧疗：鼻导管/面罩 {{1～3 L/min}}，氧浓度一般 {{≤40%}}；核心要求：{{吸入氧气应温暖湿润}}（防干冷刺激痉挛）",
+      "饮水排痰：鼓励每日饮水 {{2500～3000 ml}}",
+      "环境与饮食禁忌：病室不摆花草、不用皮毛羽绒蚕丝；忌鱼虾蟹蛋奶等异体蛋白及{{阿司匹林、普萘洛尔（β 阻滞剂）}}",
+      "标红护理诊断：{{气体交换障碍}}（支气管痉挛/气道阻力增加）、{{清理呼吸道无效}}、{{知识缺乏}}（缺乏正确使用吸入器知识）"
+    ]
+  },
+  {
+    "id": "fc-as-5",
+    "chapter": "哮喘",
+    "tier": 60,
+    "pptRed": false,
+    "front": "定量雾化吸入器（MDI）vs 干粉吸入器（都保/舒利迭准纳器）操作差异",
+    "disease": "吸入装置使用陷阱（超星连考 2 题！）",
+    "points": [
+      "MDI 气雾剂：用前{{摇匀}} → 深呼气 → 含喷嘴{{经口缓慢吸气}}同时按压 → {{屏气 10 秒}} → 再次吸入间隔 {{3 min}}",
+      "准纳器（舒利迭，干粉）：{{切勿摇匀！}}打开推滑动杆至咔哒声 → 深呼气 → {{深长平稳吸气}} → 屏气约 10 秒 → {{清水漱口}}",
+      "都保（普米克）：直立旋柄拧到底回原位「喀」一声 → 不可对吸嘴呼气 → 用力深长吸气 → 屏气 5 秒 → 漱口"
+    ]
+  },
+  {
+    "id": "fc-as-6",
+    "chapter": "哮喘",
+    "tier": 80,
+    "pptRed": true,
+    "front": "证明「可变气流受限」的三项肺功能客观检查标准",
+    "disease": "支气管哮喘诊断客观指标（PPT 标红）",
+    "points": [
+      "支气管激发试验阳性：{{FEV₁ 下降 ≥ 20%}}（仅用于非发作期、FEV₁ ≥ 70% 者，测 AHR）",
+      "支气管舒张试验阳性：{{FEV₁ 增加 ≥ 12%}} 且绝对值增加 {{≥ 200 ml}}（测气道可逆性）",
+      "PEF 变异率：平均每日昼夜变异率 {{> 10%}} 或周变异率 {{> 20%}}",
+      "实验室检查：血常规及痰涂片均见{{嗜酸粒细胞增高}}；特异性 IgE 增高"
+    ]
+  },
+  {
+    "id": "fc-as-7",
+    "chapter": "哮喘",
+    "tier": 80,
+    "pptRed": false,
+    "front": "峰流速仪（PEF）正确操作与绿/黄/红三区自我监测标准",
+    "disease": "PEF 居家监测（超星原题 + 思考题）",
+    "points": [
+      "操作：{{站立位}} → 深吸一口气 → 唇齿包住口含器 → {{最快速度、最有力呼气}}吹动游标（不是用力吸气！）",
+      "监测频次：每日早晚测定 2 次（{{7 AM, 7 PM}}）",
+      "安全区（绿）：PEF 为个人最佳/预计值的 {{80%～100%}}（控制理想）",
+      "警告区（黄）：{{50%～80%}}（加重，调整方案）；危险区（红）：{{< 50%}}（立即就医）"
+    ]
+  },
+  {
+    "id": "fc-as-8",
+    "chapter": "哮喘",
+    "tier": 90,
+    "pptRed": true,
+    "front": "哮喘分期、重度发作处理、血气演变及 IAR/LAR",
+    "disease": "哮喘进阶与冲刺细节",
+    "points": [
+      "三期：{{急性发作期}}、{{慢性持续期}}、{{临床缓解期}}（无症状 ≥1 年且肺功能正常）",
+      "重度发作：SABA+SAMA+ICS 雾化 + 静脉激素 + 静滴茶碱 + 吸氧（{{无需常规尽早用抗生素}}）",
+      "血气演变：过度通气期 PaCO₂↓、pH↑（{{呼碱}}）；气道严重阻塞期 PaCO₂↑、pH↓（{{呼酸}}）",
+      "茶碱合用禁忌：{{西咪替丁、大环内酯类、喹诺酮类}}会减慢茶碱排泄、增加中毒风险"
+    ]
+  },
+  {
+    "id": "fc-pn-1",
+    "chapter": "肺炎",
+    "tier": 60,
+    "pptRed": true,
+    "front": "肺炎定义、指导治疗的分类方式、治疗最主要环节及 CAP 最常见病原体",
+    "disease": "肺炎概述（Pneumonia）核心考点",
+    "points": [
+      "定义：{{终末气道、肺泡和肺间质}}的炎症",
+      "指导治疗常用分类：{{按病因分类}}；CAP（社区获得性）最常见病原体为{{肺炎链球菌}}",
+      "HAP（医院获得性）：入院 {{48 小时后}}发生的感染（含 VAP）",
+      "治疗最主要环节：{{抗感染治疗}}；抗生素治疗 {{48～72 h}} 后评价疗效（有效：T↓、症状改善、WBC↓）"
+    ]
+  },
+  {
+    "id": "fc-pn-2",
+    "chapter": "肺炎",
+    "tier": 60,
+    "pptRed": false,
+    "front": "受凉淋雨后寒战高热（稽留热）、胸痛、咳铁锈色痰、口角单纯疱疹",
+    "disease": "肺炎链球菌肺炎（大叶性肺炎）",
+    "points": [
+      "最具特征表现：{{咯铁锈色痰}}（24～48 h 出现）；诱因多为淋雨、受凉、醉酒、疲劳",
+      "肺实变体征：患侧呼吸运动减弱、{{语颤增强}}、{{叩诊浊/实音}}、{{病理性支气管呼吸音}}，{{气管居中不移位}}",
+      "首选抗生素：{{青霉素 G}}；一般疗程 {{5～7 天}}，或{{热退后 3 天}}停药",
+      "症状护理：胸痛取{{患侧卧位}}；高热首选{{物理降温}}；{{禁用吗啡镇咳}}（抑制呼吸）；多饮水 1～2 L/d"
+    ]
+  },
+  {
+    "id": "fc-pn-3",
+    "chapter": "肺炎",
+    "tier": 60,
+    "pptRed": true,
+    "front": "重症肺炎（2016标准）诊断条件 & 并发感染性休克的抢救配合",
+    "disease": "重症肺炎与感染性休克护理（PPT 掌握核心）",
+    "points": [
+      "重症肺炎标准（满足 1 项主要或 ≥3 项次要）：主要：①需气管插管机械通气 ②脓毒症休克经补液仍需血管活性药",
+      "次要：{{R > 30 次/分}}、{{氧合指数 ≤ 250 mmHg}}、多叶浸润、意识障碍、BUN ≥ 7.14 mmol/L、{{SBP < 90 mmHg}}",
+      "感染性休克抢救：{{仰卧中凹位}}（非头低足高位！）、中高流量吸氧、立即建立{{两条静脉通路}}、扩容量纠酸升压抗感染",
+      "血容量补足证据：口唇红润、肢端温暖、{{SBP > 90 mmHg}}、{{尿量 > 30 ml/h}}"
+    ]
+  },
+  {
+    "id": "fc-pn-4",
+    "chapter": "肺炎",
+    "tier": 80,
+    "pptRed": true,
+    "front": "四大常见肺炎（肺炎链球菌 / 金葡菌 / 克雷伯菌 / 支原体）痰液与首选药对比",
+    "disease": "各型肺炎鉴别（PPT 第 22 页红字表）",
+    "points": [
+      "肺炎链球菌：{{铁锈色痰}} + 肺实变 → 首选 {{青霉素 G}}",
+      "葡萄球菌（HAP 高）：{{脓痰或脓血痰}}、毒血重、体征与症状不符 → 耐酶半合成青霉素/头孢；MRSA 用 {{万古霉素}}",
+      "肺炎克雷伯菌（G⁻杆菌）：{{砖红色胶冻状痰}} + 肺实变 → 头孢菌素 + 氨基糖苷类联合",
+      "肺炎支原体（青少年）：起病慢、{{阵发性刺激性干咳}}、体征轻 → 首选{{大环内酯类（红霉素）}}（青霉素/头孢无效！）"
+    ]
+  },
+  {
+    "id": "fc-pn-5",
+    "chapter": "肺炎",
+    "tier": 80,
+    "pptRed": false,
+    "front": "中心静脉压（CVP）正常值、补液指导意义及急性肾衰警戒线",
+    "disease": "感染性休克 CVP 监测（PPT 第 13 页）",
+    "points": [
+      "CVP 正常值：{{5～12 cmH₂O}}（反映右心房及上下腔静脉胸腔段压力）",
+      "补液调节：{{< 5 cmH₂O}} 适当加快补液；{{≥ 10 cmH₂O}} 输液不宜过快（防急性心衰）",
+      "急性肾衰警戒：血容量已基本补足，但尿量仍 {{< 20 ml/h}}、尿比重 {{< 1.018}}"
+    ]
+  },
+  {
+    "id": "fc-pn-6",
+    "chapter": "肺炎",
+    "tier": 90,
+    "pptRed": false,
+    "front": "大叶性肺炎四期病理过程、肺真菌病痰液特点及大/小叶/间质肺炎 X 线",
+    "disease": "肺炎解剖与病理细节",
+    "points": [
+      "肺炎链球菌四期：{{充血水肿期}}（1-2d）→ {{红色肝变期}}（2-3d）→ {{灰色肝变期}}（4-5d）→ {{溶解消散期}}（6-7d）",
+      "炎症蔓延通道：经肺泡间孔（{{Cohn 孔}}）扩散至肺段/肺叶",
+      "肺真菌病特征：{{白色黏痰，呈拉丝状}}，不易咳出吐出；间质性肺炎 X 线呈肺下部{{不规则条索状阴影}}"
+    ]
+  },
+  {
+    "id": "fc-tb-1",
+    "chapter": "肺结核",
+    "tier": 60,
+    "pptRed": true,
+    "front": "肺结核化疗五大原则、主要传播途径及有无传染性的判断依据",
+    "disease": "肺结核（Pulmonary Tuberculosis）核心原则",
+    "points": [
+      "化疗五原则：{{早期、联合、适量、规律、全程}}（联合用药可增强疗效并{{减少/防止耐药性产生}}）",
+      "传播途径：主要经{{飞沫传播}}；传染源为痰中带菌者；判断有无传染性主要依据：{{痰中找到结核分枝杆菌}}",
+      "WHO 策略：{{DOTS}}（全程督导短程化学治疗，每次用药在医务人员直接监督下进行）",
+      "确诊金标准：{{痰结核分枝杆菌培养}}；涂片为抗酸染色镜检"
+    ]
+  },
+  {
+    "id": "fc-tb-2",
+    "chapter": "肺结核",
+    "tier": 60,
+    "pptRed": false,
+    "front": "五大一线抗结核药物（H/R/S/Z/E）缩写、杀菌分类与特征不良反应",
+    "disease": "抗结核药物副作用必背表",
+    "points": [
+      "全杀菌剂：{{异烟肼（H/INH）}}→{{周围神经炎}}、肝损害；{{利福平（R/RFP）}}→{{肝功损害、过敏反应}}、体液呈橘黄色",
+      "半杀菌剂：{{链霉素（S/SM）}}→{{听力障碍、眩晕}}、肾损害；{{吡嗪酰胺（Z/PZA）}}→{{高尿酸血症、关节痛}}、肝损害",
+      "抑菌剂：{{乙胺丁醇（E/EMB）}}→{{视神经炎}}（用药前后 1～2 月查视力与辨色力）",
+      "对氨基水杨酸钠（P/PAS，抑菌）：胃肠道反应、过敏、肝损；停药警戒：有不良反应须联系医生，{{严禁自行停药}}"
+    ]
+  },
+  {
+    "id": "fc-tb-3",
+    "chapter": "肺结核",
+    "tier": 60,
+    "pptRed": false,
+    "front": "肺结核患者痰液消毒处理、痰标本留取规范及大咯血急救护理",
+    "disease": "肺结核隔离消毒与大咯血护理（超星连考 4 题！）",
+    "points": [
+      "痰液最简便可靠处理：{{吐入纸巾直接焚烧}}；被褥书籍烈日暴晒 {{6 h 以上}}；餐具煮沸 5 min",
+      "初诊痰标本：留取至少 {{3 份}}（{{清晨痰、夜间痰、即时痰}}；夜间无痰者在留清晨痰后 {{2～3 h}} 再留一份）；{{2 h 内送检}}；复诊留 2 份",
+      "大咯血体位：{{患侧卧位}}；首选护理措施：{{保持呼吸道通畅，防止窒息}}；常用止血药：{{垂体后叶素}}",
+      "饮食护理：高热量、高蛋白（{{1.5～2.0 g/kg}}，优质蛋白占一半以上）、高维生素，每周测体重 1 次"
+    ]
+  },
+  {
+    "id": "fc-tb-4",
+    "chapter": "肺结核",
+    "tier": 80,
+    "pptRed": false,
+    "front": "结核菌素试验（PPD）注射部位、测量时间与四档硬结直径判定",
+    "disease": "PPD 试验方法与结果判读（PPT 熟悉 + 思考题）",
+    "points": [
+      "方法：{{左前臂屈侧中部}}皮内注射 0.1 ml（{{5 IU}}），{{48～72 h}} 后测{{皮肤硬结直径}} [（横径+纵径）/2]（不是红晕！）",
+      "判定：{{≤4 mm}} 阴性；{{5～9 mm}} 弱阳性；{{10～19 mm}} 阳性；{{≥20 mm}} 或伴水疱/淋巴管炎为强阳性",
+      "阳性意义：仅提示曾感染结核菌；{{强阳性}}提示活动性肺结核",
+      "阴性意义：未感染、感染后 {{4～8 周内}}（变态反应前期）、免疫力低下/受抑制"
+    ]
+  },
+  {
+    "id": "fc-tb-5",
+    "chapter": "肺结核",
+    "tier": 80,
+    "pptRed": true,
+    "front": "肺结核全身毒血症状及各型肺结核特征 X 线表现",
+    "disease": "肺结核临表与分型特点",
+    "points": [
+      "全身症状：长期{{午后低热}}、乏力、食欲减退、{{盗汗}}、体重减轻、女性月经失调/闭经",
+      "原发型（儿童/初进城成人）：X 线呈典型{{哑铃形阴影}}（原发病灶+淋巴管炎+肺门淋巴结肿大）",
+      "急性血行播散型（粟粒型）：起病急，常伴结脑，X 线双肺满布{{大小、密度、分布均匀}}的粟粒影（直径约 2 mm）",
+      "继发型（成人最常见）：浸润型好发{{肺尖和锁骨下}}；纤维空洞型肺纹理呈{{垂柳样}}、纵隔向患侧移位"
+    ]
+  },
+  {
+    "id": "fc-tb-6",
+    "chapter": "肺结核",
+    "tier": 90,
+    "pptRed": false,
+    "front": "肺结核标准化疗方案（强化/巩固期）、菌阴定义与传染性解除节点",
+    "disease": "肺结核化疗方案与细节",
+    "points": [
+      "阶段：强化期 {{2 个月}}（杀灭繁殖菌）+ 巩固期 {{4～6 个月}}（杀灭缓慢生长菌）",
+      "初治涂阳每天方案：{{2HRZE / 4HR}}；复治涂阳：{{2HRZSE / 4～6HRE}}；初治涂阴：{{2HRZ / 4HR}}",
+      "菌阴肺结核：{{3 次痰涂片及 1 次培养阴性}}；世界结核病日：{{3 月 24 日}}",
+      "回归正常生活：痰涂阴性且经有效抗结核治疗 {{4 周以上}}，无或极低传染性"
+    ]
+  },
+  {
+    "id": "fc-rf-1",
+    "chapter": "呼衰/ARDS",
+    "tier": 60,
+    "pptRed": true,
+    "front": "Ⅰ型与Ⅱ型呼吸衰竭的血气诊断标准、主要机制与氧疗浓度红线",
+    "disease": "呼吸衰竭（Respiratory Failure）分型与氧疗",
+    "points": [
+      "诊断前提：海平面、静息状态、呼吸空气时动脉血气",
+      "Ⅰ型呼衰（低氧性）：{{PaO₂ < 60 mmHg}}（PaCO₂ 正常/降低），机制为{{换气功能障碍}} → 氧疗：高浓度 {{FiO₂ > 35%}}（PPT 护理页：Ⅰ型/ARDS >50%）",
+      "Ⅱ型呼衰（高碳酸性）：{{PaO₂ < 60 mmHg 且 PaCO₂ > 50 mmHg}}，机制为{{肺泡通气不足}} → 氧疗：低浓度持续吸氧 {{FiO₂ < 35%}}",
+      "氧疗目标：{{PaO₂ ≥ 60 mmHg}} 或 {{SaO₂ > 90%}}；纠正呼酸最主要措施：{{增加肺泡通气量}}"
+    ]
+  },
+  {
+    "id": "fc-rf-2",
+    "chapter": "呼衰/ARDS",
+    "tier": 60,
+    "pptRed": false,
+    "front": "呼吸衰竭最早表现、缺氧典型表现、CO₂ 潴留体征与肺性脑病",
+    "disease": "呼吸衰竭临床表现与病情观察",
+    "points": [
+      "最早表现：{{呼吸困难}}；缺氧典型表现：{{发绀}}",
+      "CO₂ 潴留表现：{{皮下浅表毛细血管扩张}}（皮肤潮红、温暖、{{多汗}}，不可能皮肤干燥！）、球结膜水肿、血压升高、搏动性头痛",
+      "慢性呼衰神经精神：早期{{兴奋}}（烦躁、昼夜颠倒）→ 后期{{抑制}}（淡漠、嗜睡、昏迷，即{{肺性脑病/CO₂ 麻醉}}）",
+      "Ⅱ型呼衰处理最主要原则：{{纠正缺氧和二氧化碳潴留}}"
+    ]
+  },
+  {
+    "id": "fc-rf-3",
+    "chapter": "呼衰/ARDS",
+    "tier": 60,
+    "pptRed": true,
+    "front": "ARDS 核心临床特点、病理特征、氧合指数诊断标准与首选体位/吸痰",
+    "disease": "急性呼吸窘迫综合征（ARDS）",
+    "points": [
+      "临床特点：{{呼吸窘迫、顽固性低氧血症、呼吸衰竭}}（常在打击后 72 h 内发生，1 周内）",
+      "病理特征：肺微血管高通透性、高蛋白渗出性{{肺水肿}}、{{透明膜形成}}（肺顺应性↓、婴儿肺）",
+      "诊断核心：{{氧合指数（PaO₂/FiO₂）≤ 300 mmHg}}（且排除心源性肺水肿，PCWP < 12 mmHg；>18 为左心衰）",
+      "特征护理：体位可取{{俯卧位}}；宜用{{密闭式吸痰}}；高浓度吸氧（面罩/机械通气）"
+    ]
+  },
+  {
+    "id": "fc-rf-4",
+    "chapter": "呼衰/ARDS",
+    "tier": 80,
+    "pptRed": true,
+    "front": "低氧血症与高碳酸血症的 5 大发生机制及 V/Q 正常值",
+    "disease": "呼吸衰竭病理生理机制",
+    "points": [
+      "5 大机制：①{{肺泡通气不足}}（唯一同时致缺氧+CO₂ 潴留）②{{弥散障碍}}（仅低氧）③{{通气/血流（V/Q）比例失调}}（仅低氧）④肺内动-静脉解剖分流增加 ⑤氧耗量增加",
+      "有效气体交换 V/Q 正常值：{{0.8}}（<0.8 功能性分流；>0.8 无效腔样通气）",
+      "维持正常 PaO₂/PaCO₂ 的最低有效通气量：{{4 L/min}}",
+      "氧疗有效判断：{{呼吸困难缓解、心率减慢、发绀减轻}} → 提示有效，{{维持原治疗方案}}"
+    ]
+  },
+  {
+    "id": "fc-rf-5",
+    "chapter": "呼衰/ARDS",
+    "tier": 80,
+    "pptRed": false,
+    "front": "给氧工具选择（鼻导管 vs 普通/非重吸面罩 vs 文丘里面罩）与呼吸兴奋剂注意点",
+    "disease": "呼衰氧疗工具与药物护理",
+    "points": [
+      "鼻导管/鼻塞：轻度和 Ⅱ 型呼衰（氧流量 < 7 L/min）",
+      "普通/非重吸面罩：{{Ⅰ 型呼衰和 ARDS}}；{{文丘里面罩}}：{{COPD 引起的呼衰}}（精准控氧浓度）",
+      "呼吸兴奋剂注意事项：①保持气道通畅 ②脑缺血/脑水肿慎用 ③呼吸肌功能正常 ④{{不可突然停药}}"
+    ]
+  },
+  {
+    "id": "fc-rf-6",
+    "chapter": "呼衰/ARDS",
+    "tier": 90,
+    "pptRed": true,
+    "front": "ARDS 严重程度三级标准、直接/间接病因及预防谵妄 ABCDEF 集束化",
+    "disease": "ARDS 冲刺细节与 ICU 护理",
+    "points": [
+      "ARDS 分级（PaO₂/FiO₂）：轻度 {{200～300}}；中度 {{100～200}}；重度 {{≤100 mmHg}}",
+      "肺内直接因素：{{重症肺炎}}、{{吸入胃内容物}}、肺挫伤、淹溺；肺外间接：休克、严重非胸创伤、大量输血、胰腺炎",
+      "缺氧与 CO₂ 阈值：PaO₂ < 30 mmHg 直接抑制呼吸中枢/昏迷；PaCO₂ > 80 mmHg 呼吸中枢抑制麻痹",
+      "防谵妄 ABCDEF：A 疼痛评估、B 早期苏醒/自主呼吸试验、C 选低谵妄镇痛药、D 谵妄评估、E 早期活动、F 家属赋能"
+    ]
+  },
+  {
+    "id": "fc-mv-1",
+    "chapter": "机械通气",
+    "tier": 60,
+    "pptRed": true,
+    "front": "有创机械通气绝对禁忌证、最常用连接方式及最常用通气模式",
+    "disease": "机械通气（Mechanical Ventilation）核心框架",
+    "points": [
+      "核心禁忌证：{{未经引流的气胸和纵隔气肿}}（超星原题！）",
+      "最常用人机连接：{{气管插管}}（经口插管易插入适急救，留置 {{3～7 天}}；经鼻留置 7～14 天；气管切开{{不作为首选}}）",
+      "通气模式：深度昏迷无自主呼吸用{{控制通气（CMV）}}；临床最常用{{SIMV}}；自主呼吸好/撤机用{{PSV}}；防肺泡萎陷用{{CPAP}}"
+    ]
+  },
+  {
+    "id": "fc-mv-2",
+    "chapter": "机械通气",
+    "tier": 60,
+    "pptRed": true,
+    "front": "呼吸机高压报警 vs 低压报警的常见原因及报警护理红线",
+    "disease": "呼吸机报警监测（PPT 红字 + 超星原题）",
+    "points": [
+      "高压报警（气道阻力↑）：{{咳嗽、痰液过多或黏稠、气道阻塞、管道扭曲受压}}、支气管痉挛",
+      "低压报警（漏气/脱管）：{{呼吸机管道脱落/衔接不紧、气囊漏气或充盈不足、非计划拔管}}",
+      "安全红线：必须{{保持报警开启}}并及时分析处理，{{严禁关闭呼吸机报警}}！"
+    ]
+  },
+  {
+    "id": "fc-mv-3",
+    "chapter": "机械通气",
+    "tier": 60,
+    "pptRed": true,
+    "front": "有创机械通气「气道管理」三大必背数值（吸痰、温湿化、气囊压）",
+    "disease": "机械通气气道管理核心参数",
+    "points": [
+      "气道吸引：吸痰前后予高浓度（{{FiO₂ > 70%}}）吸氧 {{2 分钟}}；每次吸痰时间 {{≤ 15 秒}}",
+      "温化与湿化：吸入气温度 {{37 ℃}}，相对湿度 {{100%}}",
+      "气囊管理：气囊压维持 {{20～30 cmH₂O}}，及时清除气囊上滞留物",
+      "常见严重故障：{{气管导管移位或脱出}}（最常见原因是{{病人自行拔管}}）；常见并发症：{{VAP}}、{{VILI}}（气胸/纵隔皮下气肿）、氧中毒"
+    ]
+  },
+  {
+    "id": "fc-mv-4",
+    "chapter": "机械通气",
+    "tier": 80,
+    "pptRed": false,
+    "front": "气管插管准备体位、插管超时红线及插管位置确认方法",
+    "disease": "气管插管护理配合（超星原题）",
+    "points": [
+      "体位准备：床头移开距墙 {{60～80 cm}}，平卧、{{去枕后仰}}（必要时肩下垫小枕）",
+      "插管配合红线：插管时间 {{> 30 秒}} 未成功时应{{暂停插管}}，改用简易呼吸器通气（绝不盲目持续插管！）",
+      "确认位置：听诊胃部有无{{气过水声}}（防误入食管）、听诊{{双肺呼吸音是否对称}}、呼末 CO₂ 波形、床边胸片",
+      "固定记录：测量并记录{{插管末端到门齿的距离}}"
+    ]
+  },
+  {
+    "id": "fc-mv-5",
+    "chapter": "机械通气",
+    "tier": 80,
+    "pptRed": true,
+    "front": "呼吸机常规通气参数设置 & 无创通气（NPPV）鼻罩 vs 口鼻面罩",
+    "disease": "参数设置与无创通气护理",
+    "points": [
+      "常规参数：FiO₂ 21%～100%；潮气量 VT {{5～12 ml/kg}}；RR {{12～20 次/分}}；吸呼比 I:E {{1 : 1.5～2}}；PEEP {{5～10 cmH₂O}}",
+      "NPPV 常用模式：{{BiPAP}} 和 {{CPAP}}；头带松紧以容纳 {{1～2 手指}}为宜",
+      "鼻罩：无效腔小、可排痰进食，但张口呼吸易漏气；口鼻面罩：防漏气压力高，但阻碍言语进食、增无效腔/CO₂ 重复呼吸",
+      "NPPV 撤离顺序：先减{{白天}}通气时间，再减{{夜间}}通气时间"
+    ]
+  },
+  {
+    "id": "fc-mv-6",
+    "chapter": "机械通气",
+    "tier": 90,
+    "pptRed": false,
+    "front": "有创通气参考指征与无创通气（NPPV）绝对禁忌证",
+    "disease": "机械通气指征与禁忌细节",
+    "points": [
+      "有创指征：RR {{> 40 或 < 6 次/分}}；呼衰伴严重意识障碍；充分氧疗后 {{PaO₂ ≤ 50 mmHg}}；PaCO₂ 进行性升高、pH 动态下降",
+      "NPPV 绝对禁忌：心跳呼吸停止、自主呼吸微弱/昏迷、误吸高危/不能排痰、颈面部创伤畸形、上气道梗阻、{{PaO₂ < 45 mmHg}} 或 {{pH ≤ 7.20}}",
+      "正压通气对循环影响：胸内压↑ → 回心血量↓ → {{心排出量下降、血压下降}}"
+    ]
+  },
+  {
+    "id": "fc-lc-1",
+    "chapter": "肺癌",
+    "tier": 60,
+    "pptRed": true,
+    "front": "肺癌首要危险因素、早期特征咳嗽及四类组织病理特点对比",
+    "disease": "原发性支气管肺癌（Lung Cancer）核心",
+    "points": [
+      "首要危险因素：{{长期吸烟}}（易致鳞癌和小细胞癌）",
+      "早期典型症状：{{阵发性刺激性干咳/呛咳、带金属音}} + 持续{{痰中带血}}",
+      "病理之最：{{小细胞肺癌（SCLC）}}恶性程度最高、最早转移、{{对放化疗最敏感}}（多中央型）；{{鳞癌}}中央型多见；{{腺癌}}占 50%，多周围型",
+      "治疗原则：早期 NSCLC 首选{{手术治疗}}；SCLC 以{{化疗或放化疗综合}}为主"
+    ]
+  },
+  {
+    "id": "fc-lc-2",
+    "chapter": "肺癌",
+    "tier": 60,
+    "pptRed": false,
+    "front": "肺癌压迫引起的两大综合征（Horner / 上腔静脉阻塞）与副癌综合征",
+    "disease": "肺癌胸内扩展与胸外表现（超星连考 3 题！）",
+    "points": [
+      "Horner 综合征（肺尖部压迫{{颈交感神经}}）：病侧眼睑下垂、瞳孔缩小、眼球内陷、同侧额部与胸壁无汗或少汗",
+      "上腔静脉阻塞综合征：{{头面颈及上胸部静脉曲张和水肿}}",
+      "副癌综合征包括：肥大性肺性骨关节病/杵状指、Cushing 综合征、抗利尿激素分泌不当综合征（SIADH）、神经肌肉综合征、类癌综合征、{{高钙血症}}（{{不包括高镁血症！}}）"
+    ]
+  },
+  {
+    "id": "fc-lc-3",
+    "chapter": "肺癌",
+    "tier": 60,
+    "pptRed": false,
+    "front": "WHO 癌痛三阶梯止痛原则与疼痛数字评分法（NRS）分级",
+    "disease": "肺癌疼痛护理（PPT 掌握 + 超星原题）",
+    "points": [
+      "止痛基本原则：{{尽量口服给药}}、{{按时给药}}（不是痛了才给，更{{不是尽量控制药量}}！）、{{按阶梯给药}}、{{个体化用药}}、注意细节",
+      "三阶梯用药：①轻度：非阿片类（{{NSAIDs}}，如阿司匹林/布洛芬）；②中度：弱阿片类（{{可待因}}）± 第一阶梯；③重度：强阿片类（{{吗啡控释片、芬太尼贴剂}}）± 第一阶梯",
+      "NRS 分级（PPT 标准）：0 无痛；{{1～4}} 轻微；{{5～6}} 中度；{{7～9}} 严重；10 无法忍受剧痛"
+    ]
+  },
+  {
+    "id": "fc-lc-4",
+    "chapter": "肺癌",
+    "tier": 80,
+    "pptRed": true,
+    "front": "肺癌早期警惕人群、转移速度与预后排序、确诊金标准",
+    "disease": "肺癌诊断与预后排序",
+    "points": [
+      "早期警惕：{{≥40 岁长期吸烟}}、刺激性咳嗽治疗无效、持续痰中带血、不明原因四肢关节痛及杵状指（{{肺脓肿中毒症状明显不属早期警示}}）",
+      "胸外转移倾向（PPT 红字）：{{小细胞癌 > 未分化大细胞癌 > 腺癌 > 鳞癌}}",
+      "预后排序：{{鳞癌 > 腺癌 > 小细胞未分化癌}}",
+      "检查定位：胸片最基本筛查；CT 查小病灶；MRI 看与大血管关系；{{癌脱落细胞/病理检查}}为确诊金标准"
+    ]
+  },
+  {
+    "id": "fc-lc-5",
+    "chapter": "肺癌",
+    "tier": 90,
+    "pptRed": false,
+    "front": "肺癌常见化疗药（顺铂/紫杉醇/长春瑞滨/奥沙利铂）护理注意点",
+    "disease": "肺癌化疗用药细节（PPT 第 32 页）",
+    "points": [
+      "吉西他滨（G）：NS 30 min（≤60 min），防外渗；顺铂（P）：NS，大剂量嘱{{多饮水}}（水化护肾）",
+      "紫杉醇（T）：滴注 {{> 3 h}}，须用{{专用注射器/输液器}}",
+      "长春瑞滨（N）：10 min 快速注入，对血管刺激极强 → {{先给药，前推地塞米松护血管，结束后 NS 冲管}}",
+      "奥沙利铂：用 {{5% GS}} 溶解，输注前后 GW 冲管，全程及结束后{{严禁接触冷刺激（忌冷）}}"
+    ]
+  },
+  {
+    "id": "fc-en-1",
+    "chapter": "COPD",
+    "tier": 60,
+    "pptRed": true,
+    "isEn": true,
+    "front": "【英译中】Chronic Obstructive Pulmonary Disease (COPD) · Chronic Bronchitis · Emphysema · Dyspnea · Expectoration · Hemoptysis",
+    "disease": "呼吸基础与 COPD 英文题眼速译",
+    "points": [
+      "Chronic Obstructive Pulmonary Disease (COPD)：{{慢性阻塞性肺疾病}}",
+      "Chronic Bronchitis：{{慢性支气管炎}}；Emphysema：{{肺气肿}}",
+      "Dyspnea：{{呼吸困难}}；Cough：{{咳嗽}}；Expectoration / Sputum production：{{咳痰}}",
+      "Hemoptysis：{{咯血}}；persistent, progressive airflow obstruction：{{持续、进展性气流阻塞}}"
+    ]
+  },
+  {
+    "id": "fc-en-2",
+    "chapter": "哮喘",
+    "tier": 60,
+    "pptRed": true,
+    "isEn": true,
+    "front": "【英译中】Bronchial Asthma · Airway Hyperresponsiveness (AHR) · Wheezing · MDI · PEF · ICS · CAP / HAP · Streptococcal Pneumonia",
+    "disease": "哮喘与肺炎英文题眼速译",
+    "points": [
+      "Bronchial Asthma：{{支气管哮喘}}；Airway Hyperresponsiveness (AHR)：{{气道高反应性}}",
+      "Wheezing：{{哮鸣音}}；MDI：{{定量雾化吸入器}}；PEF：{{呼气流量峰值}}；ICS：{{吸入糖皮质激素}}",
+      "CAP / HAP：{{社区获得性肺炎}} / {{医院获得性肺炎}}",
+      "Streptococcal / Staphylococcal / Mycoplasmal Pneumonia：{{肺炎链球菌}} / {{葡萄球菌}} / {{支原体}}肺炎"
+    ]
+  },
+  {
+    "id": "fc-en-3",
+    "chapter": "呼衰/ARDS",
+    "tier": 60,
+    "pptRed": true,
+    "isEn": true,
+    "front": "【英译中】Respiratory Failure · Hypoventilation · Diffusion abnormality · ARDS · Mechanical Ventilation · Pulmonary Tuberculosis · DOTS · Paraneoplastic Syndrome",
+    "disease": "呼衰、通气、结核与肺癌英文题眼速译",
+    "points": [
+      "Respiratory Failure：{{呼吸衰竭}}；Hypoventilation：{{肺泡通气不足}}；Diffusion abnormality：{{弥散障碍}}",
+      "Acute Respiratory Distress Syndrome (ARDS)：{{急性呼吸窘迫综合征}}；Mechanical Ventilation：{{机械通气}}",
+      "Pulmonary Tuberculosis：{{肺结核}}；DOTS：{{全程督导短程化学治疗}}",
+      "Primary Bronchogenic Carcinoma / Lung Cancer：{{原发性支气管肺癌}}；Paraneoplastic Syndrome：{{副癌综合征}}"
+    ]
+  }
+];
+    const FEYNMAN_ITEMS = [
+  {
+    "id": "fm-exam-23",
+    "chapter": "COPD",
+    "tier": 60,
+    "qType": "23级真题病例 · 三连问",
+    "question": "【23级期末原题】男，70岁，咳嗽咳痰25年，诊慢支，气促心悸嗜睡2天，洗浴后咳黄浓痰。紫绀、端坐呼吸、广泛哮鸣音、桶状胸，T37.5℃，PaO₂ 50 mmHg，PaCO₂ 60 mmHg，WBC 9×10⁹/L，N 80%。\n请答：①主要医疗诊断 ②主要护理诊断2个 ③该病人氧疗的原则和原因。",
+    "answer": "① 主要医疗诊断：\n{{慢性阻塞性肺疾病（COPD）急性加重期}}；{{Ⅱ型呼吸衰竭}}；{{肺性脑病}}（嗜睡提示）；合并{{肺部感染}}。\n\n② 主要护理诊断（2个，规范NANDA）：\n1）{{气体交换受损}}：与{{气道阻塞、通气不足、肺泡呼吸面积减少}}有关。\n2）{{清理呼吸道无效}}：与{{呼吸道分泌物增多黏稠、无效咳嗽}}有关。\n（备选：急性意识障碍/潜在并发症：肺性脑病、活动无耐力）\n\n③ 氧疗原则与原因：\n原则：{{低流量（1～2 L/min）、低浓度（25%～29% / <35%）持续鼻导管吸氧}}，目标 {{PaO₂ ≥ 60 mmHg 或 SaO₂ > 90%}}。\n原因：患者长期 {{CO₂ 潴留}}，呼吸中枢对 CO₂ 刺激敏感性降低，主要靠 {{缺氧}} 刺激 {{外周化学感受器}} 维持呼吸。若吸入高浓度氧，缺氧解除会 {{抑制呼吸中枢}}，使呼吸频率和幅度降低，加重 {{CO₂ 潴留}} 甚至诱发/加重 {{肺性脑病}}。"
+  },
+  {
+    "id": "fm-exam-21",
+    "chapter": "哮喘",
+    "tier": 60,
+    "qType": "21级真题病例 · 三连问",
+    "question": "【21级真题同源病例】患者反复发作伴有哮鸣音的呼气性呼吸困难，多于夜间及凌晨加重，双肺满布哮鸣音、呼气相延长。\n请答：①主要医疗诊断 ②主要护理诊断2个 ③急性发作期核心护理与用药指导要点。",
+    "answer": "① 主要医疗诊断：{{支气管哮喘（急性发作期）}}。\n\n② 主要护理诊断（2个）：\n1）{{气体交换障碍}}：与{{支气管痉挛、气道炎症、气道阻力增加}}有关。\n2）{{清理呼吸道无效}}：与{{支气管黏膜水肿、分泌物增多黏稠、无效咳嗽}}有关。\n（备选：{{知识缺乏}}：缺乏正确使用吸入器用药的相关知识）\n\n③ 核心护理与用药指导：\n1）体位与环境：取 {{端坐位}}，迅速脱离 {{过敏原}}，室内不摆花草、忌皮毛羽绒。\n2）氧疗：鼻导管/面罩 {{1～3 L/min}}（浓度 ≤40%），关键是吸入 {{温暖湿润的氧气}}。\n3）用药：急性缓解首选吸入 {{短效 β₂ 受体激动剂（SABA，如沙丁胺醇）}}（观察 {{心悸、骨骼肌震颤}}）；长期抗炎首选吸入 {{糖皮质激素（ICS）}}，每次吸入后必用 {{清水漱口}} 防口腔念珠菌感染；静滴氨茶碱须 {{缓慢推注 >10 min}}。"
+  },
+  {
+    "id": "fm-pn-case",
+    "chapter": "肺炎",
+    "tier": 60,
+    "qType": "PPT病例 · 重症肺炎",
+    "question": "【PPT原病例】男，70岁，受凉高热39.7℃伴寒战胸痛，24h尿量500ml，烦躁、四肢厥冷，P 124，R 30，BP 80/50 mmHg，左下肺叩浊、管状呼吸音，WBC 17.2×10⁹/L，N 90%，胸片左下肺大片阴影。\n请答：①医疗诊断及重症肺炎诊断标准 ②感染性休克抢救配合要点。",
+    "answer": "① 诊断：{{左下肺炎（重症肺炎）合并感染性休克}}。\n重症肺炎标准（满足 {{1项主要}} 或 {{≥3项次要}}）：\n• 主要：①需 {{气管插管机械通气}} ②脓毒症休克经积极液体复苏仍需 {{血管活性药物}}。\n• 次要：{{R > 30 次/分}}、{{氧合指数 ≤ 250 mmHg}}、多叶浸润、{{意识障碍}}、BUN ≥ 7.14 mmol/L、{{SBP < 90 mmHg}}。\n\n② 感染性休克抢救配合：\n1）体位：{{仰卧中凹位}}（非头低足高！）。\n2）吸氧：{{中、高流量吸氧}}。\n3）静脉通路：立即建立 {{两条静脉通路}}，遵医嘱扩容（平衡液/低右）、纠酸（5%碳酸氢钠）、升压（多巴胺/间羟胺）及广谱抗生素。\n4）监测：生命体征、24h 出入量及 {{CVP（正常 5～12 cmH₂O）}}；血容量补足指标：口唇红润、肢端温暖、{{SBP > 90 mmHg}}、{{尿量 > 30 ml/h}}。"
+  },
+  {
+    "id": "fm-en-copd",
+    "chapter": "COPD",
+    "tier": 60,
+    "qType": "英文命题 · 中文作答",
+    "question": "State the definition, typical clinical manifestations, and oxygen therapy guidance for patients with Chronic Obstructive Pulmonary Disease (COPD).",
+    "answer": "【题干破译】：简述 {{慢性阻塞性肺疾病（COPD）}} 的定义、典型临床表现与氧疗指导。\n\n1. 定义：以持续存在的呼吸道症状和 {{不完全可逆、呈进行性发展的气流受限}} 为特征的异质性肺部状态（肺功能金标准：吸入舒张剂后 {{FEV₁/FVC < 70%}}）。\n2. 典型表现：慢性咳嗽、咳白黏痰或浆液泡沫痰；标志性症状为 {{进行性加重的气短或呼吸困难}}（活动后为著）；肺气肿体征见 {{桶状胸}}、过清音、呼吸音减弱。\n3. 氧疗指导：鼻导管 {{低流量（1～2 L/min）、低浓度（25%～29%）持续吸氧}}，每日 {{≥ 15 h}}，目标 {{PaO₂ ≥ 60 mmHg 或 SaO₂ > 90%}}；防高浓度吸氧引起 {{呼吸中枢抑制}} 及 CO₂ 潴留加重。"
+  },
+  {
+    "id": "fm-en-asthma",
+    "chapter": "哮喘",
+    "tier": 60,
+    "qType": "英文命题 · 中文作答",
+    "question": "Describe the clinical manifestations and medication guidance for patients with Bronchial Asthma.",
+    "answer": "【题干破译】：简述 {{支气管哮喘}} 患者的临床表现及用药指导。\n\n1. 临床表现：\n• 典型症状：反复发作性伴有哮鸣音的 {{呼气性呼吸困难}}，常于 {{夜间及凌晨}} 发作或加重，可自行或用药缓解。\n• 典型体征：发作时双肺满布 {{哮鸣音}}、呼气延长；严重发作哮鸣音减弱/消失称 {{「沉默肺」}}（病情危重）。\n\n2. 用药指导：\n• 急性发作缓解首选：吸入 {{短效 β₂ 受体激动剂（SABA，如沙丁胺醇）}}，观察 {{心悸、骨骼肌震颤}}、低血钾。\n• 长期抗炎最有效：吸入 {{糖皮质激素（ICS）}}，每次吸入后立即 {{清水漱口并吐出}} 防口腔念珠菌感染与声嘶，不可自行停药。\n• 联用顺序：先吸 {{β₂ 受体激动剂}}，再吸 {{糖皮质激素}}；茶碱类静注须 {{缓慢推注（>10 min）}}。"
+  },
+  {
+    "id": "fm-en-rf",
+    "chapter": "呼衰/ARDS",
+    "tier": 60,
+    "qType": "英文命题 · 中文作答",
+    "question": "State the arterial blood gas (ABG) diagnostic criteria and oxygen therapy principles of Type I & Type II Respiratory Failure and ARDS.",
+    "answer": "【题干破译】：简述 {{Ⅰ型、Ⅱ型呼吸衰竭}} 与 {{急性呼吸窘迫综合征（ARDS）}} 的血气诊断标准及氧疗原则。\n\n1. 血气标准（海平面、静息、呼吸空气）：\n• Ⅰ型呼衰：{{PaO₂ < 60 mmHg}}，PaCO₂ 正常或降低（换气障碍）。\n• Ⅱ型呼衰：{{PaO₂ < 60 mmHg 且 PaCO₂ > 50 mmHg}}（肺泡通气不足）。\n• ARDS：{{氧合指数（PaO₂/FiO₂）≤ 300 mmHg}}（且排除心源性肺水肿）。\n\n2. 氧疗原则：\n• Ⅰ型呼衰 / ARDS：给予 {{高浓度吸氧（FiO₂ > 35% / 护理页 > 50%）}}，常用普通/非重吸面罩或机械通气（ARDS 可行 {{俯卧位}} 与 {{密闭式吸痰}}）。\n• Ⅱ型呼衰：给予 {{低浓度持续吸氧（FiO₂ < 35%）}}，目标维持 {{PaO₂ ≥ 60 mmHg 或 SaO₂ > 90%}}。"
+  },
+  {
+    "id": "fm-en-vocab",
+    "chapter": "总论",
+    "tier": 60,
+    "qType": "英文识词 · 英译中自测",
+    "question": "Identify the Chinese meanings of the following high-frequency respiratory terms (读英文，速答中文释义):",
+    "answer": "1. 高频症状与体征：\ncough {{咳嗽}}；expectoration {{咳痰}}；dyspnea {{呼吸困难}}；hemoptysis {{咯血}}；cyanosis {{发绀}}；wheezing {{哮鸣音}}。\n\n2. 高频疾病名：\nchronic bronchitis {{慢性支气管炎}}；emphysema {{肺气肿}}；bronchial asthma {{支气管哮喘}}；community-acquired pneumonia (CAP) {{社区获得性肺炎}}；pulmonary tuberculosis {{肺结核}}；primary bronchogenic carcinoma {{原发性支气管肺癌}}。\n\n3. 高频机制与护理术语：\nhypoventilation {{肺泡通气不足}}；diffusion abnormality {{弥散障碍}}；airway hyperresponsiveness (AHR) {{气道高反应性}}；mechanical ventilation {{机械通气}}；paraneoplastic syndrome {{副癌综合征}}；medication guidance {{用药指导}}；clinical manifestations {{临床表现}}。"
+  },
+  {
+    "id": "fm-zl-hemoptysis",
+    "chapter": "总论",
+    "tier": 60,
+    "qType": "简答 · 思考题",
+    "question": "如何判断咯血量？咯血窒息有哪些先兆表现？窒息时如何进行抢救配合？",
+    "answer": "1. 咯血量分级：\n• 少量：{{< 100 ml/d}}；中等量：{{100～500 ml/d}}；大量：{{> 500 ml/d 或 > 300 ml/次}}。\n\n2. 窒息先兆表现：\n咯血 {{突然减少或中止}}，表情紧张惊恐、大汗淋漓、{{双手乱抓或指喉头}}、发绀、呼吸音减弱、抽搐甚至呼吸心跳骤停。\n\n3. 窒息抢救配合：\n① 体位：立即置 {{头低脚高 45° 俯卧位，头偏向一侧}}。\n② 排血块：{{轻拍背部}} 迅速排出气道和口咽部血块，或直接刺激咽部咳出，必要时 {{吸痰管吸引}}。\n③ 给氧与通气：立即 {{高浓度吸氧}}，做好 {{气管插管或气管切开}} 准备配合。"
+  },
+  {
+    "id": "fm-zl-suction",
+    "chapter": "总论",
+    "tier": 60,
+    "qType": "简答 · 红字思考题",
+    "question": "简述机械吸痰的注意事项及胸部叩击的禁忌证与操作方法。",
+    "answer": "1. 机械吸痰注意事项（PPT标红）：\n• 每次吸痰时间 {{< 15 秒}}（防缺氧发绀），两次抽吸间隔 {{> 3 分钟}}。\n• 吸痰前、中、后 {{适当提高吸入氧浓度}}。\n• 动作迅速轻柔，严格 {{无菌操作}}，监测生命体征及 {{SpO₂}}。\n\n2. 胸部叩击：\n• 方法：侧卧或坐位，手呈 {{背隆掌空覆碗状}}，用手腕力量 {{由下而上、由外向内}} 叩击胸壁；每叶 {{1～3 分钟}}，频率 {{120～180 次/分}}；避免直接叩击裸露皮肤。\n• 禁忌证：{{未经引流的气胸}}、{{肋骨骨折}}、病理性骨折史、{{咯血}}、{{低血压}} 及 {{肺水肿}}。"
+  },
+  {
+    "id": "fm-zl-cough",
+    "chapter": "总论",
+    "tier": 80,
+    "qType": "简答 · 思考题",
+    "question": "如何指导患者进行有效咳嗽及自然咳痰法留取痰标本？",
+    "answer": "1. 深呼吸与有效咳嗽：\n• 适用神志清醒能配合者，取 {{坐位、身体适当前倾}}。\n• 先做深慢呼吸 {{5～6 次}}，深吸气后 {{屏气 3～5 秒}}，进行 {{2～3 次短促有力咳嗽}}，同时收缩腹肌（或手按上腹）。\n• 胸痛者保护伤口，或按医嘱用止痛剂 {{30 分钟后}} 咳嗽。\n\n2. 自然咳痰法留标本：\n• 尽量在 {{使用/更换抗生素前}} 采集。\n• {{晨起清水漱口}} 后，用力咳出 {{下呼吸道深部痰}}（普通细菌 {{> 1 ml}}，真菌 3～5 ml，分枝杆菌 5～10 ml）。"
+  },
+  {
+    "id": "fm-zl-drainage",
+    "chapter": "总论",
+    "tier": 80,
+    "qType": "简答 · 思考题",
+    "question": "简述体位引流的适应证、禁忌证、引流原则及时间要求。",
+    "answer": "1. 适应证：{{肺脓肿、支气管扩张}} 等大量痰液排出不畅者。\n2. 禁忌证：{{呼吸衰竭}}、明显呼吸困难发绀、{{近 1～2 周有大咯血史}}、严重心血管疾病或年老体弱不能耐受者。\n3. 引流原则：{{抬高患部，使引流支气管开口向下}}；顺序 {{先上叶、再下叶}}；引流前可予支气管舒张剂，引流中配合腹式呼吸与胸部叩击。\n4. 时间：{{饭前 1 h 或饭后 1～2 h}}（防呕吐误吸），{{晨起清醒后}} 效果最好；每次 {{15～20 min}}，每日 1～3 次；引流后漱口、听诊呼吸音评价效果。"
+  },
+  {
+    "id": "fm-copd-breath",
+    "chapter": "COPD",
+    "tier": 60,
+    "qType": "简答 · 红字思考题",
+    "question": "如何指导 COPD 患者进行正确的「缩唇腹式呼吸」功能锻炼？",
+    "answer": "1. 体位与手位：取 {{立位、平卧位或半卧位}}，两手分别放于 {{前胸部}} 和 {{上腹部}}。\n2. 吸气：闭嘴 {{经鼻深吸气}}，使 {{腹部凸起}}，感到腹部向上抬起（胸部尽量不动）。\n3. 呼气：用口 {{缩唇缓慢呼气}}（呈吹口哨状），同时 {{腹肌收缩}}，感到腹部下降。\n4. 关键参数：\n• 吸气与呼气时间比：{{1 : 2 或 1 : 3}}。\n• 呼气流量标准：能使距口唇 {{15～20 cm}} 处等高蜡烛火焰 {{倾斜而不熄灭}}。\n• 频次：每天训练 {{3～4 次}}，每次重复 {{8～10 次}}。"
+  },
+  {
+    "id": "fm-copd-ltot",
+    "chapter": "COPD",
+    "tier": 60,
+    "qType": "简答 · 红字思考题",
+    "question": "简述 COPD 长期家庭氧疗（LTOT）的指征、方法、目标及居家安全指导。",
+    "answer": "1. 氧疗指征：\n• {{PaO₂ < 55 mmHg}} 或 {{SaO₂ < 88%}}；\n• 或 PaO₂ {{55～60 mmHg}} / SaO₂ < 89%，并伴有 {{肺动脉高压、心力衰竭、水肿或红细胞增多症}}。\n\n2. 方法与目标：\n• 鼻导管低流量 {{1～2 L/min}}、低浓度持续吸氧，每天 {{≥ 15 小时}}（睡眠时不可停）。\n• 目标：使 {{PaO₂ ≥ 60 mmHg}} 和（或）{{SaO₂ > 90%}}。\n\n3. 家庭氧疗安全指导：\n• 供氧装置周围 {{严禁烟火}}；\n• 氧疗装置 {{定期更换、清洁、消毒}}；\n• 监测氧流量，{{防止随意调高氧流量}}。"
+  },
+  {
+    "id": "fm-copd-pft",
+    "chapter": "COPD",
+    "tier": 80,
+    "qType": "简答 · 思考题",
+    "question": "COPD 患者肺功能检查有哪些典型表现？如何综合评估稳定期严重程度？",
+    "answer": "1. 肺功能检查表现（阻塞性通气功能障碍）：\n• 吸入支气管舒张剂后，{{FEV₁/FVC < 70%}} 且 {{FEV₁ < 80% 预计值}}，确定存在 {{不完全可逆的气流受限}}（诊断必备）。\n• {{FEV₁/FVC}} 是评价气流受限的敏感指标；{{FEV₁% 预计值}} 是评估 COPD 严重度的良好指标。\n• 肺过度充气表现：TLC、FRC、RV 及 {{RV/TLC（>40%）}} 增高，VC 降低。\n\n2. 稳定期综合评估 3 维度（PPT标红）：\n① {{症状评估}}（mMRC 呼吸困难问卷 0～4 级）；\n② {{肺功能评估}}（GOLD 1～4 级）；\n③ {{急性加重风险评估}}（上一年 ≥2 次急性加重或 FEV₁ < 50% 预计值提示高风险）。"
+  },
+  {
+    "id": "fm-as-mdi",
+    "chapter": "哮喘",
+    "tier": 60,
+    "qType": "简答 · 思考题",
+    "question": "如何指导哮喘患者正确使用定量雾化吸入器（MDI）及干粉吸入器（准纳器/都保）？两种吸入药先后顺序如何？",
+    "answer": "1. 定量雾化吸入器（MDI）步骤：\n① 打开盖子，{{用力摇匀}}；\n② {{深呼气}} 至残气位；\n③ 双唇包住喷嘴，{{经口缓慢深吸气}} 的同时按压喷药；\n④ 吸气末 {{屏气 10 秒}} 后缓慢呼气；\n⑤ 如需再次吸入，间隔 {{3 分钟}}；儿童/重症可加用 {{储药罐}}。\n\n2. 干粉吸入器（如舒利迭准纳器）：\n• {{不可摇匀！}}推开滑动杆至「咔哒」声 → 深呼气（不对吸嘴呼）→ {{深长平稳吸气}} → 屏气约 10 秒 → 用后立即 {{清水漱口并吐出}}。\n\n3. 联用顺序：一般先吸入 {{β₂ 受体激动剂}}（舒张支气管），再吸入 {{糖皮质激素（ICS）}}。"
+  },
+  {
+    "id": "fm-as-pef",
+    "chapter": "哮喘",
+    "tier": 80,
+    "qType": "简答 · 思考题",
+    "question": "如何指导哮喘患者正确使用峰流速仪（PEF）并进行自我监测分区管理？",
+    "answer": "1. 使用方法：\n• 取 {{站立位}}，将游标归零，{{深吸一口气}}；\n• 用唇齿包住口含器，以 {{最快速度、最有力的一次呼气}} 吹动游标；\n• 每日早晚测定 {{2 次（7 AM、7 PM）}}，记好哮喘日记。\n\n2. 三区管理标准（与个人最佳值/预计值比较）：\n• {{80%～100%}}：安全区（绿区），哮喘控制理想（每日昼夜变异率 ≤10%）；\n• {{50%～80%}}：警告区（黄区），提示哮喘加重，需 {{及时调整治疗方案}}；\n• {{< 50%}}：危险区（红区），须 {{立即前往医院就诊}}。"
+  },
+  {
+    "id": "fm-as-drug",
+    "chapter": "哮喘",
+    "tier": 80,
+    "qType": "简答 · 用药护理",
+    "question": "简述支气管哮喘使用茶碱类药物、β₂ 受体激动剂及糖皮质激素的用药护理要点。",
+    "answer": "1. 茶碱类（氨茶碱）：\n• 治疗量与中毒量接近，静注须稀释后 {{缓慢推注（>10 分钟）}}，每日注射量 {{≤ 1 g}}；\n• 监测有效血药浓度 {{6～15 μg/ml}}；观察 {{心律失常、血压下降、尿量增多、抽搐}} 等中毒反应；\n• 缓释片（舒弗美）须 {{整片吞服，不可嚼服}}；慎与 {{西咪替丁、大环内酯类、喹诺酮类}} 合用。\n\n2. β₂ 受体激动剂：不宜长期单一大量使用；观察 {{心悸、骨骼肌震颤、低血钾}}；静滴控速 2～4 μg/min。\n\n3. 糖皮质激素：吸入后立刻 {{清水漱口}} 防 {{口腔念珠菌感染}} 和声嘶；口服宜 {{饭后服}}；{{不得自行减量或停药}}。"
+  },
+  {
+    "id": "fm-as-trigger",
+    "chapter": "哮喘",
+    "tier": 80,
+    "qType": "简答 · 健康指导",
+    "question": "如何对支气管哮喘患者进行避免诱因的健康指导？",
+    "answer": "1. 过敏原隔离：室内不摆花草、不铺地毯、{{不养宠物}}，避免皮毛/羽绒/蚕丝织物；戴口罩/围巾防 {{花粉及冷空气}} 刺激。\n2. 饮食忌口：避免鱼、虾、蟹、蛋、奶等易致敏 {{异体蛋白}}，忌硬、冷、油煎食物，戒烟酒。\n3. 禁用诱发药物：避免使用 {{阿司匹林}} 及 {{β 受体阻滞剂（如普萘洛尔）}}。\n4. 生活与情绪：避免刺激性气体、呼吸道感染、过度劳累、精神刺激、剧烈运动及 {{大笑/大哭/大喊}} 等过度换气动作；缓解期适度耐寒与耐力锻炼。"
+  },
+  {
+    "id": "fm-pn-care",
+    "chapter": "肺炎",
+    "tier": 60,
+    "qType": "简答 · 思考题",
+    "question": "简述肺炎抗生素治疗有效的评价标准，以及肺炎患者高热、胸痛、咳嗽的护理措施。",
+    "answer": "1. 抗生素治疗有效标准：\n抗生素治疗 {{48～72 小时}} 后评价，有效表现为 {{体温下降}}、{{临床症状改善}}、{{白细胞（WBC）下降或恢复正常}}。\n\n2. 症状与一般护理：\n• 高热：首选 {{物理降温}}（防药物退热大汗虚脱），做好口腔与皮肤护理。\n• 胸痛：取 {{患侧卧位}} 以减少胸廓活动、减轻疼痛。\n• 咳嗽咳痰：多饮水（{{1～2 L/d}}）稀释痰液，促进排痰，剧咳者 {{禁用吗啡镇咳}}。\n• 饮食休息：高热量、高蛋白、高维生素饮食；急性期卧床，热退后尽早下床活动；密切监测生命体征、意识、{{尿量}} 警惕休克。"
+  },
+  {
+    "id": "fm-tb-chemo",
+    "chapter": "肺结核",
+    "tier": 60,
+    "qType": "简答 · 思考题",
+    "question": "简述肺结核化学治疗的五大原则及五种一线抗结核药物（H/R/S/Z/E）的主要不良反应与护理观察。",
+    "answer": "1. 化疗五原则：{{早期}}（确诊即治）、{{联合}}（两种以上，增效并 {{防耐药}}）、{{适量}}、{{规律}}、{{全程}}（配合 {{DOTS}} 督导管理）。\n\n2. 五大一线药不良反应：\n• {{异烟肼（H）}}：{{周围神经炎}}、肝损害（避与抗酸药同服）；\n• {{利福平（R）}}：{{肝功能损害、过敏反应}}、体液呈 {{橘黄色}}（加速避孕药/茶碱/抗凝药代谢）；\n• {{链霉素（S）}}：{{听力障碍、眩晕}}、肾损害（用药前后 1～2 月查听力）；\n• {{吡嗪酰胺（Z）}}：胃肠不适、肝损害、{{高尿酸血症、关节痛}}；\n• {{乙胺丁醇（E）}}：{{视神经炎}}（用药前后 1～2 月查视力及辨色力）。\n提示：出现不良反应须及时联系医生，{{绝不自行停药}}。"
+  },
+  {
+    "id": "fm-tb-iso",
+    "chapter": "肺结核",
+    "tier": 60,
+    "qType": "简答 · 思考题",
+    "question": "如何指导痰菌阳性的肺结核患者做好切断传播途径的隔离消毒及正确留取痰标本？",
+    "answer": "1. 切断传播途径：\n• 实施 {{呼吸道隔离}}，保持居室通风干燥，咳嗽打喷嚏掩口鼻，严禁随地吐痰。\n• 痰液处理：将痰吐于纸巾中 {{直接焚烧}}（最简便有效）。\n• 物品消毒：餐具 {{煮沸消毒（≥5 min）}}；被褥、书籍在烈日下 {{暴晒 6 小时以上}}；紫外线照射 30 min。\n• 解除隔离参考：痰涂阴性且有效抗结核治疗 {{4 周以上}}。\n\n2. 痰标本留取规范：\n• 咳痰前 {{清水漱口数次}}；无痰者用 {{高渗盐水雾化导痰}}。\n• 初诊留取至少 {{3 份}}：{{清晨痰、夜间痰、即时痰}}（夜间无痰者在留清晨痰后 {{2～3 h}} 再留 1 份）；复诊留 {{2 份}}；{{2 小时内送检}}。"
+  },
+  {
+    "id": "fm-tb-ppd",
+    "chapter": "肺结核",
+    "tier": 80,
+    "qType": "简答 · 思考题",
+    "question": "如何进行结核菌素试验（PPD）？如何判读结果及其阴、阳性临床意义？",
+    "answer": "1. 操作与测量方法：\n• 在 {{左前臂屈侧中部}} 皮内注射 PPD 0.1 ml（{{5 IU}}）。\n• 注射后 {{48～72 小时}} 测量局部 {{皮肤硬结直径}} [（横径+纵径）/2]（不测红晕）。\n\n2. 结果判读：\n• {{≤ 4 mm}} 阴性；{{5～9 mm}} 弱阳性；{{10～19 mm}} 阳性；{{≥ 20 mm}} 或局部有水疱、淋巴管炎为 {{强阳性}}。\n\n3. 临床意义：\n• 阳性：仅提示 {{曾受结核菌感染}}，不一定是病人；{{强阳性}} 提示为 {{活动性肺结核}}（3 岁以下强阳性或 2 年内由 <10 mm 增至 >10 mm 且增幅 >6 mm 为新近活动感染）。\n• 阴性：①未感染 ②感染后 {{4～8 周内}}（变态反应前期）③免疫力低下/受抑制者。"
+  },
+  {
+    "id": "fm-rf-ards",
+    "chapter": "呼衰/ARDS",
+    "tier": 80,
+    "qType": "简答 · ARDS核心",
+    "question": "简述 ARDS 的四大诊断标准、氧合指数分级及核心护理要点。",
+    "answer": "1. ARDS 诊断标准（4条）：\n① 有明确致病因素且在 {{1 周内}} 出现急性或进展性呼吸困难；\n② 胸片/CT 示 {{两肺浸润阴影}}（不能完全用胸水、肺不张、结节解释）；\n③ 呼衰不能完全用 {{心力衰竭或液体负荷过重}} 解释（PCWP < 12 mmHg）；\n④ 低氧血症：{{氧合指数（PaO₂/FiO₂）≤ 300 mmHg}}。\n\n2. 严重度分级：轻度 {{200～300}}；中度 {{100～200}}；重度 {{≤ 100 mmHg}}。\n\n3. 核心护理要点：\n• 体位：可采取 {{俯卧位}} 通气改善氧合；\n• 氧疗与通气：{{高浓度吸氧（FiO₂ > 50%）}}、普通/非重吸面罩或机械通气（PEEP）；\n• 吸痰：宜采用 {{密闭式吸痰}}；\n• 预防谵妄与虚弱：执行 {{ABCDEF 集束化}} 护理。"
+  },
+  {
+    "id": "fm-mv-care",
+    "chapter": "机械通气",
+    "tier": 60,
+    "qType": "简答 · 红字重点",
+    "question": "简述有创机械通气的气道管理核心参数及呼吸机高、低压报警的常见原因。",
+    "answer": "1. 气道管理三大参数：\n• 气道吸引：吸痰前后予高浓度氧（{{FiO₂ > 70%}}）吸入 {{2 分钟}}；每次吸痰时间 {{不超过 15 秒}}。\n• 温化与湿化：吸入气温度 {{37 ℃}}，相对湿度 {{100%}}。\n• 气囊管理：气囊压维持 {{20～30 cmH₂O}}，及时清除 {{气囊上滞留物}}；妥善固定防脱管，及时倾倒积水防误吸。\n\n2. 呼吸机报警原因（PPT标红，严禁关闭报警）：\n• 高压报警：{{咳嗽、痰液过多或黏稠、气道阻塞、输入气体管道扭曲受压}}、支气管痉挛。\n• 低压报警：{{气体管道脱落或衔接不紧、气囊漏气或充盈不足、非计划拔管}}。"
+  },
+  {
+    "id": "fm-mv-intubate",
+    "chapter": "机械通气",
+    "tier": 80,
+    "qType": "简答 · 操作配合",
+    "question": "护士在进行气管插管配合时有哪些关键要点？如何判断插管位置是否正确？",
+    "answer": "1. 准备与配合要点：\n• 体位：床头移开距墙 {{60～80 cm}}，平卧、{{去枕后仰}}。\n• 监测：持续监测生命体征、氧合与心律，分泌物多时及时吸痰。\n• 超时红线：若插管时间 {{> 30 秒}} 未成功，应 {{暂停插管}}，改用 {{简易呼吸器通气}} 供氧后再试。\n\n2. 判断插管位置正确的方法：\n• 听诊：先听胃部有无 {{气过水声}}（排除误入食管），再听诊 {{双肺呼吸音是否对称}}；\n• 监测 {{呼出气 CO₂ 波形}} 及床边 {{X 线胸片}}。\n• 固定：测量并记录 {{插管末端到门齿的距离}}。"
+  },
+  {
+    "id": "fm-lc-pain",
+    "chapter": "肺癌",
+    "tier": 60,
+    "qType": "简答 · 思考题",
+    "question": "简述肺癌患者疼痛的数字评分分级（NRS）及 WHO 癌痛三阶梯止痛药物护理原则。",
+    "answer": "1. 疼痛数字评估分级（NRS，PPT标准）：\n• {{0 分}}：无痛；{{1～4 分}}：轻微疼痛；{{5～6 分}}：中度疼痛；{{7～9 分}}：严重疼痛；{{10 分}}：无法忍受的剧烈疼痛。\n\n2. WHO 止痛给药原则：\n• {{尽量口服给药}}；{{按时给药}}（维持稳定血药浓度，不可刻意少给控量）；{{按阶梯给药}}；{{个体化用药}}；注意具体细节。\n\n3. 三阶梯用药：\n• 第一阶梯（轻度）：{{非阿片类（NSAIDs，如阿司匹林、布洛芬）}} ± 辅助药；\n• 第二阶梯（中度）：{{弱阿片类（如可待因）}} ± 第一阶梯；\n• 第三阶梯（重度）：{{强阿片类（如吗啡控释片、羟考酮、芬太尼透皮贴）}} ± 第一阶梯。"
+  },
+  {
+    "id": "fm-lc-manifest",
+    "chapter": "肺癌",
+    "tier": 80,
+    "qType": "简答 · 思考题",
+    "question": "简述原发性支气管肺癌的四大类临床表现（原发、胸内压迫、胸外转移、副癌综合征）。",
+    "answer": "1. 原发肿瘤表现：{{阵发性刺激性呛咳/带金属音}}、{{持续痰中带血或咯血}}、气短喘鸣、发热、体重下降。\n2. 肺外胸内扩展压迫：\n• 压迫喉返神经 → {{声音嘶哑}}；压迫食管 → 吞咽困难；累及胸膜 → 胸痛、血性胸腔积液；\n• 压迫上腔静脉 → {{上腔静脉阻塞综合征}}（头面颈及上胸部静脉曲张和水肿）；\n• 肺尖癌压迫颈交感神经 → {{Horner 综合征}}（病侧眼睑下垂、瞳孔缩小、眼球内陷、同侧无汗）。\n3. 胸外转移：中枢神经、骨、肝/腹、淋巴结（转移倾向：{{小细胞 > 大细胞 > 腺癌 > 鳞癌}}）。\n4. 副癌综合征：杵状指/肥大性骨关节病、Cushing 综合征、SIADH、神经肌肉综合征、类癌综合征、{{高钙血症}}。"
+  }
+];
+    const POISON_QUIZ = [
+  {
+    "id": "pq-zl-1",
+    "chapter": "总论",
+    "tier": 60,
+    "tag": "毒药对比 · 呼吸困难",
+    "question": "患者出现吸气显著费力，伴「三凹征」及高调吸气性喉鸣，最常见于下列哪种情况？",
+    "options": [
+      "支气管哮喘急性发作",
+      "慢性阻塞性肺气肿",
+      "喉头水肿或上呼吸道异物梗阻",
+      "大量胸腔积液",
+      "重症肺炎"
+    ],
+    "answer": 2,
+    "compare": [
+      [
+        "吸气性呼吸困难",
+        "三凹征 + 吸气性喉鸣 → 喉头水肿、上气道梗阻"
+      ],
+      [
+        "呼气性呼吸困难",
+        "呼气延长 + 哮鸣音 → 支气管哮喘、COPD"
+      ],
+      [
+        "混合性呼吸困难",
+        "吸呼均费力浅快 → 重症肺炎、大量胸水、气胸"
+      ]
+    ]
+  },
+  {
+    "id": "pq-zl-2",
+    "chapter": "总论",
+    "tier": 60,
+    "tag": "毒药对比 · 咯血分级",
+    "question": "下列哪项符合「大量咯血」的临床判断标准？",
+    "options": [
+      "每日咯血量 < 100 ml",
+      "每日咯血量 100～300 ml",
+      "每日咯血量 100～500 ml",
+      "每日咯血量 > 500 ml 或一次 > 300 ml",
+      "每日咯血量 > 1000 ml"
+    ],
+    "answer": 3,
+    "compare": [
+      [
+        "少量咯血",
+        "< 100 ml/d"
+      ],
+      [
+        "中等量咯血",
+        "100～500 ml/d"
+      ],
+      [
+        "大量咯血",
+        "> 500 ml/d 或一次 > 300 ml"
+      ]
+    ]
+  },
+  {
+    "id": "pq-zl-3",
+    "chapter": "总论",
+    "tier": 60,
+    "tag": "毒药对比 · 窒息体位",
+    "question": "大咯血患者突发咯血中止、面色发绀、双手抓喉等窒息表现时，应立即采取的抢救体位是？",
+    "options": [
+      "端坐位，双腿下垂",
+      "仰卧中凹位",
+      "健侧卧位",
+      "头低脚高 45° 俯卧位，头偏向一侧",
+      "半坐卧位"
+    ],
+    "answer": 3,
+    "compare": [
+      [
+        "咯血窒息抢救",
+        "头低脚高 45° 俯卧位，头偏向一侧（速排血块）"
+      ],
+      [
+        "大咯血未窒息",
+        "患侧卧位（防血流入健肺）"
+      ],
+      [
+        "休克 / 急性哮喘",
+        "休克取仰卧中凹位；哮喘发作取端坐位"
+      ]
+    ]
+  },
+  {
+    "id": "pq-zl-4",
+    "chapter": "总论",
+    "tier": 60,
+    "tag": "毒药对比 · 胸部叩击",
+    "question": "关于胸部叩击排痰的操作方法与禁忌证，下列说法错误的是？",
+    "options": [
+      "手呈背隆掌空覆碗状，用手腕力量叩击",
+      "顺序为由下而上、由外向内，每叶 1～3 min",
+      "叩击频率为 120～180 次/分",
+      "应直接叩击患者裸露皮肤以增强震动效果",
+      "禁用于未经引流的气胸、肋骨骨折、咯血及肺水肿"
+    ],
+    "answer": 3,
+    "compare": [
+      [
+        "皮肤保护",
+        "避免直接叩击裸露皮肤（须隔单层薄衣/毛巾）"
+      ],
+      [
+        "方向与频率",
+        "由下而上、由外向内；120～180 次/分，每叶 1～3 min"
+      ],
+      [
+        "绝对禁忌",
+        "未引流气胸、肋骨骨折、咯血、低血压、肺水肿"
+      ]
+    ]
+  },
+  {
+    "id": "pq-zl-5",
+    "chapter": "总论",
+    "tier": 80,
+    "tag": "毒药对比 · 体征鉴别",
+    "question": "查体见患侧呼吸运动减弱、触觉语颤消失、气管向「患侧」移位、叩诊浊音或实音、呼吸音消失，最可能的病变是？",
+    "options": [
+      "大叶性肺炎",
+      "肺不张",
+      "气胸",
+      "胸腔积液",
+      "阻塞性肺气肿"
+    ],
+    "answer": 1,
+    "compare": [
+      [
+        "肺不张",
+        "气管向「患侧」移位 + 语颤消失 + 浊/实音"
+      ],
+      [
+        "气胸 / 胸腔积液",
+        "气管向「健侧」移位（气胸鼓音；胸水浊音）"
+      ],
+      [
+        "大叶性肺炎 / 肺气肿",
+        "气管居中（肺炎语颤↑浊音；肺气肿语颤↓过清音）"
+      ]
+    ]
+  },
+  {
+    "id": "pq-zl-6",
+    "chapter": "总论",
+    "tier": 80,
+    "tag": "毒药对比 · 体位引流",
+    "question": "下列关于体位引流的护理指导，不正确的是？",
+    "options": [
+      "原则为抬高患部，使引流支气管开口向下",
+      "宜在饭前 1 h 或饭后 1～2 h 进行，晨起效果最好",
+      "每次引流 15～20 min，每日 1～3 次",
+      "近 1 周有大咯血史者可通过体位引流排出陈旧血块",
+      "多部位病变时先引流上叶，再引流下叶"
+    ],
+    "answer": 3,
+    "compare": [
+      [
+        "体位引流禁忌",
+        "近 1～2 周大咯血史、呼吸衰竭、明显呼吸困难发绀"
+      ],
+      [
+        "引流原则",
+        "抬高患部、支气管开口向下；先上叶再下叶"
+      ],
+      [
+        "最佳时机",
+        "饭前 1 h 或饭后 1～2 h，晨起清醒后效果最佳"
+      ]
+    ]
+  },
+  {
+    "id": "pq-zl-7",
+    "chapter": "总论",
+    "tier": 80,
+    "tag": "毒药对比 · 痰标本",
+    "question": "行自然咳痰法留取痰标本做病原微生物培养时，下列操作不妥的是？",
+    "options": [
+      "尽可能在使用或更换抗生素前采集",
+      "晨起先清水漱口，再用力咳出深部痰",
+      "普通细菌感染留痰量应 > 1 ml",
+      "分枝杆菌检查留痰量应为 5～10 ml",
+      "为减少污染可先用抗生素 1 天后再留痰"
+    ],
+    "answer": 4,
+    "compare": [
+      [
+        "采集时机",
+        "务必在使用或更换抗生素前留取（防假阴性）"
+      ],
+      [
+        "留取量",
+        "普通细菌 >1 ml；真菌/寄生虫 3～5 ml；分枝杆菌 5～10 ml"
+      ],
+      [
+        "血培养对比",
+        "寒战发热初起用抗菌药前，不同穿刺点采 2～3 套"
+      ]
+    ]
+  },
+  {
+    "id": "pq-zl-8",
+    "chapter": "总论",
+    "tier": 90,
+    "tag": "毒药对比 · 肺功能",
+    "question": "与阻塞性通气功能障碍（COPD）相比，限制性通气功能障碍（如肺间质纤维化）最特征的肺功能改变是？",
+    "options": [
+      "FEV₁/FVC 明显降低，TLC 增高",
+      "VC、RV、TLC 均降低，FEV₁/FVC 正常或增高",
+      "RV 和 RV/TLC 显著增高",
+      "仅 FEV₁/FVC 降低，其余正常",
+      "TLC 增高，VC 正常"
+    ],
+    "answer": 1,
+    "compare": [
+      [
+        "限制性（纤维化）",
+        "VC ↓、RV ↓、TLC ↓，FEV₁/FVC 正常或 ↑"
+      ],
+      [
+        "阻塞性（COPD）",
+        "FEV₁/FVC ↓（<70%），RV/TLC ↑，TLC/RV 正常或 ↑"
+      ],
+      [
+        "血气正常值",
+        "pH 7.35～7.45，PaO₂ 80～100，PaCO₂ 35～45 mmHg"
+      ]
+    ]
+  },
+  {
+    "id": "pq-copd-1",
+    "chapter": "COPD",
+    "tier": 60,
+    "tag": "课后原题 · 诊断必备",
+    "question": "诊断慢性阻塞性肺疾病的必备条件是",
+    "options": [
+      "气道炎症",
+      "气道高反应",
+      "完全可逆性气流受限",
+      "不完全可逆性气流受限",
+      "广泛多变的可逆性气流受限"
+    ],
+    "answer": 3,
+    "compare": [
+      [
+        "COPD",
+        "不完全可逆性气流受限（进行性发展）"
+      ],
+      [
+        "支气管哮喘",
+        "多变、可逆性气流受限（不属于 COPD）"
+      ]
+    ]
+  },
+  {
+    "id": "pq-copd-2",
+    "chapter": "COPD",
+    "tier": 60,
+    "tag": "课后原题 · 慢支时间",
+    "question": "以下符合慢性支气管炎诊断标准的是",
+    "options": [
+      "每年咳嗽咳痰1个月以上,连续2年或以上,排除其他已知原因的慢性咳嗽",
+      "每年咳嗽咳痰2个月以上,连续2年或以上,排除其他已知原因的慢性咳嗽",
+      "每年咳嗽咳痰3个月以上,连续2年或以上,排除其他已知原因的慢性咳嗽",
+      "每年咳嗽咳痰3个月以上,连续3年或以上,排除其他已知原因的慢性咳嗽",
+      "每年咳嗽咳痰6个月以上,连续3年或以上,排除其他已知原因的慢性咳嗽"
+    ],
+    "answer": 2,
+    "compare": [
+      [
+        "慢支诊断标准",
+        "每年发病持续 ≥3 个月，连续 ≥2 年"
+      ],
+      [
+        "必备前提",
+        "排除具有咳嗽咳痰喘息的其他已知疾病"
+      ]
+    ]
+  },
+  {
+    "id": "pq-copd-3",
+    "chapter": "COPD",
+    "tier": 60,
+    "tag": "课后原题 · 标志症状",
+    "question": "慢性阻塞性肺疾病最有标志性的症状是",
+    "options": [
+      "突然出现呼吸困难",
+      "夜间阵发性呼吸困难",
+      "逐渐加重的呼吸困难,尤以活动后为著",
+      "紫绀",
+      "咳嗽、咳痰"
+    ],
+    "answer": 2,
+    "compare": [
+      [
+        "标志性症状",
+        "逐渐加重的呼吸困难（尤以活动后为著）"
+      ],
+      [
+        "首发症状",
+        "慢性咳嗽（晨间明显，冬春加重）"
+      ]
+    ]
+  },
+  {
+    "id": "pq-copd-4",
+    "chapter": "COPD",
+    "tier": 60,
+    "tag": "课后原题 · 典型体征",
+    "question": "慢性阻塞性肺气肿最有标志性的体征是",
+    "options": [
+      "扁平胸",
+      "桶状胸",
+      "口唇紫绀",
+      "肺部叩诊呈鼓音",
+      "触觉语颤增强"
+    ],
+    "answer": 1,
+    "compare": [
+      [
+        "肺气肿视诊",
+        "桶状胸（胸廓前后径增大、肋间隙增宽）"
+      ],
+      [
+        "触叩听",
+        "语颤减弱、叩诊过清音、呼吸音减弱、呼气延长"
+      ]
+    ]
+  },
+  {
+    "id": "pq-copd-5",
+    "chapter": "COPD",
+    "tier": 60,
+    "tag": "课后原题 · 肺功能金标",
+    "question": "下列各项检查对诊断慢性阻塞性肺疾病最有意义的是",
+    "options": [
+      "体格检查有桶状胸",
+      "心电图呈低电压",
+      "胸部X线示肺部透亮度增加、肋间隙增宽",
+      "血气分析示PaO2<60mmHg,PaCO2>50mmHg",
+      "吸入支气管舒张药后,FEV1/FVC<70%"
+    ],
+    "answer": 4,
+    "compare": [
+      [
+        "确诊 COPD",
+        "吸入舒张剂后 FEV₁/FVC < 70%（必备）"
+      ],
+      [
+        "严重度分级",
+        "依据 FEV₁ 占预计值%（GOLD 1～4 级）"
+      ]
+    ]
+  },
+  {
+    "id": "pq-copd-6",
+    "chapter": "COPD",
+    "tier": 60,
+    "tag": "课后原题 · LTOT时长",
+    "question": "稳定期慢阻肺患者进行家庭氧疗,每日应吸氧多少时间",
+    "options": [
+      "5~10h",
+      "不少于12h",
+      "不少于15h",
+      "不少于20h",
+      "间歇吸氧"
+    ],
+    "answer": 2,
+    "compare": [
+      [
+        "稳定期 LTOT",
+        "1～2 L/min 低流量，每日不少于 15 h"
+      ],
+      [
+        "氧疗目标",
+        "PaO₂ ≥ 60 mmHg 和（或）SaO₂ > 90%"
+      ]
+    ]
+  },
+  {
+    "id": "pq-copd-7",
+    "chapter": "COPD",
+    "tier": 60,
+    "tag": "课后原题 · 缩唇呼吸",
+    "question": "患者男,75, 反复咳嗽、咳痰20年,诊断为COPD。护士指导其进行缩唇呼吸锻炼,吸气和呼气时间比应为",
+    "options": [
+      "<1∶1",
+      "1∶1或1∶2",
+      "1∶2或1∶3",
+      ">1∶3",
+      ">1∶5"
+    ],
+    "answer": 2,
+    "compare": [
+      [
+        "吸呼时间比",
+        "1 : 2 或 1 : 3（经鼻吸、缩唇缓呼）"
+      ],
+      [
+        "蜡烛检验",
+        "距口唇 15～20 cm 火焰倾斜而不熄灭"
+      ]
+    ]
+  },
+  {
+    "id": "pq-copd-8",
+    "chapter": "COPD",
+    "tier": 60,
+    "tag": "课后原题 · 呼吸锻炼",
+    "question": "患者男性,75岁,诊断为COPD30年,现为稳定期,指导其进行呼吸功能锻炼的正确方法为",
+    "options": [
+      "加强胸式呼吸,经鼻用力吸气后快速呼气",
+      "加强胸式呼吸,经鼻吸气后,经口快速呼气",
+      "加强腹式呼吸,经鼻深吸,经口缓呼,呼气时缩唇",
+      "加强腹式呼吸,经鼻吸气,经口快速呼气",
+      "同时加强胸式呼吸和腹式呼吸"
+    ],
+    "answer": 2,
+    "compare": [
+      [
+        "正确方式",
+        "腹式呼吸 + 经鼻深吸 + 经口缩唇缓呼"
+      ],
+      [
+        "忌快速呼气",
+        "缩唇增外口阻力，防小气道过早陷闭"
+      ]
+    ]
+  },
+  {
+    "id": "pq-copd-9",
+    "chapter": "COPD",
+    "tier": 80,
+    "tag": "课后原题 · 家庭氧疗",
+    "question": "患者女,70岁,有COPD病史20年。护士指导其进行家庭内氧疗正确的是",
+    "options": [
+      "为防止氧中毒,患者不需吸氧",
+      "以循序渐进的原则,逐渐延长用氧时间和吸氧量",
+      "运动时应适当吸氧,休息时不需吸氧",
+      "昼夜持续低流量吸氧至少15小时以上",
+      "吸氧方式只能是鼻导管吸氧"
+    ],
+    "answer": 3,
+    "compare": [
+      [
+        "正确做法",
+        "昼夜持续低流量吸氧 ≥ 15 h/d（睡眠不中断）"
+      ],
+      [
+        "绝对禁止",
+        "不可随意调高氧流量；装置周围严禁烟火"
+      ]
+    ]
+  },
+  {
+    "id": "pq-copd-10",
+    "chapter": "COPD",
+    "tier": 80,
+    "tag": "课后原题 · 锻炼陷阱",
+    "question": "患者,男性,70岁,有COPD病史10年。护士对其进行缩唇腹式呼吸训练指导,下列不妥的是",
+    "options": [
+      "必须取坐位练习",
+      "用鼻吸气,经口缩唇缓慢呼气",
+      "吸气时腹部鼓起",
+      "呼气时腹部收缩",
+      "每天练习3-4次,每次重复8-10次"
+    ],
+    "answer": 0,
+    "compare": [
+      [
+        "允许体位",
+        "立位、平卧位或半卧位均可（并非必须坐位）"
+      ],
+      [
+        "标准频次",
+        "每日 3～4 次，每次重复 8～10 次；吸鼓呼收"
+      ]
+    ]
+  },
+  {
+    "id": "pq-as-1",
+    "chapter": "哮喘",
+    "tier": 60,
+    "tag": "课后原题 · 哮喘特征",
+    "question": "支气管哮喘的特征不包括",
+    "options": [
+      "气道慢性炎症",
+      "气道高反应性",
+      "持续存在的气流受限",
+      "多变可逆的气流受限",
+      "气道重塑"
+    ],
+    "answer": 2,
+    "compare": [
+      [
+        "哮喘 4 特征",
+        "气道慢性炎症、AHR、多变可逆气流受限、气道重塑"
+      ],
+      [
+        "持续气流受限",
+        "属于 COPD 特征，不属于哮喘典型特征"
+      ]
+    ]
+  },
+  {
+    "id": "pq-as-2",
+    "chapter": "哮喘",
+    "tier": 60,
+    "tag": "课后原题 · 典型症状",
+    "question": "支气管哮喘的主要临床表现是",
+    "options": [
+      "伴有哮鸣音的吸气性呼吸困难",
+      "伴有哮鸣音的呼气性呼吸困难",
+      "伴有湿啰音的吸气性呼吸困难",
+      "伴有湿啰音的呼气性呼吸困难",
+      "突然发作的持续性呼吸困难"
+    ],
+    "answer": 1,
+    "compare": [
+      [
+        "哮喘典型表现",
+        "反复发作性伴有哮鸣音的呼气性呼吸困难"
+      ],
+      [
+        "吸气性困难",
+        "见于上气道梗阻（喉头水肿、异物），伴三凹征"
+      ]
+    ]
+  },
+  {
+    "id": "pq-as-3",
+    "chapter": "哮喘",
+    "tier": 60,
+    "tag": "课后原题 · 典型体征",
+    "question": "支气管哮喘发作时肺部典型体征是",
+    "options": [
+      "两肺满布哮鸣音",
+      "两肺满布湿啰音",
+      "干湿性啰音同时存在",
+      "两肺语颤增强",
+      "两肺听到支气管呼吸音"
+    ],
+    "answer": 0,
+    "compare": [
+      [
+        "发作时",
+        "双肺满布呼气相为主的哮鸣音，呼气延长"
+      ],
+      [
+        "危重警示",
+        "哮鸣音减弱甚至消失称「沉默肺」"
+      ]
+    ]
+  },
+  {
+    "id": "pq-as-4",
+    "chapter": "哮喘",
+    "tier": 80,
+    "tag": "课后原题 · 可变气流",
+    "question": "下列哪项肺功能检查结果不能说明出现可变气流受限",
+    "options": [
+      "支气管激发试验阳性",
+      "支气管舒张试验阳性",
+      "PEF平均每天变异率>10%",
+      "PEF周变异率>20%",
+      "FEV1/FVC<70%"
+    ],
+    "answer": 4,
+    "compare": [
+      [
+        "可变气流 3 项",
+        "激发试验(+)、舒张试验(+)、PEF日变异>10%/周>20%"
+      ],
+      [
+        "FEV₁/FVC<70%",
+        "仅提示存在阻塞/气流受限，不能说明可变性"
+      ]
+    ]
+  },
+  {
+    "id": "pq-as-5",
+    "chapter": "哮喘",
+    "tier": 80,
+    "tag": "课后原题 · PEF监测",
+    "question": "下列哪项肺功能改变能提示支气管哮喘的发作",
+    "options": [
+      "呼气峰流速值(PEF)显著减少",
+      "肺活量减少",
+      "肺总量 (TLC) 增高",
+      "残气量 (RV) 增高",
+      "PEF的变异率"
+    ],
+    "answer": 0,
+    "compare": [
+      [
+        "哮喘发作",
+        "PEF（呼气流量峰值）显著下降"
+      ],
+      [
+        "PEF 变异率",
+        "反映气道反应性与可逆性（日>10%、周>20%）"
+      ]
+    ]
+  },
+  {
+    "id": "pq-as-6",
+    "chapter": "哮喘",
+    "tier": 60,
+    "tag": "课后原题 · 首选药物",
+    "question": "哮喘急性发作治疗的首选药物是",
+    "options": [
+      "吸入型糖皮质激素",
+      "短效β2受体激动剂",
+      "长效β2受体激动剂",
+      "抗胆碱药物",
+      "白三烯调节剂"
+    ],
+    "answer": 1,
+    "compare": [
+      [
+        "急性发作首选",
+        "SABA（短效 β₂ 受体激动剂，如沙丁胺醇）"
+      ],
+      [
+        "长期抗炎最有效",
+        "ICS（吸入型糖皮质激素，如布地奈德）"
+      ]
+    ]
+  },
+  {
+    "id": "pq-as-7",
+    "chapter": "哮喘",
+    "tier": 60,
+    "tag": "课后原题 · 给药途径",
+    "question": "支气管哮喘发作时首选的给药途径是",
+    "options": [
+      "口服法",
+      "舌下含服法",
+      "吸入法",
+      "肌内注射法",
+      "静脉注射法"
+    ],
+    "answer": 2,
+    "compare": [
+      [
+        "首选途径",
+        "吸入法（直达肺部、用量小、起效快、副作用少）"
+      ],
+      [
+        "常用装置",
+        "定量气雾剂（MDI）、干粉吸入器、雾化吸入"
+      ]
+    ]
+  },
+  {
+    "id": "pq-as-8",
+    "chapter": "哮喘",
+    "tier": 80,
+    "tag": "课后原题 · 重度哮喘",
+    "question": "重度哮喘急性发作的治疗,不包括",
+    "options": [
+      "SABA+SAMA+ICS 雾化吸入",
+      "静脉注射茶碱类药物",
+      "尽早使用抗生素",
+      "静脉应用激素",
+      "吸氧"
+    ],
+    "answer": 2,
+    "compare": [
+      [
+        "重度发作治疗",
+        "SABA+SAMA+ICS 雾化、静滴激素、静滴茶碱、吸氧"
+      ],
+      [
+        "抗生素",
+        "哮喘非细菌感染主导，无感染证据不常规尽早用"
+      ]
+    ]
+  },
+  {
+    "id": "pq-as-9",
+    "chapter": "哮喘",
+    "tier": 60,
+    "tag": "课后原题 · 体位陷阱",
+    "question": "患者女,支气管哮喘病史10年,突然出现呼气性呼吸困难,两肺听诊满布哮鸣音,此时患者的最佳体位是",
+    "options": [
+      "平卧位",
+      "端坐位",
+      "侧卧位",
+      "头低足高位",
+      "中凹卧位"
+    ],
+    "answer": 1,
+    "compare": [
+      [
+        "哮喘发作",
+        "端坐位（利膈肌下降、辅助呼吸肌做功）"
+      ],
+      [
+        "中凹卧位",
+        "用于休克；头低足高位用于咯血窒息/空气栓塞"
+      ]
+    ]
+  },
+  {
+    "id": "pq-as-10",
+    "chapter": "哮喘",
+    "tier": 60,
+    "tag": "课后原题 · MDI陷阱",
+    "question": "患者女,支气管哮喘患者,护士对其进行定量雾化吸入器使用指导,不正确的是",
+    "options": [
+      "每次使用前摇匀药液",
+      "深呼气至残气位",
+      "经口快速吸入药液",
+      "喷药后闭口屏气5-10秒",
+      "若再次吸入应间隔3min"
+    ],
+    "answer": 2,
+    "compare": [
+      [
+        "MDI 吸气",
+        "必须「经口缓慢深吸气」同时按压喷药（非快速！）"
+      ],
+      [
+        "关键步骤",
+        "用前摇匀 → 深呼气 → 慢吸按喷 → 屏气10s → 间隔3min"
+      ]
+    ]
+  },
+  {
+    "id": "pq-as-11",
+    "chapter": "哮喘",
+    "tier": 80,
+    "tag": "课后原题 · 饮食禁忌",
+    "question": "患者女,有支气管哮喘病史,下列关于哮喘的健康教育错误的是",
+    "options": [
+      "居室装修应简单,避免使用地毯",
+      "多吃高蛋白食物",
+      "避免过度劳累及情绪激动",
+      "避免吸入刺激性气体",
+      "注意保暖,避免呼吸道感染"
+    ],
+    "answer": 1,
+    "compare": [
+      [
+        "异体蛋白",
+        "鱼虾蟹蛋奶易诱发过敏，不可盲目「多吃高蛋白」"
+      ],
+      [
+        "环境要点",
+        "不铺地毯、不摆花草、不养宠物、避冷空气刺激"
+      ]
+    ]
+  },
+  {
+    "id": "pq-as-12",
+    "chapter": "哮喘",
+    "tier": 60,
+    "tag": "课后原题 · 干粉陷阱",
+    "question": "患者女,支气管哮喘患者,护士对其进行舒利迭用药指导,不正确的是",
+    "options": [
+      "使用前先摇匀",
+      "使用前先深呼气",
+      "用药时深长、平稳地吸气",
+      "用药后缓慢恢复呼气",
+      "用药后漱口"
+    ],
+    "answer": 0,
+    "compare": [
+      [
+        "舒利迭（干粉）",
+        "切勿摇匀！（摇匀会使干粉结块散落影响剂量）"
+      ],
+      [
+        "MDI（气雾剂）",
+        "加压混悬液，每次使用前必须先摇匀"
+      ]
+    ]
+  },
+  {
+    "id": "pq-as-13",
+    "chapter": "哮喘",
+    "tier": 60,
+    "tag": "课后原题 · SABA副作用",
+    "question": "患者男,支气管哮喘患者,每当哮喘发作时自用沙丁胺醇气雾剂吸入治疗。护士应告知患者,如用量过大可能会出现",
+    "options": [
+      "心悸、骨骼肌震颤",
+      "食欲减退、恶心呕吐",
+      "血压升高、腹泻",
+      "皮疹、发热",
+      "肝、肾功能异常"
+    ],
+    "answer": 0,
+    "compare": [
+      [
+        "沙丁胺醇过量",
+        "心悸、骨骼肌震颤、低钾血症"
+      ],
+      [
+        "使用原则",
+        "按需间歇使用，不宜长期、单一、大量使用"
+      ]
+    ]
+  },
+  {
+    "id": "pq-as-14",
+    "chapter": "哮喘",
+    "tier": 80,
+    "tag": "课后原题 · PEF操作",
+    "question": "患者女,诊断为支气管哮喘,护士指导其使用峰流速仪进行自我监测,不正确的是",
+    "options": [
+      "取站立位使用",
+      "深呼气后,用力用尽吸气",
+      "每日早晚监测",
+      "PEF在其标准值的80%-100%说明哮喘控制理想",
+      "PEF<其标准值50%需立即就医"
+    ],
+    "answer": 1,
+    "compare": [
+      [
+        "正确动作",
+        "站立位，深吸气后「以最快速度用力呼气」吹游标"
+      ],
+      [
+        "三区分界",
+        "80-100% 安全；50-80% 警告；<50% 立即就医"
+      ]
+    ]
+  },
+  {
+    "id": "pq-as-15",
+    "chapter": "哮喘",
+    "tier": 60,
+    "tag": "课后原题 · 哮喘吸氧",
+    "question": "哮喘患者吸氧时应注意",
+    "options": [
+      "长期家庭氧疗(LTOT)",
+      "吸入温暖湿润的氧气",
+      "高流量吸氧",
+      "高流量酒精湿化吸氧",
+      "高压氧舱治疗"
+    ],
+    "answer": 1,
+    "compare": [
+      [
+        "哮喘氧疗",
+        "1～3 L/min（≤40%），务必「温暖湿润」防冷刺激"
+      ],
+      [
+        "高流量乙醇湿化",
+        "专用于急性左心衰（急性肺水肿）"
+      ]
+    ]
+  },
+  {
+    "id": "pq-pn-1",
+    "chapter": "肺炎",
+    "tier": 60,
+    "tag": "课后原题 · CAP病原",
+    "question": "社区获得性肺炎最常见的病原体为",
+    "options": [
+      "冠状病毒",
+      "肺炎链球菌",
+      "支原体",
+      "白色念珠菌",
+      "大肠杆菌"
+    ],
+    "answer": 1,
+    "compare": [
+      [
+        "CAP 最常见",
+        "肺炎链球菌（占社区获得性肺炎半数以上）"
+      ],
+      [
+        "HAP 定义",
+        "入院 48 小时后发生的肺部感染"
+      ]
+    ]
+  },
+  {
+    "id": "pq-pn-2",
+    "chapter": "肺炎",
+    "tier": 80,
+    "tag": "课后原题 · 肺炎分类",
+    "question": "临床上常用哪种肺炎分类方式指导治疗",
+    "options": [
+      "按炎症的解剖部位分类",
+      "按感染的环境分类",
+      "按病程分类",
+      "按病因分类",
+      "按对药物的敏感性分类"
+    ],
+    "answer": 3,
+    "compare": [
+      [
+        "指导治疗",
+        "按病因分类（针对病原体选敏感抗生素）"
+      ],
+      [
+        "其他分类",
+        "按解剖（大叶/小叶/间质）、按环境（CAP/HAP）"
+      ]
+    ]
+  },
+  {
+    "id": "pq-pn-3",
+    "chapter": "肺炎",
+    "tier": 60,
+    "tag": "课后原题 · 治疗核心",
+    "question": "肺炎治疗最主要的环节是",
+    "options": [
+      "注意休息和营养",
+      "抗病毒治疗",
+      "抗感染治疗",
+      "对症治疗",
+      "抗休克治疗"
+    ],
+    "answer": 2,
+    "compare": [
+      [
+        "最主要环节",
+        "抗感染治疗（48～72 h 评价体温/症状/WBC）"
+      ],
+      [
+        "肺炎链球菌首选",
+        "青霉素 G，疗程 5～7 d 或热退后 3 d"
+      ]
+    ]
+  },
+  {
+    "id": "pq-pn-4",
+    "chapter": "肺炎",
+    "tier": 60,
+    "tag": "课后原题 · 特征痰液",
+    "question": "肺炎球菌肺炎最具特征性的临床表现是",
+    "options": [
+      "咳嗽、呼吸困难",
+      "胸痛",
+      "高热、寒战",
+      "咳黄脓痰",
+      "咯铁锈色痰"
+    ],
+    "answer": 4,
+    "compare": [
+      [
+        "肺炎链球菌",
+        "铁锈色痰（24～48 h 出现，最具特征）"
+      ],
+      [
+        "肺炎克雷伯菌",
+        "砖红色胶冻状痰；肺真菌病为白色拉丝黏痰"
+      ]
+    ]
+  },
+  {
+    "id": "pq-pn-5",
+    "chapter": "肺炎",
+    "tier": 60,
+    "tag": "课后原题 · 实变体征",
+    "question": "肺炎链球菌肺炎肺实变的体征，不包括",
+    "options": [
+      "患侧呼吸运动减弱",
+      "气管向健侧移位",
+      "患侧语颤增强",
+      "叩诊呈浊音或实音",
+      "有病理性支气管呼吸音"
+    ],
+    "answer": 1,
+    "compare": [
+      [
+        "肺实变体征",
+        "语颤增强、叩诊浊/实音、病理性支气管呼吸音、气管居中"
+      ],
+      [
+        "气管向健侧移位",
+        "见于气胸、大量胸腔积液；向患侧见于肺不张"
+      ]
+    ]
+  },
+  {
+    "id": "pq-pn-6",
+    "chapter": "肺炎",
+    "tier": 60,
+    "tag": "课后原题 · 病例题眼",
+    "question": "患者男性，20岁。淋雨受凉后出现高热40℃，伴寒战，咳铁锈色痰伴呼吸困难，查WBC19×10⁹/L，胸片示大叶性肺炎。可能的致病菌是",
+    "options": [
+      "葡萄球菌",
+      "肺炎链球菌",
+      "大肠杆菌",
+      "绿脓杆菌",
+      "克雷白杆菌"
+    ],
+    "answer": 1,
+    "compare": [
+      [
+        "典型题眼",
+        "青壮年淋雨 + 高热寒战 + 铁锈色痰 + 大叶实变"
+      ],
+      [
+        "锁定病原",
+        "肺炎链球菌（G⁺ 球菌，首选青霉素 G）"
+      ]
+    ]
+  },
+  {
+    "id": "pq-pn-7",
+    "chapter": "肺炎",
+    "tier": 60,
+    "tag": "课后原题 · 镇咳禁忌",
+    "question": "不适合肺炎病人的护理措施是",
+    "options": [
+      "胸痛时取患侧卧位",
+      "高热病人予物理降温",
+      "剧咳者给吗啡镇咳",
+      "密切观察生命体征、尿量等变化",
+      "观察痰的颜色变化"
+    ],
+    "answer": 2,
+    "compare": [
+      [
+        "绝对禁忌",
+        "剧咳禁用吗啡/强镇咳药（抑制呼吸中枢、妨碍排痰）"
+      ],
+      [
+        "正确护理",
+        "胸痛取患侧卧位；高热首选物理降温；多饮水"
+      ]
+    ]
+  },
+  {
+    "id": "pq-pn-8",
+    "chapter": "肺炎",
+    "tier": 60,
+    "tag": "课后原题 · 危重预警",
+    "question": "患者男性，22岁。因大叶性肺炎住院，T40.5℃，脉搏细弱，血压90/60mmHg，在观察病情中应特别警惕发生",
+    "options": [
+      "晕厥",
+      "昏迷",
+      "心律失常",
+      "惊厥",
+      "休克"
+    ],
+    "answer": 4,
+    "compare": [
+      [
+        "休克早期信号",
+        "高热 + 脉搏细弱 + BP 90/60 mmHg（警惕感染性休克）"
+      ],
+      [
+        "重点监测",
+        "生命体征、意识、四肢末梢温度、24h 尿量"
+      ]
+    ]
+  },
+  {
+    "id": "pq-pn-9",
+    "chapter": "肺炎",
+    "tier": 60,
+    "tag": "课后原题 · 休克首优",
+    "question": "男性，48岁，突然高热寒战6天，胸片为左上大片致密阴影，查体：口唇干燥，四肢厥冷，BP70/60mmHg。目前最重要的护理措施为",
+    "options": [
+      "立即通知医生",
+      "立即查血常规",
+      "立即建立静脉通道",
+      "观察体温变化",
+      "观察尿量及尿比重"
+    ],
+    "answer": 2,
+    "compare": [
+      [
+        "BP 70/60 厥冷",
+        "立即建立两条静脉通路快速扩容抗休克（首优！）"
+      ],
+      [
+        "体位与给氧",
+        "仰卧中凹位 + 中高流量吸氧 + 监测 CVP"
+      ]
+    ]
+  },
+  {
+    "id": "pq-pn-10",
+    "chapter": "肺炎",
+    "tier": 60,
+    "tag": "课后原题 · 休克体位",
+    "question": "肺炎患者的护理措施以下不恰当的是",
+    "options": [
+      "给予高热量、高蛋白、高维生素饮食",
+      "高热患者首先采用物理降温",
+      "感染性休克患者采取头低足高位",
+      "监测生命体征、意识和尿量",
+      "做好患者口腔护理"
+    ],
+    "answer": 2,
+    "compare": [
+      [
+        "感染性休克体位",
+        "仰卧中凹位（头胸抬高 10-20°、下肢抬高 20-30°）"
+      ],
+      [
+        "严禁头低足高",
+        "头低足高会压迫膈肌加重呼吸困难与脑水肿"
+      ]
+    ]
+  },
+  {
+    "id": "pq-tb-1",
+    "chapter": "肺结核",
+    "tier": 60,
+    "tag": "课后原题 · 传播途径",
+    "question": "肺结核的主要传播途径是",
+    "options": [
+      "飞沫传播",
+      "接触传播",
+      "血液传播",
+      "土壤传播",
+      "虫媒传播"
+    ],
+    "answer": 0,
+    "compare": [
+      [
+        "主要途径",
+        "飞沫传播（其次消化道传播）"
+      ],
+      [
+        "传染源",
+        "痰中带菌（涂阳）的活动性肺结核患者"
+      ]
+    ]
+  },
+  {
+    "id": "pq-tb-2",
+    "chapter": "肺结核",
+    "tier": 60,
+    "tag": "课后原题 · 传染依据",
+    "question": "判断肺结核病有无传染性,主要依据是",
+    "options": [
+      "咳嗽、痰血",
+      "X线有病灶",
+      "病灶有空洞",
+      "痰中找到结核菌",
+      "结核菌素试验阳性"
+    ],
+    "answer": 3,
+    "compare": [
+      [
+        "有无传染性",
+        "主要依据「痰中找到结核分枝杆菌」"
+      ],
+      [
+        "确诊金标准",
+        "痰结核分枝杆菌培养"
+      ]
+    ]
+  },
+  {
+    "id": "pq-tb-3",
+    "chapter": "肺结核",
+    "tier": 60,
+    "tag": "课后原题 · PPD判定",
+    "question": "结核菌素试验结果判断的正确方法是",
+    "options": [
+      "注射后24h测量皮肤局部红晕直径",
+      "注射后24h测量皮肤局部硬块直径",
+      "注射后48h测量皮肤局部红晕直径",
+      "注射后72h测量皮肤局部红晕直径",
+      "注射后72h测量皮肤局部硬块直径"
+    ],
+    "answer": 4,
+    "compare": [
+      [
+        "正确测量",
+        "48～72 h 测量皮肤局部「硬结」直径（非红晕！）"
+      ],
+      [
+        "分级",
+        "≤4阴；5-9弱阳；10-19阳；≥20或水疱为强阳"
+      ]
+    ]
+  },
+  {
+    "id": "pq-tb-4",
+    "chapter": "肺结核",
+    "tier": 80,
+    "tag": "课后原题 · 原发型TB",
+    "question": "原发型肺结核的特点是",
+    "options": [
+      "起步急且症状严重",
+      "多见于免疫功能下降者",
+      "结核菌素试验硬结直径多<10mm",
+      "X线胸片可有哑铃形阴影",
+      "病灶恶化进展较快"
+    ],
+    "answer": 3,
+    "compare": [
+      [
+        "X 线特征",
+        "哑铃形阴影（原发病灶 + 淋巴管炎 + 肺门淋巴结肿大）"
+      ],
+      [
+        "人群与症状",
+        "多见于儿童或初进城成人，症状轻微类似感冒"
+      ]
+    ]
+  },
+  {
+    "id": "pq-tb-5",
+    "chapter": "肺结核",
+    "tier": 60,
+    "tag": "课后原题 · 联合用药",
+    "question": "结核病联合用药不但可增加和确保疗效,还可以",
+    "options": [
+      "减少并发症",
+      "减少或防止耐药性的产生",
+      "减少副作用",
+      "完全杀灭结核菌",
+      "减少药物用量"
+    ],
+    "answer": 1,
+    "compare": [
+      [
+        "联合目的",
+        "增强确保疗效 + 减少或防止耐药性产生"
+      ],
+      [
+        "化疗五原则",
+        "早期、联合、适量、规律、全程（DOTS 督导）"
+      ]
+    ]
+  },
+  {
+    "id": "pq-tb-6",
+    "chapter": "肺结核",
+    "tier": 60,
+    "tag": "课后原题 · 药副对照",
+    "question": "利福平的主要副作用是",
+    "options": [
+      "消化道症状",
+      "周围神经炎",
+      "肝功损害和过敏反应",
+      "高尿酸血症",
+      "关节疼痛"
+    ],
+    "answer": 2,
+    "compare": [
+      [
+        "利福平（R）",
+        "肝功损害、过敏反应、体液呈橘黄色"
+      ],
+      [
+        "易混对照",
+        "H 周围神经炎；S 听力眩晕；Z 高尿酸关节痛；E 视神经炎"
+      ]
+    ]
+  },
+  {
+    "id": "pq-tb-7",
+    "chapter": "肺结核",
+    "tier": 60,
+    "tag": "课后原题 · 痰液消毒",
+    "question": "肺结核患者正确处理痰液的方法为",
+    "options": [
+      "煮沸",
+      "深埋",
+      "70%酒精浸泡",
+      "5%碘伏浸泡",
+      "吐入纸巾焚烧"
+    ],
+    "answer": 4,
+    "compare": [
+      [
+        "痰液最佳处理",
+        "吐入纸巾直接焚烧（简便彻底）"
+      ],
+      [
+        "其他杀菌",
+        "被褥暴晒 ≥6 h；餐具煮沸 5 min；紫外线 30 min"
+      ]
+    ]
+  },
+  {
+    "id": "pq-tb-8",
+    "chapter": "肺结核",
+    "tier": 80,
+    "tag": "课后原题 · 留痰规范",
+    "question": "肺结核患者痰标本留取方法不正确的是",
+    "options": [
+      "咳痰前清水漱口数次",
+      "若患者无痰,用高渗盐水雾化吸入导痰",
+      "至少留取3份痰标本",
+      "夜间无痰者仅留取清晨痰和即时痰",
+      "痰标本2小时内送检"
+    ],
+    "answer": 3,
+    "compare": [
+      [
+        "初诊至少 3 份",
+        "清晨痰 + 夜间痰 + 即时痰，2 小时内送检"
+      ],
+      [
+        "夜间无痰补救",
+        "须在留清晨痰后 2～3 h 再留一份（凑满 3 份！）"
+      ]
+    ]
+  },
+  {
+    "id": "pq-tb-9",
+    "chapter": "肺结核",
+    "tier": 60,
+    "tag": "课后原题 · 咯血体位",
+    "question": "患者,男性,30岁,肺结核病史2年,今晨突然大咯血,护士应帮助其采取的体位是",
+    "options": [
+      "患侧卧位",
+      "健侧卧位",
+      "半卧位",
+      "坐位",
+      "头低足高位"
+    ],
+    "answer": 0,
+    "compare": [
+      [
+        "大咯血体位",
+        "患侧卧位（减少患侧活动 + 防血流入健侧肺）"
+      ],
+      [
+        "窒息抢救体位",
+        "头低脚高 45° 俯卧位，头偏向一侧"
+      ]
+    ]
+  },
+  {
+    "id": "pq-tb-10",
+    "chapter": "肺结核",
+    "tier": 60,
+    "tag": "课后原题 · 咯血首优",
+    "question": "患者女, 诊断为肺结核5年。近一周以来,低热、咳嗽咳痰,痰中带血。一小时前咯出鲜红色血液约300ml,此时首选的护理措施是",
+    "options": [
+      "给予端坐位, 两腿下垂",
+      "建立静脉通路",
+      "吸氧",
+      "按医嘱给予镇静镇咳药物",
+      "保持呼吸道通畅,防止窒息"
+    ],
+    "answer": 4,
+    "compare": [
+      [
+        "300ml 大咯血",
+        "首优措施是「保持呼吸道通畅，防止窒息」（首要死因！）"
+      ],
+      [
+        "常用止血药",
+        "垂体后叶素（高血压/冠心病/孕妇禁用）"
+      ]
+    ]
+  },
+  {
+    "id": "pq-rf-1",
+    "chapter": "呼衰/ARDS",
+    "tier": 60,
+    "tag": "课后原题 · 最早症状",
+    "question": "慢性呼吸衰竭患者出现最早的临床表现为",
+    "options": [
+      "发绀",
+      "发热",
+      "咳嗽",
+      "咳痰",
+      "呼吸困难"
+    ],
+    "answer": 4,
+    "compare": [
+      [
+        "呼衰最早表现",
+        "呼吸困难（频率、节律、幅度改变）"
+      ],
+      [
+        "缺氧典型表现",
+        "发绀（口唇、甲床青紫）"
+      ]
+    ]
+  },
+  {
+    "id": "pq-rf-2",
+    "chapter": "呼衰/ARDS",
+    "tier": 60,
+    "tag": "课后原题 · 吸痰时限",
+    "question": "气管内吸痰一次吸引时间应不超过15s,其主要原因为",
+    "options": [
+      "吸痰器工作时间长易损坏",
+      "吸痰管中痰液过多易阻塞",
+      "引起患者呛咳造成不适",
+      "引起患者缺氧和发绀",
+      "吸痰用托盘暴露时间过长造成感染"
+    ],
+    "answer": 3,
+    "compare": [
+      [
+        "一次 ≤ 15 秒",
+        "时间过长会抽走肺内气体引起严重缺氧和发绀"
+      ],
+      [
+        "配套要求",
+        "两次间隔 > 3 min；吸痰前后提高吸氧浓度"
+      ]
+    ]
+  },
+  {
+    "id": "pq-rf-3",
+    "chapter": "呼衰/ARDS",
+    "tier": 60,
+    "tag": "课后原题 · Ⅱ型机制",
+    "question": "II型呼吸衰竭的主要发生机制是",
+    "options": [
+      "弥散功能障碍",
+      "肺内动—静脉解剖分流增加",
+      "通气/血流＞0.8",
+      "通气/血流＜0.8",
+      "肺泡通气不足"
+    ],
+    "answer": 4,
+    "compare": [
+      [
+        "Ⅱ 型呼衰主因",
+        "肺泡通气不足（唯一同时导致缺氧 + CO₂ 潴留）"
+      ],
+      [
+        "弥散/V/Q失调",
+        "仅引起低氧血症（Ⅰ 型呼衰），常无 CO₂ 潴留"
+      ]
+    ]
+  },
+  {
+    "id": "pq-rf-4",
+    "chapter": "呼衰/ARDS",
+    "tier": 60,
+    "tag": "课后原题 · CO₂体征",
+    "question": "缺氧伴有二氧化碳潴留的患者不可能出现",
+    "options": [
+      "发绀",
+      "呼吸困难",
+      "皮肤干燥",
+      "血压升高",
+      "精神症状"
+    ],
+    "answer": 2,
+    "compare": [
+      [
+        "CO₂ 潴留表现",
+        "浅表血管扩张 → 皮肤潮红、温暖、多汗（不会干燥！）"
+      ],
+      [
+        "伴随症状",
+        "球结膜水肿、血压升高、搏动性头痛、精神症状"
+      ]
+    ]
+  },
+  {
+    "id": "pq-rf-5",
+    "chapter": "呼衰/ARDS",
+    "tier": 60,
+    "tag": "课后原题 · 氧疗机制",
+    "question": "II型呼吸衰竭的患者并发肺性脑病,不宜高浓度吸氧的主要原因是",
+    "options": [
+      "防止引起氧中毒",
+      "诱发代谢性酸中毒",
+      "促使二氧化碳排出过快",
+      "降低缺氧对呼吸中枢的兴奋作用",
+      "诱发神经精神症状加重"
+    ],
+    "answer": 3,
+    "compare": [
+      [
+        "禁高浓度吸氧",
+        "会解除低氧对外周化学感受器的刺激，抑制呼吸中枢"
+      ],
+      [
+        "后果",
+        "呼吸变浅慢，进一步加重 CO₂ 潴留与肺性脑病"
+      ]
+    ]
+  },
+  {
+    "id": "pq-rf-6",
+    "chapter": "呼衰/ARDS",
+    "tier": 60,
+    "tag": "课后原题 · 血气标准",
+    "question": "II呼吸衰竭时血气分析的诊断标准是",
+    "options": [
+      "PaO2＜50mmHg,PaCO2＞50mmHg",
+      "PaO2＜60mmHg,PaCO2＞50mmHg",
+      "PaO2＜80mmHg,PaCO2＞60mmHg",
+      "PaO2＜60mmHg,PaCO2＞60mmHg",
+      "PaO2＜50mmHg,PaCO2＞70mmHg"
+    ],
+    "answer": 1,
+    "compare": [
+      [
+        "Ⅱ 型呼衰",
+        "PaO₂ < 60 mmHg 且 PaCO₂ > 50 mmHg"
+      ],
+      [
+        "Ⅰ 型呼衰",
+        "仅 PaO₂ < 60 mmHg（PaCO₂ 正常或降低）"
+      ]
+    ]
+  },
+  {
+    "id": "pq-rf-7",
+    "chapter": "呼衰/ARDS",
+    "tier": 80,
+    "tag": "课后原题 · CO₂扩血管",
+    "question": "二氧化碳潴留对血管的影响是",
+    "options": [
+      "脑血管收缩",
+      "肺小动脉收缩",
+      "皮下浅表毛细血管扩张",
+      "肾血管扩张",
+      "内脏血管收缩"
+    ],
+    "answer": 2,
+    "compare": [
+      [
+        "CO₂ 潴留扩血管",
+        "脑血管扩张（头痛脑水肿）+ 皮下浅表毛细血管扩张"
+      ],
+      [
+        "肺小动脉",
+        "缺氧/酸中毒致肺小动脉收缩（肺动脉高压）"
+      ]
+    ]
+  },
+  {
+    "id": "pq-rf-8",
+    "chapter": "呼衰/ARDS",
+    "tier": 60,
+    "tag": "课后原题 · 处理核心",
+    "question": "II型呼吸衰竭处理原则中最主要的是",
+    "options": [
+      "清除呼吸道分泌物",
+      "纠正酸碱平衡失调",
+      "纠正缺氧和二氧化碳潴留",
+      "积极治疗原发病",
+      "预防和治疗并发症"
+    ],
+    "answer": 2,
+    "compare": [
+      [
+        "Ⅱ 型呼衰最主要",
+        "纠正缺氧和二氧化碳潴留"
+      ],
+      [
+        "首要前提",
+        "保持呼吸道通畅"
+      ]
+    ]
+  },
+  {
+    "id": "pq-rf-9",
+    "chapter": "呼衰/ARDS",
+    "tier": 60,
+    "tag": "课后原题 · 吸氧浓度",
+    "question": "II型呼吸衰竭患者吸氧浓度应维持在",
+    "options": [
+      "＜25%",
+      "＜35%",
+      "30%~40%",
+      ">35%",
+      ">50%"
+    ],
+    "answer": 1,
+    "compare": [
+      [
+        "Ⅱ 型呼衰",
+        "低浓度持续吸氧 FiO₂ < 35%（1～2 L/min）"
+      ],
+      [
+        "Ⅰ 型呼衰/ARDS",
+        "高浓度吸氧 FiO₂ > 35%（护理页 > 50%）"
+      ]
+    ]
+  },
+  {
+    "id": "pq-rf-10",
+    "chapter": "呼衰/ARDS",
+    "tier": 80,
+    "tag": "课后原题 · 呼酸纠正",
+    "question": "纠正呼吸性酸中毒的主要措施是",
+    "options": [
+      "增加肺泡通气量",
+      "静脉点滴碱性药物",
+      "控制肺部感染",
+      "提高吸氧浓度",
+      "使用糖皮质激素"
+    ],
+    "answer": 0,
+    "compare": [
+      [
+        "呼酸根本原因",
+        "CO₂ 排出障碍（肺泡通气不足）"
+      ],
+      [
+        "最主要措施",
+        "增加肺泡通气量排 CO₂（慎盲目补碱）"
+      ]
+    ]
+  },
+  {
+    "id": "pq-rf-11",
+    "chapter": "呼衰/ARDS",
+    "tier": 80,
+    "tag": "课后原题 · V/Q比值",
+    "question": "要保证有效的气体交换,肺泡通气与肺血流灌注之比应为",
+    "options": [
+      "0.5",
+      "0.6",
+      "0.7",
+      "0.8",
+      "0.9"
+    ],
+    "answer": 3,
+    "compare": [
+      [
+        "正常 V/Q 比",
+        "0.8（肺泡通气量 4L / 肺血流量 5L）"
+      ],
+      [
+        "失调对照",
+        "<0.8 功能性动静脉分流；>0.8 无效腔样通气"
+      ]
+    ]
+  },
+  {
+    "id": "pq-rf-12",
+    "chapter": "呼衰/ARDS",
+    "tier": 60,
+    "tag": "课后原题 · ARDS标准",
+    "question": "ARDS的患者,其氧合指数一般为",
+    "options": [
+      "400~500mmHg",
+      "300~400mmHg",
+      "250~350mmHg",
+      "500~600mmHg",
+      "≤300mmHg"
+    ],
+    "answer": 4,
+    "compare": [
+      [
+        "ARDS 诊断线",
+        "氧合指数（PaO₂/FiO₂）≤ 300 mmHg"
+      ],
+      [
+        "三级细分",
+        "轻 200-300；中 100-200；重 ≤100 mmHg"
+      ]
+    ]
+  },
+  {
+    "id": "pq-rf-13",
+    "chapter": "呼衰/ARDS",
+    "tier": 80,
+    "tag": "课后原题 · 疗效判断",
+    "question": "某呼吸衰竭患者,进行氧疗过程中呼吸困难缓解、心率减慢、发绀减轻,提示该患者",
+    "options": [
+      "缺氧但不伴有二氧化碳潴留",
+      "需要使用呼吸兴奋剂",
+      "需要提高氧流量和浓度",
+      "氧疗有效,维持原治疗方案",
+      "氧疗有效,可终止吸氧"
+    ],
+    "answer": 3,
+    "compare": [
+      [
+        "氧疗有效指征",
+        "呼吸困难缓解、心率减慢、发绀减轻"
+      ],
+      [
+        "处理原则",
+        "维持原氧疗方案（不可立即停氧，防反跳缺氧）"
+      ]
+    ]
+  },
+  {
+    "id": "pq-rf-14",
+    "chapter": "呼衰/ARDS",
+    "tier": 60,
+    "tag": "课后原题 · 高氧致昏迷",
+    "question": "患者,男性,70岁,因COPD急性加重而入院,入院时查血气分析示PaO240mmHg,PaCO260mmHg,吸入45%的氧气后,查血气分析示PaO290mmHg, PaCO290mmHg,深昏迷。提示该患者发生了",
+    "options": [
+      "肺性脑病",
+      "呼吸受抑制",
+      "气道阻力增加",
+      "心力衰竭",
+      "脑血管痉挛"
+    ],
+    "answer": 1,
+    "compare": [
+      [
+        "题眼解析",
+        "Ⅱ型呼衰误给 45% 高浓度氧 → PaO₂↑90 但 PaCO₂↑90 昏迷"
+      ],
+      [
+        "直接机制",
+        "低氧刺激消失引发「呼吸受抑制」，CO₂ 急剧潴留"
+      ]
+    ]
+  },
+  {
+    "id": "pq-rf-15",
+    "chapter": "呼衰/ARDS",
+    "tier": 60,
+    "tag": "课后原题 · 血气判读",
+    "question": "患者,女性,75岁,慢性咳嗽、咳痰25年。近5年来活动后气促,1周前感冒后痰多,气急加剧。血气分析示PH7.29,PaO243mmHg, PaCO275mmHg。该患者可能的诊断为",
+    "options": [
+      "I型呼吸衰竭",
+      "II型呼吸衰竭",
+      "ARDS",
+      "哮喘急性发作",
+      "支气管扩张"
+    ],
+    "answer": 1,
+    "compare": [
+      [
+        "血气数据",
+        "PaO₂ 43 (<60) + PaCO₂ 75 (>50) + pH 7.29 (<7.35)"
+      ],
+      [
+        "锁定诊断",
+        "Ⅱ 型呼吸衰竭（伴呼吸性酸中毒）"
+      ]
+    ]
+  },
+  {
+    "id": "pq-mv-1",
+    "chapter": "机械通气",
+    "tier": 60,
+    "tag": "课后原题 · 禁忌证",
+    "question": "下列哪种患者的情况不适宜应用机械通气",
+    "options": [
+      "PaO2<60mmHg,PaCO2>50mmHg, 伴意识障碍",
+      "纵膈气肿患者",
+      "氧疗后PaO2<50mmHg",
+      "PaCO2进行性升高,PH动态下降",
+      "急性呼吸窘迫综合征患者"
+    ],
+    "answer": 1,
+    "compare": [
+      [
+        "有创通气禁忌",
+        "未经引流的气胸和纵隔气肿（正压会加重气肿）"
+      ],
+      [
+        "明确指征",
+        "严重呼衰/ARDS、氧疗后 PaO₂≤50、PaCO₂↑pH↓"
+      ]
+    ]
+  },
+  {
+    "id": "pq-mv-2",
+    "chapter": "机械通气",
+    "tier": 60,
+    "tag": "课后原题 · 通气模式",
+    "question": "患者男,75岁,脑卒中患者,深度昏迷5天,无自主呼吸,下列哪种机械通气模式适合",
+    "options": [
+      "控制通气",
+      "辅助通气",
+      "间歇指令通气",
+      "压力支持通气",
+      "持续气道正压"
+    ],
+    "answer": 0,
+    "compare": [
+      [
+        "无自主呼吸",
+        "控制通气（CMV，呼吸机完全替代自主呼吸）"
+      ],
+      [
+        "临床常用/撤机",
+        "SIMV 最常用；PSV/CPAP 需有自主呼吸或用于撤机"
+      ]
+    ]
+  },
+  {
+    "id": "pq-mv-3",
+    "chapter": "机械通气",
+    "tier": 60,
+    "tag": "课后原题 · 低压报警",
+    "question": "呼吸机警报提示气道压力下降,可能的原因是",
+    "options": [
+      "呼吸机管道扭曲受压",
+      "气管插管内有痰痂",
+      "非计划拔管",
+      "呼吸机高压报警限调节太低",
+      "患者出现支气管痉挛"
+    ],
+    "answer": 2,
+    "compare": [
+      [
+        "低压报警（压力↓）",
+        "非计划拔管、管道脱开/衔接不紧、气囊漏气"
+      ],
+      [
+        "高压报警（压力↑）",
+        "管道扭曲受压、痰痂堵塞、咳嗽、支气管痉挛"
+      ]
+    ]
+  },
+  {
+    "id": "pq-mv-4",
+    "chapter": "机械通气",
+    "tier": 60,
+    "tag": "课后原题 · 报警红线",
+    "question": "患者男,90岁,使用口插管进行机械通气,以下哪项护理措施不正确",
+    "options": [
+      "密切观察患者生命体征及血氧饱和度情况",
+      "及时清除气道内痰液",
+      "妥善固定呼吸机管道,防止受压",
+      "关闭呼吸机报警,保证患者休息",
+      "做好患者口腔护理,保持口腔清洁"
+    ],
+    "answer": 3,
+    "compare": [
+      [
+        "绝对严禁",
+        "绝不可关闭呼吸机报警（保证机械通气安全底线）"
+      ],
+      [
+        "必做护理",
+        "监护生命体征/SpO₂、吸痰、固定防压、口腔护理"
+      ]
+    ]
+  },
+  {
+    "id": "pq-mv-5",
+    "chapter": "机械通气",
+    "tier": 60,
+    "tag": "课后原题 · 插管超时",
+    "question": "护士进行气管插管配合时,下列哪项不正确",
+    "options": [
+      "密切监测患者生命体征及氧合状况",
+      "气管插管不成功时继续,进行直至成功",
+      "若气道分泌物过的,及时吸痰",
+      "插管后即时听诊双肺呼吸音",
+      "记录插管末端到门齿的距离"
+    ],
+    "answer": 1,
+    "compare": [
+      [
+        "插管红线",
+        "插管时间 > 30 秒未成功须暂停，先简易呼吸器通气供氧"
+      ],
+      [
+        "插管后核对",
+        "听诊胃部(防入食管)+双肺呼吸音、记录插管至门齿距离"
+      ]
+    ]
+  },
+  {
+    "id": "pq-lc-1",
+    "chapter": "肺癌",
+    "tier": 60,
+    "tag": "课后原题 · 首要病因",
+    "question": "与肺癌发病关系最密切的危险因素是",
+    "options": [
+      "大气污染",
+      "长期吸烟",
+      "长期接触或吸入某些工业废气",
+      "慢性肺部炎症",
+      "营养障碍"
+    ],
+    "answer": 1,
+    "compare": [
+      [
+        "最密切危险因素",
+        "长期吸烟（烟草中苯并芘/亚硝胺，致鳞癌与小细胞癌）"
+      ],
+      [
+        "预防首位",
+        "戒烟、避免被动吸烟与厨房油烟"
+      ]
+    ]
+  },
+  {
+    "id": "pq-lc-2",
+    "chapter": "肺癌",
+    "tier": 60,
+    "tag": "课后原题 · 病理之最",
+    "question": "肺癌中恶性程度最高的病理类型是",
+    "options": [
+      "小细胞未分化癌",
+      "大细胞未分化癌",
+      "腺癌",
+      "鳞状上皮细胞癌",
+      "肺泡细胞癌"
+    ],
+    "answer": 0,
+    "compare": [
+      [
+        "小细胞未分化癌",
+        "恶性程度最高、最早转移、对放化疗最敏感"
+      ],
+      [
+        "预后排序",
+        "鳞癌 > 腺癌 > 小细胞未分化癌"
+      ]
+    ]
+  },
+  {
+    "id": "pq-lc-3",
+    "chapter": "肺癌",
+    "tier": 60,
+    "tag": "课后原题 · 压迫表现",
+    "question": "位于肺尖部的肺癌压迫颈部交感神经引起的临床表现称为",
+    "options": [
+      "上腔静脉阻塞综合征",
+      "Horner综合征",
+      "副癌综合征",
+      "类癌综合征",
+      "神经肌肉综合征"
+    ],
+    "answer": 1,
+    "compare": [
+      [
+        "Horner 综合征",
+        "肺尖癌压迫颈交感神经 → 眼睑下垂/瞳孔小/眼球内陷/无汗"
+      ],
+      [
+        "上腔静脉阻塞",
+        "头面颈及上胸部静脉曲张与水肿"
+      ]
+    ]
+  },
+  {
+    "id": "pq-lc-4",
+    "chapter": "肺癌",
+    "tier": 80,
+    "tag": "课后原题 · 副癌陷阱",
+    "question": "副癌综合征不包括",
+    "options": [
+      "肥大性肺性骨关节病",
+      "Cushing综合征",
+      "利尿激素分络不当综合征",
+      "高镁血症",
+      "神经肌肉综合征"
+    ],
+    "answer": 3,
+    "compare": [
+      [
+        "副癌综合征含",
+        "骨关节病/杵状指、Cushing、SIADH、神经肌肉、类癌、高钙血症"
+      ],
+      [
+        "不包括",
+        "高镁血症（记住是「高钙」，不是「高镁」！）"
+      ]
+    ]
+  },
+  {
+    "id": "pq-lc-5",
+    "chapter": "肺癌",
+    "tier": 60,
+    "tag": "课后原题 · 特征咳嗽",
+    "question": "阵发性刺激性呛咳、带金属音的首先应考虑",
+    "options": [
+      "支气管扩张",
+      "支气管肺癌",
+      "肺结核",
+      "肺炎链球菌肺炎",
+      "胸膜炎"
+    ],
+    "answer": 1,
+    "compare": [
+      [
+        "支气管肺癌",
+        "阵发性刺激性干咳/呛咳、带金属音、持续痰中带血"
+      ],
+      [
+        "其他鉴别",
+        "肺炎链球菌铁锈色痰；支扩大量脓痰分三层"
+      ]
+    ]
+  },
+  {
+    "id": "pq-lc-6",
+    "chapter": "肺癌",
+    "tier": 60,
+    "tag": "课后原题 · 上腔静脉",
+    "question": "上腔静脉压迫综合症的表现有",
+    "options": [
+      "头面颈及上胸部静脉曲张和水肿",
+      "胸水",
+      "眼球内陷",
+      "嗜睡",
+      "一侧肢体无力"
+    ],
+    "answer": 0,
+    "compare": [
+      [
+        "上腔静脉压迫",
+        "头面颈及上胸部静脉曲张和水肿"
+      ],
+      [
+        "眼球内陷",
+        "属于 Horner 综合征（压迫颈交感神经）"
+      ]
+    ]
+  },
+  {
+    "id": "pq-lc-7",
+    "chapter": "肺癌",
+    "tier": 60,
+    "tag": "课后原题 · 化疗敏感",
+    "question": "对化疗反应性最敏感的类型是",
+    "options": [
+      "小细胞未分化癌",
+      "大细胞未分化癌",
+      "腺癌",
+      "鳞状上皮细胞癌",
+      "肺泡细胞癌"
+    ],
+    "answer": 0,
+    "compare": [
+      [
+        "放化疗最敏感",
+        "小细胞未分化癌（SCLC，治疗以化疗/放化疗为主）"
+      ],
+      [
+        "早期 NSCLC",
+        "首选手术治疗（Ⅰ、Ⅱ 期可耐受者）"
+      ]
+    ]
+  },
+  {
+    "id": "pq-lc-8",
+    "chapter": "肺癌",
+    "tier": 60,
+    "tag": "课后原题 · 早期首选",
+    "question": "早期肺癌首选的治疗方法是",
+    "options": [
+      "化学治疗",
+      "放射治疗",
+      "手术治疗",
+      "免疫治疗",
+      "介入治疗"
+    ],
+    "answer": 2,
+    "compare": [
+      [
+        "早期肺癌首选",
+        "手术治疗（隐性肺癌早期手术可痊愈）"
+      ],
+      [
+        "播散期/SCLC",
+        "以化疗、放疗、靶向（如吉非替尼）等综合治疗为主"
+      ]
+    ]
+  },
+  {
+    "id": "pq-lc-9",
+    "chapter": "肺癌",
+    "tier": 80,
+    "tag": "课后原题 · 早期警示",
+    "question": "除外下列哪项,均应怀疑有早期肺癌可能",
+    "options": [
+      "年龄40岁以上,长期吸烟",
+      "刺激性咳嗽,治疗无效",
+      "肺脓肿,中毒症状明显",
+      "持续痰中带血",
+      "原因不明的四肢关节疼痛及杵状指"
+    ],
+    "answer": 2,
+    "compare": [
+      [
+        "肺癌警惕信号",
+        "≥40岁长期吸烟、刺激性咳嗽无效、持续痰血、杵状指"
+      ],
+      [
+        "肺脓肿中毒重",
+        "提示急性化脓性感染，不属早期肺癌警示"
+      ]
+    ]
+  },
+  {
+    "id": "pq-lc-10",
+    "chapter": "肺癌",
+    "tier": 60,
+    "tag": "课后原题 · 癌痛原则",
+    "question": "肺癌转移性疼痛是药物止痛原则不包括",
+    "options": [
+      "应尽量口服给药",
+      "有需要时应按时给药",
+      "尽量控制给药量",
+      "遵循WHO推荐的阶梯给药",
+      "个体化用药"
+    ],
+    "answer": 2,
+    "compare": [
+      [
+        "WHO 止痛原则",
+        "首选口服、按时给药、按阶梯给药、个体化用药"
+      ],
+      [
+        "常见误区",
+        "不可「尽量控制给药量」或痛了才给，应充分有效镇痛"
+      ]
+    ]
+  }
+];
+
+    // 常规轮播淡灰提示池（克制不啰嗦，始终提醒轻点揭晓）
+    const DAILY_HINTS = [
+      '先思考 3 秒，再轻点空白处看采分点',
+      '脑中主动提取一次，胜过干看十遍 · 轻点揭晓',
+      '试着说出 2 个关键词，点此核对答案',
+      '卡壳也没关系，翻开标红就是提分点',
+      '先做完再做好，想好再轻点翻面'
+    ];
+
+    const STORAGE_KEY = 'fudan_resp_study_v3';
+    const saved = (() => {
+      try {
+        const raw =
+          localStorage.getItem(STORAGE_KEY) ||
+          localStorage.getItem('fudan_resp_study_v2') ||
+          localStorage.getItem('fudan_resp_study_v1');
+        return JSON.parse(raw || '{}');
+      } catch { return {}; }
+    })();
+
+    const state = {
+      mode: saved.mode || 'flashcard',
+      chapter: CHAPTERS.includes(saved.chapter) ? saved.chapter : '全部',
+      tier: [60, 80, 90].includes(saved.tier) ? saved.tier : 60,
+      onlyWrong: false,
+      mastered: new Set(saved.mastered || []),
+      wrong: new Set(saved.wrong || []),
+      fmMarks: new Set(saved.fmMarks || []),
+      tourDone: Boolean(saved.tourDone),
+      index: { flashcard: 0, feynman: 0, poison: 0 },
+      fcRevealed: false,
+      fmViewState: {},
+      fmCardInitId: null,
+      fmAllOpen: false,
+      pqSelected: null
+    };
+
+    function persist() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify({
+          mode: state.mode,
+          chapter: state.chapter,
+          tier: state.tier,
+          mastered: [...state.mastered],
+          wrong: [...state.wrong],
+          fmMarks: [...state.fmMarks],
+          tourDone: state.tourDone
+        }));
+      } catch {}
+    }
+
+    function escapeHtml(s) {
+      return String(s)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;');
+    }
+
+    function renderHighlighted(text) {
+      return escapeHtml(text).replace(/\{\{(.*?)\}\}/g, '<span class="hl">$1</span>');
+    }
+
+    function getFeynmanClozeKeys(item) {
+      const keys = [];
+      let idx = 0;
+      String(item.answer).replace(/\{\{(.*?)\}\}/g, () => {
+        keys.push(`${item.id}:${idx++}`);
+        return '';
+      });
+      return keys;
+    }
+
+    function getItemWrongMarksCount(itemId) {
+      const prefix = `${itemId}:`;
+      let n = 0;
+      state.fmMarks.forEach(k => { if (k.startsWith(prefix)) n++; });
+      return n;
+    }
+
+    function syncFeynmanWrongSet(itemId) {
+      const count = getItemWrongMarksCount(itemId);
+      if (count > 0) {
+        state.wrong.add(itemId);
+        state.mastered.delete(itemId);
+      } else {
+        state.wrong.delete(itemId);
+      }
+    }
+
+    function getClozeClass(key) {
+      const v = state.fmViewState[key] || 'hidden';
+      const isMarked = state.fmMarks.has(key);
+      if (v === 'yellow') return 'cloze-yellow';
+      if (v === 'revealed') return 'cloze-revealed';
+      if (v === 'soft-open') return 'cloze-revealed soft-open';
+      return 'cloze-hidden' + (isMarked ? ' has-mark' : '');
+    }
+
+    function initFeynmanCardView(item) {
+      const sig = `${item.id}@${state.onlyWrong ? 'W' : 'N'}`;
+      if (state.fmCardInitId === sig) return;
+      state.fmCardInitId = sig;
+      state.fmViewState = {};
+      state.fmAllOpen = false;
+      const keys = getFeynmanClozeKeys(item);
+      const hasAnyMark = getItemWrongMarksCount(item.id) > 0;
+      keys.forEach(k => {
+        const isMarked = state.fmMarks.has(k);
+        if (state.onlyWrong && hasAnyMark) {
+          state.fmViewState[k] = isMarked ? 'hidden' : 'soft-open';
+        } else {
+          state.fmViewState[k] = 'hidden';
+        }
+      });
+    }
+
+    function renderCloze(item) {
+      initFeynmanCardView(item);
+      let idx = 0;
+      return escapeHtml(item.answer).split('\n').map(line => {
+        if (!line.trim()) return '<div class="fm-gap"></div>';
+        const html = line.replace(/\{\{(.*?)\}\}/g, (_, word) => {
+          const key = `${item.id}:${idx++}`;
+          return `<span data-cloze="${key}" class="${getClozeClass(key)}">${word}</span>`;
+        });
+        return `<p>${html}</p>`;
+      }).join('');
+    }
+
+    // 真实进度 + 卡片情境联动提示语（14条）
+    function getFlashcardHint(item, idx, list) {
+      const tierObj = TIERS.find(t => t.id === state.tier) || TIERS[0];
+      const tierName = tierObj.short;
+      const masteredCount = list.filter(x => state.mastered.has(x.id)).length;
+      const pct = list.length ? Math.round((masteredCount / list.length) * 100) : 0;
+
+      if (state.onlyWrong) return '专程来消灭错题了，先回忆再轻点揭晓';
+      if (item.isEn) return '看懂英文题眼就能拿分，试着直译中文再轻点核对';
+      if (pct === 100 && list.length > 0) return `「${tierName}」已全部打卡，轻点卡片二刷巩固`;
+      if (pct >= 90 && pct < 100) return `只剩最后几张就能刷穿「${tierName}」了，点此验证`;
+      if (pct >= 72 && pct <= 82) return `继续加油！你已完成「${tierName}」${pct}% 的内容，点击看答案`;
+      if (pct >= 48 && pct <= 56) return `「${tierName}」进度过半啦，先回忆再轻点核对`;
+      if (pct >= 22 && pct <= 30) return `已经啃下「${tierName}」约 1/4 了，轻点翻面`;
+      if (masteredCount === 0 && idx === 0) return '先在脑海里过一遍，轻点卡片看答案';
+      if (item.pptRed && idx % 2 === 1) return '老师 PPT 标红高频点，想清关键词再轻点查看';
+      return DAILY_HINTS[idx % DAILY_HINTS.length];
+    }
+
+    function getSourceList(mode) {
+      if (mode === 'flashcard') return FLASHCARDS;
+      if (mode === 'feynman') return FEYNMAN_ITEMS;
+      return POISON_QUIZ;
+    }
+
+    function getFilteredList(mode = state.mode) {
+      return getSourceList(mode).filter(item => {
+        const chOk = state.chapter === '全部' || item.chapter === state.chapter;
+        const tierOk = item.tier <= state.tier;
+        const wrongOk = !state.onlyWrong || state.wrong.has(item.id);
+        return chOk && tierOk && wrongOk;
+      });
+    }
+
+    function resetCardView() {
+      state.index[state.mode] = 0;
+      state.fcRevealed = false;
+      state.fmCardInitId = null;
+      state.fmViewState = {};
+      state.fmAllOpen = false;
+      state.pqSelected = null;
+    }
+
+    function stepIndex(delta, list) {
+      if (!list.length) return;
+      state.fcRevealed = false;
+      state.fmCardInitId = null;
+      state.fmViewState = {};
+      state.fmAllOpen = false;
+      state.pqSelected = null;
+      state.index[state.mode] = (state.index[state.mode] + delta + list.length) % list.length;
+      renderAll(true);
+    }
+
+    function judgeItem(item, isPass) {
+      if (isPass) {
+        state.mastered.add(item.id);
+        state.wrong.delete(item.id);
+      } else {
+        state.wrong.add(item.id);
+        state.mastered.delete(item.id);
+      }
+      persist();
+      const nextList = getFilteredList();
+      state.fcRevealed = false;
+      state.fmCardInitId = null;
+      state.fmViewState = {};
+      state.fmAllOpen = false;
+      state.pqSelected = null;
+      if (nextList.length > 0) {
+        if (state.onlyWrong && isPass) {
+          state.index[state.mode] = state.index[state.mode] % nextList.length;
+        } else {
+          state.index[state.mode] = (state.index[state.mode] + 1) % nextList.length;
+        }
+      }
+      renderAll(true);
+    }
+
+    // 轻量局部刷新顶栏数字与进度条（不重绘按钮列表，彻底消除闪烁）
+    function updateChromeMetrics() {
+      const wrongCount = [...state.wrong].filter(id =>
+        getSourceList(state.mode).some(x => x.id === id)
+      ).length;
+      document.getElementById('wrong-count').textContent = wrongCount;
+
+      const list = getFilteredList();
+      const masteredCount = list.filter(x => state.mastered.has(x.id)).length;
+      const pct = list.length ? Math.round((masteredCount / list.length) * 100) : 0;
+      document.getElementById('progress-label').textContent = `${masteredCount}/${list.length}`;
+      document.getElementById('progress-bar').style.width = `${pct}%`;
+    }
+
+    function renderChrome() {
+      const chEl = document.getElementById('chapter-tabs');
+      chEl.innerHTML = CHAPTERS.map(ch => {
+        const active = state.chapter === ch ? 'active' : '';
+        return `<button type="button" data-ch="${ch}" class="chip ${active}">${ch}</button>`;
+      }).join('');
+      chEl.querySelectorAll('button').forEach(btn => {
+        btn.onclick = () => {
+          state.chapter = btn.dataset.ch;
+          resetCardView();
+          persist();
+          renderAll(true);
+        };
+      });
+
+      const wrongBtn = document.getElementById('wrong-filter-btn');
+      wrongBtn.className = 'wrong-btn' + (state.onlyWrong ? ' active' : '');
+      wrongBtn.onclick = () => {
+        state.onlyWrong = !state.onlyWrong;
+        resetCardView();
+        renderAll(true);
+      };
+
+      document.getElementById('help-btn').onclick = () => startTour();
+
+      const tierEl = document.getElementById('tier-tabs');
+      tierEl.innerHTML = TIERS.map(t => {
+        const active = state.tier === t.id ? 'active' : '';
+        return `<button type="button" data-tier="${t.id}" class="tier-btn ${active}">${t.label}</button>`;
+      }).join('');
+      tierEl.querySelectorAll('button').forEach(btn => {
+        btn.onclick = () => {
+          state.tier = Number(btn.dataset.tier);
+          resetCardView();
+          persist();
+          renderAll(true);
+        };
+      });
+
+      updateChromeMetrics();
+
+      const modes = [
+        { id: 'flashcard', label: '题眼闪卡' },
+        { id: 'feynman', label: '涂黑费曼' },
+        { id: 'poison', label: '题库刷题' }
+      ];
+      const modeEl = document.getElementById('mode-tabs');
+      modeEl.innerHTML = modes.map(m => {
+        const active = state.mode === m.id ? 'active' : '';
+        return `<button type="button" data-mode="${m.id}" class="mode-btn ${active}">
+          <span>${m.label}</span>
+          <span class="mode-bar"></span>
+        </button>`;
+      }).join('');
+      modeEl.querySelectorAll('button').forEach(btn => {
+        btn.onclick = () => {
+          state.mode = btn.dataset.mode;
+          resetCardView();
+          persist();
+          renderAll(true);
+        };
+      });
+    }
+
+    function pagerHtml(idx, total) {
+      return `<div class="pager">
+        <button type="button" data-step="-1" class="pager-btn" aria-label="上一题">‹</button>
+        <span>${idx + 1}/${total}</span>
+        <button type="button" data-step="1" class="pager-btn" aria-label="下一题">›</button>
+      </div>`;
+    }
+
+    function bindPager(stage, list) {
+      stage.querySelectorAll('[data-step]').forEach(btn => {
+        btn.onclick = (e) => {
+          e.stopPropagation();
+          stepIndex(Number(btn.dataset.step), list);
+        };
+      });
+    }
+
+    function renderStage(animate = false) {
+      const stage = document.getElementById('main-stage');
+      const list = getFilteredList();
+
+      if (list.length === 0) {
+        stage.innerHTML = `<div class="empty">
+          <div class="empty-title">${state.onlyWrong ? '当前筛选下已无错题' : '当前分层暂无题目'}</div>
+          <button type="button" id="reset-filter-btn" class="empty-btn">
+            ${state.onlyWrong ? '返回全部题目' : (state.tier < 80 ? '切换到 80% 熟悉' : '切换到 90% 了解')}
+          </button>
+        </div>`;
+        document.getElementById('reset-filter-btn').onclick = () => {
+          if (state.onlyWrong) state.onlyWrong = false;
+          else state.tier = state.tier < 80 ? 80 : 90;
+          resetCardView();
+          persist();
+          renderAll(true);
+        };
+        return;
+      }
+
+      if (state.index[state.mode] >= list.length) state.index[state.mode] = 0;
+      const idx = state.index[state.mode];
+      const item = list[idx];
+
+      if (state.mode === 'flashcard') renderFlashcard(stage, item, idx, list, animate);
+      else if (state.mode === 'feynman') renderFeynman(stage, item, idx, list, animate);
+      else renderPoison(stage, item, idx, list, animate);
+    }
+
+    // ==================== 模式 1：题眼闪卡（极简无蓝色揭晓键 + 动态进度提示 + 原地展开） ====================
+    function renderFlashcard(stage, item, idx, list, animate) {
+      const tierText = item.tier === 60 ? '掌握' : item.tier === 80 ? '熟悉' : '了解';
+      const isWrong = state.wrong.has(item.id);
+      const isMastered = state.mastered.has(item.id);
+      const hintText = getFlashcardHint(item, idx, list);
+
+      stage.innerHTML = `<div class="card-wrap ${animate ? 'card-enter' : ''}">
+        <div id="fc-card" class="card ${state.fcRevealed ? '' : 'clickable'}">
+          <div class="meta-row">
+            <div class="meta-left">
+              <span>${escapeHtml(item.chapter)} · ${tierText}</span>
+              ${item.pptRed ? '<span class="badge badge-red">标红</span>' : ''}
+              ${isWrong ? '<span class="badge badge-wrong">错题</span>' : ''}
+              ${isMastered ? '<span class="badge badge-pass">已过</span>' : ''}
+            </div>
+            ${pagerHtml(idx, list.length)}
+          </div>
+
+          <div class="fc-front">${escapeHtml(item.front)}</div>
+
+          <div id="fc-tap-zone" class="fc-tap-zone ${state.fcRevealed ? 'is-hidden' : ''}">
+            <div class="fc-tap-dot"></div>
+            <div class="fc-hint-text">${escapeHtml(hintText)}</div>
+          </div>
+
+          <div id="fc-back" class="fc-back ${state.fcRevealed ? '' : 'is-hidden'}">
+            <div class="fc-disease">${escapeHtml(item.disease)}</div>
+            <ul class="fc-list">
+              ${item.points.map(p => `<li><span class="bullet">•</span><span>${renderHighlighted(p)}</span></li>`).join('')}
+            </ul>
+          </div>
+        </div>
+
+        <div id="fc-actions" class="sticky-actions ${state.fcRevealed ? '' : 'is-hidden'}">
+          <div class="actions cols-2">
+            <button type="button" id="btn-wrong" class="btn btn-danger">卡壳 · 标红</button>
+            <button type="button" id="btn-pass" class="btn btn-primary">秒杀 · 过</button>
+          </div>
+        </div>
+      </div>`;
+
+      bindPager(stage, list);
+
+      function revealFlashcardInPlace() {
+        if (state.fcRevealed) return;
+        state.fcRevealed = true;
+        const card = document.getElementById('fc-card');
+        const tapZone = document.getElementById('fc-tap-zone');
+        const back = document.getElementById('fc-back');
+        const actions = document.getElementById('fc-actions');
+        if (card) card.classList.remove('clickable');
+        if (tapZone) tapZone.classList.add('is-hidden');
+        if (back) {
+          back.classList.remove('is-hidden');
+          back.classList.add('reveal-anim');
+        }
+        if (actions) {
+          actions.classList.remove('is-hidden');
+          actions.classList.add('reveal-anim');
+        }
+      }
+
+      document.getElementById('fc-card').onclick = revealFlashcardInPlace;
+      document.getElementById('btn-wrong').onclick = () => judgeItem(item, false);
+      document.getElementById('btn-pass').onclick = () => judgeItem(item, true);
+    }
+
+    // ==================== 模式 2：涂黑费曼（全原地局部更新，0 闪白） ====================
+    function updateFeynmanLocalUI(item) {
+      const wrongMarks = getItemWrongMarksCount(item.id);
+      const isMastered = state.mastered.has(item.id);
+
+      const badgeSlot = document.getElementById('fm-status-badges');
+      if (badgeSlot) {
+        badgeSlot.innerHTML =
+          (wrongMarks > 0 ? `<span class="badge badge-warn">错点 ${wrongMarks}</span>` : '') +
+          (isMastered && wrongMarks === 0 ? '<span class="badge badge-pass">已过</span>' : '');
+      }
+
+      const hintEl = document.getElementById('fm-state-hint');
+      if (hintEl) {
+        hintEl.textContent = state.onlyWrong && wrongMarks > 0
+          ? '错题模式：仅重测黄边错点'
+          : '点1下揭晓 · 再点变荧光黄入错题';
+      }
+
+      const toggleEl = document.getElementById('toggle-all-cloze');
+      if (toggleEl) {
+        toggleEl.textContent = state.fmAllOpen ? '全部遮住' : '全部揭晓';
+      }
+
+      const btn = document.getElementById('fm-main-btn');
+      if (btn) {
+        if (wrongMarks > 0) {
+          btn.className = 'btn btn-warn';
+          btn.textContent = `保留 ${wrongMarks} 处错点 · 下一题`;
+          btn.dataset.action = 'keep';
+        } else {
+          btn.className = 'btn btn-primary';
+          btn.textContent = '能默写 · 下一题';
+          btn.dataset.action = 'pass';
+        }
+      }
+
+      updateChromeMetrics();
+    }
+
+    function renderFeynman(stage, item, idx, list, animate) {
+      initFeynmanCardView(item);
+
+      stage.innerHTML = `<div class="card-wrap ${animate ? 'card-enter' : ''}">
+        <div class="card">
+          <div class="meta-row">
+            <div class="meta-left">
+              <span>${escapeHtml(item.chapter)} · ${escapeHtml(item.qType)}</span>
+              <span id="fm-status-badges" style="display:inline-flex;gap:5px;align-items:center"></span>
+            </div>
+            ${pagerHtml(idx, list.length)}
+          </div>
+
+          <div class="fm-q">${escapeHtml(item.question)}</div>
+
+          <div class="fm-tools">
+            <span id="fm-state-hint" class="fm-state-hint"></span>
+            <button type="button" id="toggle-all-cloze" class="fm-toggle"></button>
+          </div>
+
+          <div id="cloze-body" class="fm-body">
+            ${renderCloze(item)}
+          </div>
+        </div>
+
+        <div class="sticky-actions">
+          <div class="actions cols-1">
+            <button type="button" id="fm-main-btn" class="btn btn-primary"></button>
+          </div>
+        </div>
+      </div>`;
+
+      bindPager(stage, list);
+      updateFeynmanLocalUI(item);
+
+      const bodyEl = document.getElementById('cloze-body');
+      bodyEl.querySelectorAll('[data-cloze]').forEach(el => {
+        el.onclick = () => {
+          const k = el.dataset.cloze;
+          const cur = state.fmViewState[k] || 'hidden';
+
+          if (cur === 'hidden') {
+            state.fmViewState[k] = 'revealed';
+            if (state.onlyWrong && state.fmMarks.has(k)) {
+              state.fmMarks.delete(k);
+              syncFeynmanWrongSet(item.id);
+              persist();
+            }
+          } else if (cur === 'revealed' || cur === 'soft-open') {
+            state.fmViewState[k] = 'yellow';
+            state.fmMarks.add(k);
+            syncFeynmanWrongSet(item.id);
+            persist();
+          } else {
+            state.fmViewState[k] = 'hidden';
+            state.fmMarks.delete(k);
+            syncFeynmanWrongSet(item.id);
+            persist();
+          }
+
+          // 原地仅更新被点中词块的样式类，整张卡片 0 闪白、滚动位置纹丝不动
+          el.className = getClozeClass(k);
+          updateFeynmanLocalUI(item);
+        };
+      });
+
+      document.getElementById('toggle-all-cloze').onclick = () => {
+        state.fmAllOpen = !state.fmAllOpen;
+        const keys = getFeynmanClozeKeys(item);
+        keys.forEach(k => {
+          state.fmViewState[k] = state.fmAllOpen
+            ? (state.fmMarks.has(k) ? 'yellow' : 'revealed')
+            : 'hidden';
+        });
+        bodyEl.querySelectorAll('[data-cloze]').forEach(el => {
+          el.className = getClozeClass(el.dataset.cloze);
+        });
+        updateFeynmanLocalUI(item);
+      };
+
+      document.getElementById('fm-main-btn').onclick = (e) => {
+        if (e.currentTarget.dataset.action === 'keep') {
+          syncFeynmanWrongSet(item.id);
+          persist();
+          stepIndex(1, getFilteredList());
+        } else {
+          judgeItem(item, true);
+        }
+      };
+    }
+
+    // ==================== 模式 3：题库刷题（原地标色展开对比，0 闪白） ====================
+    function renderPoison(stage, item, idx, list, animate) {
+      const answered = state.pqSelected !== null;
+      const isWrong = state.wrong.has(item.id);
+      const isMastered = state.mastered.has(item.id);
+
+      stage.innerHTML = `<div class="card-wrap ${animate ? 'card-enter' : ''}">
+        <div class="card">
+          <div class="meta-row">
+            <div class="meta-left">
+              <span>${escapeHtml(item.chapter)} · ${escapeHtml(item.tag)}</span>
+              <span id="pq-status-badges" style="display:inline-flex;gap:5px;align-items:center">
+                ${isWrong ? '<span class="badge badge-wrong">错题</span>' : ''}
+                ${isMastered ? '<span class="badge badge-pass">已过</span>' : ''}
+              </span>
+            </div>
+            ${pagerHtml(idx, list.length)}
+          </div>
+
+          <div class="pq-q">${escapeHtml(item.question)}</div>
+
+          <div id="pq-opts" class="opts">
+            ${item.options.map((opt, i) => {
+              let cls = 'opt-btn';
+              if (answered) {
+                if (i === item.answer) cls += ' correct';
+                else if (i === state.pqSelected) cls += ' wrong';
+                else cls += ' dim';
+              }
+              return `<button type="button" data-opt="${i}" class="${cls}">
+                <span class="opt-key">${String.fromCharCode(65 + i)}.</span>
+                <span>${escapeHtml(opt)}</span>
+              </button>`;
+            }).join('')}
+          </div>
+
+          <div id="pq-compare" class="compare-box ${answered ? '' : 'is-hidden'}">
+            ${item.compare.map(([k, v]) => `
+              <div class="compare-row">
+                <span class="compare-k">${escapeHtml(k)}</span>
+                <span class="compare-v">${escapeHtml(v)}</span>
+              </div>
+            `).join('')}
+          </div>
+        </div>
+
+        <div id="pq-actions" class="sticky-actions ${answered ? '' : 'is-hidden'}">
+          <div class="actions cols-1">
+            <button type="button" id="pq-next" class="btn btn-primary">下一题</button>
+          </div>
+        </div>
+      </div>`;
+
+      bindPager(stage, list);
+
+      const optBtns = [...document.getElementById('pq-opts').querySelectorAll('[data-opt]')];
+      optBtns.forEach(btn => {
+        btn.onclick = () => {
+          if (state.pqSelected !== null) return;
+          const pick = Number(btn.dataset.opt);
+          state.pqSelected = pick;
+          const ok = pick === item.answer;
+          if (ok) {
+            state.mastered.add(item.id);
+            state.wrong.delete(item.id);
+          } else {
+            state.wrong.add(item.id);
+            state.mastered.delete(item.id);
+          }
+          persist();
+
+          // 原地更新选项高亮与对比框，0 闪白
+          optBtns.forEach((b, i) => {
+            if (i === item.answer) b.className = 'opt-btn correct';
+            else if (i === pick) b.className = 'opt-btn wrong';
+            else b.className = 'opt-btn dim';
+          });
+          const badges = document.getElementById('pq-status-badges');
+          if (badges) {
+            badges.innerHTML = ok
+              ? '<span class="badge badge-pass">已过</span>'
+              : '<span class="badge badge-wrong">错题</span>';
+          }
+          const cmp = document.getElementById('pq-compare');
+          if (cmp) { cmp.classList.remove('is-hidden'); cmp.classList.add('reveal-anim'); }
+          const act = document.getElementById('pq-actions');
+          if (act) { act.classList.remove('is-hidden'); act.classList.add('reveal-anim'); }
+          updateChromeMetrics();
+        };
+      });
+
+      document.getElementById('pq-next').onclick = () => {
+        const nextList = getFilteredList();
+        state.pqSelected = null;
+        if (nextList.length > 0) {
+          const removed = state.onlyWrong && !state.wrong.has(item.id);
+          state.index[state.mode] = removed
+            ? state.index[state.mode] % nextList.length
+            : (state.index[state.mode] + 1) % nextList.length;
+        }
+        renderAll(true);
+      };
+    }
+
+    // ==================== 聚光灯 + 奶油白毛玻璃新手向导 ====================
+    const tourState = { active: false, step: 0, restoreMode: null, restoreWrong: false };
+
+    const TOUR_STEPS = [
+      {
+        selector: '#tier-row',
+        pad: 6,
+        radius: 12,
+        title: '先刷 60% 掌握，分层递进',
+        desc: '顶部按章节定向切换；建议先吃透「60% 掌握」标红必考点，再进阶 80% 熟悉与 90% 了解。'
+      },
+      {
+        selector: '#bottom-nav',
+        pad: 2,
+        radius: 14,
+        title: '三种刷分模式自由切换',
+        desc: '碎片时间轻点「题眼闪卡」看答案，大题与英文题用「涂黑费曼」，单选直刷 75 道课后原题。'
+      },
+      {
+        selector: '#cloze-body',
+        pad: 8,
+        radius: 14,
+        beforeShow: () => {
+          state.onlyWrong = false;
+          state.mode = 'feynman';
+          state.fmCardInitId = null;
+          renderAll(false);
+        },
+        title: '涂黑三态 · 0 闪白精准标错',
+        desc: '默背答案后点 1 下揭晓；背错了再点 1 下亮起 <span class="pill-y">荧光黄</span> 自动入错题；再点 1 下回黑块。'
+      },
+      {
+        selector: '#wrong-filter-btn',
+        pad: 5,
+        radius: 999,
+        title: '错题开关 · 只重考标黄错点',
+        desc: '开启「错题」二刷费曼题时，会背的空默认敞开，只把荧光黄错点收成黄边黑块定向重测。点旁边的 ? 可随时重播。'
+      }
+    ];
+
+    function positionTour() {
+      if (!tourState.active) return;
+      const step = TOUR_STEPS[tourState.step];
+      const target = document.querySelector(step.selector);
+      const spot = document.getElementById('tour-spot');
+      const card = document.getElementById('tour-card');
+      if (!target) return;
+
+      const rect = target.getBoundingClientRect();
+      const pad = step.pad ?? 6;
+      const vw = window.innerWidth;
+      const vh = window.innerHeight;
+
+      const sLeft = Math.max(6, rect.left - pad);
+      const sTop = Math.max(6, rect.top - pad);
+      const sWidth = Math.min(vw - 12, rect.width + pad * 2);
+      const sHeight = Math.min(vh - 12, Math.min(rect.height + pad * 2, vh * 0.44));
+
+      spot.style.left = `${sLeft}px`;
+      spot.style.top = `${sTop}px`;
+      spot.style.width = `${sWidth}px`;
+      spot.style.height = `${sHeight}px`;
+      spot.style.borderRadius = `${step.radius || 14}px`;
+
+      const cardRect = card.getBoundingClientRect();
+      const cardH = cardRect.height || 180;
+      const cardW = cardRect.width || Math.min(332, vw - 28);
+      const spaceBelow = vh - (sTop + sHeight);
+      const spaceAbove = sTop;
+
+      let cTop;
+      if (spaceBelow >= cardH + 22) {
+        cTop = sTop + sHeight + 14;
+      } else if (spaceAbove >= cardH + 22) {
+        cTop = sTop - cardH - 14;
+      } else {
+        cTop = Math.max(16, Math.min(vh - cardH - 16, (vh - cardH) / 2));
+      }
+      const cLeft = Math.max(14, Math.min(vw - cardW - 14, (vw - cardW) / 2));
+      card.style.top = `${cTop}px`;
+      card.style.left = `${cLeft}px`;
+    }
+
+    function renderTourStep() {
+      const step = TOUR_STEPS[tourState.step];
+      if (step.beforeShow) step.beforeShow();
+
+      document.getElementById('tour-step-pill').textContent = `${tourState.step + 1} / ${TOUR_STEPS.length}`;
+      document.getElementById('tour-title').textContent = step.title;
+      document.getElementById('tour-desc').innerHTML = step.desc;
+      document.getElementById('tour-prev').style.display = tourState.step === 0 ? 'none' : 'inline-block';
+      document.getElementById('tour-next').textContent =
+        tourState.step === TOUR_STEPS.length - 1 ? '开始刷分' : '下一步';
+      document.getElementById('tour-dots').innerHTML = TOUR_STEPS.map((_, i) =>
+        `<span class="tour-dot ${i === tourState.step ? 'active' : ''}"></span>`
+      ).join('');
+
+      requestAnimationFrame(() => positionTour());
+    }
+
+    function startTour() {
+      tourState.active = true;
+      tourState.step = 0;
+      tourState.restoreMode = state.mode;
+      tourState.restoreWrong = state.onlyWrong;
+      document.getElementById('tour-root').classList.add('open');
+      renderTourStep();
+    }
+
+    function endTour() {
+      tourState.active = false;
+      state.tourDone = true;
+      document.getElementById('tour-root').classList.remove('open');
+      if (tourState.restoreMode) {
+        state.mode = tourState.restoreMode;
+        state.onlyWrong = tourState.restoreWrong;
+        state.fmCardInitId = null;
+      }
+      persist();
+      renderAll(false);
+    }
+
+    document.getElementById('tour-skip').onclick = endTour;
+    document.getElementById('tour-blocker').onclick = () => {
+      if (tourState.step < TOUR_STEPS.length - 1) {
+        tourState.step++;
+        renderTourStep();
+      } else {
+        endTour();
+      }
+    };
+    document.getElementById('tour-prev').onclick = () => {
+      if (tourState.step > 0) {
+        tourState.step--;
+        renderTourStep();
+      }
+    };
+    document.getElementById('tour-next').onclick = () => {
+      if (tourState.step < TOUR_STEPS.length - 1) {
+        tourState.step++;
+        renderTourStep();
+      } else {
+        endTour();
+      }
+    };
+    window.addEventListener('resize', positionTour);
+
+    document.addEventListener('keydown', (e) => {
+      if (tourState.active) {
+        if (e.key === 'Escape') endTour();
+        else if (e.key === 'ArrowRight' || e.key === 'Enter') {
+          if (tourState.step < TOUR_STEPS.length - 1) { tourState.step++; renderTourStep(); }
+          else endTour();
+        } else if (e.key === 'ArrowLeft' && tourState.step > 0) {
+          tourState.step--; renderTourStep();
+        }
+        return;
+      }
+      const list = getFilteredList();
+      if (!list.length) return;
+      if (e.key === 'ArrowLeft') {
+        stepIndex(-1, list);
+        return;
+      }
+      if (e.key === 'ArrowRight') {
+        stepIndex(1, list);
+        return;
+      }
+      if (state.mode !== 'flashcard') return;
+      const item = list[state.index.flashcard % list.length];
+      if (e.code === 'Space') {
+        e.preventDefault();
+        const card = document.getElementById('fc-card');
+        if (!state.fcRevealed && card) card.click();
+      } else if (state.fcRevealed && e.key === '1') {
+        judgeItem(item, false);
+      } else if (state.fcRevealed && e.key === '2') {
+        judgeItem(item, true);
+      }
+    });
+
+    function renderAll(animate = false) {
+      renderChrome();
+      renderStage(animate);
+    }
+
+    renderAll(false);
+    if (!state.tourDone) {
+      setTimeout(startTour, 260);
+    }
+  </script>
+</body>
+</html>

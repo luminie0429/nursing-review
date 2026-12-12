@@ -1,0 +1,4391 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <title>内科护理学 · 循环系统分层刷分 v2</title>
+  <style>
+    :root {
+      --bg: #f7f8fa;
+      --bg-bar: rgba(247, 248, 250, 0.88);
+      --card: #ffffff;
+      --fg: #18181b;
+      --muted: #64748b;
+      --hint: rgba(24, 24, 27, 0.44);
+      --border: #e4e7ec;
+      --secondary: #eef1f5;
+      --primary: #2563eb;
+      --primary-fg: #ffffff;
+      --error: #dc2626;
+      --error-bg: rgba(220, 38, 38, 0.10);
+      --error-bd: rgba(220, 38, 38, 0.35);
+      --success: #16a34a;
+      --success-bg: rgba(22, 163, 74, 0.12);
+      --warn-bg: #fef08a;
+      --warn-fg: #713f12;
+      --warn-bd: #eab308;
+      --warn-soft: rgba(234, 179, 8, 0.18);
+      --glass-bg: rgba(255, 253, 249, 0.84);
+      --glass-bd: rgba(255, 255, 255, 0.92);
+      --glass-fg: #1e293b;
+      --glass-muted: #475569;
+      --shadow: 0 1px 3px rgba(15, 23, 42, 0.05);
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #0f1115;
+        --bg-bar: rgba(15, 17, 21, 0.88);
+        --card: #181b21;
+        --fg: #f1f5f9;
+        --muted: #94a3b8;
+        --hint: rgba(241, 245, 249, 0.45);
+        --border: #2a2f3a;
+        --secondary: #222630;
+        --primary: #3b82f6;
+        --primary-fg: #ffffff;
+        --error: #f87171;
+        --error-bg: rgba(248, 113, 113, 0.15);
+        --error-bd: rgba(248, 113, 113, 0.40);
+        --success: #4ade80;
+        --success-bg: rgba(74, 222, 128, 0.14);
+        --warn-bg: #fde047;
+        --warn-fg: #422006;
+        --warn-bd: #facc15;
+        --warn-soft: rgba(250, 204, 21, 0.22);
+        --glass-bg: rgba(248, 250, 252, 0.88);
+        --glass-bd: rgba(255, 255, 255, 0.92);
+        --glass-fg: #0f172a;
+        --glass-muted: #475569;
+        --shadow: 0 1px 3px rgba(0, 0, 0, 0.35);
+      }
+    }
+    *, *::before, *::after {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg);
+      color: var(--fg);
+      font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Segoe UI", Roboto, sans-serif;
+      -webkit-font-smoothing: antialiased;
+      min-height: 100vh;
+      min-height: 100dvh;
+    }
+    button {
+      font: inherit;
+      color: inherit;
+      background: none;
+      border: none;
+      padding: 0;
+      cursor: pointer;
+    }
+    .app {
+      max-width: 512px;
+      margin: 0 auto;
+      min-height: 100vh;
+      min-height: 100dvh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* 顶栏两行极简结构 */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: var(--bg);
+      border-bottom: 1px solid var(--border);
+      padding: 8px 12px 8px;
+      padding-top: calc(8px + env(safe-area-inset-top));
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+    .row-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+    }
+    .chapter-tabs {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      overflow-x: auto;
+      min-width: 0;
+      padding: 2px 0;
+      scrollbar-width: none;
+      -ms-overflow-style: none;
+    }
+    .chapter-tabs::-webkit-scrollbar { display: none; }
+    .chip {
+      flex-shrink: 0;
+      font-size: 12px;
+      line-height: 1;
+      padding: 7px 10px;
+      border-radius: 999px;
+      font-weight: 500;
+      background: var(--secondary);
+      color: var(--muted);
+      transition: background 0.15s, color 0.15s;
+    }
+    .chip.active {
+      background: var(--primary);
+      color: var(--primary-fg);
+    }
+    .top-right-tools {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      flex-shrink: 0;
+    }
+    .wrong-btn {
+      flex-shrink: 0;
+      font-size: 12px;
+      font-weight: 500;
+      padding: 5px 9px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--muted);
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      transition: all 0.15s;
+    }
+    .wrong-btn.active {
+      background: var(--error-bg);
+      border-color: var(--error);
+      color: var(--error);
+    }
+    .dot-err {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--error);
+      display: inline-block;
+    }
+    .help-btn {
+      width: 26px;
+      height: 26px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.15s;
+    }
+    .help-btn:active {
+      background: var(--secondary);
+      color: var(--fg);
+    }
+    .row-tier {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+    }
+    .tier-group {
+      flex: 1;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      padding: 2px;
+      border-radius: 9px;
+      background: var(--secondary);
+      border: 1px solid var(--border);
+    }
+    .tier-btn {
+      font-size: 12px;
+      font-weight: 500;
+      padding: 5px 4px;
+      border-radius: 7px;
+      color: var(--muted);
+      transition: all 0.15s;
+    }
+    .tier-btn.active {
+      background: var(--card);
+      color: var(--fg);
+      box-shadow: var(--shadow);
+    }
+    .progress-label {
+      flex-shrink: 0;
+      font-size: 12px;
+      font-variant-numeric: tabular-nums;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      color: var(--muted);
+    }
+    .progress-track {
+      width: 100%;
+      height: 3px;
+      border-radius: 999px;
+      background: var(--secondary);
+      overflow: hidden;
+    }
+    .progress-fill {
+      height: 100%;
+      background: var(--primary);
+      width: 0%;
+      transition: width 0.25s ease;
+    }
+
+    /* 主内容区 */
+    .stage {
+      flex: 1;
+      padding: 11px 12px calc(66px + env(safe-area-inset-bottom));
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .card-wrap {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .card-wrap.card-enter {
+      animation: fadeSlide 0.16s ease-out;
+    }
+    @keyframes fadeSlide {
+      from { opacity: 0; transform: translateY(5px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes revealIn {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .reveal-anim {
+      animation: revealIn 0.16s ease-out;
+    }
+    .card {
+      flex: 1;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 15px;
+      padding: 14px 14px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+    }
+    .card.clickable {
+      cursor: pointer;
+      user-select: none;
+    }
+    .card.clickable:active {
+      background: var(--card);
+    }
+    .meta-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 12px;
+      color: var(--muted);
+      margin-bottom: 10px;
+    }
+    .meta-left {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 5px;
+    }
+    .badge {
+      font-size: 11px;
+      padding: 2px 6px;
+      border-radius: 5px;
+      font-weight: 500;
+    }
+    .badge-red { color: var(--error); font-weight: 600; padding: 0; }
+    .badge-wrong { background: var(--error-bg); color: var(--error); }
+    .badge-warn { background: var(--warn-bg); color: var(--warn-fg); font-weight: 600; }
+    .badge-pass { background: var(--success-bg); color: var(--success); }
+    .pager {
+      display: inline-flex;
+      align-items: center;
+      gap: 2px;
+      flex-shrink: 0;
+      font-variant-numeric: tabular-nums;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    }
+    .pager-btn {
+      width: 26px;
+      height: 26px;
+      border-radius: 6px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--muted);
+      font-size: 16px;
+    }
+    .pager-btn:active { background: var(--secondary); }
+
+    /* 题眼闪卡（极简动态提示区） */
+    .fc-front {
+      font-size: 16.5px;
+      font-weight: 600;
+      line-height: 1.55;
+      color: var(--fg);
+    }
+    .fc-tap-zone {
+      flex: 1;
+      min-height: 180px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 24px 18px;
+      gap: 8px;
+    }
+    .fc-hint-text {
+      font-size: 13.5px;
+      line-height: 1.65;
+      color: var(--hint);
+      max-width: 260px;
+      font-weight: 450;
+    }
+    .fc-tap-dot {
+      width: 28px;
+      height: 3px;
+      border-radius: 999px;
+      background: var(--border);
+      opacity: 0.85;
+    }
+    .fc-back {
+      margin-top: 13px;
+      padding-top: 12px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+    .fc-disease {
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--primary);
+    }
+    .fc-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      font-size: 14px;
+      line-height: 1.55;
+    }
+    .fc-list li {
+      display: flex;
+      gap: 7px;
+    }
+    .bullet { color: var(--muted); user-select: none; }
+    .hl { color: var(--error); font-weight: 600; }
+
+    /* 涂黑费曼三态（0闪白平滑微过渡） */
+    .fm-q {
+      font-size: 14.5px;
+      font-weight: 600;
+      line-height: 1.55;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--border);
+      white-space: pre-line;
+    }
+    .fm-tools {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 6px 0 3px;
+    }
+    .fm-state-hint {
+      font-size: 11px;
+      color: var(--muted);
+    }
+    .fm-toggle {
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--primary);
+      padding: 3px 4px;
+    }
+    .fm-body {
+      font-size: 14px;
+      line-height: 1.82;
+      flex: 1;
+    }
+    .fm-body p { margin: 0 0 3px; }
+    .fm-gap { height: 7px; }
+    .cloze-hidden {
+      background: var(--fg);
+      color: transparent;
+      border-radius: 5px;
+      padding: 1px 7px;
+      margin: 0 2px;
+      cursor: pointer;
+      user-select: none;
+      display: inline-block;
+      line-height: 1.38;
+      border: 1.5px solid transparent;
+      transition: background-color 0.16s ease, color 0.16s ease, border-color 0.16s ease, box-shadow 0.16s ease;
+    }
+    .cloze-hidden.has-mark {
+      border-color: var(--warn-bd);
+      box-shadow: 0 0 0 2px var(--warn-soft);
+    }
+    .cloze-revealed {
+      background: transparent;
+      color: var(--primary);
+      font-weight: 600;
+      padding: 1px 3px;
+      margin: 0 1px;
+      border-bottom: 1.5px solid var(--primary);
+      border-radius: 2px;
+      cursor: pointer;
+      display: inline;
+      transition: background-color 0.16s ease, color 0.16s ease, border-color 0.16s ease;
+    }
+    .cloze-revealed.soft-open {
+      color: var(--muted);
+      font-weight: 500;
+      border-bottom-color: var(--border);
+    }
+    .cloze-yellow {
+      background: var(--warn-bg);
+      color: var(--warn-fg);
+      font-weight: 700;
+      padding: 1px 5px;
+      margin: 0 1px;
+      border-radius: 5px;
+      box-shadow: inset 0 -1.5px 0 var(--warn-bd);
+      cursor: pointer;
+      display: inline;
+      transition: background-color 0.16s ease, color 0.16s ease, box-shadow 0.16s ease;
+    }
+
+    /* 单选题库与毒药对比 */
+    .pq-q {
+      font-size: 14.5px;
+      font-weight: 600;
+      line-height: 1.55;
+      margin-bottom: 12px;
+    }
+    .opts {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .opt-btn {
+      width: 100%;
+      text-align: left;
+      font-size: 14px;
+      line-height: 1.42;
+      padding: 11px 12px;
+      min-height: 46px;
+      border-radius: 11px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--fg);
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+      transition: background-color 0.16s ease, border-color 0.16s ease, color 0.16s ease, opacity 0.16s ease;
+    }
+    .opt-btn:active { transform: scale(0.99); }
+    .opt-key {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      opacity: 0.65;
+      flex-shrink: 0;
+    }
+    .opt-btn.correct {
+      background: var(--success-bg);
+      border-color: var(--success);
+      color: var(--success);
+      font-weight: 600;
+    }
+    .opt-btn.wrong {
+      background: var(--error-bg);
+      border-color: var(--error);
+      color: var(--error);
+    }
+    .opt-btn.selected {
+      background: rgba(37, 99, 235, 0.10);
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+    .opt-btn.missed {
+      background: var(--warn-soft);
+      border-color: var(--warn-bd);
+      color: var(--warn-fg);
+    }
+    .badge-multi {
+      background: rgba(37, 99, 235, 0.12);
+      color: var(--primary);
+    }
+    .opt-btn.dim {
+      color: var(--muted);
+      opacity: 0.6;
+    }
+    .compare-box {
+      margin-top: 12px;
+      padding-top: 10px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+    .compare-row {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 10px;
+      font-size: 12.5px;
+      line-height: 1.42;
+      padding: 2px 0;
+    }
+    .compare-k {
+      font-weight: 600;
+      color: var(--fg);
+      flex-shrink: 0;
+    }
+    .compare-v {
+      text-align: right;
+      color: var(--muted);
+    }
+
+    /* 底部操作按钮（粘底悬浮，长答案无需下拉寻找） */
+    .sticky-actions {
+      position: sticky;
+      bottom: calc(58px + env(safe-area-inset-bottom));
+      z-index: 15;
+      padding: 6px 0 2px;
+      background: linear-gradient(to bottom, transparent, var(--bg) 28%);
+    }
+    .actions {
+      display: grid;
+      gap: 10px;
+    }
+    .actions.cols-1 { grid-template-columns: 1fr; }
+    .actions.cols-2 { grid-template-columns: 1fr 1fr; }
+    .btn {
+      min-height: 48px;
+      border-radius: 12px;
+      font-size: 14px;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: transform 0.1s, background-color 0.16s, color 0.16s, border-color 0.16s;
+    }
+    .btn:active { transform: scale(0.98); }
+    .btn-primary {
+      background: var(--primary);
+      color: var(--primary-fg);
+    }
+    .btn-danger {
+      background: var(--card);
+      border: 1px solid var(--error-bd);
+      color: var(--error);
+      box-shadow: inset 0 0 0 100px var(--error-bg);
+    }
+    .btn-warn {
+      background: var(--warn-bg);
+      border: 1px solid var(--warn-bd);
+      color: var(--warn-fg);
+    }
+    .is-hidden { display: none !important; }
+
+    /* 空态 */
+    .empty {
+      margin: auto 0;
+      padding: 56px 16px;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 14px;
+    }
+    .empty-title { font-size: 15px; font-weight: 600; }
+    .empty-btn {
+      font-size: 13px;
+      font-weight: 500;
+      padding: 10px 18px;
+      border-radius: 10px;
+      background: var(--secondary);
+      color: var(--fg);
+    }
+
+    /* 底部三模式导航栏 */
+    .bottom-nav {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 20;
+      background: var(--card);
+      border-top: 1px solid var(--border);
+      padding-bottom: env(safe-area-inset-bottom);
+    }
+    .mode-tabs {
+      max-width: 512px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      height: 52px;
+    }
+    .mode-btn {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 3px;
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--muted);
+    }
+    .mode-btn.active { color: var(--primary); font-weight: 600; }
+    .mode-bar {
+      width: 22px;
+      height: 2.5px;
+      border-radius: 999px;
+      background: var(--primary);
+      opacity: 0;
+      transition: opacity 0.15s;
+    }
+    .mode-btn.active .mode-bar { opacity: 1; }
+
+    /* ==================== 聚光灯 + 奶油白毛玻璃新手向导 ==================== */
+    .tour-root {
+      position: fixed;
+      inset: 0;
+      z-index: 90;
+      display: none;
+    }
+    .tour-root.open {
+      display: block;
+    }
+    .tour-blocker {
+      position: fixed;
+      inset: 0;
+      z-index: 91;
+      background: transparent;
+    }
+    .tour-spot {
+      position: fixed;
+      z-index: 92;
+      pointer-events: none;
+      border-radius: 14px;
+      border: 1.5px solid rgba(255, 255, 255, 0.9);
+      box-shadow:
+        0 0 0 9999px rgba(15, 23, 42, 0.56),
+        0 0 0 5px rgba(255, 255, 255, 0.18);
+      transition:
+        top 0.36s cubic-bezier(0.22, 1, 0.36, 1),
+        left 0.36s cubic-bezier(0.22, 1, 0.36, 1),
+        width 0.36s cubic-bezier(0.22, 1, 0.36, 1),
+        height 0.36s cubic-bezier(0.22, 1, 0.36, 1),
+        border-radius 0.36s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .tour-card {
+      position: fixed;
+      z-index: 95;
+      width: min(332px, calc(100vw - 28px));
+      padding: 16px 16px 14px;
+      border-radius: 20px;
+      background: var(--glass-bg);
+      backdrop-filter: blur(16px) saturate(160%);
+      -webkit-backdrop-filter: blur(16px) saturate(160%);
+      border: 1px solid var(--glass-bd);
+      box-shadow:
+        0 14px 36px rgba(15, 23, 42, 0.24),
+        inset 0 1px 0 rgba(255, 255, 255, 0.95);
+      color: var(--glass-fg);
+      transition:
+        top 0.32s cubic-bezier(0.22, 1, 0.36, 1),
+        left 0.32s cubic-bezier(0.22, 1, 0.36, 1),
+        opacity 0.22s ease;
+    }
+    .tour-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 8px;
+    }
+    .tour-step-pill {
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--primary);
+      background: rgba(37, 99, 235, 0.10);
+      padding: 3px 8px;
+      border-radius: 999px;
+      font-variant-numeric: tabular-nums;
+    }
+    .tour-skip {
+      font-size: 12px;
+      color: var(--glass-muted);
+      padding: 3px 4px;
+    }
+    .tour-title {
+      font-size: 15px;
+      font-weight: 700;
+      margin-bottom: 5px;
+      color: var(--glass-fg);
+    }
+    .tour-desc {
+      font-size: 13px;
+      line-height: 1.6;
+      color: var(--glass-muted);
+      margin-bottom: 13px;
+    }
+    .tour-desc .pill-y {
+      background: var(--warn-bg);
+      color: var(--warn-fg);
+      font-weight: 700;
+      padding: 0 5px;
+      border-radius: 4px;
+    }
+    .tour-foot {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .tour-dots {
+      display: flex;
+      gap: 5px;
+      align-items: center;
+    }
+    .tour-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 999px;
+      background: rgba(100, 116, 139, 0.32);
+      transition: all 0.2s;
+    }
+    .tour-dot.active {
+      width: 18px;
+      background: var(--primary);
+    }
+    .tour-btns {
+      display: flex;
+      gap: 7px;
+      align-items: center;
+    }
+    .tour-prev {
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--glass-muted);
+      padding: 7px 11px;
+      border-radius: 10px;
+      background: rgba(15, 23, 42, 0.06);
+    }
+    .tour-next {
+      font-size: 12.5px;
+      font-weight: 600;
+      color: #ffffff;
+      background: var(--primary);
+      padding: 7px 14px;
+      border-radius: 10px;
+      box-shadow: 0 4px 12px rgba(37, 99, 235, 0.28);
+    }
+
+    .home-back-btn {
+      width: 28px;
+      height: 28px;
+      border-radius: 999px;
+      background: var(--secondary);
+      color: var(--muted);
+      font-size: 16px;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      text-decoration: none;
+      flex-shrink: 0;
+      line-height: 1;
+      transition: background 0.15s, color 0.15s;
+    }
+    .home-back-btn:active { background: var(--border); color: var(--fg); }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <header id="topbar" class="topbar">
+      <div class="row-top">
+        <a href="./index.html" class="home-back-btn" aria-label="返回系统列表" title="返回主页">‹</a>
+        <div id="chapter-tabs" class="chapter-tabs"></div>
+        <div class="top-right-tools">
+          <button id="wrong-filter-btn" class="wrong-btn" type="button">
+            <span class="dot-err"></span>
+            <span>错题</span>
+            <span id="wrong-count" style="font-variant-numeric:tabular-nums">0</span>
+          </button>
+          <button id="help-btn" class="help-btn" type="button" aria-label="使用向导">?</button>
+        </div>
+      </div>
+      <div id="tier-row" class="row-tier">
+        <div id="tier-tabs" class="tier-group"></div>
+        <div id="progress-label" class="progress-label">0/0</div>
+      </div>
+      <div class="progress-track">
+        <div id="progress-bar" class="progress-fill"></div>
+      </div>
+    </header>
+
+    <main id="main-stage" class="stage"></main>
+
+    <nav id="bottom-nav" class="bottom-nav">
+      <div id="mode-tabs" class="mode-tabs"></div>
+    </nav>
+  </div>
+
+  <!-- 聚光灯 + 奶油白毛玻璃向导层 -->
+  <div id="tour-root" class="tour-root" aria-modal="true" role="dialog">
+    <div id="tour-blocker" class="tour-blocker"></div>
+    <div id="tour-spot" class="tour-spot"></div>
+    <div id="tour-card" class="tour-card">
+      <div class="tour-head">
+        <span id="tour-step-pill" class="tour-step-pill">1 / 4</span>
+        <button id="tour-skip" class="tour-skip" type="button">跳过</button>
+      </div>
+      <div id="tour-title" class="tour-title"></div>
+      <div id="tour-desc" class="tour-desc"></div>
+      <div class="tour-foot">
+        <div id="tour-dots" class="tour-dots"></div>
+        <div class="tour-btns">
+          <button id="tour-prev" class="tour-prev" type="button">上一步</button>
+          <button id="tour-next" class="tour-next" type="button">下一步</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const CHAPTERS = [
+  "全部",
+  "总论",
+  "心力衰竭",
+  "心律失常",
+  "冠心病",
+  "高血压",
+  "心肌疾病"
+];
+    const TIERS = [
+      { id: 60, label: '60% 掌握', short: '掌握' },
+      { id: 80, label: '80% 熟悉', short: '熟悉' },
+      { id: 90, label: '90% 了解', short: '了解' }
+    ];
+
+    const FLASHCARDS = [
+  {
+    "id": "fc-cv-1",
+    "chapter": "总论",
+    "tier": 60,
+    "pptRed": false,
+    "front": "冠状动脉三大分支供血定位（为什么下壁心梗易发 AVB 与窦缓？）",
+    "disease": "冠脉供血与传导系统",
+    "points": [
+      "左前降支（LAD）：前壁、左室前侧壁、室间隔{{前 2/3}}。",
+      "左回旋支（LCX）：左房、左室侧壁/高侧壁、窦房结（40%）。",
+      "右冠状动脉（RCA）：右房右室、左室{{下壁/后壁}}、室间隔{{后 1/3}}、窦房结（60%）及{{房室结}} → 故下壁心梗易发 AVB 及窦缓。"
+    ]
+  },
+  {
+    "id": "fc-cv-2",
+    "chapter": "总论",
+    "tier": 60,
+    "pptRed": true,
+    "front": "心源性呼吸困难渐进三阶段 + 输液限速限量 + 心源性水肿特点",
+    "disease": "心源性呼吸困难与水肿",
+    "points": [
+      "心源性呼吸困难主因：{{左心功能不全——肺淤血}}；渐进过程：{{劳力性呼吸困难}}（最早）→ {{夜间阵发性呼吸困难}} → {{端坐呼吸}} → 急性肺水肿。",
+      "控制液体入量：24 h 输液量 {{≤1500 ml}}，滴速 {{20～30 滴/分}}。",
+      "心源性水肿（右心衰体循环淤血）：起于{{身体下垂部位}}（卧床者查{{腰骶部}}）、对称性、凹陷性。"
+    ]
+  },
+  {
+    "id": "fc-cv-3",
+    "chapter": "总论",
+    "tier": 80,
+    "pptRed": false,
+    "front": "阿-斯综合征（Adams-Stokes）定义 + 心脏血管分类 + 常见非特异体征",
+    "disease": "心源性晕厥与评估要点",
+    "points": [
+      "阿-斯综合征：心排血量骤降/中断或严重低血压致脑供血骤减 → 短暂突发可逆性意识丧失。",
+      "血管：动脉（阻力血管）、静脉（容量血管）、毛细血管（功能血管）；阵发心悸查{{动态心电图}}，评心收缩功能查{{超声心动图}}（EF 正常 >50%）。",
+      "非特异体征：面颊紫红（二狭）；环形红斑/皮下结节（风湿热）；瘀斑脾大（感心）；发绀杵状指（先心）。"
+    ]
+  },
+  {
+    "id": "fc-cv-4",
+    "chapter": "心力衰竭",
+    "tier": 60,
+    "pptRed": true,
+    "front": "左心衰 vs 右心衰 vs 全心衰核心机制与典型表现 + 慢性心衰最主要诱因",
+    "disease": "慢性心力衰竭分型表现",
+    "points": [
+      "最主要诱因：{{感染}}（尤其呼吸道感染）；其次心律失常（房颤）、过劳/输液过快、擅停药。",
+      "左心衰（{{肺淤血 + 心排血量↓}}）：最早/典型为{{呼吸困难}}，伴咳嗽咯血、乏力少尿、两肺湿啰音、心尖部 S₃（舒张期奔马律）。",
+      "右心衰（{{体循环静脉淤血}}）：{{消化道症状}}（腹胀纳差）、{{肝肿大}}（肝颈回流征+）、{{颈静脉怒张}}、{{下垂凹陷性水肿}}；左→全心衰后气急减轻、发绀加重。"
+    ]
+  },
+  {
+    "id": "fc-cv-5",
+    "chapter": "心力衰竭",
+    "tier": 60,
+    "pptRed": true,
+    "front": "【23级单选】NYHA 心功能分级（Ⅰ～Ⅳb）及对应活动计划",
+    "disease": "NYHA 分级与活动指导（全红必背）",
+    "points": [
+      "{{Ⅰ级}}（动不气急）：{{不限制一般体力活动}}，建议锻炼、避剧烈运动。",
+      "{{Ⅱ级}}（多动气急，心衰Ⅰ度）：{{适当限制体力活动}}，增加午休，鼓励适当运动。",
+      "{{Ⅲ级}}（少动气急，心衰Ⅱ度）：{{严格限制一般体力活动}}，充分休息，鼓励生活自理。",
+      "{{Ⅳa级}}（不动气急，无需静脉药）：协助自理，可下床站立或室内缓走；{{Ⅳb级}}（需静脉给药）：{{绝对卧床休息，被动运动}}。"
+    ]
+  },
+  {
+    "id": "fc-cv-6",
+    "chapter": "心力衰竭",
+    "tier": 60,
+    "pptRed": true,
+    "front": "心衰药物「新四联」+ 利尿剂 / ACEI / β阻滞剂核心副反应与补钾红线",
+    "disease": "慢性心衰新四联与用药护理",
+    "points": [
+      "{{新四联}}：ACEI/ARB（或 ARNI 沙库巴曲缬沙坦）+ β受体阻滞剂 + 醛固酮拮抗剂（{{螺内酯/依普利酮}}）+ SGLT2 抑制剂（达格/恩格列净）；伴液体潴留加利尿剂。",
+      "利尿剂：袢/噻嗪最主要副作用{{低血钾}}（乏力腹胀、U 波增高）；保钾致{{高钾血症}}；补钾{{口服饭后/配果汁，静脉每 500 ml 液 KCl ≤1.5 g}}；{{早晨或日间服}}。",
+      "ACEI 副反应：{{干咳}}、血管神经性水肿（须停药）、高钾、低血压；β 阻滞剂：{{HR <60 bpm 或低血压报告医生}}（哮喘/Ⅱ°以上 AVB 禁用）。"
+    ]
+  },
+  {
+    "id": "fc-cv-7",
+    "chapter": "心力衰竭",
+    "tier": 60,
+    "pptRed": true,
+    "front": "【21级真题】洋地黄类（Digitalis）药理作用、给药前必测、毒性三大表现与中毒处理",
+    "disease": "洋地黄用药与中毒抢救（绝对核心）",
+    "points": [
+      "作用：{{正性肌力，负性频率}}；快效静注{{毛花苷丙（西地兰）}}适于心衰+快速房颤；肥厚型心肌病/缓慢心率禁用，AMI {{24 h 内不宜用}}。",
+      "给药护理：敏感人群（老人、{{低钾低镁高钙}}、肾损、甲减）；给药前自测脉搏，{{<60 次/分或节律不齐停药报告}}；西地兰须稀释缓慢静注 {{10～15 min}}。",
+      "毒性表现：① {{心脏毒性（最重要：各类心律失常，最常见室早）}}；② 神经系统（{{视觉模糊、黄绿视}}、头痛）；③ 胃肠道（厌食恶心呕吐）。",
+      "中毒处理：① {{立即停用洋地黄}}；② {{低钾时补钾并停排钾利尿剂}}（急性过量高钾忌盲目补钾）；③ 快速心律失常首选{{苯妥英钠或利多卡因}}（禁电复律！）；缓慢性用{{阿托品或临时起搏}}。"
+    ]
+  },
+  {
+    "id": "fc-cv-8",
+    "chapter": "心力衰竭",
+    "tier": 60,
+    "pptRed": true,
+    "front": "急性左心衰（急性肺水肿）特征表现 + 紧急抢救 5 大步（体位/氧疗/药物/入量）",
+    "disease": "急性肺水肿抢救配合（全红）",
+    "points": [
+      "典型表现：突发严重{{端坐呼吸（R 30～50 次/分）}}、{{咳大量粉红色泡沫样痰}}、两肺满布{{湿啰音和哮鸣音}}、心尖部{{舒张期奔马律}}。",
+      "体位与氧疗：{{坐位双腿下垂}}（休克平卧）；{{高流量吸氧 6～8 L/min}}（SpO₂ ≥95%，必要时 CPAP/BiPAP）。",
+      "核心药物：{{吗啡}}（镇静扩管；呼衰/昏迷/严重休克禁用）、{{静脉快速利尿（呋塞米）}}、{{硝普钠（现配避光）}}/硝酸甘油、{{西地兰}}、{{氨茶碱}}；日入液 ≤1500 ml。"
+    ]
+  },
+  {
+    "id": "fc-cv-9",
+    "chapter": "心力衰竭",
+    "tier": 80,
+    "pptRed": true,
+    "front": "心衰出院体重与心率预警 + 6 分钟步行试验 + 多巴胺剂量效应",
+    "disease": "心衰监测与辅助药物",
+    "points": [
+      "出院预警：{{3 天体重增加 ≥2 kg}}、{{静息心率增 ≥15～20 bpm}}、水肿/气急加重 → 及时就诊。",
+      "6 分钟步行试验：<150 m 重度、150～450 m 中度、>450 m 轻度；心衰关键血液指标 {{NT-proBNP}}。",
+      "多巴胺：小剂量扩肾血管利尿，中剂量强心，大剂量缩血管；舒张性心衰无收缩障碍者禁用正性肌力药。"
+    ]
+  },
+  {
+    "id": "fc-cv-10",
+    "chapter": "心律失常",
+    "tier": 60,
+    "pptRed": true,
+    "front": "心房扑动 vs 心房颤动（ECG 波形频率 / 听诊三联征 / 复律抗凝规则）",
+    "disease": "房扑与房颤（超高频红字）",
+    "points": [
+      "房扑：P 波消失代之规整锯齿状 {{F 波（250～350 次/分）}}，终止最有效{{同步直流电复律}}。",
+      "房颤：P 波消失代之不规则 {{f 波（350～600 次/分）}}，{{R-R 绝对不等}}；听诊三联征：{{S₁ 强弱不等、心律绝对不齐、脉搏短绌}}；易发{{体循环动脉栓塞}}。",
+      "复律抗凝「前三后四」：房颤 >48 h 先抗凝（INR 2.0～3.0）≥{{3 周}}再复律，后继续 {{4 周}}；>48 h 伴血流不稳{{立即复律+抗凝}}。"
+    ]
+  },
+  {
+    "id": "fc-cv-11",
+    "chapter": "心律失常",
+    "tier": 60,
+    "pptRed": true,
+    "front": "华法林 INR 目标与抽血频次 + NOAC 漏服补服规则",
+    "disease": "房颤抗凝用药护理（红字）",
+    "points": [
+      "华法林目标 {{INR 2.0～3.0}}（机械瓣/中重度二狭瓣膜病房颤必用华法林；忌擅服含维生素 K 药物）。",
+      "监测频次：{{服药 2～3 天后每天或隔天查 INR}}，达标维持 2 天后{{每周 1 次}}，出院后{{每 4 周 1 次}}。",
+      "NOAC 漏服补服：{{bid 6 小时以内补服；qd 12 小时以内补服}}（{{不得自行加倍补服}}，按具体药品说明书执行）。"
+    ]
+  },
+  {
+    "id": "fc-cv-12",
+    "chapter": "心律失常",
+    "tier": 60,
+    "pptRed": true,
+    "front": "阵发性室上速（PSVT）vs 预激综合征（WPW）ECG 与首选/禁用药",
+    "disease": "室上速与预激综合征",
+    "points": [
+      "PSVT：突发突止、HR {{150～250 次/分}}节律规则、QRS 正常；先{{刺激迷走神经}}；药物首选{{腺苷}}静推（禁用于哮喘），无效用{{维拉帕米}}；伴心衰首选洋地黄。",
+      "WPW ECG：{{PR <0.12 s、QRS ≥0.12 s、起始粗钝 δ 波}}（A 型胸导向上，B 型 V₁ 向下 V₅/V₆ 向上）；发作频繁首选{{射频消融}}。",
+      "毒药陷阱：{{预激合并房颤}}伴血流不稳立即电复律，药物用普罗帕酮/普鲁卡因胺，{{禁用利多卡因、维拉帕米、洋地黄}}！"
+    ]
+  },
+  {
+    "id": "fc-cv-13",
+    "chapter": "心律失常",
+    "tier": 60,
+    "pptRed": true,
+    "front": "室早 / 室速 / 扭转室速 / 室扑室颤 ECG 区别 + 同步 vs 非同步除颤分界",
+    "disease": "室性心律失常与电复律分界",
+    "points": [
+      "室早：宽大畸形 QRS（>0.12 s）无 P 波、T 波反向、代偿间期完全；{{R on T 现象}}为室颤高危先兆。",
+      "室速（连续 ≥3 个室早，HR 100～250，房室分离/心室夺获）：血流稳定首选{{利多卡因}}；血流不稳首选{{同步直流电复律}}；扭转室速用{{镁盐}}/异丙肾/临时起搏。",
+      "室扑（大正弦波 150～300）/室颤（不规则低小波 150～500）：阿-斯发作、脉搏测不到 → 立即{{非同步直流电除颤}} + CPR！"
+    ]
+  },
+  {
+    "id": "fc-cv-14",
+    "chapter": "心律失常",
+    "tier": 60,
+    "pptRed": true,
+    "front": "房室传导阻滞（Ⅰ / Ⅱ-Ⅰ / Ⅱ-Ⅱ / Ⅲ度）ECG 鉴别 + 起搏器指征",
+    "disease": "房室传导阻滞（AVB）",
+    "points": [
+      "Ⅰ度：{{PR >0.20 s 无脱落}}；Ⅱ度Ⅰ型（文氏）：{{PR 渐延长至脱落}}。",
+      "Ⅱ度Ⅱ型：{{PR 恒定、部分 QRS 脱落}}；Ⅲ度（完全性）：{{P 与 QRS 完全无关，P 频率 > QRS 频率}}，听诊 S₁ 强弱不等。",
+      "治疗：Ⅱ度Ⅱ型/Ⅲ度室率慢用{{阿托品、异丙肾}}；{{室率 <40 次/分、有症状或阿-斯史}}首选{{人工心脏起搏}}。"
+    ]
+  },
+  {
+    "id": "fc-cv-15",
+    "chapter": "心律失常",
+    "tier": 60,
+    "pptRed": true,
+    "front": "抗心律失常药物特异毒副作用（胺碘酮 / 腺苷 / 奎尼丁 / 利多卡因）+ 静注速度",
+    "disease": "抗心律失常药毒药陷阱",
+    "points": [
+      "胺碘酮：最严重心外反应{{肺纤维化}}，伴甲亢/甲减、角膜色素沉着、光过敏、{{易致静脉炎}}（选大血管防外渗）。",
+      "腺苷：{{致支气管痉挛（哮喘禁用）}}，且须快速弹丸静注；其余抗心律失常药{{静注宜慢（5～15 min）}}。",
+      "奎尼丁：{{心脏毒性最重}}（QT 延长、扭转室速）；利多卡因：中枢神经毒性（眩晕/谵妄/昏迷）。"
+    ]
+  },
+  {
+    "id": "fc-cv-16",
+    "chapter": "冠心病",
+    "tier": 60,
+    "pptRed": true,
+    "front": "稳定型心绞痛 vs 急性心肌梗死（部位/诱因/时长/硝酸甘油/ECG/坏死标志物）",
+    "disease": "心绞痛 vs AMI 核心鉴别",
+    "points": [
+      "稳定型心绞痛：胸骨上中段后压榨闷痛，放射至左肩/左臂内侧无名指小指；诱因{{劳怒饱寒烟}}；持续 {{3～5 min}}（<15 min）；休息或{{含硝酸甘油 1～5 min 缓解}}。",
+      "AMI：最早最突出症状为剧烈胸痛（无明显诱因、常清晨发作、伴大汗濒死感），持续数小时～1-2 天，硝酸甘油效差，需{{哌替啶/吗啡}}止痛。",
+      "AMI 独有：24～48 h 发热、WBC/ESR 升、{{心肌坏死标志物升高}}、ECG 特征+动态演变。"
+    ]
+  },
+  {
+    "id": "fc-cv-17",
+    "chapter": "冠心病",
+    "tier": 60,
+    "pptRed": true,
+    "front": "【23级全英文原题核心】心绞痛用药指导（硝酸甘油保存与含服 / β阻 / 抗血小板 / 他汀）",
+    "disease": "心绞痛用药指导（必背大题）",
+    "points": [
+      "硝酸甘油：发作立即停活动{{舌下含服}}（每 5 min 可重复共 3 次）；外出随身携带；{{棕色避光瓶保存，开封后每 6 个月更换}}；防面红、头胀痛、直立低血压。",
+      "β 受体阻滞剂：小剂量始、{{停药须逐步减量}}防反跳；哮喘/窦缓/高度 AVB 禁用。",
+      "抗血小板（阿司匹林/氯吡格雷/替格瑞洛）防胃肠道出血；他汀类（LDL-C <2.60）须{{监测转氨酶和肌酸激酶（CK）}}。"
+    ]
+  },
+  {
+    "id": "fc-cv-18",
+    "chapter": "冠心病",
+    "tier": 60,
+    "pptRed": true,
+    "front": "AMI 特征 ECG 三改变 + 7 个定位导联 + 心肌坏死标志物时间窗",
+    "disease": "AMI 心电图定位与心肌标志物（全红）",
+    "points": [
+      "三大特征：{{病理性 Q 波（Q≥1/4 R，Q≥0.04 s，坏死）}}、{{ST 弓背向上抬高（损伤）}}、{{T 波对称倒置（缺血）}}。",
+      "定位导联：{{前间隔 V₁-V₃}}、{{局限前壁 V₃-V₅}}、{{广泛前壁 V₁-V₅}}、{{高侧壁 Ⅰ/aVL}}、{{前侧壁 Ⅰ/aVL/V₄-V₆}}、{{下壁 Ⅱ/Ⅲ/aVF}}、{{正后壁 V₇-V₉}}。",
+      "标志物：肌红蛋白最早（2 h 升，特异差）；{{cTnI（2～4 h 升、10～24 h 峰、7～10 d 复）}}/{{cTnT（2～4 h 升、24～48 h 峰、10～14 d 复）}}最特异；{{CK-MB（4 h 升、16～24 h 峰、3～4 d 复）}}用于早期/再梗/溶栓再通判断。"
+    ]
+  },
+  {
+    "id": "fc-cv-19",
+    "chapter": "冠心病",
+    "tier": 60,
+    "pptRed": true,
+    "front": "AMI 溶栓时间窗、溶栓再通 1 直接 + 4 间接指标 + 前/下壁心律失常规律",
+    "disease": "AMI 溶栓再通指标与监护预警",
+    "points": [
+      "再灌注时间窗：入院 {{30 min 内溶栓}} 或 {{90 min 内 PCI}}（最佳起病 6 h 内）；AMI {{24 h 内避免用洋地黄}}；右室梗死慎用利尿剂。",
+      "溶栓再通直接指标：{{冠脉造影 TIMI 2～3 级}}；间接指标（4 条）：① {{2 h 内胸痛消失}}；② {{2 h 内抬高 ST 回降 >50%}}；③ {{2 h 内出现再灌注心律失常}}；④ {{cTnI/cTnT 峰值提前至 12 h 内，CK-MB 提前至 14 h 内}}。",
+      "24 h 内心律失常最多：{{前壁易发室性}}（首选利多卡因；R on T 为室颤先兆）；{{下壁易发 AVB 与窦缓}}。"
+    ]
+  },
+  {
+    "id": "fc-cv-20",
+    "chapter": "冠心病",
+    "tier": 60,
+    "pptRed": true,
+    "front": "PCI 术前与术后护理要点 + AMI 急性期卧床/便秘/康复停止指征",
+    "disease": "PCI 护理与 AMI 康复",
+    "points": [
+      "PCI 术前：{{不必严格禁食水}}（可进少量干食）、反穿清洁病员服不穿内衣裤、取金属物/义齿、开放静脉。",
+      "PCI 术后：{{经股动脉穿刺术侧肢体制动 24 h，观察足背动脉搏动与皮温}}，拔鞘弹力加压+沙袋压迫 {{6～8 h}}，鼓励多饮水；警惕腹膜后出血/假性动脉瘤。",
+      "AMI 护理：{{急性期 24 h 绝对卧床}}、{{严防便秘勿用力排便}}；Killip 分级（Ⅰ无心衰、Ⅱ啰音<50%、Ⅲ肺水肿、Ⅳ休克）；心梗完全愈合及恢复性生活约 {{6～8 周}}。"
+    ]
+  },
+  {
+    "id": "fc-cv-21",
+    "chapter": "冠心病",
+    "tier": 80,
+    "pptRed": true,
+    "front": "冠心病二级预防 ABCDE 原则 + AMI 五大并发症",
+    "disease": "冠心病 ABCDE 与 AMI 并发症",
+    "points": [
+      "ABCDE：{{A}}（Aspirin 抗血小板 / Anti-anginal）；{{B}}（β阻滞剂 / BP 控制）；{{C}}（Cholesterol 调脂 / Cigarette 戒烟）；{{D}}（Diet 饮食 / Diabetes 控糖）；{{E}}（Exercise 运动 / Education 宣教）。",
+      "AMI 并发症：乳头肌断裂（50%）、心脏破裂（1 周内）、栓塞（1～2 周）、室壁瘤（前壁多见，ST 持续抬高）、心梗后综合征（数周～数月发热胸痛）。"
+    ]
+  },
+  {
+    "id": "fc-cv-22",
+    "chapter": "高血压",
+    "tier": 60,
+    "pptRed": true,
+    "front": "【23级单选】高血压诊断标准、1～3 级数值与不同人群降压目标",
+    "disease": "高血压分级与降压目标（全红）",
+    "points": [
+      "诊断：{{非药物状态下、非同日 3 次测量}}均值，{{SBP ≥140 mmHg 和/或 DBP ≥90 mmHg}}。",
+      "分级：{{1 级}} 140～159 / 90～99；{{2 级}} 160～179 / 100～109；{{3 级}} ≥180 / ≥110；单纯收缩期 ≥140 且 <90。",
+      "降压目标（P37 图）：一般及 65～79 岁先 {{<140/90}}、可耐受 {{<130/80}}；高危/有合并症可耐受 {{<130/80}}；{{≥80 岁老人先 <150/90}}、可耐受 <140/90。"
+    ]
+  },
+  {
+    "id": "fc-cv-23",
+    "chapter": "高血压",
+    "tier": 60,
+    "pptRed": true,
+    "front": "高血压急症 vs 亚急症区别 + 控制性降压三步时间窗 + 首选药",
+    "disease": "高血压急症抢救原则（红字）",
+    "points": [
+      "核心区别：{{有无急性进行性心、脑、肾等靶器官损害}}（急症常 >180/120 mmHg 伴靶器官损如高血压脑病；亚急症无靶器官损）。",
+      "三步降压节奏：① {{数分钟～1 h 降幅 ≤25%}}；② {{2～6 h 降至约 160/100 mmHg}}；③ {{24～48 h 降至正常}}。",
+      "首选药物：{{硝普钠}}静脉滴注（避光、控滴速防骤降）；急症护理须{{绝对卧床、低浓度吸氧、心电血压监护}}。"
+    ]
+  },
+  {
+    "id": "fc-cv-24",
+    "chapter": "高血压",
+    "tier": 60,
+    "pptRed": true,
+    "front": "五大类降压药典型副反应 + 直立性低血压处理 + 限盐与中等强度运动心率公式",
+    "disease": "高血压用药、直立性低血压与生活指导",
+    "points": [
+      "五大类副反应：利尿剂（{{低钾}}、糖脂尿酸升）；β阻（{{心动过缓、支气管痉挛}}）；二氢吡啶 CCB（{{头痛、面红}}、下肢水肿）；ACEI（{{干咳}}、血管性水肿）；ARB（无干咳）。",
+      "直立性低血压处理：{{平卧，下肢抬高位}}；预防：慢起、避久站/过热水澡/大量饮酒、服药后稍休。",
+      "生活指导：限盐 {{≤6 g/d}}、BMI <25、{{不得擅自停药或减量}}；中等强度运动心率 = {{(220 - 年龄) × 60%～70%}}（每周 4～7 次，30～60 min）。"
+    ]
+  },
+  {
+    "id": "fc-cv-25",
+    "chapter": "心肌疾病",
+    "tier": 60,
+    "pptRed": true,
+    "front": "扩张型心肌病（DCM）vs 梗阻性肥厚型心肌病（HCM）特征、杂音规律与禁用药",
+    "disease": "DCM vs HCM 核心鉴别与毒药陷阱",
+    "points": [
+      "DCM：心室扩大伴{{收缩功能减弱}}，心胸比 >50%，{{对洋地黄耐受差极易中毒}}，活动按心功能分级。",
+      "HCM：常染色体显性遗传、{{青年猝死}}主因；超声：{{室间隔非对称肥厚，厚度 ≥15 mm 或室间隔/左室后壁 ≥1.3}}。",
+      "梗阻性 HCM 毒药：胸骨左缘 3/4 肋间喷射性收缩期杂音，收缩力↑或容量↓时增强 → 胸痛用 β阻/非二氢吡啶 CCB，{{严禁使用硝酸甘油、洋地黄及减前负荷药物}}！"
+    ]
+  },
+  {
+    "id": "fc-cv-26",
+    "chapter": "心肌疾病",
+    "tier": 60,
+    "pptRed": true,
+    "front": "病毒性心肌炎最常见病原、特征体征与急性期限制活动时长（思考题原题）",
+    "disease": "病毒性心肌炎核心考点",
+    "points": [
+      "最常见病毒：{{柯萨奇病毒（尤其 B 型）}}、{{埃可病毒}}；发病{{前 1～3 周}}常有上感/肠道感染史。",
+      "特征体征：{{与发热程度不平行的心动过速}}、期前收缩/AVB、S₁↓ + 舒张期奔马律。",
+      "最重要护理措施（限制活动）：住院{{无并发症卧床 1 个月，重症卧床 3 个月以上}}；出院继续限制体力活动{{至少 6 个月}}，6 月～1 年内避剧烈运动、重体力劳动与妊娠。"
+    ]
+  },
+  {
+    "id": "fc-cv-en1",
+    "chapter": "心力衰竭",
+    "tier": 60,
+    "pptRed": false,
+    "isEn": true,
+    "front": "Heart failure / Cardiogenic dyspnea / Cardiogenic edema / Digitalis (Digoxin) toxicity / Adams-Stokes syndrome",
+    "disease": "🇬🇧 心衰与总论高频英文术语（英→中）",
+    "points": [
+      "Heart failure (HF) = {{心力衰竭}}；Cardiogenic dyspnea = {{心源性呼吸困难}}；Cardiogenic edema = {{心源性水肿}}。",
+      "Digitalis / Digoxin toxicity = {{洋地黄 / 地高辛中毒}}（21 级真题词）。",
+      "Cardiogenic syncope / Adams-Stokes syndrome = {{心源性晕厥 / 阿-斯综合征}}。"
+    ]
+  },
+  {
+    "id": "fc-cv-en2",
+    "chapter": "冠心病",
+    "tier": 60,
+    "pptRed": false,
+    "isEn": true,
+    "front": "Coronary heart disease (CHD) / Acute coronary syndrome (ACS) / Angina pectoris / Acute myocardial infarction (AMI) / Thrombolytic therapy / PCI",
+    "disease": "🇬🇧 冠心病高频英文术语（英→中）",
+    "points": [
+      "Coronary heart disease (CHD) = {{冠心病}}；Acute coronary syndrome (ACS) = {{急性冠脉综合征}}。",
+      "Stable / Unstable angina pectoris = {{稳定型 / 不稳定型心绞痛}}（23 级真题词）。",
+      "Acute myocardial infarction (AMI) = {{急性心肌梗死}}；Thrombolytic therapy = {{溶栓治疗}}；PCI = {{经皮冠状动脉介入治疗}}。"
+    ]
+  },
+  {
+    "id": "fc-cv-en3",
+    "chapter": "高血压",
+    "tier": 60,
+    "pptRed": false,
+    "isEn": true,
+    "front": "Primary hypertension / Hypertensive emergencies / Cardiac arrhythmia / Atrial fibrillation / Dilated & Hypertrophic cardiomyopathy / Myocarditis",
+    "disease": "🇬🇧 高血压、心律失常与心肌病英文术语（英→中）",
+    "points": [
+      "Primary hypertension = {{原发性高血压}}；Hypertensive emergencies / urgencies = {{高血压急症 / 亚急症}}。",
+      "Cardiac arrhythmia = {{心律失常}}；Atrial fibrillation (AF) / Atrial flutter = {{心房颤动 / 心房扑动}}。",
+      "Dilated cardiomyopathy (DCM) = {{扩张型心肌病}}；Hypertrophic cardiomyopathy (HCM) = {{肥厚型心肌病}}；Myocarditis = {{心肌炎}}。"
+    ]
+  }
+];
+    const FEYNMAN_ITEMS = [
+  {
+    "id": "fm-cv-1",
+    "chapter": "心力衰竭",
+    "tier": 60,
+    "qType": "21级真题 · 简答",
+    "question": "【21级真题核心】简述洋地黄（digitalis）用药注意事项、毒性反应表现及中毒处理措施。",
+    "answer": "1. 用药前监测：自测脉搏，{{脉搏 <60 次/分或节律不规则}}暂停服药并报告；静注西地兰须稀释缓慢推注 {{10～15 min}}；警惕敏感诱因（{{低钾、低镁、高钙}}、肾损、老人）。\n2. 毒性反应：\n- {{心脏毒性}}（最重要）：各类心律失常，最常见{{室性期前收缩}}（二联律/多源）、AVB；\n- {{神经系统}}：头痛眩晕、{{视觉模糊、黄绿视}}；\n- {{胃肠道}}：厌食、恶心、呕吐。\n3. 中毒处理：① {{立即停用洋地黄}}；② {{低钾时补充钾盐，停用排钾利尿剂}}（高钾/急性大量过量忌盲目补钾）；③ 快速心律失常首选{{苯妥英钠或利多卡因}}（禁用电复律）；缓慢性/传导阻滞用{{阿托品或临时起搏器}}。"
+  },
+  {
+    "id": "fm-cv-2",
+    "chapter": "心力衰竭",
+    "tier": 60,
+    "qType": "简答 · 急救高频",
+    "question": "简述急性肺水肿（急性左心衰竭）的典型临床表现与紧急抢救护理措施。",
+    "answer": "1. 典型表现：突发严重{{端坐呼吸}}（R {{30～50 次/分}}）、{{咳大量粉红色泡沫样痰}}、极度烦躁大汗皮肤湿冷、两肺满布{{湿啰音和哮鸣音}}、心尖部{{舒张期奔马律}}。\n2. 紧急抢救：\n- 体位：{{坐位，双腿下垂}}（休克时平卧）；\n- 吸氧：{{高流量 6～8 L/min}}，维持 SpO₂ ≥95%，必要时无创通气；\n- 监护与通路：开放静脉通路、留置导尿、心电血氧监护；\n- 药物：{{吗啡}}（镇静扩管，呼衰/昏迷/休克禁用）、{{静脉袢利尿剂（呋塞米）}}、{{硝普钠（现配避光）}}/硝酸甘油、{{西地兰}}（AMI 24 h 内不宜）、{{氨茶碱}}；\n- 入量：日入液 {{≤1500 ml}}，严重肺水肿保持水负平衡。"
+  },
+  {
+    "id": "fm-cv-3",
+    "chapter": "心力衰竭",
+    "tier": 60,
+    "qType": "简答 · 思考题原题",
+    "question": "如何根据 NYHA 心功能分级（Ⅰ～Ⅳb 级）为心衰病人制定活动计划？",
+    "answer": "1. 心功能 {{Ⅰ级}}：{{不限制一般体力活动}}，建议体育锻炼，避免剧烈运动；\n2. 心功能 {{Ⅱ级}}：{{适当限制体力活动}}，增加午休，鼓励适当运动；\n3. 心功能 {{Ⅲ级}}：{{严格限制一般体力活动}}，充分休息，鼓励生活自理；\n4. 心功能 {{Ⅳa级}}（无需静脉药）：协助生活自理，建议{{下床站立或室内缓步行走}}；\n5. 心功能 {{Ⅳb级}}（需静脉给药支持）：{{绝对卧床休息，被动运动}}。"
+  },
+  {
+    "id": "fm-cv-4",
+    "chapter": "心律失常",
+    "tier": 60,
+    "qType": "简答 · 红字抗凝",
+    "question": "简述心房颤动（AF）的 ECG 特征、听诊三联征、华法林 INR 监测频率及 NOAC 漏服处理。",
+    "answer": "1. ECG 特征：P 波消失，代之不规则 {{f 波（350～600 次/分）}}，{{R-R 间距绝对不等}}，QRS 多正常。\n2. 听诊三联征：{{S₁ 强弱不等、心律绝对不齐、脉搏短绌}}；易并发{{体循环动脉栓塞}}。\n3. 华法林护理：目标 {{INR 2.0～3.0}}（机械瓣/中重度二狭必用）；服药 {{2～3 天}}后每天或隔天查 INR，达标维持 2 天后{{每周 1 次}}，出院后{{每 4 周 1 次}}；忌随意服含维生素 K 药物。\n4. NOAC 漏服补服：{{bid 6 小时以内}}补服；{{qd 12 小时以内}}补服（{{不得自行加倍补服}}）。"
+  },
+  {
+    "id": "fm-cv-5",
+    "chapter": "冠心病",
+    "tier": 60,
+    "qType": "简答 · 思考题原题",
+    "question": "简述急性心肌梗死（AMI）溶栓护理要点及判断溶栓再通的直接与间接指标。",
+    "answer": "1. 溶栓护理：询问出血/手术/卒中等{{溶栓禁忌证}} → 查血常规/凝血/配血 → 迅速静注溶栓药（入院 {{30 min 内}}）→ 严密监护出血、低血压与{{再灌注心律失常}}。\n2. 再通直接指标：冠脉造影提示 {{TIMI 2～3 级}}。\n3. 再通间接指标（4 条）：\n- {{2 h 内胸痛消失}}；\n- {{2 h 内 ECG 抬高的 ST 段回降 >50%}}；\n- {{2 h 内出现再灌注心律失常}}；\n- {{cTnI/cTnT 峰值提前至 12 h 内}}，{{CK-MB 峰值提前至 14 h 内}}。"
+  },
+  {
+    "id": "fm-cv-6",
+    "chapter": "冠心病",
+    "tier": 60,
+    "qType": "简答 · 思考题原题",
+    "question": "简述经皮冠状动脉介入治疗（PCI）的术前与术后护理要点。",
+    "answer": "1. 术前护理：{{不必严格禁食水}}（可进少量干食）；反穿清洁病员服不穿内衣裤，取下{{金属物品与活动义齿}}；开放静脉通路；告知术中不适及时示意。\n2. 术后护理：\n- 心电血压监护，做 12 导联 ECG；\n- 经股动脉穿刺：{{术侧肢体制动 24 h}}，严密观察{{足背动脉搏动与肢体皮温}}，拔鞘加压包扎 + 沙袋压迫 {{6～8 h}}，24 h 后可下床；\n- 鼓励{{多饮水}}促造影剂排泄，清淡饮食防便秘；\n- 监测术后负性效应：穿刺血管损伤（{{腹膜后出血/血肿、假性动脉瘤、动静脉瘘}}）、尿潴留、造影剂反应等。"
+  },
+  {
+    "id": "fm-cv-7",
+    "chapter": "冠心病",
+    "tier": 60,
+    "qType": "病例分析 · 三连问",
+    "question": "【病例三连问】男，62岁，高血压10年、吸烟30年。清晨突发胸骨后压榨性剧痛3h伴大汗、濒死感，含硝酸甘油不缓解。BP 85/55mmHg，HR 118次/分，双肺底少许湿啰音；ECG示Ⅱ、Ⅲ、aVF导联ST弓背向上抬高、病理性Q波，cTnI显著升高。请答：①主要医疗诊断及定位 ②主要护理诊断2个 ③急性期核心护理措施。",
+    "answer": "① 主要医疗诊断：{{急性下壁心肌梗死（STEMI）}}；并发{{心源性休克}}（Killip Ⅳ级）。\n② 主要护理诊断（规范 NANDA）：\n1) {{疼痛：胸痛}}：与心肌严重持久缺血坏死有关。\n2) {{潜在并发症：心律失常（尤警惕下壁心梗 AVB/窦缓及室颤）、休克、急性左心衰}}。（亦可写有便秘的危险/活动无耐力）\n③ 急性期核心护理：\n- {{24 h 绝对卧床休息}}，吸氧 {{2～5 L/min}}，CCU 持续心电血压监护（警惕频发/成对/多源/{{R on T}} 室早及 AVB）；\n- 遵医嘱{{哌替啶或吗啡}}止痛，尽快配合{{再灌注治疗}}（30 min 溶栓或 90 min PCI），{{24 h 内避免用洋地黄}}；\n- 4～12 h 流质后过渡低脂清淡饮食，保持大便通畅{{严禁干结用力排便}}。"
+  },
+  {
+    "id": "fm-cv-8",
+    "chapter": "高血压",
+    "tier": 60,
+    "qType": "简答 · 红字高频",
+    "question": "简述高血压急症的判定标准、控制性降压三步目标及核心护理措施。",
+    "answer": "1. 判定标准：血压骤升（常 {{>180/120 mmHg}}）且伴有{{急性进行性心、脑、肾等靶器官功能不全}}（区别于亚急症的关键）。\n2. 控制性降压三步目标（首选{{硝普钠}}静脉给药）：\n- 初始阶段（{{数分钟～1 h}}）：降压不超过治疗前 {{25%}}；\n- {{2～6 h}}：降至约 {{160/100 mmHg}}；\n- {{24～48 h}}：降至正常。\n3. 急症护理：{{绝对卧床休息}}、避免刺激、持续{{低浓度吸氧}}、昏迷抽搐保气道防坠床、安定情绪、心电血压呼吸监护、控滴速防血压骤降。"
+  },
+  {
+    "id": "fm-cv-9",
+    "chapter": "心肌疾病",
+    "tier": 80,
+    "qType": "简答 · 思考题原题",
+    "question": "简述梗阻性肥厚型心肌病（HCM）胸痛发作的处理要点及病毒性心肌炎急性期限制体力活动的时间要求。",
+    "answer": "1. 梗阻性 HCM 胸痛处理：立即停活动卧床休息、解除紧张、吸氧 {{3～4 L/min}}；遵医嘱用 {{β 受体阻滞剂或非二氢吡啶 CCB}}，{{不宜使用硝酸酯类（硝酸甘油）及洋地黄等强心药}}；避免剧烈运动、屏气、突然站立及持重。\n2. 病毒性心肌炎休息要求：住院{{无并发症卧床 1 个月，重症卧床 3 个月以上}}；出院后继续限制体力活动{{至少 6 个月}}（减轻心脏负荷防心衰/猝死），{{6 个月～1 年内}}避免剧烈运动、重体力劳动及妊娠。"
+  },
+  {
+    "id": "fm-cv-en1",
+    "chapter": "冠心病",
+    "tier": 60,
+    "qType": "🇬🇧 23级英文原题 · 中文作答",
+    "question": "【23级期末原题】State the medication guidance for the patients of angina pectoris.",
+    "answer": "【题意识别】简述心绞痛病人的用药指导：\n1. 硝酸甘油：发作时立即停活动{{舌下含服}}（1～5 min 缓解，{{每 5 min 可重复，共 3 次}}，不缓解速就医）；随身携带，置于{{棕色避光瓶，开封每 6 个月更换}}；注意面红/头胀痛/体位性低血压，静滴控速测血压。\n2. β 受体阻滞剂：小剂量起始，{{停药须逐步减量}}防反跳；哮喘/心动过缓/高度 AVB 禁用。\n3. 抗血小板药（阿司匹林/氯吡格雷等）：观察{{胃肠道出血}}与过敏。\n4. 他汀类调脂药：定期监测{{转氨酶（肝功）和肌酸激酶（CK）}}。"
+  },
+  {
+    "id": "fm-cv-en2",
+    "chapter": "心力衰竭",
+    "tier": 60,
+    "qType": "🇬🇧 英文命题 · 中文作答",
+    "question": "Describe the clinical manifestations and emergency management of digitalis toxicity.",
+    "answer": "【题意识别】简述洋地黄中毒的临床表现及紧急处理措施：\n1. 临床表现：① {{心脏毒性}}（最重要：各类心律失常，最常见{{室早}}、AVB）；② {{神经系统}}（头痛眩晕、{{视觉模糊、黄绿视}}）；③ {{胃肠道}}（厌食、恶心、呕吐）。\n2. 紧急处理：① {{立即停用洋地黄}}；② {{补充钾盐，停排钾利尿剂}}；③ 快速心律失常首选{{苯妥英钠或利多卡因}}，缓慢性/传导阻滞用{{阿托品或临时起搏器}}。"
+  },
+  {
+    "id": "fm-cv-en3",
+    "chapter": "心力衰竭",
+    "tier": 60,
+    "qType": "🇬🇧 英文命题 · 中文作答",
+    "question": "Describe the emergency nursing measures for patients with acute pulmonary edema (acute left heart failure).",
+    "answer": "【题意识别】简述急性肺水肿（急性左心衰）的紧急抢救护理措施：\n1. 体位：{{坐位，双腿下垂}}（休克平卧）；\n2. 氧疗：{{高流量吸氧 6～8 L/min}}（SpO₂ ≥95%，必要时无创通气）；\n3. 通路监护：开放静脉通路、留置导尿、心电血氧监护；\n4. 药物：{{吗啡}}（呼衰/昏迷/休克禁用）、{{静脉快速利尿}}、{{硝普钠（避光控速）}}、{{西地兰}}（AMI 24 h 内不宜）、{{氨茶碱}}；\n5. 出入量管理：日入液 ≤1500 ml，严重者水负平衡。"
+  },
+  {
+    "id": "fm-cv-en4",
+    "chapter": "高血压",
+    "tier": 60,
+    "qType": "🇬🇧 英文命题 · 中文作答",
+    "question": "List the blood pressure control targets and nursing measures for hypertensive emergencies.",
+    "answer": "【题意识别】简述高血压急症的降压目标及护理措施：\n1. 控制性降压目标（首选{{硝普钠}}）：① 初始数分钟～1 h 降幅 {{≤25%}}；② 2～6 h 降至约 {{160/100 mmHg}}；③ 24～48 h 降至正常。\n2. 护理措施：{{绝对卧床休息}}、避免刺激、持续{{低浓度吸氧}}、昏迷抽搐保气道防坠床、安定情绪、心电血压呼吸监护、控滴速防血压骤降。"
+  },
+  {
+    "id": "fm-cv-en5",
+    "chapter": "冠心病",
+    "tier": 60,
+    "qType": "🇬🇧 英文命题 · 中文作答",
+    "question": "What are the indirect indicators of successful reperfusion after thrombolytic therapy in acute myocardial infarction?",
+    "answer": "【题意识别】简述急性心肌梗死溶栓再通的间接判断指标：\n1. {{2 h 内胸痛消失}}；\n2. {{2 h 内 ECG 抬高的 ST 段回降 >50%}}；\n3. {{2 h 内出现再灌注心律失常}}；\n4. {{cTnI/cTnT 峰值提前至发病后 12 h 内}}，{{CK-MB 峰值提前至 14 h 内}}（直接指标为冠脉造影 TIMI 2～3 级）。"
+  }
+];
+    const POISON_QUIZ = [
+  {
+    "id": "pq-gen-1",
+    "chapter": "总论",
+    "tier": 60,
+    "tag": "课后原题",
+    "question": "供应房室结血液的血管主要为",
+    "options": [
+      "左冠状动脉",
+      "右冠状动脉",
+      "左冠状动脉的前降支",
+      "左冠状动脉的回旋支",
+      "右冠状动脉分支"
+    ],
+    "answer": 1,
+    "compare": [
+      [
+        "房室结血供",
+        "右冠状动脉（亦供 60% 窦房结与左室下壁）"
+      ],
+      [
+        "临床推论",
+        "下壁心梗易发 AVB 与窦缓"
+      ]
+    ]
+  },
+  {
+    "id": "pq-gen-2",
+    "chapter": "总论",
+    "tier": 80,
+    "tag": "课后原题",
+    "question": "下列属于心脏正常传导系统的是",
+    "options": [
+      "房希氏束",
+      "Kent束",
+      "结室纤维束",
+      "分支室纤维",
+      "结间束"
+    ],
+    "answer": 4,
+    "compare": [
+      [
+        "心脏传导系统",
+        "窦房结→结间束→房室结→希氏束→左右束支→普肯耶纤维"
+      ],
+      [
+        "正常起搏点",
+        "窦房结（60～100 次/分）"
+      ]
+    ]
+  },
+  {
+    "id": "pq-gen-3",
+    "chapter": "总论",
+    "tier": 60,
+    "tag": "课后原题",
+    "question": "评价心脏收缩功能的检查是",
+    "options": [
+      "心电图",
+      "超声心动图",
+      "运动心电图",
+      "动态心电图",
+      "X线检查"
+    ],
+    "answer": 1,
+    "compare": [
+      [
+        "评价心收缩功能",
+        "超声心动图（测 LVEF，正常 >50%）"
+      ],
+      [
+        "评价心律失常",
+        "心电图 / 动态心电图"
+      ]
+    ]
+  },
+  {
+    "id": "pq-gen-4",
+    "chapter": "总论",
+    "tier": 60,
+    "tag": "课后原题",
+    "question": "患者，女性，50岁。主诉反复发作性心悸1年，查心电图未见异常。此时应建议该患者做的检查是",
+    "options": [
+      "动态心电图",
+      "运动心电图",
+      "X线胸片检查",
+      "血管造影检查",
+      "动态血压监测"
+    ],
+    "answer": 0,
+    "compare": [
+      [
+        "阵发性心悸首选",
+        "24 h 动态心电图（捕捉阵发心律失常）"
+      ],
+      [
+        "常规 ECG",
+        "发作间歇常正常"
+      ]
+    ]
+  },
+  {
+    "id": "pq-gen-5",
+    "chapter": "总论",
+    "tier": 60,
+    "tag": "课后原题 · 红字",
+    "question": "心源性呼吸困难最早的表现形式为",
+    "options": [
+      "劳力性呼吸困难",
+      "夜间阵发性呼吸困难",
+      "端坐呼吸",
+      "急性肺水肿",
+      "心源性哮喘"
+    ],
+    "answer": 0,
+    "compare": [
+      [
+        "最早表现",
+        "劳力性呼吸困难"
+      ],
+      [
+        "加重顺序",
+        "劳力性 → 夜间阵发性 → 端坐呼吸 → 急性肺水肿"
+      ]
+    ]
+  },
+  {
+    "id": "pq-gen-6",
+    "chapter": "总论",
+    "tier": 60,
+    "tag": "课后原题 · 红字",
+    "question": "患者，男性，60岁，诊断为左心衰竭。护士在夜间巡视病房时，发现患者在入睡后突然坐起，呼吸深快，伴咳嗽，咳白色泡沫痰，约半小时后缓解。此时该患者发生了",
+    "options": [
+      "劳力性呼吸困难",
+      "夜间阵发性呼吸困难",
+      "端坐呼吸",
+      "急性肺水肿",
+      "癔症"
+    ],
+    "answer": 1,
+    "compare": [
+      [
+        "夜间阵发性呼吸困难",
+        "入睡后突发憋醒坐起、深快呼吸、白色泡沫痰"
+      ],
+      [
+        "机制",
+        "平卧回心血量↑、迷走张力↑致肺淤血加重"
+      ]
+    ]
+  },
+  {
+    "id": "pq-gen-7",
+    "chapter": "总论",
+    "tier": 60,
+    "tag": "课后原题",
+    "question": "心源性水肿的特点是",
+    "options": [
+      "从身体疏松部位开始",
+      "从身体低垂部位开始",
+      "水肿不成对称性",
+      "非凹陷性水肿",
+      "水肿部位皮肤敏感"
+    ],
+    "answer": 1,
+    "compare": [
+      [
+        "心源性水肿",
+        "下垂部位始（双下肢/腰骶部）、对称凹陷性"
+      ],
+      [
+        "肾源性水肿",
+        "多从眼睑颜面开始"
+      ]
+    ]
+  },
+  {
+    "id": "pq-gen-8",
+    "chapter": "总论",
+    "tier": 60,
+    "tag": "课后原题",
+    "question": "患者，男性，70岁，诊断为右心衰竭。近期患者因脑卒中而卧病在床,此时护士应注意观察有无水肿出现的部位为",
+    "options": [
+      "眼睑",
+      "心前区",
+      "腰骶部",
+      "足踝部",
+      "颜面部"
+    ],
+    "answer": 2,
+    "compare": [
+      [
+        "长期卧床右心衰",
+        "身体最低垂部位为腰骶部（首要查水肿与压疮）"
+      ],
+      [
+        "站立患者",
+        "先见于双足踝及胫前"
+      ]
+    ]
+  },
+  {
+    "id": "pq-gen-9",
+    "chapter": "总论",
+    "tier": 60,
+    "tag": "课后原题 · 红字",
+    "question": "心前区疼痛最常见的原因是",
+    "options": [
+      "心脏神经官能症",
+      "心包炎",
+      "心绞痛、心肌梗死",
+      "心肌炎",
+      "心肌病"
+    ],
+    "answer": 2,
+    "compare": [
+      [
+        "心前区疼痛最常见",
+        "冠心病心绞痛、急性心肌梗死"
+      ],
+      [
+        "致命鉴别",
+        "主动脉夹层（撕裂样剧痛）"
+      ]
+    ]
+  },
+  {
+    "id": "pq-gen-10",
+    "chapter": "总论",
+    "tier": 60,
+    "tag": "课后原题",
+    "question": "由于心排量突然下降出现的晕厥称为",
+    "options": [
+      "预激综合征",
+      "病窦综合征",
+      "休克",
+      "抽搐",
+      "阿-斯综合征"
+    ],
+    "answer": 4,
+    "compare": [
+      [
+        "阿-斯综合征",
+        "心排量骤降致急性脑缺血 → 突发短暂可逆意识丧失/抽搐"
+      ],
+      [
+        "常见病因",
+        "室颤/室速、Ⅲ度 AVB、窦停"
+      ]
+    ]
+  },
+  {
+    "id": "pq-hf-1",
+    "chapter": "心力衰竭",
+    "tier": 60,
+    "tag": "课后原题 · 红字",
+    "question": "慢性心功能不全最重要的诱因是",
+    "options": [
+      "感染",
+      "快速型心律失常",
+      "水电解质紊乱",
+      "体力过劳",
+      "喝水过多"
+    ],
+    "answer": 0,
+    "compare": [
+      [
+        "最主要诱因",
+        "感染（呼吸道感染最常见）"
+      ],
+      [
+        "次要诱因",
+        "心律失常（房颤）、过劳、输液过多过快"
+      ]
+    ]
+  },
+  {
+    "id": "pq-hf-2",
+    "chapter": "心力衰竭",
+    "tier": 80,
+    "tag": "课后原题",
+    "question": "导致心脏压力负荷过重的疾病是",
+    "options": [
+      "主动脉瓣关闭不全",
+      "动脉导管未闭",
+      "肺动脉瓣狭窄",
+      "房间隔缺损",
+      "慢性贫血"
+    ],
+    "answer": 2,
+    "compare": [
+      [
+        "压力负荷（后负荷）过重",
+        "高血压、主狭、肺动脉瓣狭窄、肺高压"
+      ],
+      [
+        "容量负荷（前负荷）过重",
+        "瓣膜关闭不全、先心分流、甲亢贫血"
+      ]
+    ]
+  },
+  {
+    "id": "pq-hf-3",
+    "chapter": "心力衰竭",
+    "tier": 60,
+    "tag": "课后原题 · 红字",
+    "question": "左心功能不全患者出现呼吸困难的主要原因是",
+    "options": [
+      "阻力血管收缩",
+      "左肺受到扩大的心脏压迫",
+      "体循环淤血",
+      "肺循环淤血",
+      "肺动脉高压"
+    ],
+    "answer": 3,
+    "compare": [
+      [
+        "左心衰呼吸困难主因",
+        "肺循环淤血（肺毛细血管压↑）"
+      ],
+      [
+        "右心衰主因",
+        "体循环静脉淤血"
+      ]
+    ]
+  },
+  {
+    "id": "pq-hf-4",
+    "chapter": "心力衰竭",
+    "tier": 60,
+    "tag": "课后原题 · 红字",
+    "question": "左心衰竭典型的临床表现是",
+    "options": [
+      "水肿",
+      "呼吸困难",
+      "紫绀",
+      "乏力",
+      "肝肿大"
+    ],
+    "answer": 1,
+    "compare": [
+      [
+        "左心衰最典型症状",
+        "呼吸困难（最早：劳力性呼吸困难）"
+      ],
+      [
+        "右心衰体征",
+        "肝大、颈静脉怒张、下垂水肿"
+      ]
+    ]
+  },
+  {
+    "id": "pq-hf-5",
+    "chapter": "心力衰竭",
+    "tier": 60,
+    "tag": "课后原题 · 毒药",
+    "question": "以下不是慢性右心功能不全的体征",
+    "options": [
+      "水肿",
+      "颈静脉怒张",
+      "肝肿大",
+      "交替脉",
+      "发绀"
+    ],
+    "answer": 3,
+    "compare": [
+      [
+        "交替脉",
+        "左心衰竭的特征体征（左室收缩力强弱交替）"
+      ],
+      [
+        "右心衰体征",
+        "颈静脉怒张、肝颈回流征+、水肿"
+      ]
+    ]
+  },
+  {
+    "id": "pq-hf-6",
+    "chapter": "心力衰竭",
+    "tier": 60,
+    "tag": "课后原题",
+    "question": "能改善心脏容量负荷增加的最佳药物是",
+    "options": [
+      "洋地黄类药物",
+      "利尿剂",
+      "ß-受体阻滞剂",
+      "钙通道阻滞剂",
+      "ACEI制剂"
+    ],
+    "answer": 1,
+    "compare": [
+      [
+        "减容量（前负荷）首选",
+        "利尿剂（排钠排水消除液体潴留）"
+      ],
+      [
+        "注意",
+        "不可单独作为慢性心衰唯一治疗"
+      ]
+    ]
+  },
+  {
+    "id": "pq-hf-7",
+    "chapter": "心力衰竭",
+    "tier": 60,
+    "tag": "课后原题 · 红字",
+    "question": "下列药物中，最适用于治疗心衰伴快速心房颤动者的是",
+    "options": [
+      "氢氯噻嗪",
+      "毛花苷丙",
+      "卡托普利",
+      "多巴酚丁胺",
+      "美托洛尔"
+    ],
+    "answer": 1,
+    "compare": [
+      [
+        "心衰+快速房颤首选",
+        "毛花苷丙（西地兰，快效静注强心减室率）"
+      ],
+      [
+        "注意",
+        "稀释缓慢推注 10～15 min"
+      ]
+    ]
+  },
+  {
+    "id": "pq-hf-8",
+    "chapter": "心力衰竭",
+    "tier": 60,
+    "tag": "课后原题 · 红字",
+    "question": "下列属保钾类利尿剂的是",
+    "options": [
+      "双氢克尿噻",
+      "氢氯噻嗪",
+      "呋塞米",
+      "螺内酯",
+      "苯那普利"
+    ],
+    "answer": 3,
+    "compare": [
+      [
+        "保钾利尿剂",
+        "螺内酯、氨苯蝶啶（防高钾血症）"
+      ],
+      [
+        "排钾利尿剂",
+        "呋塞米、氢氯噻嗪（防低钾）"
+      ]
+    ]
+  },
+  {
+    "id": "pq-hf-9",
+    "chapter": "心力衰竭",
+    "tier": 60,
+    "tag": "课后原题 · 毒药",
+    "question": "洋地黄中毒时下列措施是错误的是",
+    "options": [
+      "血钾低时补钾",
+      "血钾正常时用利多卡因",
+      "有心律失常时用电复律",
+      "停用洋地黄",
+      "心电图监测"
+    ],
+    "answer": 2,
+    "compare": [
+      [
+        "洋地黄中毒禁忌",
+        "严禁电复律（极易诱发致死性室颤！）"
+      ],
+      [
+        "正确抢救",
+        "停药、补钾、快速律用苯妥英钠/利多卡因"
+      ]
+    ]
+  },
+  {
+    "id": "pq-hf-10",
+    "chapter": "心力衰竭",
+    "tier": 60,
+    "tag": "课后原题",
+    "question": "血管紧张素转换酶抑制剂用于心功能不全的治疗机制不包括",
+    "options": [
+      "抑制交感神经兴奋性",
+      "改善心室及血管重塑",
+      "抑制醛固酮",
+      "扩张血管",
+      "排钾利尿"
+    ],
+    "answer": 4,
+    "compare": [
+      [
+        "ACEI 机制",
+        "扩血管、抑醛固酮/交感、逆转重构、保钾保镁"
+      ],
+      [
+        "不含",
+        "排钾利尿（ACEI 是保钾的！）"
+      ]
+    ]
+  },
+  {
+    "id": "pq-hf-11",
+    "chapter": "心力衰竭",
+    "tier": 60,
+    "tag": "课后原题",
+    "question": "超声心动图评价心脏功能EF的正常值是",
+    "options": [
+      ">35%",
+      ">40%",
+      ">50%",
+      ">60%",
+      ">70%"
+    ],
+    "answer": 2,
+    "compare": [
+      [
+        "正常 LVEF",
+        ">50%（反映左室收缩功能）"
+      ],
+      [
+        "心衰评估",
+        "LVEF ≤40% 为 HFrEF"
+      ]
+    ]
+  },
+  {
+    "id": "pq-hf-12",
+    "chapter": "心力衰竭",
+    "tier": 60,
+    "tag": "课后原题 · 毒药",
+    "question": "心力衰竭患者的饮食护理,下列不妥的是",
+    "options": [
+      "食消化食物",
+      "控制钠盐",
+      "多饮水",
+      "补充富含钾、镁的食物",
+      "少量多餐"
+    ],
+    "answer": 2,
+    "compare": [
+      [
+        "心衰饮食禁忌",
+        "忌多饮水（严控液体入量，重症 1.5～2.0 L/d）"
+      ],
+      [
+        "正确饮食",
+        "低盐（钠 2～3 g/d）、低脂、易消化、少食多餐"
+      ]
+    ]
+  },
+  {
+    "id": "pq-hf-13",
+    "chapter": "心力衰竭",
+    "tier": 60,
+    "tag": "课后原题 · 红字",
+    "question": "洋地黄中毒时最常见的临床表现是",
+    "options": [
+      "厌食",
+      "各类心律失常",
+      "皮肤过敏",
+      "头痛、失眠、",
+      "视物模糊"
+    ],
+    "answer": 1,
+    "compare": [
+      [
+        "洋地黄中毒最重要表现",
+        "心脏毒性——各类心律失常（最常见室早）"
+      ],
+      [
+        "特征视觉",
+        "黄绿视、视物模糊"
+      ]
+    ]
+  },
+  {
+    "id": "pq-hf-14",
+    "chapter": "心力衰竭",
+    "tier": 80,
+    "tag": "课后原题",
+    "question": "右心功能不全时，出现腹水主要是由于",
+    "options": [
+      "体循环静脉压增高",
+      "瘀血性肝硬化",
+      "毛细血管通透性明显升高",
+      "血浆白蛋白明显降低",
+      "营养性低蛋白血症"
+    ],
+    "answer": 1,
+    "compare": [
+      [
+        "右心衰腹水机制",
+        "长期体循环/肝淤血 → 淤血性肝硬化 + 水钠潴留"
+      ],
+      [
+        "表现",
+        "肝肿大压痛、腹水、下肢水肿"
+      ]
+    ]
+  },
+  {
+    "id": "pq-hf-15",
+    "chapter": "心力衰竭",
+    "tier": 60,
+    "tag": "课后原题 · 红字",
+    "question": "急性肺水肿患者咳出的痰液特点是",
+    "options": [
+      "粉红色泡沫样痰",
+      "黄粘痰",
+      "铁锈色痰",
+      "痰液有臭味且分层",
+      "白粘痰"
+    ],
+    "answer": 0,
+    "compare": [
+      [
+        "急性肺水肿特征痰",
+        "大量粉红色泡沫样痰"
+      ],
+      [
+        "急救",
+        "坐位双腿下垂 + 高流量吸氧 6～8 L/min"
+      ]
+    ]
+  },
+  {
+    "id": "pq-hf-16",
+    "chapter": "心力衰竭",
+    "tier": 60,
+    "tag": "课后原题 · 红字",
+    "question": "纽约心功能的分级是依据",
+    "options": [
+      "临床表现的轻重",
+      "实验室检查结果",
+      "临床医生的判断",
+      "患者的自觉活动能力",
+      "发病的年龄和病因"
+    ],
+    "answer": 3,
+    "compare": [
+      [
+        "NYHA 分级依据",
+        "患者自觉活动能力（Ⅰ～Ⅳ级）"
+      ],
+      [
+        "Killip 分级",
+        "仅用于急性心肌梗死心衰分级"
+      ]
+    ]
+  },
+  {
+    "id": "pq-hf-17",
+    "chapter": "心力衰竭",
+    "tier": 60,
+    "tag": "课后原题 · 红字",
+    "question": "患者，男性，60岁，诊断为心力衰竭。患者在休息时即出现心悸、气短、呼吸困难，其心功能为",
+    "options": [
+      "正常",
+      "Ⅰ级",
+      "Ⅱ级",
+      "Ⅲ级",
+      "Ⅳ级"
+    ],
+    "answer": 4,
+    "compare": [
+      [
+        "休息即气急（不动气急）",
+        "NYHA Ⅳ级（心衰Ⅲ度）"
+      ],
+      [
+        "少动/多动",
+        "Ⅲ级少动气急；Ⅱ级多动气急"
+      ]
+    ]
+  },
+  {
+    "id": "pq-hf-18",
+    "chapter": "心力衰竭",
+    "tier": 60,
+    "tag": "课后原题 · 红字",
+    "question": "患者，男性，70岁，诊断为心力衰竭，给予地高辛等药物治疗。护士在发药前,应该先观察患者的",
+    "options": [
+      "呼吸",
+      "血压",
+      "脉搏",
+      "体温",
+      "意识"
+    ],
+    "answer": 2,
+    "compare": [
+      [
+        "地高辛发药前必查",
+        "脉搏（心率与节律）"
+      ],
+      [
+        "停药红线",
+        "脉搏 <60 次/分或节律不规则须停药报告"
+      ]
+    ]
+  },
+  {
+    "id": "pq-hf-19",
+    "chapter": "心力衰竭",
+    "tier": 60,
+    "tag": "课后原题 · 红字",
+    "question": "患者，男性，75岁，诊断为心力衰竭,给予培哚普利等药物治疗。护士对其进行健康教育时，告知其此药的主要的不良反应为",
+    "options": [
+      "刺激性干咳",
+      "液体潴留",
+      "心律失常",
+      "嗜睡",
+      "毛细血管扩张"
+    ],
+    "answer": 0,
+    "compare": [
+      [
+        "培哚普利（ACEI）副反应",
+        "刺激性干咳、血管神经性水肿、高钾、低血压"
+      ],
+      [
+        "替代",
+        "不能耐受干咳可换 ARB"
+      ]
+    ]
+  },
+  {
+    "id": "pq-hf-20",
+    "chapter": "心力衰竭",
+    "tier": 60,
+    "tag": "课后原题 · 急救",
+    "question": "患者，男性，65岁。突发心悸、气促、咳粉红色泡沫样痰，查体示：双肺满布湿性啰音，Bp 160/90mmHg，心率140次/分。针对该患者，护士应首先备好的药物是",
+    "options": [
+      "西地兰、硝酸甘油、异丙基肾上腺素",
+      "硝普钠、西地兰、呋塞米",
+      "西地兰、硝普钠、普萘洛尔",
+      "酚妥拉明、西地兰、肾上腺素",
+      "硝酸甘油、西地兰、多巴胺"
+    ],
+    "answer": 1,
+    "compare": [
+      [
+        "急性肺水肿伴高血压快室率",
+        "备硝普钠（扩管降压）+ 西地兰（强心控率）+ 呋塞米（利尿）"
+      ],
+      [
+        "加用",
+        "吗啡（无禁忌时）+ 高流量吸氧"
+      ]
+    ]
+  },
+  {
+    "id": "pq-arr-1",
+    "chapter": "心律失常",
+    "tier": 80,
+    "tag": "课后原题",
+    "question": "引起快速性心律失常最常见的机制为",
+    "options": [
+      "自律性增高",
+      "折返机制",
+      "触发活动",
+      "阻滞及干扰",
+      "除极后活动"
+    ],
+    "answer": 1,
+    "compare": [
+      [
+        "快速心律失常最常见机制",
+        "折返激动（传导异常）"
+      ],
+      [
+        "触发活动",
+        "常见于洋地黄中毒、高钙"
+      ]
+    ]
+  },
+  {
+    "id": "pq-arr-2",
+    "chapter": "心律失常",
+    "tier": 60,
+    "tag": "课后原题",
+    "question": "频发室性期前收缩是指每分钟发生室性期前收缩的次数超过",
+    "options": [
+      "3次",
+      "5次",
+      "7次",
+      "10次",
+      "15次"
+    ],
+    "answer": 1,
+    "compare": [
+      [
+        "频发室早标准",
+        ">5 次/分"
+      ],
+      [
+        "室颤高危先兆",
+        "频发、多源、成对、R on T 室早"
+      ]
+    ]
+  },
+  {
+    "id": "pq-arr-3",
+    "chapter": "心律失常",
+    "tier": 60,
+    "tag": "课后原题",
+    "question": "下列心律失常中最严重的是",
+    "options": [
+      "室性心动过速",
+      "室上性阵发性心动过速",
+      "房性早搏",
+      "室性早搏",
+      "交界性早搏"
+    ],
+    "answer": 0,
+    "compare": [
+      [
+        "致命/潜在致命心律失常",
+        "室颤 > 室扑 > 室速（极易恶化为室颤）"
+      ],
+      [
+        "处理",
+        "血流不稳室速立刻同步电复律"
+      ]
+    ]
+  },
+  {
+    "id": "pq-arr-4",
+    "chapter": "心律失常",
+    "tier": 60,
+    "tag": "课后原题 · 红字",
+    "question": "下列心律失常中，可采用兴奋迷走神经的方法进行先期处理的是",
+    "options": [
+      "频发室性期前收缩",
+      "室上性阵发性心动过速",
+      "室性阵发性心动过速",
+      "心室颤动",
+      "心房颤动"
+    ],
+    "answer": 1,
+    "compare": [
+      [
+        "刺激迷走神经终止",
+        "阵发性室上性心动过速（PSVT）先期首选"
+      ],
+      [
+        "药物首选",
+        "腺苷（无效改维拉帕米）"
+      ]
+    ]
+  },
+  {
+    "id": "pq-arr-5",
+    "chapter": "心律失常",
+    "tier": 60,
+    "tag": "课后原题 · 红字",
+    "question": "下列是心房颤动听诊特点的是",
+    "options": [
+      "心率大于脉率",
+      "心律绝对规则",
+      "第一心音强度相等",
+      "心率与脉率相等",
+      "出现第三心音"
+    ],
+    "answer": 0,
+    "compare": [
+      [
+        "房颤听诊三联征",
+        "心率 > 脉率（脉搏短绌）、S₁ 强弱不等、心律绝对不齐"
+      ],
+      [
+        "ECG",
+        "f 波 350～600 次/分，R-R 绝对不等"
+      ]
+    ]
+  },
+  {
+    "id": "pq-arr-6",
+    "chapter": "心律失常",
+    "tier": 60,
+    "tag": "课后原题 · 红字",
+    "question": "对持续性心房颤动者，为控制心室率可采用的药物是",
+    "options": [
+      "奎尼丁",
+      "洋地黄",
+      "阿托品",
+      "利多卡因",
+      "异丙基肾上腺素"
+    ],
+    "answer": 1,
+    "compare": [
+      [
+        "房颤控室率药物",
+        "洋地黄、β 受体阻滞剂、非二氢吡啶 CCB"
+      ],
+      [
+        "目标",
+        "有症状静息 HR <80 bpm；无重症状 <110 bpm"
+      ]
+    ]
+  },
+  {
+    "id": "pq-arr-7",
+    "chapter": "心律失常",
+    "tier": 60,
+    "tag": "课后原题 · 红字",
+    "question": "治疗Ⅱ度Ⅱ型或Ⅲ度房室传导阻滞的常用药物为",
+    "options": [
+      "洋地黄",
+      "奎尼丁",
+      "异丙基肾上腺素",
+      "利多卡因",
+      "胺碘酮"
+    ],
+    "answer": 2,
+    "compare": [
+      [
+        "Ⅱ度Ⅱ型/Ⅲ度 AVB 药物",
+        "阿托品、异丙肾上腺素（提高心室率）"
+      ],
+      [
+        "根本/理想治疗",
+        "室率 <40 或阿-斯史 → 心脏起搏器"
+      ]
+    ]
+  },
+  {
+    "id": "pq-arr-8",
+    "chapter": "心律失常",
+    "tier": 60,
+    "tag": "课后原题 · 红字",
+    "question": "胺碘酮最严重的心外毒性反应是",
+    "options": [
+      "肺纤维化",
+      "光过敏",
+      "角膜色素沉着",
+      "甲状腺功能亢进",
+      "转氨酶升高"
+    ],
+    "answer": 0,
+    "compare": [
+      [
+        "胺碘酮最严重心外毒性",
+        "肺纤维化"
+      ],
+      [
+        "其余",
+        "甲亢/甲减、角膜色素沉着、光过敏、静脉炎"
+      ]
+    ]
+  },
+  {
+    "id": "pq-arr-9",
+    "chapter": "心律失常",
+    "tier": 60,
+    "tag": "课后原题 · 红字",
+    "question": "室性心动过速伴明显血流动力学障碍时，终止发作首选的措施是",
+    "options": [
+      "利多卡因",
+      "普罗帕酮",
+      "胺碘酮",
+      "维拉帕米",
+      "同步直流电复律术"
+    ],
+    "answer": 4,
+    "compare": [
+      [
+        "室速伴血流动力学障碍",
+        "首选同步直流电复律术"
+      ],
+      [
+        "血流稳定室速",
+        "首选利多卡因缓慢静推"
+      ]
+    ]
+  },
+  {
+    "id": "pq-arr-10",
+    "chapter": "心律失常",
+    "tier": 60,
+    "tag": "课后原题 · 红字",
+    "question": "慢性心房颤动的常见并发症是",
+    "options": [
+      "阿-斯综合征",
+      "肺炎",
+      "肺栓塞",
+      "动脉栓塞",
+      "感染性心内膜炎"
+    ],
+    "answer": 3,
+    "compare": [
+      [
+        "慢性房颤常见并发症",
+        "左心耳血栓脱落 → 体循环动脉栓塞（脑卒中）"
+      ],
+      [
+        "预防",
+        "华法林（INR 2.0～3.0）或 NOAC 抗凝"
+      ]
+    ]
+  },
+  {
+    "id": "pq-arr-11",
+    "chapter": "心律失常",
+    "tier": 60,
+    "tag": "课后原题 · 红字",
+    "question": "心室颤动的脉搏特征为",
+    "options": [
+      "快而规则",
+      "慢而规则",
+      "快而不规则",
+      "慢而不规则",
+      "测不到"
+    ],
+    "answer": 4,
+    "compare": [
+      [
+        "室颤体征",
+        "心音消失、脉搏血压测不到、意识丧失抽搐"
+      ],
+      [
+        "处理",
+        "立即非同步直流电除颤 + CPR"
+      ]
+    ]
+  },
+  {
+    "id": "pq-arr-12",
+    "chapter": "心律失常",
+    "tier": 60,
+    "tag": "课后原题",
+    "question": "心跳、呼吸骤停时的心电图表现可以为",
+    "options": [
+      "心房扑动",
+      "二度房室传导阻滞",
+      "室性心动过速",
+      "心室颤动",
+      "预激综合征"
+    ],
+    "answer": 3,
+    "compare": [
+      [
+        "心跳骤停常见 ECG",
+        "心室颤动（最常见）、室扑、心室停搏、无脉电活动"
+      ],
+      [
+        "急救",
+        "室颤/无脉室速立行非同步除颤"
+      ]
+    ]
+  },
+  {
+    "id": "pq-arr-13",
+    "chapter": "心律失常",
+    "tier": 60,
+    "tag": "课后原题 · 红字",
+    "question": "非同步电复律适用于",
+    "options": [
+      "心房扑动",
+      "心房颤动",
+      "心室颤动",
+      "室上性心动过速",
+      "室性心动过速"
+    ],
+    "answer": 2,
+    "compare": [
+      [
+        "非同步电除颤适应证",
+        "仅室颤、室扑（无规整 R 波可同步）"
+      ],
+      [
+        "同步电复律适应证",
+        "房颤、房扑、室上速、有脉室速"
+      ]
+    ]
+  },
+  {
+    "id": "pq-arr-14",
+    "chapter": "心律失常",
+    "tier": 60,
+    "tag": "课后原题",
+    "question": "患者，女性，诊断为窦性心动过缓。患者主诉胸闷、乏力,测心率40次/分,对该患者可选用的治疗药物为",
+    "options": [
+      "利多卡因",
+      "胺碘酮",
+      "苯妥因纳",
+      "阿托品",
+      "倍他洛克"
+    ],
+    "answer": 3,
+    "compare": [
+      [
+        "有症状窦缓（HR 40）",
+        "阿托品、麻黄碱或异丙肾上腺素"
+      ],
+      [
+        "无效者",
+        "心脏起搏治疗"
+      ]
+    ]
+  },
+  {
+    "id": "pq-arr-15",
+    "chapter": "心律失常",
+    "tier": 60,
+    "tag": "课后原题 · 红字",
+    "question": "患者，女性，35岁。近期因工作劳累后出现心悸，故就诊查心电图示提前出现宽大畸形的QRS波，其前无P波，代偿间歇完全。该患者可能发生了",
+    "options": [
+      "室性期前收缩",
+      "房性期前收缩",
+      "房室交界性期前收缩",
+      "室性逸搏",
+      "交界性逸搏"
+    ],
+    "answer": 0,
+    "compare": [
+      [
+        "室早 ECG 三联",
+        "提前宽大畸形 QRS（>0.12 s）、前无 P 波、代偿间歇完全"
+      ],
+      [
+        "对比房早",
+        "房早有提前 P′、QRS 多正常、代偿不完全"
+      ]
+    ]
+  },
+  {
+    "id": "pq-arr-16",
+    "chapter": "心律失常",
+    "tier": 60,
+    "tag": "课后原题 · 红字",
+    "question": "患者，女性，55岁。体检时查心电图示P波消失，代之以形态、间距、振幅不等的“f”波，频率350~600次/分，R-R间距绝对不等。提示该患者可能发生了",
+    "options": [
+      "心房扑动",
+      "心房颤动",
+      "心室扑动",
+      "心室颤动",
+      "室上性心动过速"
+    ],
+    "answer": 1,
+    "compare": [
+      [
+        "房颤 ECG",
+        "P 波消失、f 波 350～600 次/分、R-R 绝对不等"
+      ],
+      [
+        "对比房扑",
+        "房扑为规整 F 波 250～350 次/分"
+      ]
+    ]
+  },
+  {
+    "id": "pq-arr-17",
+    "chapter": "心律失常",
+    "tier": 60,
+    "tag": "课后原题 · 红字",
+    "question": "患者，女性，50岁，因三度房室传导阻滞，心室率<40次/分，反复发生阿斯综合症，对其最理想的治疗措施为",
+    "options": [
+      "口服阿托品",
+      "静脉滴注异丙基肾上腺素",
+      "安装人工心脏起搏器",
+      "静脉滴注麻黄素",
+      "口服沙丁胺醇"
+    ],
+    "answer": 2,
+    "compare": [
+      [
+        "Ⅲ度 AVB 伴 HR<40/阿-斯",
+        "最理想治疗：安装人工心脏起搏器"
+      ],
+      [
+        "临时过渡",
+        "阿托品/异丙肾上腺素"
+      ]
+    ]
+  },
+  {
+    "id": "pq-arr-18",
+    "chapter": "心律失常",
+    "tier": 60,
+    "tag": "课后原题 · 红字",
+    "question": "患者，男性，25岁，诊断为预激综合征。近期患者心动过速发作频繁，症状明显者。对其首选的治疗方法为",
+    "options": [
+      "洋地黄",
+      "普鲁帕酮",
+      "胺碘酮",
+      "射频消融",
+      "利多卡因"
+    ],
+    "answer": 3,
+    "compare": [
+      [
+        "预激综合征频发心动过速",
+        "根治首选：导管射频消融术"
+      ],
+      [
+        "合并房颤禁忌",
+        "禁用维拉帕米、洋地黄、利多卡因"
+      ]
+    ]
+  },
+  {
+    "id": "pq-arr-19",
+    "chapter": "心律失常",
+    "tier": 60,
+    "tag": "课后原题 · 急救",
+    "question": "患者，男性，因心肌梗死而入心脏监护室，2秒前心电监护显示心电图呈正弦波形，波幅大而规则，频率为220次/min，此时应采取的措施为",
+    "options": [
+      "给予利多卡因静脉推注",
+      "给予胺碘酮静脉推注",
+      "给予阿托品静脉推注",
+      "施行非同步直流电复律术",
+      "施行心脏起搏器植入术"
+    ],
+    "answer": 3,
+    "compare": [
+      [
+        "大正弦波 220 次/分",
+        "心室扑动（150～300 次/分，室颤前奏）"
+      ],
+      [
+        "急救",
+        "立即非同步直流电复律术 + CPR"
+      ]
+    ]
+  },
+  {
+    "id": "pq-arr-20",
+    "chapter": "心律失常",
+    "tier": 60,
+    "tag": "课后原题 · 毒药",
+    "question": "患者，女性，50岁，诊断为心房颤动，给予华法林、普罗帕酮等药物治疗。此时护士给予的健康教育不妥的是",
+    "options": [
+      "注意观察有无牙龈出血",
+      "注意观察有无皮下出血、便血",
+      "注意监测INR",
+      "可服用含有维生素K类的药物",
+      "注意经常随访"
+    ],
+    "answer": 3,
+    "compare": [
+      [
+        "华法林饮食/用药禁忌",
+        "维生素 K 拮抗华法林药效，忌擅服含 VitK 药物"
+      ],
+      [
+        "监测",
+        "定期查 INR 维持 2.0～3.0"
+      ]
+    ]
+  },
+  {
+    "id": "pq-chd-1",
+    "chapter": "冠心病",
+    "tier": 60,
+    "tag": "课后原题 · 毒药",
+    "question": "下列不属于动脉粥样硬化危险因素的是",
+    "options": [
+      "高血压",
+      "糖尿病",
+      "低密度脂蛋白升高",
+      "高密度脂蛋白升高",
+      "总胆固醇升高"
+    ],
+    "answer": 3,
+    "compare": [
+      [
+        "保护因素",
+        "高密度脂蛋白（HDL-C）升高是保护因素！"
+      ],
+      [
+        "主要危险因素",
+        "血脂异常（LDL-C↑/HDL-C↓）、高血压、吸烟、糖尿病"
+      ]
+    ]
+  },
+  {
+    "id": "pq-chd-2",
+    "chapter": "冠心病",
+    "tier": 60,
+    "tag": "课后原题 · 红字",
+    "question": "心绞痛最基本的病因是",
+    "options": [
+      "冠状动脉粥样硬化",
+      "重度主动脉瓣狭窄或关闭不全",
+      "先天性冠状动脉畸形",
+      "肥厚型心肌病",
+      "扩张型心肌病"
+    ],
+    "answer": 0,
+    "compare": [
+      [
+        "心绞痛最基本病因",
+        "冠状动脉粥样硬化"
+      ],
+      [
+        "直接诱因",
+        "心肌耗氧↑或冠脉痉挛"
+      ]
+    ]
+  },
+  {
+    "id": "pq-chd-3",
+    "chapter": "冠心病",
+    "tier": 60,
+    "tag": "课后原题 · 毒药",
+    "question": "下列不属于心绞痛发生诱因的是",
+    "options": [
+      "饱餐",
+      "情绪激动",
+      "寒冷",
+      "吸烟",
+      "心动过缓"
+    ],
+    "answer": 4,
+    "compare": [
+      [
+        "心绞痛诱因",
+        "劳怒饱寒烟、心动过速、休克（耗氧↑或供血↓）"
+      ],
+      [
+        "非诱因",
+        "心动过缓（减慢心率反而降低耗氧）"
+      ]
+    ]
+  },
+  {
+    "id": "pq-chd-4",
+    "chapter": "冠心病",
+    "tier": 60,
+    "tag": "课后原题",
+    "question": "急性冠状动脉综合征的共同病理基础是",
+    "options": [
+      "稳定粥样斑块",
+      "不稳定粥样斑块",
+      "循环血量锐减",
+      "心肌耗氧量增加",
+      "冠状动脉痉挛"
+    ],
+    "answer": 1,
+    "compare": [
+      [
+        "ACS 共同病理基础",
+        "不稳定粥样斑块破裂、血栓形成或持续痉挛"
+      ],
+      [
+        "ACS 含",
+        "UA、NSTEMI、STEMI、冠心病猝死"
+      ]
+    ]
+  },
+  {
+    "id": "pq-chd-5",
+    "chapter": "冠心病",
+    "tier": 60,
+    "tag": "课后原题 · 红字",
+    "question": "下列属于典型心绞痛特征的是",
+    "options": [
+      "胸痛多在夜间发作",
+      "胸痛发作15分钟以上",
+      "胸痛是心电图示ST段抬高",
+      "常伴有恶心、呕吐",
+      "含硝酸甘油5分钟缓解"
+    ],
+    "answer": 4,
+    "compare": [
+      [
+        "典型心绞痛缓解",
+        "停止活动或舌下含服硝酸甘油 1～5 min 内缓解"
+      ],
+      [
+        "持续时间",
+        "多 3～5 min（<15 min）"
+      ]
+    ]
+  },
+  {
+    "id": "pq-chd-6",
+    "chapter": "冠心病",
+    "tier": 60,
+    "tag": "课后原题 · 红字",
+    "question": "急性心肌梗死最早、最突出的症状是",
+    "options": [
+      "烦躁不安",
+      "胸前区疼痛",
+      "疲乏无力",
+      "心悸",
+      "恶心呕吐"
+    ],
+    "answer": 1,
+    "compare": [
+      [
+        "AMI 最早最突出症状",
+        "胸骨后/心前区剧烈持久疼痛（常伴濒死感）"
+      ],
+      [
+        "注意",
+        "硝酸甘油效差，需哌替啶/吗啡"
+      ]
+    ]
+  },
+  {
+    "id": "pq-chd-7",
+    "chapter": "冠心病",
+    "tier": 60,
+    "tag": "课后原题 · 红字",
+    "question": "急性下壁心肌梗死并发心律失常，多为",
+    "options": [
+      "室性快速性心律失常",
+      "心房颤动",
+      "心房扑动",
+      "房室传导阻滞",
+      "室上性心动过速"
+    ],
+    "answer": 3,
+    "compare": [
+      [
+        "下壁心梗心律失常",
+        "易发生房室传导阻滞（AVB）及窦缓（右冠供血房室结）"
+      ],
+      [
+        "前壁心梗",
+        "易发生室性心律失常"
+      ]
+    ]
+  },
+  {
+    "id": "pq-chd-8",
+    "chapter": "冠心病",
+    "tier": 60,
+    "tag": "课后原题 · 红字",
+    "question": "对急性心肌梗死病人进行监护时，下列情况最危险的是",
+    "options": [
+      "体温上升至39.5℃",
+      "呕吐,出冷汗",
+      "收缩压<10.7kPa",
+      "室性期前收缩落在前一心搏的T波上",
+      "胸痛"
+    ],
+    "answer": 3,
+    "compare": [
+      [
+        "最危险室早",
+        "R on T 现象（室早落在前一心搏 T 波易损期 → 极易诱发室颤）"
+      ],
+      [
+        "其余预警",
+        "频发、多源、成对室早、短阵室速"
+      ]
+    ]
+  },
+  {
+    "id": "pq-chd-9",
+    "chapter": "冠心病",
+    "tier": 60,
+    "tag": "课后原题 · 红字",
+    "question": "急性心肌梗死时，最有特征性的心脏标志物为",
+    "options": [
+      "肌酸激酶同工酶",
+      "肌钙蛋白",
+      "乳酸脱氢酶",
+      "肌红蛋白",
+      "天门冬酸氨基转移酶"
+    ],
+    "answer": 1,
+    "compare": [
+      [
+        "最具特征心肌标志物",
+        "肌钙蛋白（cTnI / cTnT，特异性敏感性最高）"
+      ],
+      [
+        "最早升高",
+        "肌红蛋白（2 h 升但特异性差）"
+      ]
+    ]
+  },
+  {
+    "id": "pq-chd-10",
+    "chapter": "冠心病",
+    "tier": 60,
+    "tag": "课后原题 · 红字",
+    "question": "反映心肌梗死时心肌损伤的心电图改变是",
+    "options": [
+      "异常深而宽的Q波",
+      "ST段呈弓背向上明显抬高",
+      "T波倒置",
+      "T波高耸",
+      "T波低平、双向"
+    ],
+    "answer": 1,
+    "compare": [
+      [
+        "AMI 损伤型 ECG",
+        "ST 段弓背向上抬高"
+      ],
+      [
+        "坏死 / 缺血",
+        "病理性 Q 波（坏死）；T 波对称倒置（缺血）"
+      ]
+    ]
+  },
+  {
+    "id": "pq-chd-11",
+    "chapter": "冠心病",
+    "tier": 60,
+    "tag": "课后原题 · 红字",
+    "question": "对冠心病有确诊价值的检查为",
+    "options": [
+      "心电图检查",
+      "心脏超声检查",
+      "冠状动脉造影",
+      "放射性核素检查",
+      "血常规检查"
+    ],
+    "answer": 2,
+    "compare": [
+      [
+        "冠心病确诊金标准",
+        "冠状动脉造影（直接显影狭窄程度）"
+      ],
+      [
+        "无创筛选",
+        "心电图、运动负荷试验、CTA"
+      ]
+    ]
+  },
+  {
+    "id": "pq-chd-12",
+    "chapter": "冠心病",
+    "tier": 60,
+    "tag": "课后原题",
+    "question": "硝酸酯类药抗心绞痛的最主要机制是",
+    "options": [
+      "增加心肌收缩力",
+      "降低心肌收缩力",
+      "直接扩张冠状动脉",
+      "直接扩张外周动脉",
+      "直接扩张外周静脉"
+    ],
+    "answer": 2,
+    "compare": [
+      [
+        "硝酸酯类机制",
+        "扩张冠脉增加供血 + 扩张周围静脉/动脉减轻前后负荷降耗氧"
+      ],
+      [
+        "保存",
+        "棕色避光瓶，开封 6 个月更换"
+      ]
+    ]
+  },
+  {
+    "id": "pq-chd-13",
+    "chapter": "冠心病",
+    "tier": 60,
+    "tag": "课后原题 · 红字",
+    "question": "消除心肌梗死后的室性心律失常，首选",
+    "options": [
+      "硝普钠",
+      "利多卡因",
+      "胺碘酮",
+      "苯妥英钠",
+      "普罗帕酮"
+    ],
+    "answer": 1,
+    "compare": [
+      [
+        "消除 AMI 室性心律失常首选",
+        "静脉利多卡因（亦可用胺碘酮）"
+      ],
+      [
+        "室颤",
+        "立刻非同步除颤"
+      ]
+    ]
+  },
+  {
+    "id": "pq-chd-14",
+    "chapter": "冠心病",
+    "tier": 60,
+    "tag": "课后原题 · 红字",
+    "question": "在心肌梗死后24小时内，治疗心力衰竭应避免使用",
+    "options": [
+      "洋地黄制剂",
+      "吗啡",
+      "利尿剂",
+      "硝普钠静滴",
+      "硝酸甘油静滴"
+    ],
+    "answer": 0,
+    "compare": [
+      [
+        "AMI 24 h 内避免用药",
+        "洋地黄制剂（易诱发致命室性心律失常与室颤）"
+      ],
+      [
+        "右室梗死慎用",
+        "利尿剂"
+      ]
+    ]
+  },
+  {
+    "id": "pq-chd-15",
+    "chapter": "冠心病",
+    "tier": 60,
+    "tag": "课后原题 · 红字",
+    "question": "对于急性期心肌梗死的患者，应用链激酶进行治疗，其作用在于",
+    "options": [
+      "疏通心肌微循环",
+      "增强心肌收缩力",
+      "溶解冠脉内血栓",
+      "促进心肌能量代谢",
+      "减轻心脏前负荷"
+    ],
+    "answer": 2,
+    "compare": [
+      [
+        "链激酶 / 尿激酶",
+        "非特异性纤溶酶原激活剂 → 溶解冠脉内血栓再灌注"
+      ],
+      [
+        "特异性激活剂",
+        "t-PA / rt-PA（阿替普酶）"
+      ]
+    ]
+  },
+  {
+    "id": "pq-chd-16",
+    "chapter": "冠心病",
+    "tier": 60,
+    "tag": "课后原题",
+    "question": "急性心肌梗死后心肌再灌注治疗的最佳时间为起病后",
+    "options": [
+      "2小时内",
+      "4小时内",
+      "6小时内",
+      "10小时内",
+      "24小时内"
+    ],
+    "answer": 2,
+    "compare": [
+      [
+        "再灌注最佳时间窗",
+        "起病 6 h 内（12 h 内有指征仍可溶栓）"
+      ],
+      [
+        "院内绿道",
+        "入院 30 min 溶栓 / 90 min PCI"
+      ]
+    ]
+  },
+  {
+    "id": "pq-chd-17",
+    "chapter": "冠心病",
+    "tier": 60,
+    "tag": "课后原题",
+    "question": "患者，女性，64岁，有高血压病史2年。近2个月来在做家务后发生胸骨中段后压榨样疼痛3次，每次持续3~5分钟，休息后自行缓解。该患者可能是",
+    "options": [
+      "心血管神经症",
+      "稳定型心绞痛",
+      "不稳定型心绞痛",
+      "急性冠脉综合征",
+      "急性心肌梗死"
+    ],
+    "answer": 1,
+    "compare": [
+      [
+        "劳力诱发 3～5 min 休息缓解",
+        "典型稳定型心绞痛（劳力性心绞痛）"
+      ],
+      [
+        "对比 UA",
+        "静息发作 >20 min 或 1 月内加重"
+      ]
+    ]
+  },
+  {
+    "id": "pq-chd-18",
+    "chapter": "冠心病",
+    "tier": 60,
+    "tag": "课后原题 · 红字",
+    "question": "患者，男性，61岁，冠心病史2年。突发胸骨后闷痛3小时入院，经心电图检查诊断为心肌梗死,支持其诊断的心电图改变为",
+    "options": [
+      "期前收缩",
+      "S—T段压低",
+      "QRS波群增宽",
+      "病理性Q波",
+      "T波倒置"
+    ],
+    "answer": 3,
+    "compare": [
+      [
+        "AMI 坏死特征 ECG",
+        "病理性 Q 波（Q ≥1/4 R，Q ≥0.04 s）"
+      ],
+      [
+        "超急期",
+        "先见高尖 T 波与 ST 抬高"
+      ]
+    ]
+  },
+  {
+    "id": "pq-chd-19",
+    "chapter": "冠心病",
+    "tier": 60,
+    "tag": "课后原题 · 红字",
+    "question": "患者，女性，58岁，突然出现心前区疼痛伴大汗3小时，急诊心电图上示II、III、aVF导联出现病理性Q波，提示患者发生了",
+    "options": [
+      "前间壁心肌梗死",
+      "广泛前壁心肌梗死",
+      "高侧壁心肌梗死",
+      "后壁心肌梗死",
+      "下壁心肌梗死"
+    ],
+    "answer": 4,
+    "compare": [
+      [
+        "Ⅱ、Ⅲ、aVF 导联",
+        "下壁心肌梗死"
+      ],
+      [
+        "V₁～V₃ / V₁～V₅",
+        "前间隔 / 广泛前壁心肌梗死"
+      ]
+    ]
+  },
+  {
+    "id": "pq-chd-20",
+    "chapter": "冠心病",
+    "tier": 60,
+    "tag": "课后原题",
+    "question": "朱某，女性，62岁，患急性广泛前壁心肌梗死，经治疗疼痛缓解，但患者烦躁不安，血压80/55mmHg，脉搏120次/分，尿量20ml/h，此时患者属于",
+    "options": [
+      "心力衰竭",
+      "肾功能衰竭",
+      "心源性休克",
+      "心律失常",
+      "病情好转"
+    ],
+    "answer": 2,
+    "compare": [
+      [
+        "AMI 伴 BP 80/55、HR 120、少尿 20 ml/h",
+        "心源性休克（Killip Ⅳ级）"
+      ],
+      [
+        "处理",
+        "补液/升压/IABP/血管重建"
+      ]
+    ]
+  },
+  {
+    "id": "pq-htn-1",
+    "chapter": "高血压",
+    "tier": 60,
+    "tag": "课后原题 · 红字",
+    "question": "高血压的诊断标准为",
+    "options": [
+      "收缩压≥120mmHg和(或)舒张压≥75mmHg",
+      "收缩压≥130mmHg和(或)舒张压≥85mmHg",
+      "收缩压≥140mmHg和(或)舒张压≥90mmHg",
+      "收缩压≥150mmHg和(或)舒张压≥95mmHg",
+      "收缩压≥160mmHg和(或)舒张压≥100mmHg"
+    ],
+    "answer": 2,
+    "compare": [
+      [
+        "诊断标准",
+        "非药物、非同日 3 次测量均值：SBP ≥140 和/或 DBP ≥90 mmHg"
+      ],
+      [
+        "注意",
+        "既往确诊服药达标者仍诊高血压"
+      ]
+    ]
+  },
+  {
+    "id": "pq-htn-2",
+    "chapter": "高血压",
+    "tier": 60,
+    "tag": "课后原题 · 红字",
+    "question": "患者体检时发现血压为180/105mmHg，属于",
+    "options": [
+      "正常血压",
+      "临界高血压",
+      "1级高血压",
+      "2级高血压",
+      "3级高血压"
+    ],
+    "answer": 4,
+    "compare": [
+      [
+        "180/105 mmHg 判级",
+        "按高者就高原则：SBP ≥180 → 3 级（重度）高血压"
+      ],
+      [
+        "分级",
+        "1 级 140～159/90～99；2 级 160～179/100～109"
+      ]
+    ]
+  },
+  {
+    "id": "pq-htn-3",
+    "chapter": "高血压",
+    "tier": 60,
+    "tag": "课后原题",
+    "question": "高血压患者的心脏改变主要是",
+    "options": [
+      "左心房肥厚和扩大",
+      "左心室肥厚和扩大",
+      "右心房肥厚和扩大",
+      "右心室肥厚和扩大",
+      "主动脉肥厚和扩大"
+    ],
+    "answer": 1,
+    "compare": [
+      [
+        "高血压心脏靶器官损害",
+        "左心室肥厚和扩大（长期后负荷过重）→ 心力衰竭"
+      ],
+      [
+        "血管",
+        "全身小动脉硬化"
+      ]
+    ]
+  },
+  {
+    "id": "pq-htn-4",
+    "chapter": "高血压",
+    "tier": 60,
+    "tag": "课后原题 · 红字",
+    "question": "高血压急症与高血压亚急症的主要区别是",
+    "options": [
+      "是否具有诱发因素",
+      "血压是否显著升高",
+      "是否伴有靶器官损害",
+      "是否出现头痛症状",
+      "症状是否迅速缓解"
+    ],
+    "answer": 2,
+    "compare": [
+      [
+        "急症 vs 亚急症核心区别",
+        "是否伴有急性进行性心、脑、肾等靶器官损害"
+      ],
+      [
+        "急症首选药",
+        "硝普钠控制性降压"
+      ]
+    ]
+  },
+  {
+    "id": "pq-htn-5",
+    "chapter": "高血压",
+    "tier": 80,
+    "tag": "课后原题",
+    "question": "林某女性，69岁，患有高血压病15年，去医院检查时发现血肌酐浓度为177umol/L，该患者可能出现了",
+    "options": [
+      "心功能下降",
+      "脑血管疾病",
+      "肾功能损害",
+      "肝功能损害",
+      "糖尿病"
+    ],
+    "answer": 2,
+    "compare": [
+      [
+        "血肌酐 177 μmol/L（女）",
+        "明显高于靶器官损阈值（女 107～124），提示肾功能损害"
+      ],
+      [
+        "危险分层",
+        "伴随临床肾疾患 → 很高危"
+      ]
+    ]
+  },
+  {
+    "id": "pq-htn-6",
+    "chapter": "高血压",
+    "tier": 80,
+    "tag": "课后原题 · 危险分层",
+    "question": "患者男性，60岁，血压为170/100mmHg，超声心动图示左心室肥厚，其父亲65岁时罹患脑卒中，该病人的心血管危险分层为",
+    "options": [
+      "轻危",
+      "低危",
+      "中危",
+      "高危",
+      "很高危"
+    ],
+    "answer": 3,
+    "compare": [
+      [
+        "170/100（2 级）+ 左室肥厚（TOD）",
+        "2 级高血压合并靶器官损害（无糖尿病/临床并发症）→ 高危"
+      ],
+      [
+        "若合糖尿病/心梗",
+        "升级为很高危"
+      ]
+    ]
+  },
+  {
+    "id": "pq-htn-7",
+    "chapter": "高血压",
+    "tier": 60,
+    "tag": "课后原题 · 红字",
+    "question": "下列对高血压患者降压药物应用原则的描述，正确的是",
+    "options": [
+      "血压降至正常范围，就可以停药",
+      "降压药应大剂量开始，降压越快越好",
+      "可联合用药，以增强药物的协同作用",
+      "1级高血压病人不需要应用降压药物治疗",
+      "优先选择短效制剂的降压药物"
+    ],
+    "answer": 2,
+    "compare": [
+      [
+        "降压药四大原则",
+        "小剂量始、优先长效、联合用药（协同降压）、个体化"
+      ],
+      [
+        "3 药联合",
+        "无禁忌必含利尿剂"
+      ]
+    ]
+  },
+  {
+    "id": "pq-htn-8",
+    "chapter": "高血压",
+    "tier": 60,
+    "tag": "课后原题 · 红字",
+    "question": "高血压急症紧急处理的关键是",
+    "options": [
+      "绝对卧床休息",
+      "降低颅内压,制止抽搐",
+      "尽快进行控制性降压",
+      "给予氧气吸入",
+      "病情监测"
+    ],
+    "answer": 2,
+    "compare": [
+      [
+        "高血压急症关键",
+        "尽快静脉控制性降压（切忌骤降至正常致脑缺血）"
+      ],
+      [
+        "三步节奏",
+        "1 h ≤25% → 2～6 h 160/100 → 24～48 h 正常"
+      ]
+    ]
+  },
+  {
+    "id": "pq-htn-9",
+    "chapter": "高血压",
+    "tier": 60,
+    "tag": "课后原题 · 红字",
+    "question": "吴某女性，60岁，高血压史3年，目前正在服用降压药物进行治疗，某日起床时晕倒，片刻后清醒，首先考虑患者出现了",
+    "options": [
+      "心源性休克",
+      "直立性低血压",
+      "脑血管意外",
+      "急性左心衰竭",
+      "高血压脑病"
+    ],
+    "answer": 1,
+    "compare": [
+      [
+        "服降压药起床晕倒",
+        "直立性低血压（体位改变 BP 降 >20/10 mmHg）"
+      ],
+      [
+        "处理",
+        "立即平卧，下肢抬高位"
+      ]
+    ]
+  },
+  {
+    "id": "pq-htn-10",
+    "chapter": "高血压",
+    "tier": 60,
+    "tag": "课后原题 · 红字毒药",
+    "question": "患者男性，60岁，8年前诊断为原发性高血压，吸烟史30年，超重，目前在药物控制下血压140/90mmHg，对该病人的健康教育，错误的是",
+    "options": [
+      "保持情绪稳定",
+      "如无不适可逐步减少药量",
+      "合理安排休息和活动",
+      "戒烟",
+      "多食蔬菜水果，低盐低脂饮食"
+    ],
+    "answer": 1,
+    "compare": [
+      [
+        "错误宣教",
+        "无不适擅自减量或停药（会致血压反跳诱发心梗/脑出血）"
+      ],
+      [
+        "正确",
+        "长期遵医按时按量服药，定期复诊"
+      ]
+    ]
+  },
+  {
+    "id": "pq-cm-1",
+    "chapter": "心肌疾病",
+    "tier": 60,
+    "tag": "课后原题",
+    "question": "扩张性心肌病的主要病理特征为",
+    "options": [
+      "心室顺应性明显下降,舒张受限",
+      "心肌急性严重缺血",
+      "外周血管阻力增加",
+      "肥厚心肌使心室流出道狭窄",
+      "心肌收缩功能减弱"
+    ],
+    "answer": 4,
+    "compare": [
+      [
+        "扩张型心肌病（DCM）特征",
+        "左室或双室扩大 + 心肌收缩功能减弱"
+      ],
+      [
+        "肥厚型（HCM）",
+        "室间隔非对称性肥厚，舒张受限"
+      ]
+    ]
+  },
+  {
+    "id": "pq-cm-2",
+    "chapter": "心肌疾病",
+    "tier": 60,
+    "tag": "课后原题",
+    "question": "患者男性，35岁，因头晕、胸闷1天就诊，以扩张性心肌病收入院，曾有晕厥史。体检:心界扩大，心率38次/分，心电图提示Ⅲ度房室传导阻滞。最恰当的处理是",
+    "options": [
+      "静脉滴注异丙肾上腺素",
+      "注射阿托品",
+      "静脉滴注氢化可的松",
+      "安装临时性人工心脏起搏器",
+      "安装永久性人工心脏起搏器"
+    ],
+    "answer": 4,
+    "compare": [
+      [
+        "Ⅲ度 AVB + HR 38 + 晕厥史",
+        "最恰当处理：安装永久性人工心脏起搏器"
+      ],
+      [
+        "DCM 警惕",
+        "对洋地黄耐受差，易中毒"
+      ]
+    ]
+  },
+  {
+    "id": "pq-cm-3",
+    "chapter": "心肌疾病",
+    "tier": 60,
+    "tag": "课后原题 · 毒药",
+    "question": "治疗肥厚型心肌病心前区疼痛，下列应尽量避免使用的药物是",
+    "options": [
+      "硝酸甘油",
+      "维拉帕米",
+      "普萘洛尔",
+      "硝苯地平",
+      "胺碘酮"
+    ],
+    "answer": 0,
+    "compare": [
+      [
+        "HCM 胸痛禁用",
+        "硝酸甘油（减回心血量加重左室流出道梗阻！）与洋地黄"
+      ],
+      [
+        "选用",
+        "β 受体阻滞剂或非二氢吡啶 CCB"
+      ]
+    ]
+  },
+  {
+    "id": "pq-cm-4",
+    "chapter": "心肌疾病",
+    "tier": 60,
+    "tag": "课后原题 · 红字",
+    "question": "导致急性病毒性心肌炎的最常见病毒类型为",
+    "options": [
+      "流感病毒",
+      "轮状病毒",
+      "脊髓灰质炎病毒",
+      "埃可病毒",
+      "柯萨奇B组病毒"
+    ],
+    "answer": 4,
+    "compare": [
+      [
+        "病毒性心肌炎最常见病毒",
+        "柯萨奇 B 组病毒（其次埃可病毒）"
+      ],
+      [
+        "典型体征",
+        "与发热不平行的心动过速"
+      ]
+    ]
+  },
+  {
+    "id": "pq-cm-5",
+    "chapter": "心肌疾病",
+    "tier": 60,
+    "tag": "课后原题 · 红字",
+    "question": "急性病毒性心肌炎患者最重要的护理措施是",
+    "options": [
+      "遵医嘱使用药物治疗",
+      "限制活动，卧床休息",
+      "注意保暖，防止呼吸道感染",
+      "稳定情绪，消除紧张",
+      "改善饮食，增加营养"
+    ],
+    "answer": 1,
+    "compare": [
+      [
+        "急性病毒性心肌炎最重要护理",
+        "限制体力活动、充分卧床休息（减心肌耗氧与负荷）"
+      ],
+      [
+        "时长",
+        "无并发症卧床 1 月，出院限活动 ≥6 个月"
+      ]
+    ]
+  }
+];
+
+    // 常规轮播淡灰提示池（克制不啰嗦，始终提醒轻点揭晓）
+    const DAILY_HINTS = [
+      '先思考 3 秒，再轻点空白处看采分点',
+      '脑中主动提取一次，胜过干看十遍 · 轻点揭晓',
+      '试着说出 2 个关键词，点此核对答案',
+      '卡壳也没关系，翻开标红就是提分点',
+      '先做完再做好，想好再轻点翻面'
+    ];
+
+    const STORAGE_KEY = "fudan_cv_study_v2";
+    const LEGACY_STORAGE_KEYS = ["fudan_cv_study_v1"];
+    const saved = (() => {
+      try {
+        let raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) {
+          for (const k of LEGACY_STORAGE_KEYS) {
+            raw = localStorage.getItem(k);
+            if (raw) break;
+          }
+        }
+        return JSON.parse(raw || '{}');
+      } catch { return {}; }
+    })();
+
+    const state = {
+      mode: saved.mode || 'flashcard',
+      chapter: CHAPTERS.includes(saved.chapter) ? saved.chapter : '全部',
+      tier: [60, 80, 90].includes(saved.tier) ? saved.tier : 60,
+      onlyWrong: false,
+      mastered: new Set(saved.mastered || []),
+      wrong: new Set(saved.wrong || []),
+      fmMarks: new Set(saved.fmMarks || []),
+      tourDone: Boolean(saved.tourDone),
+      index: { flashcard: 0, feynman: 0, poison: 0 },
+      fcRevealed: false,
+      fmViewState: {},
+      fmCardInitId: null,
+      fmAllOpen: false,
+      pqSelected: null,
+      pqMultiPicks: new Set()
+    };
+
+    function persist() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify({
+          mode: state.mode,
+          chapter: state.chapter,
+          tier: state.tier,
+          mastered: [...state.mastered],
+          wrong: [...state.wrong],
+          fmMarks: [...state.fmMarks],
+          tourDone: state.tourDone
+        }));
+      } catch {}
+    }
+
+    function escapeHtml(s) {
+      return String(s)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;');
+    }
+
+    function renderHighlighted(text) {
+      return escapeHtml(text).replace(/\{\{(.*?)\}\}/g, '<span class="hl">$1</span>');
+    }
+
+    function getFeynmanClozeKeys(item) {
+      const keys = [];
+      let idx = 0;
+      String(item.answer).replace(/\{\{(.*?)\}\}/g, () => {
+        keys.push(`${item.id}:${idx++}`);
+        return '';
+      });
+      return keys;
+    }
+
+    function getItemWrongMarksCount(itemId) {
+      const prefix = `${itemId}:`;
+      let n = 0;
+      state.fmMarks.forEach(k => { if (k.startsWith(prefix)) n++; });
+      return n;
+    }
+
+    function syncFeynmanWrongSet(itemId) {
+      const count = getItemWrongMarksCount(itemId);
+      if (count > 0) {
+        state.wrong.add(itemId);
+        state.mastered.delete(itemId);
+      } else {
+        state.wrong.delete(itemId);
+      }
+    }
+
+    function getClozeClass(key) {
+      const v = state.fmViewState[key] || 'hidden';
+      const isMarked = state.fmMarks.has(key);
+      if (v === 'yellow') return 'cloze-yellow';
+      if (v === 'revealed') return 'cloze-revealed';
+      if (v === 'soft-open') return 'cloze-revealed soft-open';
+      return 'cloze-hidden' + (isMarked ? ' has-mark' : '');
+    }
+
+    function initFeynmanCardView(item) {
+      const sig = `${item.id}@${state.onlyWrong ? 'W' : 'N'}`;
+      if (state.fmCardInitId === sig) return;
+      state.fmCardInitId = sig;
+      state.fmViewState = {};
+      state.fmAllOpen = false;
+      const keys = getFeynmanClozeKeys(item);
+      const hasAnyMark = getItemWrongMarksCount(item.id) > 0;
+      keys.forEach(k => {
+        const isMarked = state.fmMarks.has(k);
+        if (state.onlyWrong && hasAnyMark) {
+          state.fmViewState[k] = isMarked ? 'hidden' : 'soft-open';
+        } else {
+          state.fmViewState[k] = 'hidden';
+        }
+      });
+    }
+
+    function renderCloze(item) {
+      initFeynmanCardView(item);
+      let idx = 0;
+      return escapeHtml(item.answer).split('\n').map(line => {
+        if (!line.trim()) return '<div class="fm-gap"></div>';
+        const html = line.replace(/\{\{(.*?)\}\}/g, (_, word) => {
+          const key = `${item.id}:${idx++}`;
+          return `<span data-cloze="${key}" class="${getClozeClass(key)}">${word}</span>`;
+        });
+        return `<p>${html}</p>`;
+      }).join('');
+    }
+
+    // 真实进度 + 卡片情境联动提示语（14条）
+    function getFlashcardHint(item, idx, list) {
+      const tierObj = TIERS.find(t => t.id === state.tier) || TIERS[0];
+      const tierName = tierObj.short;
+      const masteredCount = list.filter(x => state.mastered.has(x.id)).length;
+      const pct = list.length ? Math.round((masteredCount / list.length) * 100) : 0;
+
+      if (state.onlyWrong) return '专程来消灭错题了，先回忆再轻点揭晓';
+      if (item.isEn) return '看懂英文题眼就能拿分，试着直译中文再轻点核对';
+      if (pct === 100 && list.length > 0) return `「${tierName}」已全部打卡，轻点卡片二刷巩固`;
+      if (pct >= 90 && pct < 100) return `只剩最后几张就能刷穿「${tierName}」了，点此验证`;
+      if (pct >= 72 && pct <= 82) return `继续加油！你已完成「${tierName}」${pct}% 的内容，点击看答案`;
+      if (pct >= 48 && pct <= 56) return `「${tierName}」进度过半啦，先回忆再轻点核对`;
+      if (pct >= 22 && pct <= 30) return `已经啃下「${tierName}」约 1/4 了，轻点翻面`;
+      if (masteredCount === 0 && idx === 0) return '先在脑海里过一遍，轻点卡片看答案';
+      if (item.pptRed && idx % 2 === 1) return '老师 PPT 标红高频点，想清关键词再轻点查看';
+      return DAILY_HINTS[idx % DAILY_HINTS.length];
+    }
+
+    function getSourceList(mode) {
+      if (mode === 'flashcard') return FLASHCARDS;
+      if (mode === 'feynman') return FEYNMAN_ITEMS;
+      return POISON_QUIZ;
+    }
+
+    function getFilteredList(mode = state.mode) {
+      return getSourceList(mode).filter(item => {
+        const chOk = state.chapter === '全部' || item.chapter === state.chapter;
+        const tierOk = item.tier <= state.tier;
+        const wrongOk = !state.onlyWrong || state.wrong.has(item.id);
+        return chOk && tierOk && wrongOk;
+      });
+    }
+
+    function resetCardView() {
+      state.index[state.mode] = 0;
+      state.fcRevealed = false;
+      state.fmCardInitId = null;
+      state.fmViewState = {};
+      state.fmAllOpen = false;
+      state.pqSelected = null;
+      state.pqMultiPicks = new Set();
+    }
+
+    function stepIndex(delta, list) {
+      if (!list.length) return;
+      state.fcRevealed = false;
+      state.fmCardInitId = null;
+      state.fmViewState = {};
+      state.fmAllOpen = false;
+      state.pqSelected = null;
+      state.pqMultiPicks = new Set();
+      state.index[state.mode] = (state.index[state.mode] + delta + list.length) % list.length;
+      renderAll(true);
+    }
+
+    function judgeItem(item, isPass) {
+      if (isPass) {
+        state.mastered.add(item.id);
+        state.wrong.delete(item.id);
+      } else {
+        state.wrong.add(item.id);
+        state.mastered.delete(item.id);
+      }
+      persist();
+      const nextList = getFilteredList();
+      state.fcRevealed = false;
+      state.fmCardInitId = null;
+      state.fmViewState = {};
+      state.fmAllOpen = false;
+      state.pqSelected = null;
+      state.pqMultiPicks = new Set();
+      if (nextList.length > 0) {
+        if (state.onlyWrong && isPass) {
+          state.index[state.mode] = state.index[state.mode] % nextList.length;
+        } else {
+          state.index[state.mode] = (state.index[state.mode] + 1) % nextList.length;
+        }
+      }
+      renderAll(true);
+    }
+
+    // 轻量局部刷新顶栏数字与进度条（不重绘按钮列表，彻底消除闪烁）
+    function updateChromeMetrics() {
+      const wrongCount = [...state.wrong].filter(id =>
+        getSourceList(state.mode).some(x => x.id === id)
+      ).length;
+      document.getElementById('wrong-count').textContent = wrongCount;
+
+      const list = getFilteredList();
+      const masteredCount = list.filter(x => state.mastered.has(x.id)).length;
+      const pct = list.length ? Math.round((masteredCount / list.length) * 100) : 0;
+      document.getElementById('progress-label').textContent = `${masteredCount}/${list.length}`;
+      document.getElementById('progress-bar').style.width = `${pct}%`;
+    }
+
+    function renderChrome() {
+      const chEl = document.getElementById('chapter-tabs');
+      chEl.innerHTML = CHAPTERS.map(ch => {
+        const active = state.chapter === ch ? 'active' : '';
+        return `<button type="button" data-ch="${ch}" class="chip ${active}">${ch}</button>`;
+      }).join('');
+      chEl.querySelectorAll('button').forEach(btn => {
+        btn.onclick = () => {
+          state.chapter = btn.dataset.ch;
+          resetCardView();
+          persist();
+          renderAll(true);
+        };
+      });
+
+      const wrongBtn = document.getElementById('wrong-filter-btn');
+      wrongBtn.className = 'wrong-btn' + (state.onlyWrong ? ' active' : '');
+      wrongBtn.onclick = () => {
+        state.onlyWrong = !state.onlyWrong;
+        resetCardView();
+        renderAll(true);
+      };
+
+      document.getElementById('help-btn').onclick = () => startTour();
+
+      const tierEl = document.getElementById('tier-tabs');
+      tierEl.innerHTML = TIERS.map(t => {
+        const active = state.tier === t.id ? 'active' : '';
+        return `<button type="button" data-tier="${t.id}" class="tier-btn ${active}">${t.label}</button>`;
+      }).join('');
+      tierEl.querySelectorAll('button').forEach(btn => {
+        btn.onclick = () => {
+          state.tier = Number(btn.dataset.tier);
+          resetCardView();
+          persist();
+          renderAll(true);
+        };
+      });
+
+      updateChromeMetrics();
+
+      const modes = [
+        { id: 'flashcard', label: '题眼闪卡' },
+        { id: 'feynman', label: '涂黑费曼' },
+        { id: 'poison', label: '题库刷题' }
+      ];
+      const modeEl = document.getElementById('mode-tabs');
+      modeEl.innerHTML = modes.map(m => {
+        const active = state.mode === m.id ? 'active' : '';
+        return `<button type="button" data-mode="${m.id}" class="mode-btn ${active}">
+          <span>${m.label}</span>
+          <span class="mode-bar"></span>
+        </button>`;
+      }).join('');
+      modeEl.querySelectorAll('button').forEach(btn => {
+        btn.onclick = () => {
+          state.mode = btn.dataset.mode;
+          resetCardView();
+          persist();
+          renderAll(true);
+        };
+      });
+    }
+
+    function pagerHtml(idx, total) {
+      return `<div class="pager">
+        <button type="button" data-step="-1" class="pager-btn" aria-label="上一题">‹</button>
+        <span>${idx + 1}/${total}</span>
+        <button type="button" data-step="1" class="pager-btn" aria-label="下一题">›</button>
+      </div>`;
+    }
+
+    function bindPager(stage, list) {
+      stage.querySelectorAll('[data-step]').forEach(btn => {
+        btn.onclick = (e) => {
+          e.stopPropagation();
+          stepIndex(Number(btn.dataset.step), list);
+        };
+      });
+    }
+
+    function renderStage(animate = false) {
+      const stage = document.getElementById('main-stage');
+      const list = getFilteredList();
+
+      if (list.length === 0) {
+        stage.innerHTML = `<div class="empty">
+          <div class="empty-title">${state.onlyWrong ? '当前筛选下已无错题' : '当前分层暂无题目'}</div>
+          <button type="button" id="reset-filter-btn" class="empty-btn">
+            ${state.onlyWrong ? '返回全部题目' : (state.tier < 80 ? '切换到 80% 熟悉' : '切换到 90% 了解')}
+          </button>
+        </div>`;
+        document.getElementById('reset-filter-btn').onclick = () => {
+          if (state.onlyWrong) state.onlyWrong = false;
+          else state.tier = state.tier < 80 ? 80 : 90;
+          resetCardView();
+          persist();
+          renderAll(true);
+        };
+        return;
+      }
+
+      if (state.index[state.mode] >= list.length) state.index[state.mode] = 0;
+      const idx = state.index[state.mode];
+      const item = list[idx];
+
+      if (state.mode === 'flashcard') renderFlashcard(stage, item, idx, list, animate);
+      else if (state.mode === 'feynman') renderFeynman(stage, item, idx, list, animate);
+      else renderPoison(stage, item, idx, list, animate);
+    }
+
+    // ==================== 模式 1：题眼闪卡（极简无蓝色揭晓键 + 动态进度提示 + 原地展开） ====================
+    function renderFlashcard(stage, item, idx, list, animate) {
+      const tierText = item.tier === 60 ? '掌握' : item.tier === 80 ? '熟悉' : '了解';
+      const isWrong = state.wrong.has(item.id);
+      const isMastered = state.mastered.has(item.id);
+      const hintText = getFlashcardHint(item, idx, list);
+
+      stage.innerHTML = `<div class="card-wrap ${animate ? 'card-enter' : ''}">
+        <div id="fc-card" class="card ${state.fcRevealed ? '' : 'clickable'}">
+          <div class="meta-row">
+            <div class="meta-left">
+              <span>${escapeHtml(item.chapter)} · ${tierText}</span>
+              ${item.pptRed ? '<span class="badge badge-red">标红</span>' : ''}
+              ${isWrong ? '<span class="badge badge-wrong">错题</span>' : ''}
+              ${isMastered ? '<span class="badge badge-pass">已过</span>' : ''}
+            </div>
+            ${pagerHtml(idx, list.length)}
+          </div>
+
+          <div class="fc-front">${escapeHtml(item.front)}</div>
+
+          <div id="fc-tap-zone" class="fc-tap-zone ${state.fcRevealed ? 'is-hidden' : ''}">
+            <div class="fc-tap-dot"></div>
+            <div class="fc-hint-text">${escapeHtml(hintText)}</div>
+          </div>
+
+          <div id="fc-back" class="fc-back ${state.fcRevealed ? '' : 'is-hidden'}">
+            <div class="fc-disease">${escapeHtml(item.disease)}</div>
+            <ul class="fc-list">
+              ${item.points.map(p => `<li><span class="bullet">•</span><span>${renderHighlighted(p)}</span></li>`).join('')}
+            </ul>
+          </div>
+        </div>
+
+        <div id="fc-actions" class="sticky-actions ${state.fcRevealed ? '' : 'is-hidden'}">
+          <div class="actions cols-2">
+            <button type="button" id="btn-wrong" class="btn btn-danger">卡壳 · 标红</button>
+            <button type="button" id="btn-pass" class="btn btn-primary">秒杀 · 过</button>
+          </div>
+        </div>
+      </div>`;
+
+      bindPager(stage, list);
+
+      function revealFlashcardInPlace() {
+        if (state.fcRevealed) return;
+        state.fcRevealed = true;
+        const card = document.getElementById('fc-card');
+        const tapZone = document.getElementById('fc-tap-zone');
+        const back = document.getElementById('fc-back');
+        const actions = document.getElementById('fc-actions');
+        if (card) card.classList.remove('clickable');
+        if (tapZone) tapZone.classList.add('is-hidden');
+        if (back) {
+          back.classList.remove('is-hidden');
+          back.classList.add('reveal-anim');
+        }
+        if (actions) {
+          actions.classList.remove('is-hidden');
+          actions.classList.add('reveal-anim');
+        }
+      }
+
+      document.getElementById('fc-card').onclick = revealFlashcardInPlace;
+      document.getElementById('btn-wrong').onclick = () => judgeItem(item, false);
+      document.getElementById('btn-pass').onclick = () => judgeItem(item, true);
+    }
+
+    // ==================== 模式 2：涂黑费曼（全原地局部更新，0 闪白） ====================
+    function updateFeynmanLocalUI(item) {
+      const wrongMarks = getItemWrongMarksCount(item.id);
+      const isMastered = state.mastered.has(item.id);
+
+      const badgeSlot = document.getElementById('fm-status-badges');
+      if (badgeSlot) {
+        badgeSlot.innerHTML =
+          (wrongMarks > 0 ? `<span class="badge badge-warn">错点 ${wrongMarks}</span>` : '') +
+          (isMastered && wrongMarks === 0 ? '<span class="badge badge-pass">已过</span>' : '');
+      }
+
+      const hintEl = document.getElementById('fm-state-hint');
+      if (hintEl) {
+        hintEl.textContent = state.onlyWrong && wrongMarks > 0
+          ? '错题模式：仅重测黄边错点'
+          : '点1下揭晓 · 再点变荧光黄入错题';
+      }
+
+      const toggleEl = document.getElementById('toggle-all-cloze');
+      if (toggleEl) {
+        toggleEl.textContent = state.fmAllOpen ? '全部遮住' : '全部揭晓';
+      }
+
+      const btn = document.getElementById('fm-main-btn');
+      if (btn) {
+        if (wrongMarks > 0) {
+          btn.className = 'btn btn-warn';
+          btn.textContent = `保留 ${wrongMarks} 处错点 · 下一题`;
+          btn.dataset.action = 'keep';
+        } else {
+          btn.className = 'btn btn-primary';
+          btn.textContent = '能默写 · 下一题';
+          btn.dataset.action = 'pass';
+        }
+      }
+
+      updateChromeMetrics();
+    }
+
+    function renderFeynman(stage, item, idx, list, animate) {
+      initFeynmanCardView(item);
+
+      stage.innerHTML = `<div class="card-wrap ${animate ? 'card-enter' : ''}">
+        <div class="card">
+          <div class="meta-row">
+            <div class="meta-left">
+              <span>${escapeHtml(item.chapter)} · ${escapeHtml(item.qType)}</span>
+              <span id="fm-status-badges" style="display:inline-flex;gap:5px;align-items:center"></span>
+            </div>
+            ${pagerHtml(idx, list.length)}
+          </div>
+
+          <div class="fm-q">${escapeHtml(item.question)}</div>
+
+          <div class="fm-tools">
+            <span id="fm-state-hint" class="fm-state-hint"></span>
+            <button type="button" id="toggle-all-cloze" class="fm-toggle"></button>
+          </div>
+
+          <div id="cloze-body" class="fm-body">
+            ${renderCloze(item)}
+          </div>
+        </div>
+
+        <div class="sticky-actions">
+          <div class="actions cols-1">
+            <button type="button" id="fm-main-btn" class="btn btn-primary"></button>
+          </div>
+        </div>
+      </div>`;
+
+      bindPager(stage, list);
+      updateFeynmanLocalUI(item);
+
+      const bodyEl = document.getElementById('cloze-body');
+      bodyEl.querySelectorAll('[data-cloze]').forEach(el => {
+        el.onclick = () => {
+          const k = el.dataset.cloze;
+          const cur = state.fmViewState[k] || 'hidden';
+
+          if (cur === 'hidden') {
+            state.fmViewState[k] = 'revealed';
+            if (state.onlyWrong && state.fmMarks.has(k)) {
+              state.fmMarks.delete(k);
+              syncFeynmanWrongSet(item.id);
+              persist();
+            }
+          } else if (cur === 'revealed' || cur === 'soft-open') {
+            state.fmViewState[k] = 'yellow';
+            state.fmMarks.add(k);
+            syncFeynmanWrongSet(item.id);
+            persist();
+          } else {
+            state.fmViewState[k] = 'hidden';
+            state.fmMarks.delete(k);
+            syncFeynmanWrongSet(item.id);
+            persist();
+          }
+
+          // 原地仅更新被点中词块的样式类，整张卡片 0 闪白、滚动位置纹丝不动
+          el.className = getClozeClass(k);
+          updateFeynmanLocalUI(item);
+        };
+      });
+
+      document.getElementById('toggle-all-cloze').onclick = () => {
+        state.fmAllOpen = !state.fmAllOpen;
+        const keys = getFeynmanClozeKeys(item);
+        keys.forEach(k => {
+          state.fmViewState[k] = state.fmAllOpen
+            ? (state.fmMarks.has(k) ? 'yellow' : 'revealed')
+            : 'hidden';
+        });
+        bodyEl.querySelectorAll('[data-cloze]').forEach(el => {
+          el.className = getClozeClass(el.dataset.cloze);
+        });
+        updateFeynmanLocalUI(item);
+      };
+
+      document.getElementById('fm-main-btn').onclick = (e) => {
+        if (e.currentTarget.dataset.action === 'keep') {
+          syncFeynmanWrongSet(item.id);
+          persist();
+          stepIndex(1, getFilteredList());
+        } else {
+          judgeItem(item, true);
+        }
+      };
+    }
+
+    // ==================== 模式 3：题库刷题（支持单选/多选 · 原地标色展开对比，0 闪白） ====================
+    function renderPoison(stage, item, idx, list, animate) {
+      const isMulti = Array.isArray(item.answer);
+      const ansSet = new Set(isMulti ? item.answer : [item.answer]);
+      const answered = state.pqSelected !== null;
+      const isWrong = state.wrong.has(item.id);
+      const isMastered = state.mastered.has(item.id);
+
+      stage.innerHTML = `<div class="card-wrap ${animate ? 'card-enter' : ''}">
+        <div class="card">
+          <div class="meta-row">
+            <div class="meta-left">
+              <span>${escapeHtml(item.chapter)} · ${escapeHtml(item.tag)}</span>
+              ${isMulti ? '<span class="badge badge-multi">多选</span>' : ''}
+              <span id="pq-status-badges" style="display:inline-flex;gap:5px;align-items:center">
+                ${isWrong ? '<span class="badge badge-wrong">错题</span>' : ''}
+                ${isMastered ? '<span class="badge badge-pass">已过</span>' : ''}
+              </span>
+            </div>
+            ${pagerHtml(idx, list.length)}
+          </div>
+
+          <div class="pq-q">${escapeHtml(item.question)}</div>
+
+          <div id="pq-opts" class="opts">
+            ${item.options.map((opt, i) => {
+              let cls = 'opt-btn';
+              if (answered) {
+                const picked = isMulti ? state.pqSelected.includes(i) : state.pqSelected === i;
+                if (ansSet.has(i) && picked) cls += ' correct';
+                else if (ansSet.has(i) && !picked) cls += (isMulti ? ' missed' : ' correct');
+                else if (picked) cls += ' wrong';
+                else cls += ' dim';
+              } else if (isMulti && state.pqMultiPicks.has(i)) {
+                cls += ' selected';
+              }
+              return `<button type="button" data-opt="${i}" class="${cls}">
+                <span class="opt-key">${String.fromCharCode(65 + i)}.</span>
+                <span>${escapeHtml(opt)}</span>
+              </button>`;
+            }).join('')}
+          </div>
+
+          <div id="pq-compare" class="compare-box ${answered ? '' : 'is-hidden'}">
+            ${item.compare.map(([k, v]) => `
+              <div class="compare-row">
+                <span class="compare-k">${escapeHtml(k)}</span>
+                <span class="compare-v">${escapeHtml(v)}</span>
+              </div>
+            `).join('')}
+          </div>
+        </div>
+
+        ${isMulti ? `<div id="pq-submit-wrap" class="sticky-actions ${answered ? 'is-hidden' : ''}">
+          <div class="actions cols-1">
+            <button type="button" id="pq-submit" class="btn btn-primary" ${state.pqMultiPicks.size ? '' : 'style="opacity:0.5"'}>
+              ${state.pqMultiPicks.size ? `确认提交（已选 ${state.pqMultiPicks.size} 项）` : '请点选所有正确项'}
+            </button>
+          </div>
+        </div>` : ''}
+
+        <div id="pq-actions" class="sticky-actions ${answered ? '' : 'is-hidden'}">
+          <div class="actions cols-1">
+            <button type="button" id="pq-next" class="btn btn-primary">下一题</button>
+          </div>
+        </div>
+      </div>`;
+
+      bindPager(stage, list);
+
+      const optBtns = [...document.getElementById('pq-opts').querySelectorAll('[data-opt]')];
+      const finalizeAnswer = (pickedArr) => {
+        state.pqSelected = isMulti ? pickedArr : pickedArr[0];
+        const ok = pickedArr.length === ansSet.size && pickedArr.every(x => ansSet.has(x));
+        if (ok) {
+          state.mastered.add(item.id);
+          state.wrong.delete(item.id);
+        } else {
+          state.wrong.add(item.id);
+          state.mastered.delete(item.id);
+        }
+        persist();
+
+        // 原地更新选项高亮与对比框，0 闪白
+        const pickSet = new Set(pickedArr);
+        optBtns.forEach((b, i) => {
+          if (ansSet.has(i) && pickSet.has(i)) b.className = 'opt-btn correct';
+          else if (ansSet.has(i) && !pickSet.has(i)) b.className = isMulti ? 'opt-btn missed' : 'opt-btn correct';
+          else if (pickSet.has(i)) b.className = 'opt-btn wrong';
+          else b.className = 'opt-btn dim';
+        });
+        const badges = document.getElementById('pq-status-badges');
+        if (badges) {
+          badges.innerHTML = ok
+            ? '<span class="badge badge-pass">已过</span>'
+            : '<span class="badge badge-wrong">错题</span>';
+        }
+        const subWrap = document.getElementById('pq-submit-wrap');
+        if (subWrap) subWrap.classList.add('is-hidden');
+        const cmp = document.getElementById('pq-compare');
+        if (cmp) { cmp.classList.remove('is-hidden'); cmp.classList.add('reveal-anim'); }
+        const act = document.getElementById('pq-actions');
+        if (act) { act.classList.remove('is-hidden'); act.classList.add('reveal-anim'); }
+        updateChromeMetrics();
+      };
+
+      optBtns.forEach(btn => {
+        btn.onclick = () => {
+          if (state.pqSelected !== null) return;
+          const pick = Number(btn.dataset.opt);
+          if (!isMulti) {
+            finalizeAnswer([pick]);
+          } else {
+            if (state.pqMultiPicks.has(pick)) {
+              state.pqMultiPicks.delete(pick);
+              btn.className = 'opt-btn';
+            } else {
+              state.pqMultiPicks.add(pick);
+              btn.className = 'opt-btn selected';
+            }
+            const subBtn = document.getElementById('pq-submit');
+            if (subBtn) {
+              const n = state.pqMultiPicks.size;
+              subBtn.style.opacity = n ? '1' : '0.5';
+              subBtn.textContent = n ? `确认提交（已选 ${n} 项）` : '请点选所有正确项';
+            }
+          }
+        };
+      });
+
+      const subBtn = document.getElementById('pq-submit');
+      if (subBtn) {
+        subBtn.onclick = () => {
+          if (state.pqSelected !== null || state.pqMultiPicks.size === 0) return;
+          finalizeAnswer([...state.pqMultiPicks].sort((a, b) => a - b));
+        };
+      }
+
+      document.getElementById('pq-next').onclick = () => {
+        const nextList = getFilteredList();
+        state.pqSelected = null;
+        state.pqMultiPicks = new Set();
+        if (nextList.length > 0) {
+          const removed = state.onlyWrong && !state.wrong.has(item.id);
+          state.index[state.mode] = removed
+            ? state.index[state.mode] % nextList.length
+            : (state.index[state.mode] + 1) % nextList.length;
+        }
+        renderAll(true);
+      };
+    }
+
+    // ==================== 聚光灯 + 奶油白毛玻璃新手向导 ====================
+    const tourState = { active: false, step: 0, restoreMode: null, restoreWrong: false };
+
+    const TOUR_STEPS = [
+      {
+        selector: '#tier-row',
+        pad: 6,
+        radius: 12,
+        title: '先刷 60% 掌握，分层递进',
+        desc: '顶部按章节定向切换；建议先吃透「60% 掌握」标红必考点，再进阶 80% 熟悉与 90% 了解。'
+      },
+      {
+        selector: '#bottom-nav',
+        pad: 2,
+        radius: 14,
+        title: '三种刷分模式自由切换',
+        desc: `碎片时间轻点「题眼闪卡」看答案，大题与英文题用「涂黑费曼」，单选直刷 ${POISON_QUIZ.length} 道高频与课后题。`
+      },
+      {
+        selector: '#cloze-body',
+        pad: 8,
+        radius: 14,
+        beforeShow: () => {
+          state.onlyWrong = false;
+          state.mode = 'feynman';
+          state.fmCardInitId = null;
+          renderAll(false);
+        },
+        title: '涂黑三态 · 0 闪白精准标错',
+        desc: '默背答案后点 1 下揭晓；背错了再点 1 下亮起 <span class="pill-y">荧光黄</span> 自动入错题；再点 1 下回黑块。'
+      },
+      {
+        selector: '#wrong-filter-btn',
+        pad: 5,
+        radius: 999,
+        title: '错题开关 · 只重考标黄错点',
+        desc: '开启「错题」二刷费曼题时，会背的空默认敞开，只把荧光黄错点收成黄边黑块定向重测。点旁边的 ? 可随时重播。'
+      }
+    ];
+
+    function positionTour() {
+      if (!tourState.active) return;
+      const step = TOUR_STEPS[tourState.step];
+      const target = document.querySelector(step.selector);
+      const spot = document.getElementById('tour-spot');
+      const card = document.getElementById('tour-card');
+      if (!target) return;
+
+      const rect = target.getBoundingClientRect();
+      const pad = step.pad ?? 6;
+      const vw = window.innerWidth;
+      const vh = window.innerHeight;
+
+      const sLeft = Math.max(6, rect.left - pad);
+      const sTop = Math.max(6, rect.top - pad);
+      const sWidth = Math.min(vw - 12, rect.width + pad * 2);
+      const sHeight = Math.min(vh - 12, Math.min(rect.height + pad * 2, vh * 0.44));
+
+      spot.style.left = `${sLeft}px`;
+      spot.style.top = `${sTop}px`;
+      spot.style.width = `${sWidth}px`;
+      spot.style.height = `${sHeight}px`;
+      spot.style.borderRadius = `${step.radius || 14}px`;
+
+      const cardRect = card.getBoundingClientRect();
+      const cardH = cardRect.height || 180;
+      const cardW = cardRect.width || Math.min(332, vw - 28);
+      const spaceBelow = vh - (sTop + sHeight);
+      const spaceAbove = sTop;
+
+      let cTop;
+      if (spaceBelow >= cardH + 22) {
+        cTop = sTop + sHeight + 14;
+      } else if (spaceAbove >= cardH + 22) {
+        cTop = sTop - cardH - 14;
+      } else {
+        cTop = Math.max(16, Math.min(vh - cardH - 16, (vh - cardH) / 2));
+      }
+      const cLeft = Math.max(14, Math.min(vw - cardW - 14, (vw - cardW) / 2));
+      card.style.top = `${cTop}px`;
+      card.style.left = `${cLeft}px`;
+    }
+
+    function renderTourStep() {
+      const step = TOUR_STEPS[tourState.step];
+      if (step.beforeShow) step.beforeShow();
+
+      document.getElementById('tour-step-pill').textContent = `${tourState.step + 1} / ${TOUR_STEPS.length}`;
+      document.getElementById('tour-title').textContent = step.title;
+      document.getElementById('tour-desc').innerHTML = step.desc;
+      document.getElementById('tour-prev').style.display = tourState.step === 0 ? 'none' : 'inline-block';
+      document.getElementById('tour-next').textContent =
+        tourState.step === TOUR_STEPS.length - 1 ? '开始刷分' : '下一步';
+      document.getElementById('tour-dots').innerHTML = TOUR_STEPS.map((_, i) =>
+        `<span class="tour-dot ${i === tourState.step ? 'active' : ''}"></span>`
+      ).join('');
+
+      requestAnimationFrame(() => positionTour());
+    }
+
+    function startTour() {
+      tourState.active = true;
+      tourState.step = 0;
+      tourState.restoreMode = state.mode;
+      tourState.restoreWrong = state.onlyWrong;
+      document.getElementById('tour-root').classList.add('open');
+      renderTourStep();
+    }
+
+    function endTour() {
+      tourState.active = false;
+      state.tourDone = true;
+      document.getElementById('tour-root').classList.remove('open');
+      if (tourState.restoreMode) {
+        state.mode = tourState.restoreMode;
+        state.onlyWrong = tourState.restoreWrong;
+        state.fmCardInitId = null;
+      }
+      persist();
+      renderAll(false);
+    }
+
+    document.getElementById('tour-skip').onclick = endTour;
+    document.getElementById('tour-blocker').onclick = () => {
+      if (tourState.step < TOUR_STEPS.length - 1) {
+        tourState.step++;
+        renderTourStep();
+      } else {
+        endTour();
+      }
+    };
+    document.getElementById('tour-prev').onclick = () => {
+      if (tourState.step > 0) {
+        tourState.step--;
+        renderTourStep();
+      }
+    };
+    document.getElementById('tour-next').onclick = () => {
+      if (tourState.step < TOUR_STEPS.length - 1) {
+        tourState.step++;
+        renderTourStep();
+      } else {
+        endTour();
+      }
+    };
+    window.addEventListener('resize', positionTour);
+
+    document.addEventListener('keydown', (e) => {
+      if (tourState.active) {
+        if (e.key === 'Escape') endTour();
+        else if (e.key === 'ArrowRight' || e.key === 'Enter') {
+          if (tourState.step < TOUR_STEPS.length - 1) { tourState.step++; renderTourStep(); }
+          else endTour();
+        } else if (e.key === 'ArrowLeft' && tourState.step > 0) {
+          tourState.step--; renderTourStep();
+        }
+        return;
+      }
+      const list = getFilteredList();
+      if (!list.length) return;
+      if (e.key === 'ArrowLeft') {
+        stepIndex(-1, list);
+        return;
+      }
+      if (e.key === 'ArrowRight') {
+        stepIndex(1, list);
+        return;
+      }
+      if (state.mode !== 'flashcard') return;
+      const item = list[state.index.flashcard % list.length];
+      if (e.code === 'Space') {
+        e.preventDefault();
+        const card = document.getElementById('fc-card');
+        if (!state.fcRevealed && card) card.click();
+      } else if (state.fcRevealed && e.key === '1') {
+        judgeItem(item, false);
+      } else if (state.fcRevealed && e.key === '2') {
+        judgeItem(item, true);
+      }
+    });
+
+    function renderAll(animate = false) {
+      renderChrome();
+      renderStage(animate);
+    }
+
+    renderAll(false);
+    if (!state.tourDone) {
+      setTimeout(startTour, 260);
+    }
+  </script>
+</body>
+</html>
