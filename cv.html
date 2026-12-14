@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <script>(function(){try{var t=localStorage.getItem("fudan_theme_pref");if(t==="dark"||t==="light"){document.documentElement.dataset.theme=t;}}catch(e){}})();</script>
   <title>内科护理学 · 循环系统分层刷分 v2</title>
   <style>
     :root {
@@ -792,6 +793,58 @@
       box-shadow: 0 4px 12px rgba(37, 99, 235, 0.28);
     }
 
+    :root[data-theme="light"] {
+      --bg: #f7f8fa;
+      --bg-bar: rgba(247, 248, 250, 0.88);
+      --card: #ffffff;
+      --fg: #18181b;
+      --muted: #64748b;
+      --hint: rgba(24, 24, 27, 0.44);
+      --border: #e4e7ec;
+      --secondary: #eef1f5;
+      --primary: #2563eb;
+      --primary-fg: #ffffff;
+      --error: #dc2626;
+      --error-bg: rgba(220, 38, 38, 0.10);
+      --error-bd: rgba(220, 38, 38, 0.35);
+      --success: #16a34a;
+      --success-bg: rgba(22, 163, 74, 0.12);
+      --warn-bg: #fef08a;
+      --warn-fg: #713f12;
+      --warn-bd: #eab308;
+      --warn-soft: rgba(234, 179, 8, 0.18);
+      --glass-bg: rgba(255, 253, 249, 0.84);
+      --glass-bd: rgba(255, 255, 255, 0.92);
+      --glass-fg: #1e293b;
+      --glass-muted: #475569;
+      --shadow: 0 1px 3px rgba(15, 23, 42, 0.05);
+    }
+    :root[data-theme="dark"] {
+      --bg: #0f1115;
+      --bg-bar: rgba(15, 17, 21, 0.88);
+      --card: #181b21;
+      --fg: #f1f5f9;
+      --muted: #94a3b8;
+      --hint: rgba(241, 245, 249, 0.45);
+      --border: #2a2f3a;
+      --secondary: #222630;
+      --primary: #3b82f6;
+      --primary-fg: #ffffff;
+      --error: #f87171;
+      --error-bg: rgba(248, 113, 113, 0.15);
+      --error-bd: rgba(248, 113, 113, 0.40);
+      --success: #4ade80;
+      --success-bg: rgba(74, 222, 128, 0.14);
+      --warn-bg: #fde047;
+      --warn-fg: #422006;
+      --warn-bd: #facc15;
+      --warn-soft: rgba(250, 204, 21, 0.22);
+      --glass-bg: rgba(248, 250, 252, 0.88);
+      --glass-bd: rgba(255, 255, 255, 0.92);
+      --glass-fg: #0f172a;
+      --glass-muted: #475569;
+      --shadow: 0 1px 3px rgba(0, 0, 0, 0.35);
+    }
     .home-back-btn {
       width: 28px;
       height: 28px;
