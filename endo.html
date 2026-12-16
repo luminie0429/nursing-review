@@ -6,7 +6,7 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="default" />
   <script>(function(){try{var t=localStorage.getItem("fudan_theme_pref");if(t==="dark"||t==="light"){document.documentElement.dataset.theme=t;}}catch(e){}})();</script>
-  <title>内科护理学 · 内分泌系统分层刷分 v3</title>
+  <title>内科护理学 · 内分泌系统分层刷分 v4</title>
   <style>
     :root {
       --bg: #f7f8fa;
@@ -2585,6 +2585,7 @@
       fmMarks: new Set(saved.fmMarks || []),
       tourDone: Boolean(saved.tourDone),
       index: { flashcard: 0, feynman: 0, poison: 0 },
+      positions: (saved.positions && typeof saved.positions === 'object') ? { ...saved.positions } : {},
       fcRevealed: false,
       fmViewState: {},
       fmCardInitId: null,
@@ -2602,7 +2603,8 @@
           mastered: [...state.mastered],
           wrong: [...state.wrong],
           fmMarks: [...state.fmMarks],
-          tourDone: state.tourDone
+          tourDone: state.tourDone,
+          positions: state.positions
         }));
       } catch {}
     }
@@ -2719,8 +2721,11 @@
       });
     }
 
-    function resetCardView() {
-      state.index[state.mode] = 0;
+    function getBucketKey(mode = state.mode, chapter = state.chapter, tier = state.tier, onlyWrong = state.onlyWrong) {
+      return `${onlyWrong ? 'W' : 'N'}|${mode}|${chapter}|${tier}`;
+    }
+
+    function clearTransientCardUI() {
       state.fcRevealed = false;
       state.fmCardInitId = null;
       state.fmViewState = {};
@@ -2729,15 +2734,54 @@
       state.pqMultiPicks = new Set();
     }
 
+    function saveCurrentPosition(list) {
+      if (typeof tourState !== 'undefined' && tourState.active) return;
+      const key = getBucketKey();
+      if (!list || !list.length) {
+        delete state.positions[key];
+        return;
+      }
+      const idx = Math.max(0, Math.min(state.index[state.mode] || 0, list.length - 1));
+      const item = list[idx];
+      if (item && item.id) {
+        state.positions[key] = item.id;
+      }
+    }
+
+    function restorePositionForCurrentBucket() {
+      const list = getFilteredList();
+      if (!list.length) {
+        state.index[state.mode] = 0;
+        return;
+      }
+      const key = getBucketKey();
+      const savedId = state.positions[key];
+      if (savedId) {
+        const found = list.findIndex(x => x.id === savedId);
+        if (found >= 0) {
+          state.index[state.mode] = found;
+          return;
+        }
+      }
+      if (!state.onlyWrong) {
+        const firstTodo = list.findIndex(x => !state.mastered.has(x.id));
+        state.index[state.mode] = firstTodo >= 0 ? firstTodo : 0;
+      } else {
+        state.index[state.mode] = 0;
+      }
+    }
+
+    function resetCardView() {
+      clearTransientCardUI();
+      restorePositionForCurrentBucket();
+    }
+
     function stepIndex(delta, list) {
       if (!list.length) return;
-      state.fcRevealed = false;
-      state.fmCardInitId = null;
-      state.fmViewState = {};
-      state.fmAllOpen = false;
-      state.pqSelected = null;
-      state.pqMultiPicks = new Set();
+      clearTransientCardUI();
       state.index[state.mode] = (state.index[state.mode] + delta + list.length) % list.length;
+      saveCurrentPosition(list);
+      persist();
       renderAll(true);
     }
 
@@ -2749,21 +2793,19 @@
         state.wrong.add(item.id);
         state.mastered.delete(item.id);
       }
-      persist();
       const nextList = getFilteredList();
-      state.fcRevealed = false;
-      state.fmCardInitId = null;
-      state.fmViewState = {};
-      state.fmAllOpen = false;
-      state.pqSelected = null;
-      state.pqMultiPicks = new Set();
+      clearTransientCardUI();
       if (nextList.length > 0) {
         if (state.onlyWrong && isPass) {
           state.index[state.mode] = state.index[state.mode] % nextList.length;
         } else {
           state.index[state.mode] = (state.index[state.mode] + 1) % nextList.length;
         }
+        saveCurrentPosition(nextList);
+      } else {
+        delete state.positions[getBucketKey()];
       }
+      persist();
       renderAll(true);
     }
 
@@ -2789,8 +2831,10 @@
       }).join('');
       chEl.querySelectorAll('button').forEach(btn => {
         btn.onclick = () => {
+          saveCurrentPosition(getFilteredList());
           state.chapter = btn.dataset.ch;
           resetCardView();
+          saveCurrentPosition(getFilteredList());
           persist();
           renderAll(true);
         };
@@ -2799,8 +2843,11 @@
       const wrongBtn = document.getElementById('wrong-filter-btn');
       wrongBtn.className = 'wrong-btn' + (state.onlyWrong ? ' active' : '');
       wrongBtn.onclick = () => {
+        saveCurrentPosition(getFilteredList());
         state.onlyWrong = !state.onlyWrong;
         resetCardView();
+        saveCurrentPosition(getFilteredList());
+        persist();
         renderAll(true);
       };
 
@@ -2813,8 +2860,10 @@
       }).join('');
       tierEl.querySelectorAll('button').forEach(btn => {
         btn.onclick = () => {
+          saveCurrentPosition(getFilteredList());
           state.tier = Number(btn.dataset.tier);
           resetCardView();
+          saveCurrentPosition(getFilteredList());
           persist();
           renderAll(true);
         };
@@ -2837,8 +2886,10 @@
       }).join('');
       modeEl.querySelectorAll('button').forEach(btn => {
         btn.onclick = () => {
+          saveCurrentPosition(getFilteredList());
           state.mode = btn.dataset.mode;
           resetCardView();
+          saveCurrentPosition(getFilteredList());
           persist();
           renderAll(true);
         };
@@ -3239,6 +3290,8 @@
             ? state.index[state.mode] % nextList.length
             : (state.index[state.mode] + 1) % nextList.length;
         }
+        saveCurrentPosition(nextList);
+        persist();
         renderAll(true);
       };
     }
@@ -3359,7 +3412,7 @@
       if (tourState.restoreMode) {
         state.mode = tourState.restoreMode;
         state.onlyWrong = tourState.restoreWrong;
-        state.fmCardInitId = null;
+        resetCardView();
       }
       persist();
       renderAll(false);
@@ -3429,6 +3482,11 @@
       renderStage(animate);
     }
 
+    restorePositionForCurrentBucket();
+    window.addEventListener('pagehide', () => {
+      saveCurrentPosition(getFilteredList());
+      persist();
+    });
     renderAll(false);
     if (!state.tourDone) {
       setTimeout(startTour, 260);
