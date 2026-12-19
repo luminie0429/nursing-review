@@ -1,0 +1,3581 @@
+<!-- FRS_META:{"storage_key": "frs_fudan_peds_peds_m07_v1", "legacy_storage_keys": [], "counts": {"fc": 26, "fm": 9, "pq": 48}, "total": 83} -->
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <script>
+    (function () {
+      try {
+        var k = "fudan_theme_pref";
+        var saved = localStorage.getItem(k);
+        if (saved === 'dark' || saved === 'light') {
+          document.documentElement.dataset.theme = saved;
+        } else if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
+          document.documentElement.dataset.theme = 'dark';
+        } else {
+          document.documentElement.dataset.theme = 'light';
+        }
+      } catch (e) {
+        document.documentElement.dataset.theme = 'light';
+      }
+    })();
+  </script>
+  <title>儿科护理学 · 血液·泌尿系统 v1</title>
+  <style>
+    /* 2+1 Editorial Palette: 70% Bone Paper / 22% Charcoal Ink & Warm Surface / 8% Signal Vermilion */
+    :root,
+    :root[data-theme="light"] {
+      --bg: #F3F1EC;
+      --card: #FCFBF8;
+      --fg: #191C22;
+      --muted: #5C6573;
+      --hint: rgba(25, 28, 34, 0.44);
+      --border: rgba(25, 28, 34, 0.095);
+      --secondary: #EAE6DE;
+      --primary: #191C22;
+      --primary-fg: #FCFBF8;
+      --info: #2B547E;
+      --info-soft: rgba(43, 84, 126, 0.11);
+      --error: #D64531;
+      --error-bg: rgba(214, 69, 49, 0.10);
+      --error-bd: rgba(214, 69, 49, 0.36);
+      --success: #15803D;
+      --success-bg: rgba(21, 128, 61, 0.12);
+      --warn-bg: #FEF08A;
+      --warn-fg: #713F12;
+      --warn-bd: #EAB308;
+      --warn-soft: rgba(234, 179, 8, 0.18);
+      --glass-bg: rgba(252, 251, 248, 0.88);
+      --glass-bd: rgba(255, 255, 255, 0.94);
+      --glass-fg: #191C22;
+      --glass-muted: #4B5563;
+      --shadow: 0 2px 8px rgba(25, 28, 34, 0.045);
+    }
+
+    :root[data-theme="dark"] {
+      --bg: #111317;
+      --card: #1A1D23;
+      --fg: #F0EFEA;
+      --muted: #98A1AE;
+      --hint: rgba(240, 239, 234, 0.46);
+      --border: rgba(240, 239, 234, 0.095);
+      --secondary: #252A34;
+      --primary: #EAE6DE;
+      --primary-fg: #111317;
+      --info: #7AA2D4;
+      --info-soft: rgba(122, 162, 212, 0.16);
+      --error: #EF6B58;
+      --error-bg: rgba(239, 107, 88, 0.15);
+      --error-bd: rgba(239, 107, 88, 0.42);
+      --success: #4ADE80;
+      --success-bg: rgba(74, 222, 128, 0.14);
+      --warn-bg: #FDE047;
+      --warn-fg: #422006;
+      --warn-bd: #FACC15;
+      --warn-soft: rgba(250, 204, 21, 0.22);
+      --glass-bg: rgba(248, 247, 242, 0.92);
+      --glass-bd: rgba(255, 255, 255, 0.94);
+      --glass-fg: #14171D;
+      --glass-muted: #475569;
+      --shadow: 0 3px 12px rgba(0, 0, 0, 0.36);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg);
+      color: var(--fg);
+      font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Segoe UI", Roboto, sans-serif;
+      -webkit-font-smoothing: antialiased;
+      min-height: 100vh;
+      min-height: 100dvh;
+    }
+    button {
+      font: inherit;
+      color: inherit;
+      background: none;
+      border: none;
+      padding: 0;
+      cursor: pointer;
+    }
+    .app {
+      max-width: 512px;
+      margin: 0 auto;
+      min-height: 100vh;
+      min-height: 100dvh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* Two-row minimal sticky topbar */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: var(--bg);
+      border-bottom: 1px solid var(--border);
+      padding: 8px 12px 8px;
+      padding-top: calc(8px + env(safe-area-inset-top));
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+    .row-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+    }
+    .chapter-tabs {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      overflow-x: auto;
+      min-width: 0;
+      flex: 1;
+      padding: 2px 0;
+      scrollbar-width: none;
+      -ms-overflow-style: none;
+    }
+    .chapter-tabs::-webkit-scrollbar { display: none; }
+    .chip {
+      flex-shrink: 0;
+      font-size: 12px;
+      line-height: 1;
+      padding: 7px 10px;
+      border-radius: 999px;
+      font-weight: 500;
+      background: var(--secondary);
+      color: var(--muted);
+      transition: background 0.15s, color 0.15s;
+    }
+    .chip.active {
+      background: var(--primary);
+      color: var(--primary-fg);
+    }
+    .top-right-tools {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      flex-shrink: 0;
+    }
+    .wrong-btn {
+      flex-shrink: 0;
+      font-size: 12px;
+      font-weight: 500;
+      padding: 5px 9px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--muted);
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      transition: all 0.15s;
+    }
+    .wrong-btn.active {
+      background: var(--error-bg);
+      border-color: var(--error);
+      color: var(--error);
+    }
+    .dot-err {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--error);
+      display: inline-block;
+    }
+    .help-btn {
+      width: 26px;
+      height: 26px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.15s;
+    }
+    .help-btn:active {
+      background: var(--secondary);
+      color: var(--fg);
+    }
+    .row-tier {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+    }
+    .tier-group {
+      flex: 1;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      padding: 2px;
+      border-radius: 9px;
+      background: var(--secondary);
+      border: 1px solid var(--border);
+    }
+    .tier-btn {
+      font-size: 12px;
+      font-weight: 500;
+      padding: 5px 4px;
+      border-radius: 7px;
+      color: var(--muted);
+      transition: all 0.15s;
+    }
+    .tier-btn.active {
+      background: var(--card);
+      color: var(--fg);
+      box-shadow: var(--shadow);
+    }
+    .progress-label {
+      flex-shrink: 0;
+      font-size: 12px;
+      font-variant-numeric: tabular-nums;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      color: var(--muted);
+    }
+    .progress-track {
+      width: 100%;
+      height: 3px;
+      border-radius: 999px;
+      background: var(--secondary);
+      overflow: hidden;
+    }
+    .progress-fill {
+      height: 100%;
+      background: var(--primary);
+      width: 0%;
+      transition: width 0.25s ease;
+    }
+
+    /* Main stage */
+    .stage {
+      flex: 1;
+      padding: 11px 12px calc(66px + env(safe-area-inset-bottom));
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .card-wrap {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .card-wrap.card-enter {
+      animation: fadeSlide 0.16s ease-out;
+    }
+    @keyframes fadeSlide {
+      from { opacity: 0; transform: translateY(5px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes revealIn {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .reveal-anim {
+      animation: revealIn 0.16s ease-out;
+    }
+    .card {
+      flex: 1;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 14px 15px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+    }
+    .card.clickable {
+      cursor: pointer;
+      user-select: none;
+    }
+    .meta-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 12px;
+      color: var(--muted);
+      margin-bottom: 10px;
+    }
+    .meta-left {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 5px;
+    }
+    .badge {
+      font-size: 11px;
+      padding: 2px 6px;
+      border-radius: 5px;
+      font-weight: 500;
+    }
+    .badge-red { color: var(--error); font-weight: 600; padding: 0; }
+    .badge-foreign { background: var(--info-soft); color: var(--info); font-weight: 600; }
+    .badge-wrong { background: var(--error-bg); color: var(--error); }
+    .badge-warn { background: var(--warn-bg); color: var(--warn-fg); font-weight: 600; }
+    .badge-pass { background: var(--success-bg); color: var(--success); }
+    .pager {
+      display: inline-flex;
+      align-items: center;
+      gap: 2px;
+      flex-shrink: 0;
+      font-variant-numeric: tabular-nums;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    }
+    .pager-btn {
+      width: 26px;
+      height: 26px;
+      border-radius: 6px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--muted);
+      font-size: 16px;
+    }
+    .pager-btn:active { background: var(--secondary); }
+
+    /* Mode 1: Flashcards */
+    .fc-front {
+      font-size: 16.5px;
+      font-weight: 600;
+      line-height: 1.55;
+      color: var(--fg);
+    }
+    .fc-tap-zone {
+      flex: 1;
+      min-height: 180px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 24px 18px;
+      gap: 8px;
+    }
+    .fc-hint-text {
+      font-size: 13.5px;
+      line-height: 1.65;
+      color: var(--hint);
+      max-width: 260px;
+      font-weight: 450;
+    }
+    .fc-tap-dot {
+      width: 28px;
+      height: 3px;
+      border-radius: 999px;
+      background: var(--border);
+      opacity: 0.85;
+    }
+    .fc-back {
+      margin-top: 13px;
+      padding-top: 12px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+    .fc-topic {
+      font-size: 14px;
+      font-weight: 650;
+      color: var(--info);
+    }
+    .fc-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      font-size: 14px;
+      line-height: 1.55;
+    }
+    .fc-list li {
+      display: flex;
+      gap: 7px;
+    }
+    .bullet { color: var(--muted); user-select: none; }
+    .hl { color: var(--error); font-weight: 600; }
+
+    /* Mode 2: 3-state Feynman Cloze (zero-flash in-place transitions) */
+    .fm-q {
+      font-size: 14.5px;
+      font-weight: 600;
+      line-height: 1.55;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--border);
+      white-space: pre-line;
+    }
+    .fm-tools {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 6px 0 3px;
+    }
+    .fm-state-hint {
+      font-size: 11px;
+      color: var(--muted);
+    }
+    .fm-toggle {
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--info);
+      padding: 3px 4px;
+    }
+    .fm-body {
+      font-size: 14px;
+      line-height: 1.84;
+      flex: 1;
+    }
+    .fm-body p { margin: 0 0 3px; }
+    .fm-gap { height: 7px; }
+    .cloze-hidden {
+      background: var(--fg);
+      color: transparent;
+      border-radius: 5px;
+      padding: 1px 7px;
+      margin: 0 2px;
+      cursor: pointer;
+      user-select: none;
+      display: inline-block;
+      line-height: 1.38;
+      border: 1.5px solid transparent;
+      transition: background-color 0.16s ease, color 0.16s ease, border-color 0.16s ease, box-shadow 0.16s ease;
+    }
+    .cloze-hidden.has-mark {
+      border-color: var(--warn-bd);
+      box-shadow: 0 0 0 2px var(--warn-soft);
+    }
+    .cloze-revealed {
+      background: transparent;
+      color: var(--info);
+      font-weight: 600;
+      padding: 1px 3px;
+      margin: 0 1px;
+      border-bottom: 1.5px solid var(--info);
+      border-radius: 2px;
+      cursor: pointer;
+      display: inline;
+      transition: background-color 0.16s ease, color 0.16s ease, border-color 0.16s ease;
+    }
+    .cloze-revealed.soft-open {
+      color: var(--muted);
+      font-weight: 500;
+      border-bottom-color: var(--border);
+    }
+    .cloze-yellow {
+      background: var(--warn-bg);
+      color: var(--warn-fg);
+      font-weight: 700;
+      padding: 1px 5px;
+      margin: 0 1px;
+      border-radius: 5px;
+      box-shadow: inset 0 -1.5px 0 var(--warn-bd);
+      cursor: pointer;
+      display: inline;
+      transition: background-color 0.16s ease, color 0.16s ease, box-shadow 0.16s ease;
+    }
+
+    /* Mode 3: Single / Multi-Choice Quiz & Trap Comparison */
+    .pq-q {
+      font-size: 14.5px;
+      font-weight: 600;
+      line-height: 1.55;
+      margin-bottom: 12px;
+    }
+    .opts {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .opt-btn {
+      width: 100%;
+      text-align: left;
+      font-size: 14px;
+      line-height: 1.42;
+      padding: 11px 12px;
+      min-height: 46px;
+      border-radius: 11px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--fg);
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+      transition: background-color 0.16s ease, border-color 0.16s ease, color 0.16s ease, opacity 0.16s ease;
+    }
+    .opt-btn:active { transform: scale(0.99); }
+    .opt-key {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      opacity: 0.65;
+      flex-shrink: 0;
+    }
+    .opt-btn.correct {
+      background: var(--success-bg);
+      border-color: var(--success);
+      color: var(--success);
+      font-weight: 600;
+    }
+    .opt-btn.wrong {
+      background: var(--error-bg);
+      border-color: var(--error);
+      color: var(--error);
+    }
+    .opt-btn.selected {
+      background: var(--info-soft);
+      border-color: var(--info);
+      color: var(--info);
+    }
+    .opt-btn.missed {
+      background: var(--warn-soft);
+      border-color: var(--warn-bd);
+      color: var(--warn-fg);
+    }
+    .badge-multi {
+      background: var(--info-soft);
+      color: var(--info);
+    }
+    .opt-btn.dim {
+      color: var(--muted);
+      opacity: 0.6;
+    }
+    .compare-box {
+      margin-top: 12px;
+      padding-top: 10px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+    .compare-row {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 10px;
+      font-size: 12.5px;
+      line-height: 1.42;
+      padding: 2px 0;
+    }
+    .compare-k {
+      font-weight: 600;
+      color: var(--fg);
+      flex-shrink: 0;
+    }
+    .compare-v {
+      text-align: right;
+      color: var(--muted);
+    }
+
+    /* Sticky bottom actions */
+    .sticky-actions {
+      position: sticky;
+      bottom: calc(58px + env(safe-area-inset-bottom));
+      z-index: 15;
+      padding: 6px 0 2px;
+      background: linear-gradient(to bottom, transparent, var(--bg) 28%);
+    }
+    .actions {
+      display: grid;
+      gap: 10px;
+    }
+    .actions.cols-1 { grid-template-columns: 1fr; }
+    .actions.cols-2 { grid-template-columns: 1fr 1fr; }
+    .btn {
+      min-height: 48px;
+      border-radius: 12px;
+      font-size: 14px;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: transform 0.1s, background-color 0.16s, color 0.16s, border-color 0.16s;
+    }
+    .btn:active { transform: scale(0.98); }
+    .btn-primary {
+      background: var(--primary);
+      color: var(--primary-fg);
+    }
+    .btn-danger {
+      background: var(--card);
+      border: 1px solid var(--error-bd);
+      color: var(--error);
+      box-shadow: inset 0 0 0 100px var(--error-bg);
+    }
+    .btn-warn {
+      background: var(--warn-bg);
+      border: 1px solid var(--warn-bd);
+      color: var(--warn-fg);
+    }
+    .is-hidden { display: none !important; }
+
+    /* Empty state */
+    .empty {
+      margin: auto 0;
+      padding: 56px 16px;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 14px;
+    }
+    .empty-title { font-size: 15px; font-weight: 600; }
+    .empty-btn {
+      font-size: 13px;
+      font-weight: 500;
+      padding: 10px 18px;
+      border-radius: 10px;
+      background: var(--secondary);
+      color: var(--fg);
+    }
+
+    /* Bottom 3-mode navigation bar */
+    .bottom-nav {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 20;
+      background: var(--card);
+      border-top: 1px solid var(--border);
+      padding-bottom: env(safe-area-inset-bottom);
+    }
+    .mode-tabs {
+      max-width: 512px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      height: 52px;
+    }
+    .mode-btn {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 3px;
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--muted);
+    }
+    .mode-btn.active { color: var(--fg); font-weight: 650; }
+    .mode-bar {
+      width: 22px;
+      height: 2.5px;
+      border-radius: 999px;
+      background: var(--error);
+      opacity: 0;
+      transition: opacity 0.15s;
+    }
+    .mode-btn.active .mode-bar { opacity: 1; }
+
+    /* Spotlight + Glassmorphism first-launch onboarding */
+    .tour-root {
+      position: fixed;
+      inset: 0;
+      z-index: 90;
+      display: none;
+    }
+    .tour-root.open {
+      display: block;
+    }
+    .tour-blocker {
+      position: fixed;
+      inset: 0;
+      z-index: 91;
+      background: transparent;
+    }
+    .tour-spot {
+      position: fixed;
+      z-index: 92;
+      pointer-events: none;
+      border-radius: 14px;
+      border: 1.5px solid rgba(255, 255, 255, 0.9);
+      box-shadow:
+        0 0 0 9999px rgba(17, 19, 23, 0.58),
+        0 0 0 5px rgba(255, 255, 255, 0.16);
+      transition:
+        top 0.36s cubic-bezier(0.22, 1, 0.36, 1),
+        left 0.36s cubic-bezier(0.22, 1, 0.36, 1),
+        width 0.36s cubic-bezier(0.22, 1, 0.36, 1),
+        height 0.36s cubic-bezier(0.22, 1, 0.36, 1),
+        border-radius 0.36s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .tour-card {
+      position: fixed;
+      z-index: 95;
+      width: min(332px, calc(100vw - 28px));
+      padding: 16px 16px 14px;
+      border-radius: 20px;
+      background: var(--glass-bg);
+      backdrop-filter: blur(16px) saturate(160%);
+      -webkit-backdrop-filter: blur(16px) saturate(160%);
+      border: 1px solid var(--glass-bd);
+      box-shadow:
+        0 14px 36px rgba(17, 19, 23, 0.26),
+        inset 0 1px 0 rgba(255, 255, 255, 0.95);
+      color: var(--glass-fg);
+      transition:
+        top 0.32s cubic-bezier(0.22, 1, 0.36, 1),
+        left 0.32s cubic-bezier(0.22, 1, 0.36, 1),
+        opacity 0.22s ease;
+    }
+    .tour-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 8px;
+    }
+    .tour-step-pill {
+      font-size: 11px;
+      font-weight: 600;
+      color: #D64531;
+      background: rgba(214, 69, 49, 0.11);
+      padding: 3px 8px;
+      border-radius: 999px;
+      font-variant-numeric: tabular-nums;
+    }
+    .tour-skip {
+      font-size: 12px;
+      color: var(--glass-muted);
+      padding: 3px 4px;
+    }
+    .tour-title {
+      font-size: 15px;
+      font-weight: 700;
+      margin-bottom: 5px;
+      color: var(--glass-fg);
+    }
+    .tour-desc {
+      font-size: 13px;
+      line-height: 1.6;
+      color: var(--glass-muted);
+      margin-bottom: 13px;
+    }
+    .tour-desc .pill-y {
+      background: var(--warn-bg);
+      color: var(--warn-fg);
+      font-weight: 700;
+      padding: 0 5px;
+      border-radius: 4px;
+    }
+    .tour-foot {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .tour-dots {
+      display: flex;
+      gap: 5px;
+      align-items: center;
+    }
+    .tour-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 999px;
+      background: rgba(100, 116, 139, 0.32);
+      transition: all 0.2s;
+    }
+    .tour-dot.active {
+      width: 18px;
+      background: #191C22;
+    }
+    .tour-btns {
+      display: flex;
+      gap: 7px;
+      align-items: center;
+    }
+    .tour-prev {
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--glass-muted);
+      padding: 7px 11px;
+      border-radius: 10px;
+      background: rgba(25, 28, 34, 0.06);
+    }
+    .tour-next {
+      font-size: 12.5px;
+      font-weight: 600;
+      color: #FCFBF8;
+      background: #191C22;
+      padding: 7px 14px;
+      border-radius: 10px;
+      box-shadow: 0 4px 12px rgba(25, 28, 34, 0.22);
+    }
+
+    .home-back-btn {
+      width: 28px;
+      height: 28px;
+      border-radius: 999px;
+      background: var(--secondary);
+      color: var(--muted);
+      font-size: 16px;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      text-decoration: none;
+      flex-shrink: 0;
+      line-height: 1;
+      transition: background 0.15s, color 0.15s;
+    }
+    .home-back-btn:active { background: var(--border); color: var(--fg); }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <header id="topbar" class="topbar">
+      <div class="row-top">
+        <a href="./peds.html" class="home-back-btn" aria-label="返回儿科主页" title="返回儿科主页">‹</a>
+        <div id="chapter-tabs" class="chapter-tabs"></div>
+        <div class="top-right-tools">
+          <button id="wrong-filter-btn" class="wrong-btn" type="button">
+            <span class="dot-err"></span>
+            <span id="wrong-label">错题</span>
+            <span id="wrong-count" style="font-variant-numeric:tabular-nums">0</span>
+          </button>
+          <button id="help-btn" class="help-btn" type="button" aria-label="使用向导">?</button>
+        </div>
+      </div>
+      <div id="tier-row" class="row-tier">
+        <div id="tier-tabs" class="tier-group"></div>
+        <div id="progress-label" class="progress-label">0/0</div>
+      </div>
+      <div class="progress-track">
+        <div id="progress-bar" class="progress-fill"></div>
+      </div>
+    </header>
+
+    <main id="main-stage" class="stage"></main>
+
+    <nav id="bottom-nav" class="bottom-nav">
+      <div id="mode-tabs" class="mode-tabs"></div>
+    </nav>
+  </div>
+
+  <!-- Spotlight + Glassmorphism onboarding overlay -->
+  <div id="tour-root" class="tour-root" aria-modal="true" role="dialog">
+    <div id="tour-blocker" class="tour-blocker"></div>
+    <div id="tour-spot" class="tour-spot"></div>
+    <div id="tour-card" class="tour-card">
+      <div class="tour-head">
+        <span id="tour-step-pill" class="tour-step-pill">1 / 4</span>
+        <button id="tour-skip" class="tour-skip" type="button">跳过</button>
+      </div>
+      <div id="tour-title" class="tour-title"></div>
+      <div id="tour-desc" class="tour-desc"></div>
+      <div class="tour-foot">
+        <div id="tour-dots" class="tour-dots"></div>
+        <div class="tour-btns">
+          <button id="tour-prev" class="tour-prev" type="button">上一步</button>
+          <button id="tour-next" class="tour-next" type="button">下一步</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const CHAPTERS = [
+  "全部",
+  "造血特点与贫血",
+  "缺铁性贫血IDA",
+  "巨幼贫补全",
+  "急性肾炎AGN",
+  "肾病综合征NS"
+];
+    const TIERS = [
+  {
+    "id": 60,
+    "label": "60% 掌握",
+    "short": "掌握"
+  },
+  {
+    "id": 80,
+    "label": "80% 熟悉",
+    "short": "熟悉"
+  },
+  {
+    "id": 90,
+    "label": "90% 了解",
+    "short": "了解"
+  }
+];
+    const MODE_LABELS = {
+  "flashcard": "题眼闪卡",
+  "feynman": "涂黑费曼",
+  "quiz": "题库刷题"
+};
+    const FLASHCARDS = [
+  {
+    "id": "fc-m07-01",
+    "chapter": "造血特点与贫血",
+    "tier": 60,
+    "emphasis": true,
+    "isForeign": false,
+    "front": "婴幼儿骨髓造血有何特点？什么情况下出现「髓外造血」及典型表现？",
+    "topic": "生后造血与髓外造血",
+    "points": [
+      "婴幼儿期所有骨髓腔均充满{{红骨髓}}，全部参与造血，代偿储备小",
+      "遇{{严重感染、溶血性贫血或重度缺铁性贫血}}等需增加造血时，可恢复胎儿期造血状态，称{{髓外造血}}",
+      "典型表现：{{肝、脾、淋巴结肿大}}，外周血可出现{{有核红细胞和/或幼稚粒细胞}}",
+      "病因纠正后，髓外造血可逐渐恢复正常"
+    ]
+  },
+  {
+    "id": "fc-m07-02",
+    "chapter": "造血特点与贫血",
+    "tier": 60,
+    "emphasis": true,
+    "isForeign": false,
+    "front": "小儿「生理性贫血」出现在生后何时？最低值及核心机制是什么？",
+    "topic": "生理性贫血（Physiological Anemia）",
+    "points": [
+      "出生时 RBC 5.0–7.0×10¹²/L、Hb 150–220 g/L；生后{{2–3 个月}}降至最低（RBC 约 3.0×10¹²/L、Hb 约 100 g/L）",
+      "核心机制：生后自主呼吸建立→血氧升高→{{促红细胞生成素（EPO）减少}}→暂时性骨髓造血功能低下；辅以红细胞寿命较短、血容量快速扩张",
+      "属{{自限性生理现象}}，无需补铁或特殊治疗，约 12 岁达成人水平",
+      "临床注：足月儿规律不可直接套用于早产儿（早产儿低谷出现更早、程度更深，需结合胎龄与储铁评估）"
+    ]
+  },
+  {
+    "id": "fc-m07-03",
+    "chapter": "造血特点与贫血",
+    "tier": 60,
+    "emphasis": true,
+    "isForeign": false,
+    "front": "儿童贫血的 Hb 诊断切点如何按非重叠年龄分段记忆？（含 WHO 2024 更新）",
+    "topic": "贫血 Hb 诊断标准（非重叠分段）",
+    "points": [
+      "WHO 传统非重叠分段：{{6–59 月 <110 g/L}}，{{5–11 岁 <115 g/L}}，{{12–14 岁 <120 g/L}}",
+      "WHO 2024 最新更新：将 {{6–23 月下调为 <105 g/L}}，24–59 月仍为 <110 g/L，5–11 岁 <115 g/L，12–14 岁 <120 g/L",
+      "课件低龄参考值（单列）：新生儿 {{<145 g/L}}，1–4 月 {{<90 g/L}}，4–6 月 {{<100 g/L}}",
+      "临床注：严禁把「6 月–6 岁 <110」与「5–11 岁 <115」混排重叠；高海拔地区需按现行 WHO 校正公式换算"
+    ]
+  },
+  {
+    "id": "fc-m07-04",
+    "chapter": "造血特点与贫血",
+    "tier": 60,
+    "emphasis": true,
+    "isForeign": false,
+    "front": "小儿贫血严重程度如何分度？（传统闭卷四度 + WHO 2024 对照）",
+    "topic": "贫血分度（不重叠边界）",
+    "points": [
+      "传统闭卷四度（无重叠边界）：轻度 {{≥90 g/L}} 且低于年龄下限；中度 {{60–<90 g/L}}；重度 {{30–<60 g/L}}；极重度 {{<30 g/L}}",
+      "对应传统 RBC 参考（×10¹²/L）：轻度 3–4、中度 2–3、重度 1–2、极重度 <1",
+      "临床注：WHO 2024 按年龄分度（6–23 月轻 95–104 / 中 70–94 / 重 <70；24–59 月轻 100–109 / 中 70–99 / 重 <70；5–14 岁重度 <80 g/L），避免与旧分度混用"
+    ]
+  },
+  {
+    "id": "fc-m07-05",
+    "chapter": "造血特点与贫血",
+    "tier": 90,
+    "emphasis": false,
+    "isForeign": false,
+    "front": "胚胎期造血三个阶段及新生儿期白细胞计数如何动态演变？",
+    "topic": "胚胎造血与白细胞特点",
+    "points": [
+      "胚胎期造血三阶段（时间有重叠）：{{中胚叶造血}}（约 3–12 周）→ {{肝脾造血}}（约 8 周始，4–5 月达高峰）→ {{骨髓造血}}（约 4 月始，生后唯一主要造血场所）",
+      "白细胞总数演变：初生 {{15–20×10⁹/L}} → 生后 6–12 h 升至 {{21–28×10⁹/L}}（正常生理高峰，勿误判感染）→ 1 周约 12×10⁹/L → 婴儿期约 10×10⁹/L → 8 岁近成人",
+      "慢性严重贫血输血原则：{{贫血越重，每次输血量越小，输血速度越慢}}，以防循环超负荷诱发心衰"
+    ]
+  },
+  {
+    "id": "fc-m07-en-01",
+    "chapter": "造血特点与贫血",
+    "tier": 60,
+    "emphasis": false,
+    "isForeign": true,
+    "front": "Extramedullary hematopoiesis / Physiological anemia",
+    "topic": "造血系统核心英文术语",
+    "points": [
+      "Extramedullary hematopoiesis = {{髓外造血}}（肝、脾、淋巴结代偿性恢复造血，见肿大与外周幼稚细胞）",
+      "Physiological anemia = {{生理性贫血}}（生后 2–3 个月 EPO 减少所致的自限性贫血低谷）"
+    ]
+  },
+  {
+    "id": "fc-m07-06",
+    "chapter": "缺铁性贫血IDA",
+    "tier": 60,
+    "emphasis": true,
+    "isForeign": false,
+    "front": "营养性缺铁性贫血（IDA）的形态学分类、高发年龄及最主要病因是什么？",
+    "topic": "IDA 定义与四大病因",
+    "points": [
+      "形态学特征：{{小细胞低色素性贫血}}（传统指标 MCV <80 fL、MCH <28 pg、MCHC <32%；临床按年龄参考）",
+      "高发年龄：{{6 个月–2 岁}}婴幼儿（★23 级 15 分案例为 8 月龄纯母乳婴儿）",
+      "四大病因：① 储铁不足（早产/多胎/低体重/母严重 IDA）；② {{铁摄入不足（最主要原因：6 月龄后仍纯母乳或人工喂养未及时添加含铁辅食）}}；③ 生长发育快；④ 铁丢失过多或吸收障碍（慢泻、牛奶蛋白过敏）"
+    ]
+  },
+  {
+    "id": "fc-m07-07",
+    "chapter": "缺铁性贫血IDA",
+    "tier": 60,
+    "emphasis": true,
+    "isForeign": false,
+    "front": "IDA 患儿的三大系统临床表现有哪些特征性题眼？",
+    "topic": "IDA 临床表现",
+    "points": [
+      "一般表现：皮肤黏膜苍白，以{{口唇、甲床、口腔黏膜}}最明显；疲乏、不爱活动、体重不增",
+      "髓外造血表现：{{肝、脾轻度肿大}}（年龄越小、贫血越重越明显）",
+      "非造血系统表现：食欲减退、{{异食癖}}、烦躁易激惹、注意力不集中；毛发枯黄、{{反甲（匙状甲）}}；反复感染；{{Hb <70 g/L}} 时可出现心率增快、心脏扩大甚至心衰"
+    ]
+  },
+  {
+    "id": "fc-m07-08",
+    "chapter": "缺铁性贫血IDA",
+    "tier": 60,
+    "emphasis": true,
+    "isForeign": false,
+    "front": "口服铁剂用药护理的核心要点及大便变黑时的安全鉴别是什么？",
+    "topic": "口服铁剂规范与安全宣教",
+    "points": [
+      "剂型与剂量：首选口服{{二价铁}}（硫酸亚铁、富马酸铁等），按{{元素铁 4–6 mg/(kg·d)}}，从小剂量开始；临床注：指南治疗常按元素铁 3–6 mg/(kg·d) 视贫血程度调整",
+      "服药技巧：{{两餐间服用}}（胃肠不耐受可随餐）；与{{维生素 C}} 同服促吸收（★21 级真题，小婴儿不常规给果汁）；液体铁剂用{{吸管或滴管}}后漱口防染黑牙；避开茶、咖啡、牛奶、蛋类",
+      "大便观察（A类修正）：铁剂可致大便变深或发黑，但{{黏稠柏油样便伴腹痛、苍白加重或头晕须排查消化道出血}}，不可一概安抚为正常",
+      "疗程红线：{{Hb 恢复正常后继续服药约 2 个月}}（或 2–3 个月并复查储铁），以补足体内储存铁"
+    ]
+  },
+  {
+    "id": "fc-m07-09",
+    "chapter": "缺铁性贫血IDA",
+    "tier": 60,
+    "emphasis": true,
+    "isForeign": false,
+    "front": "口服铁剂治疗有效的时间轴规律是什么？哪项指标最先升高？",
+    "topic": "铁剂疗效观察时间轴",
+    "points": [
+      "{{12–24 h}}：细胞内含铁酶恢复，患儿烦躁减轻、食欲好转",
+      "{{2–3 d（1 周内）}}：{{网织红细胞（Ret）开始升高}}（最早的实验室有效指标，5–7 d 达高峰）",
+      "{{1–2 周}}：{{血红蛋白（Hb）开始上升}}，约 3–4 周恢复正常",
+      "{{3–4 周}}无效：排查未按医嘱服药、持续隐性失血、吸收障碍或诊断错误（如地贫）"
+    ]
+  },
+  {
+    "id": "fc-m07-10",
+    "chapter": "缺铁性贫血IDA",
+    "tier": 80,
+    "emphasis": false,
+    "isForeign": false,
+    "front": "缺铁的三个阶段（ID / IDE / IDA）实验室演变及现代婴幼儿防缺铁要点是什么？",
+    "topic": "铁代谢三阶段与科学预防",
+    "points": [
+      "① {{ID（铁减少期）}}：仅血清铁蛋白 {{SF 下降}}（闭卷 <16 μg/L；临床注：WHO 2020 健康 <5 岁 <12 μg/L，伴炎症时 <30 μg/L）",
+      "② {{IDE（红细胞生成缺铁期）}}：SF↓ + 血清铁 SI <10.7 μmol/L + 转铁蛋白饱和度 {{TS <15%}} + TIBC >62.7 μmol/L + FEP >0.9 μmol/L，Hb 尚正常",
+      "③ {{IDA（缺铁性贫血期）}}：上述异常 + {{Hb 与 HCT 均下降}}",
+      "科学预防（A类修正）：推荐{{满 6 月龄前纯母乳喂养，6 月起及时添加富铁辅食}}（强化铁米粉、红肉泥、肝泥）；{{<12 月龄不以普通鲜牛奶代替母乳/婴儿配方}}；早产儿闭卷记生后 4 周始补（临床注：喂养耐受后 2–4 周个体化预防补元素铁 2–3 mg/kg/d）"
+    ]
+  },
+  {
+    "id": "fc-m07-en-02",
+    "chapter": "缺铁性贫血IDA",
+    "tier": 60,
+    "emphasis": false,
+    "isForeign": true,
+    "front": "Iron deficiency anemia (IDA) / Serum ferritin (SF) / TIBC / Transferrin saturation (TS)",
+    "topic": "缺铁性贫血核心英文术语",
+    "points": [
+      "Iron deficiency anemia (IDA) = {{缺铁性贫血}}（microcytic hypochromic anemia 小细胞低色素性贫血）",
+      "Serum ferritin (SF) = {{血清铁蛋白}}（反映储存铁、最早下降，但炎症可假性升高）",
+      "TIBC = {{总铁结合力}}（IDA 时升高）；Transferrin saturation (TS) = {{转铁蛋白饱和度}}（IDA 时 <15%）"
+    ]
+  },
+  {
+    "id": "fc-m07-11",
+    "chapter": "巨幼贫补全",
+    "tier": 60,
+    "emphasis": true,
+    "isForeign": false,
+    "front": "营养性巨幼红细胞性贫血的常见病因与典型血象特点是什么？",
+    "topic": "巨幼贫病因与大细胞血象",
+    "points": [
+      "病因：{{维生素 B₁₂}} 或 {{叶酸}} 缺乏致 DNA 合成障碍；母缺乏 B₁₂ 且纯母乳喂养婴儿易缺 B₁₂；单纯未强化{{羊奶}}喂养或未及时加辅食易缺叶酸",
+      "血象：{{大细胞性贫血}}（MCV、MCH 相对年龄升高），涂片见大卵圆红细胞及{{中性粒细胞核过分叶}}，重者可全血细胞减少",
+      "注意：若同时合并缺铁，MCV 可被掩盖呈正细胞性，需结合铁代谢与 B₁₂/叶酸检测"
+    ]
+  },
+  {
+    "id": "fc-m07-12",
+    "chapter": "巨幼贫补全",
+    "tier": 60,
+    "emphasis": true,
+    "isForeign": false,
+    "front": "如何快速识别维生素 B₁₂ 缺乏型巨幼贫？治疗上有哪些绝对红线？",
+    "topic": "Vit B₁₂ 缺乏神经表现与治疗红线",
+    "points": [
+      "特有表现：除面色蜡黄、舌炎（舌面光滑）、腹泻外，突出表现为{{明显神经精神症状}}——表情呆滞、少哭少笑、{{发育倒退}}、肢体/头部{{震颤}}、肌张力及腱反射异常（亢进、踝阵挛）",
+      "实验室支持：血清 B₁₂ 降低，{{甲基丙二酸（MMA）升高}}支持 B₁₂ 缺乏（同型半胱氨酸在 B₁₂ 与叶酸缺乏时均可升高）",
+      "治疗红线：有明显神经精神症状或怀疑 B₁₂ 缺乏时，{{首选维生素 B₁₂（或 B₁₂ 与叶酸同补）}}，{{严禁单独使用叶酸}}（单独叶酸可暂时改善血象而掩盖病情，导致不可逆神经损伤）"
+    ]
+  },
+  {
+    "id": "fc-m07-en-03",
+    "chapter": "巨幼贫补全",
+    "tier": 80,
+    "emphasis": false,
+    "isForeign": true,
+    "front": "Megaloblastic anemia / Vitamin B12 / Folic acid",
+    "topic": "巨幼贫英文术语",
+    "points": [
+      "Megaloblastic anemia = {{营养性巨幼红细胞性贫血}}（macrocytic anemia 大细胞性贫血）",
+      "Vitamin B12 = {{维生素 B₁₂}}（缺乏伴神经精神退行与震颤）；Folic acid = {{叶酸}}"
+    ]
+  },
+  {
+    "id": "fc-m07-13",
+    "chapter": "急性肾炎AGN",
+    "tier": 60,
+    "emphasis": true,
+    "isForeign": false,
+    "front": "儿童正常尿量、少尿、无尿标准及血尿判断的闭卷口径与临床红线是什么？",
+    "topic": "小儿泌尿生理与血尿界定",
+    "points": [
+      "闭卷少尿标准：婴幼儿 {{<200 mL/24h}}，学龄前 {{<300 mL/24h}}，学龄期 {{<400 mL/24h}}；无尿 {{<50 mL/24h}}（新生儿少尿 <1.0、无尿 <0.5 mL/(kg·h)）",
+      "临床注：现代临床按体重与时长评估，容量足够时持续 ≥6 h 尿量 {{<0.5 mL/(kg·h)}} 为 AKI/PSGN 红旗",
+      "尿常规：离心沉渣 RBC <3/HP、WBC <5/HP；12 h Addis 计数 RBC <50 万、WBC <100 万、管型 <5000 个",
+      "血尿修正（A类）：{{肉眼血尿}}指肉眼见尿色改变（洗肉水/浓茶色）且尿检证实含红细胞（不按固定 >50/HP 定义，须排除血红蛋白尿/肌红蛋白尿/药物食物染色）"
+    ]
+  },
+  {
+    "id": "fc-m07-14",
+    "chapter": "急性肾炎AGN",
+    "tier": 60,
+    "emphasis": true,
+    "isForeign": false,
+    "front": "急性肾小球肾炎（AGN）的前驱病原、潜伏期、四大表现及关键实验室演变是什么？",
+    "topic": "AGN 病因、临表与实验室",
+    "points": [
+      "病因与潜伏期：以 {{A 组 β 溶血性链球菌}}（呼吸道或皮肤）感染后 {{1–3 周}} 诱发免疫复合物肾炎最典型（5–14 岁多见）",
+      "四大典型表现：① {{水肿}}（最常见初起症状，眼睑颜面始、常非凹陷性）；② {{血尿}}（酸性尿呈浓茶/烟蒂水样，中性/弱碱性呈洗肉水样）；③ {{少尿}}；④ {{高血压}}",
+      "实验室关键点：尿见{{红细胞管型}}；{{ESR↑}}；{{ASO 升高}}（咽炎后多升，皮肤感染可不明显）；{{血清补体 CH50 / C3 早期显著下降，6–8 周恢复正常}}（持续低 C3 须排查他病）"
+    ]
+  },
+  {
+    "id": "fc-m07-15",
+    "chapter": "急性肾炎AGN",
+    "tier": 60,
+    "emphasis": true,
+    "isForeign": false,
+    "front": "AGN 起病 2 周内三大严重并发症是什么？如何识别与首选处理？",
+    "topic": "AGN 三大严重并发症",
+    "points": [
+      "① {{严重循环充血}}：呼吸急促、端坐呼吸、粉红色泡沫痰、两肺湿啰音、肝大；系血容量扩大所致，首选{{严格限水钠 + 利尿剂 + 血管扩张剂（硝普钠）}}，不首选强心剂",
+      "② {{高血压脑病}}：血压骤升伴{{剧烈头痛、呕吐、复视或一过性失明}}→惊厥、昏迷；闭卷首选{{硝普钠}}迅速降压 + 利尿脱水 + 止痉",
+      "③ {{急性肾衰竭（ARF）}}：持续少尿/无尿、氮质血症、代酸、高钾血症；维持水电酸碱平衡，必要时透析"
+    ]
+  },
+  {
+    "id": "fc-m07-16",
+    "chapter": "急性肾炎AGN",
+    "tier": 60,
+    "emphasis": true,
+    "isForeign": false,
+    "front": "AGN 休息与活动的四阶段原则（★23 级英文简答核心）及机制如何正确表述？",
+    "topic": "AGN 休息与活动四阶段",
+    "points": [
+      "① {{起病 2 周内}}：严格{{卧床休息}}（机制修正：降低代谢需求与心血管负荷，利于症状控制；删「卧床必增心排量/GFR」）",
+      "② {{水肿消退、血压正常、肉眼血尿消失}}：可{{下床室内轻微活动}}",
+      "③ {{临床症状消失、血沉（ESR）正常}}：可{{上学，避免体育活动}}（3 个月内免重体力）",
+      "④ {{Addis 计数（尿沉渣细胞绝对计数）正常}}：{{恢复正常体育活动}}",
+      "临床注：现代临床按水肿、血压、肾功能与活动耐受个体化恢复，不单凭 ESR 或 Addis 计数长期禁动"
+    ]
+  },
+  {
+    "id": "fc-m07-17",
+    "chapter": "急性肾炎AGN",
+    "tier": 60,
+    "emphasis": true,
+    "isForeign": false,
+    "front": "AGN 饮食管理、降压原则及硝普钠用药护理有哪些必考要点与临床红线？",
+    "topic": "AGN 饮食、降压与硝普钠护理",
+    "points": [
+      "饮食管理：少尿/水肿/高血压期{{低盐饮食}}，闭卷记食盐 `<1 g/d` 或 `60 mg/(kg·d)`（注明：按 NaCl 计约 23.6 mg 元素钠/kg/d，约 1.03 mmol Na/kg/d，勿与 60 mg 元素钠混淆）；限水为{{不显性失水 + 尿量}}；氮质血症期暂限优质蛋白 `0.5 g/(kg·d)`，消退后尽早恢复",
+      "抗菌清灶：闭卷记{{青霉素 10–14 天}}（过敏用红霉素）；临床注：仅清除残存链球菌与防传播，不逆转已发生的免疫损伤",
+      "降压修正（A类）：儿童高血压按{{年龄、性别、身高百分位}}及靶器官损害评估，不可死等「舒张压 >90 mmHg」才降压，同时避免降压过快致低灌注",
+      "硝普钠护理：{{现用现配、全程避光}}、严密监测血压心率、闭卷记滴速 `≤8 μg/(kg·min)`；临床注：需重症监护并警惕肾衰时氰化物/硫氰酸盐毒性"
+    ]
+  },
+  {
+    "id": "fc-m07-en-04",
+    "chapter": "急性肾炎AGN",
+    "tier": 60,
+    "emphasis": false,
+    "isForeign": true,
+    "front": "Acute glomerulonephritis (AGN) / Principles of rest and activity / Hypertensive encephalopathy",
+    "topic": "急性肾炎高频英文题眼（★23 级真题）",
+    "points": [
+      "Acute glomerulonephritis (AGN) = {{急性肾小球肾炎}}（PSGN = 链球菌感染后肾炎）",
+      "Principles of rest and activity = {{休息与活动原则}}（23 级真题英文简答主干）",
+      "Hypertensive encephalopathy = {{高血压脑病}}；Severe circulatory congestion = {{严重循环充血}}"
+    ]
+  },
+  {
+    "id": "fc-m07-18",
+    "chapter": "肾病综合征NS",
+    "tier": 60,
+    "emphasis": true,
+    "isForeign": false,
+    "front": "肾病综合征（NS）的四大临床特征及双口径定量诊断标准是什么？",
+    "topic": "NS 四大特征与双口径定量标准",
+    "points": [
+      "四大特征：① {{大量蛋白尿}}（最根本、最重要的病理生理改变）；② {{低蛋白血症}}；③ 高胆固醇血症；④ 明显水肿（{{①②为诊断必备条件}}）",
+      "国内 2016 指南（闭卷主力）：24 h 尿蛋白 {{≥50 mg/kg}}（或晨尿 UPCR ≥2.0 mg/mg，1 周内 3 次晨尿 3+～4+），血清白蛋白 {{<25 g/L}}，总胆固醇 >5.7 mmol/L",
+      "KDIGO 2025（1–18 岁）：uPCR {{≥200 mg/mmol}}（约 2 g/g）或 24 h 尿蛋白 ≥1000 mg/m²/d，血清白蛋白 {{<30 g/L}}（两套阈值勿互换）"
+    ]
+  },
+  {
+    "id": "fc-m07-19",
+    "chapter": "肾病综合征NS",
+    "tier": 60,
+    "emphasis": true,
+    "isForeign": false,
+    "front": "单纯性肾病 vs 肾炎性肾病如何分型？NS 最常见并发症与首选药是什么？",
+    "topic": "NS 分型、并发症与治疗要点",
+    "points": [
+      "分型：单纯性肾病仅具四大特征、多对激素敏感；{{肾炎性肾病}}除四大特征外，具备以下任一项：① 明显血尿（2 周内 3 次镜检 ≥10 RBC/HP）；② 持续/反复高血压；③ 持续低补体；④ 不同程度氮质血症",
+      "四大并发症：{{感染（最常见，复发、加重与死亡主因）}}、电解质紊乱、低血容量休克、高凝状态与血栓形成（感染既与长期激素免疫抑制有关，亦与尿中免疫球蛋白丢失有关）",
+      "治疗：首选{{糖皮质激素}}；激素耐药/依赖/频复发者由专科加用免疫抑制剂（如环磷酰胺等）"
+    ]
+  },
+  {
+    "id": "fc-m07-20",
+    "chapter": "肾病综合征NS",
+    "tier": 60,
+    "emphasis": true,
+    "isForeign": false,
+    "front": "NS 与 AGN 水肿机制、NANDA 护理诊断及利尿安全红线如何区分？",
+    "topic": "NS vs AGN 水肿机制与护理诊断",
+    "points": [
+      "NANDA「体液过多」相关因素（学习指导必背）：AGN 写「{{与肾小球滤过率（GFR）下降有关}}」；NS 写「{{与低蛋白血症导致的水钠潴留有关}}」",
+      "机制修正（A类）：NS 同时存在 {{underfill}}（低胶体渗透压→有效血容量下降→继发水钠潴留）与 {{overfill}}（原发肾性钠潴留）两种机制，部分患儿有效血容量偏低，{{不可见水肿就盲目强利尿}}（防低血容量休克与血栓）",
+      "鉴别修正（A类）：临床常表现为 AGN 多非凹陷、NS 多高度凹陷，但{{不可仅凭凹陷与否硬切两病}}，需结合尿蛋白定量、血白蛋白、血尿及补体 C3 综合判断"
+    ]
+  },
+  {
+    "id": "fc-m07-21",
+    "chapter": "肾病综合征NS",
+    "tier": 60,
+    "emphasis": true,
+    "isForeign": false,
+    "front": "NS 患儿休息、营养、预防感染及免疫抑制剂副作用监测的核心要点是什么？",
+    "topic": "NS 核心护理措施（含安全修正）",
+    "points": [
+      "休息：一般无需严格限制（适度活动防血栓），仅{{严重水肿和高血压时卧床}}、常换体位；活动期休学",
+      "营养：闭卷记学习指导优质蛋白 `1.5–2.0 g/(kg·d)`、足量激素期补 Vit D `400 U` + 钙 `800–1200 mg`；临床注：IPNA 指南主张适龄正常蛋白，不靠高蛋白纠正低白蛋白，钙与 Vit D 个体化补充；中重水肿限盐",
+      "预防感染（A类修正）：保护性隔离、避去人群密集处、加强皮肤护理、{{严重水肿尽量避免肌内注射}}；会阴护理{{删日常 3% 硼酸坐浴}}，改{{清水温和清洁、勤换内衣/尿布}}、防皮肤黏膜吸收毒性",
+      "药物监测：激素查尿蛋白/血压/体重/感染；环磷酰胺等免疫抑制剂重点监测{{白细胞下降、肝损、脱发、胃肠反应、出血性膀胱炎、性腺损害}}"
+    ]
+  },
+  {
+    "id": "fc-m07-en-05",
+    "chapter": "肾病综合征NS",
+    "tier": 60,
+    "emphasis": false,
+    "isForeign": true,
+    "front": "Nephrotic syndrome (NS) / Massive proteinuria / Hypoalbuminemia / Hyperlipidemia",
+    "topic": "肾病综合征英文术语",
+    "points": [
+      "Nephrotic syndrome (NS) = {{肾病综合征}}",
+      "Massive proteinuria = {{大量蛋白尿}}；Hypoalbuminemia = {{低蛋白血症}}（二者为必备条件）",
+      "Hyperlipidemia = {{高脂血症}}；Edema = {{水肿}}"
+    ]
+  }
+];
+    const FEYNMAN_ITEMS = [
+  {
+    "id": "fm-m07-01",
+    "chapter": "缺铁性贫血IDA",
+    "tier": 60,
+    "qType": "病例三连问 · 23级15分真题",
+    "question": "【23 级 15 分真题】8 个月患儿，面色、口唇及口腔黏膜苍白，体重 7.5 kg，纯母乳喂养且未添加辅食，食欲减退、体重下降、精神易激惹、注意力不集中、疲乏不爱活动、毛发枯黄。检验示 Hb 低、RBC 低、血清铁低、总铁结合力升高。患儿母亲因孕吐严重，非常自责，觉得自己养不好孩子。\n（1）最可能的临床诊断及依据；（2）主要护理诊断；（3）主要护理措施（含母亲心理护理）。",
+    "answer": "（1）临床诊断及依据：\n诊断：{{营养性缺铁性贫血（IDA）}}。\n依据：① 好发年龄（{{8 个月}}，属 6 月–2 岁高发期）及喂养史（{{纯母乳喂养未及时添加含铁辅食}}，铁摄入不足）；② 典型表现：口唇/黏膜苍白、疲乏、食欲减退、体重下降、易激惹、注意力不集中、毛发枯黄；③ 实验室：{{Hb 与 RBC 降低、血清铁（SI）降低、总铁结合力（TIBC）升高}}。\n\n（2）主要护理诊断（NANDA）：\n① {{活动无耐力}}：与贫血致组织缺氧有关；\n② {{营养失调：低于机体需要量}}：与铁摄入不足（未及时添加辅食）有关；\n③ {{有感染的危险}}：与贫血致机体抵抗力下降有关；\n④ {{知识缺乏（母亲）}}：缺乏婴儿辅食添加及铁剂治疗相关知识；\n⑤ {{焦虑 / 自责心理（母亲）}}：与担心患儿病情及将病因归咎于自身孕吐有关。\n\n（3）主要护理措施：\n① 休息与活动：根据贫血程度合理安排休息，减少耗氧，监测心率及呼吸（警惕 Hb <70 g/L 诱发心衰）。\n② 科学喂养与辅食指导：肯定母乳喂养优势，指导满 {{6 月龄起及时添加富铁辅食}}（强化铁米粉、肉泥、肝泥等，由少到多、由细到粗）；{{未满 12 月龄不以普通鲜牛奶代替母乳或配方奶}}。\n③ 口服铁剂护理：首选{{二价铁}}，按元素铁 {{4–6 mg/(kg·d)}} 小剂量开始，{{两餐间}}服用（胃肠不适可随餐），与{{维生素 C}} 同服促吸收，避开茶、牛奶、蛋类；液体铁剂用{{吸管或滴管}}后漱口防染黑牙；告知大便可变深/发黑，但{{黏稠柏油样便伴腹痛或苍白加重须排查消化道出血}}；{{Hb 恢复正常后继服约 2 个月}}补足储存铁；观察疗效（2–3 d {{网织红细胞}}先升、1–2 周 Hb 上升）。\n④ 母亲心理护理（关键采分点）：{{共情倾听与情绪安抚}}，客观解释婴儿生后 {{6 月龄左右体内储铁自然耗竭}}的生理规律，消除其因孕吐产生的过度自责；肯定母乳喂养价值，提供清晰可执行的辅食与补铁计划，增强育儿信心。\n⑤ 预防感染与定期复查血常规。"
+  },
+  {
+    "id": "fm-m07-02",
+    "chapter": "急性肾炎AGN",
+    "tier": 60,
+    "qType": "英文简答 · 23级真题",
+    "question": "【23 级全英文简答真题】Describe the principles of rest and activity for children with acute glomerulonephritis (AGN).（请看懂英文题干，用中文写出完整四阶段采分点及临床注）",
+    "answer": "急性肾小球肾炎（AGN）患儿的休息与活动遵循{{循序渐进四阶段原则}}：\n\n1. {{起病 2 周内（急性期）}}：严格{{卧床休息}}，以降低机体代谢需求、减轻心血管及循环负荷，促进水肿与高血压控制，预防严重循环充血等并发症。\n2. {{水肿消退、血压降至正常、肉眼血尿消失}}后：可{{下床在室内轻微活动}}。\n3. {{临床症状消失、血沉（ESR）正常}}后：可{{恢复上学}}，但仍须{{避免体育课及重体力活动}}（传统口径 3 个月内免剧烈运动）。\n4. {{Addis 计数（尿沉渣细胞绝对计数）正常}}后：可{{恢复正常体力及体育活动}}。\n\n【临床注】：现代临床按水肿、血压、肾功能与活动耐受度个体化逐步恢复活动，不单凭 ESR 或 Addis 计数作为长期禁动的唯一依据。"
+  },
+  {
+    "id": "fm-m07-03",
+    "chapter": "肾病综合征NS",
+    "tier": 60,
+    "qType": "病例三连问 · 21级15分真题",
+    "question": "【21 级 15 分案例真题还原】4 岁男童，全身高度凹陷性水肿伴尿量减少 1 周入院。查体：BP 95/60 mmHg，眼睑、颜面、双下肢及阴囊明显水肿，腹水征（+）。检验：24 h 尿蛋白 85 mg/kg（尿蛋白 ++++），血清白蛋白 18 g/L，总胆固醇 8.2 mmol/L，尿镜检 RBC 2/HP，血清补体 C3 正常，肾功能正常。\n（1）最可能的临床诊断及分型依据；（2）主要护理诊断；（3）主要护理措施。",
+    "answer": "（1）临床诊断及依据：\n诊断：{{原发性肾病综合征（单纯性肾病）}}。\n依据：① 具备诊断必备条件：{{大量蛋白尿}}（24 h 尿蛋白 85 mg/kg ≥{{50 mg/kg}}）与{{低蛋白血症}}（白蛋白 18 g/L <{{25 g/L}}，KDIGO 2025 为 <30 g/L）；② 伴高胆固醇血症（8.2 > 5.7 mmol/L）及明显水肿；③ 无明显血尿、无高血压、C3 及肾功能正常，故属{{单纯性肾病}}。\n\n（2）主要护理诊断（NANDA）：\n① {{体液过多}}：{{与低蛋白血症导致的水钠潴留有关}}；\n② {{营养失调：低于机体需要量}}：与大量血浆蛋白自尿丢失有关；\n③ {{有感染的危险}}：与长期激素免疫抑制及尿中免疫蛋白丢失致免疫力低下有关；\n④ {{潜在并发症}}：电解质紊乱、低血容量、血栓形成、药物副作用；\n⑤ {{焦虑（家长或患儿）}}：与病情易复发、病程长有关。\n\n（3）主要护理措施：\n① 适当休息与体位：重度水肿期卧床休息、勤翻身防压疮、阴囊水肿可用软垫托起；缓解后鼓励适度活动防血栓。\n② 合理营养与限盐：易消化饮食，中重度水肿限盐；闭卷记优质蛋白 {{1.5–2.0 g/(kg·d)}}、足量激素期补 Vit D {{400 U}} 与钙 {{800–1200 mg}}（临床注：IPNA 主张适龄正常蛋白，钙与 Vit D 个体化补充）；激素致食欲亢进时适当控食量。\n③ 严防感染（安全红线）：做好{{保护性隔离}}，避免去人多公共场所；加强皮肤护理，{{严重水肿尽量避免肌内注射}}；会阴护理采用{{清水温和清洁、勤换内衣}}（删日常 3% 硼酸坐浴，防儿童皮肤黏膜吸收毒性）；监测体温与血象。\n④ 严密观察病情与用药：记录 24 h 出入量、每日测体重腹围；评估有效血容量，{{不可见水肿就盲目强利尿}}（警惕 underfill 致低血容量休克与血栓）；观察{{糖皮质激素}}（首选药）疗效与不良反应（向心肥胖、高血压、消化道溃疡、感染等）；若加用环磷酰胺等免疫抑制剂，监测{{白细胞下降、肝损、脱发、出血性膀胱炎、性腺损害}}。\n⑤ 心理支持与长期随访宣教：强调遵医嘱规范减量激素，切忌擅自停药防复发。"
+  },
+  {
+    "id": "fm-m07-04",
+    "chapter": "缺铁性贫血IDA",
+    "tier": 60,
+    "qType": "简答",
+    "question": "简述婴幼儿口服铁剂的用药护理要点及疗效观察顺序。",
+    "answer": "1. 用药护理要点：\n① 首选{{二价铁}}口服，按元素铁 {{4–6 mg/(kg·d)}}（临床指南 3–6 mg/kg/d），从{{小剂量}}开始逐步加量，减少胃肠刺激；\n② 宜在{{两餐之间}}服用（胃肠不耐受可随餐），与{{维生素 C}} 同服促吸收，避免与茶、咖啡、牛奶、蛋类同服；\n③ 液体铁剂使用{{吸管或滴管}}滴于舌后部并及时漱口，防牙齿染黑；\n④ 告知家长大便可变深或发黑，但{{真正的黏稠柏油样便伴腹痛或苍白加重需排查消化道出血}}；\n⑤ 疗程：{{Hb 恢复正常后继续服药约 2 个月}}（或 2–3 个月复查储铁）以补足储存铁。\n\n2. 疗效观察顺序：\n① {{12–24 h}}：烦躁减轻、食欲好转；\n② {{2–3 d}}：{{网织红细胞（Ret）}}最先升高（5–7 d 达峰）；\n③ {{1–2 周}}：{{血红蛋白（Hb）}}开始上升；\n④ {{3–4 周}}无效需查找原因（依从性差、持续失血、吸收障碍或诊断误判）。"
+  },
+  {
+    "id": "fm-m07-05",
+    "chapter": "巨幼贫补全",
+    "tier": 80,
+    "qType": "鉴别简答",
+    "question": "对比营养性缺铁性贫血（IDA）与营养性巨幼红细胞性贫血在病因、血象、临床表现及治疗红线上的核心差异。",
+    "answer": "1. 病因差异：IDA 为{{储存铁缺乏/铁摄入不足}}；巨幼贫为{{维生素 B₁₂ 或叶酸缺乏}}（母缺 B₁₂ 纯母乳儿易缺 B₁₂；未强化羊奶喂养易缺叶酸）。\n2. 血象差异：IDA 为{{小细胞低色素性贫血}}（MCV/MCH/MCHC 降低）；巨幼贫为{{大细胞性贫血}}（MCV 相对年龄升高、大卵圆红细胞、{{中性粒细胞核过分叶}}，重者多系减少）。\n3. 临床表现差异：IDA 常见苍白、乏力、{{异食癖、反甲}}；巨幼贫常见面色蜡黄、舌炎腹泻，且 {{Vit B₁₂ 缺乏突出表现为神经精神症状}}（表情呆滞、发育倒退、震颤、腱反射亢进）。\n4. 检验与治疗红线：IDA 查 {{SF、TS、TIBC}}，予二价元素铁；巨幼贫查血 B₁₂、叶酸及甲基丙二酸（MMA 升高支持 B₁₂ 缺乏），伴神经症状或疑 B₁₂ 缺乏时{{首选 Vit B₁₂（或联用叶酸），严禁单用叶酸}}，以免掩盖血象而加重神经损伤。"
+  },
+  {
+    "id": "fm-m07-06",
+    "chapter": "急性肾炎AGN",
+    "tier": 60,
+    "qType": "简答",
+    "question": "简述急性肾小球肾炎（AGN）起病 2 周内三大严重并发症的临床预警征象及急救处理要点。",
+    "answer": "1. {{严重循环充血}}：\n预警：{{呼吸急促、端坐呼吸、咳嗽咯粉红色泡沫痰}}、两肺湿啰音、心率增快、肝大而硬。\n处理：半卧位、吸氧，{{严格限制水钠}}，首选{{利尿剂（呋塞米）+ 血管扩张剂（硝普钠）}}，不首选强心剂。\n\n2. {{高血压脑病}}：\n预警：血压骤升伴{{剧烈头痛、呕吐、复视或一过性失明}}，重者惊厥、昏迷。\n处理：及时规范降压（闭卷首选{{硝普钠}}，须{{现用现配、全程避光}}、严密监测血压防降压过快致低灌注，临床注：儿童血压按年龄/性别/身高百分位评估，勿死等舒张压 >90 mmHg），配合利尿脱水与镇静止痉。\n\n3. {{急性肾衰竭（ARF）}}：\n预警：持续{{少尿或无尿}}（临床红旗 <0.5 mL/(kg·h) 持续 ≥6 h），伴氮质血症、高钾血症、代谢性酸中毒。\n处理：严格记录 24 h 出入量，维持水电解质及酸碱平衡，防治高钾血症，必要时行{{透析治疗}}。"
+  },
+  {
+    "id": "fm-m07-07",
+    "chapter": "急性肾炎AGN",
+    "tier": 80,
+    "qType": "简答",
+    "question": "简述急性肾小球肾炎（AGN）的少尿/无尿判定标准及急性期饮食管理原则。",
+    "answer": "1. 尿量判定标准：\n① 闭卷传统标准：少尿为婴幼儿 {{<200 mL/24h}}、学龄前 {{<300 mL/24h}}、学龄期 {{<400 mL/24h}}；无尿为 {{<50 mL/24h}}。\n② 临床注：按体重与时间评估，容量充足时持续 ≥6 h 尿量 {{<0.5 mL/(kg·h)}} 为 AKI/PSGN 红旗。\n\n2. 饮食管理原则：\n① 少尿、水肿、高血压期：{{低盐饮食}}，闭卷记食盐 `<1 g/d` 或 {{60 mg/(kg·d)}}（注明按 NaCl 换算约 23.6 mg 元素钠/kg/d，勿与 60 mg 元素钠混淆）；限水按{{不显性失水 + 尿量}}计算。\n② 出现{{氮质血症}}时：适当限制蛋白质，予优质动物蛋白 {{0.5 g/(kg·d)}}。\n③ 尿量增多、水肿消退、血压正常及氮质血症消除后：{{尽快恢复正常饮食与蛋白供给}}，保证儿童生长发育。"
+  },
+  {
+    "id": "fm-m07-08",
+    "chapter": "肾病综合征NS",
+    "tier": 60,
+    "qType": "简答",
+    "question": "比较急性肾小球肾炎（AGN）与肾病综合征（NS）水肿的发生机制、临床特点及护理诊断差异。",
+    "answer": "1. 发生机制：\n① AGN：链球菌感染后免疫炎症致{{肾小球滤过率（GFR）下降}}及肾性水钠潴留、血容量扩张。\n② NS：肾小球滤过屏障受损致{{大量蛋白尿→低蛋白血症}}，同时存在 {{underfill}}（血浆胶体渗透压下降→有效血容量不足→继发水钠潴留）与 {{overfill}}（原发肾性钠潴留）机制。\n\n2. 临床特点与鉴别红线：\n① 传统表现 AGN 多眼睑颜面始、常非凹陷性；NS 水肿常更重、多高度凹陷性，可伴胸腹水与阴囊水肿。\n② 修正要点：{{凹陷与否不可作为两病绝对硬切线}}，须结合尿蛋白定量、血白蛋白、血尿与补体 C3 综合鉴别；NS 部分患儿有效血容量偏低，{{不可见水肿即盲目强利尿}}。\n\n3. 护理诊断「体液过多」相关因素：\n① AGN：{{与肾小球滤过率下降有关}}；\n② NS：{{与低蛋白血症导致的水钠潴留有关}}。"
+  },
+  {
+    "id": "fm-m07-09",
+    "chapter": "造血特点与贫血",
+    "tier": 80,
+    "qType": "简答",
+    "question": "写出儿童贫血的 Hb 非重叠年龄诊断切点（含 WHO 2024 更新）及生理性贫血的特点。",
+    "answer": "1. 贫血 Hb 诊断标准（非重叠分段）：\n① WHO 传统标准：{{6–59 月 <110 g/L}}，{{5–11 岁 <115 g/L}}，{{12–14 岁 <120 g/L}}。\n② WHO 2024 最新调整：{{6–23 月 <105 g/L}}，{{24–59 月 <110 g/L}}，5–11 岁 <115 g/L，12–14 岁 <120 g/L。\n③ 课件低龄参考值（单列不混排）：新生儿 {{<145 g/L}}，1–4 月 {{<90 g/L}}，4–6 月 {{<100 g/L}}。\n\n2. 生理性贫血特点：\n足月儿生后 {{2–3 个月}}出现血红蛋白最低谷（Hb 约 {{100 g/L}}，RBC 约 3.0×10¹²/L），主因自主呼吸后血氧升高致 {{EPO 分泌减少}}、暂时性骨髓造血功能低下，属{{自限性}}，无需补铁治疗（早产儿低谷更早更深，需个体化评估）。"
+  }
+];
+    const QUIZ_ITEMS = [
+  {
+    "id": "qz-m07-ch13-a1-1",
+    "chapter": "造血特点与贫血",
+    "tier": 90,
+    "tag": "第7版学习指导 · ch13 A1-1",
+    "question": "胎儿期肝脏造血的主要时期是",
+    "options": [
+      "胚胎第3~6周",
+      "胚胎第6~22周",
+      "胚胎第4~5个月",
+      "胚胎第6~8个月",
+      "胚胎第8~9个月"
+    ],
+    "answer": 2,
+    "compare": [
+      [
+        "肝脾造血期",
+        "约胚胎 6–8 周开始，胚胎第 4–5 个月达造血高峰"
+      ],
+      [
+        "三阶段顺口溜",
+        "中胚叶（3–12 周）→ 肝脾（4–5 月峰）→ 骨髓（4 月始，生后唯一主场所）"
+      ]
+    ]
+  },
+  {
+    "id": "qz-m07-ch13-a1-2",
+    "chapter": "造血特点与贫血",
+    "tier": 60,
+    "tag": "第7版学习指导 · ch13 A1-2",
+    "question": "引起生理性贫血的主要原因是",
+    "options": [
+      "循环血容量增加较快",
+      "红细胞破坏较多",
+      "促红细胞生成素减低，暂时性骨髓造血功能低下",
+      "未及时添加含铁丰富的辅食",
+      "婴儿体内储存铁不足"
+    ],
+    "answer": 2,
+    "compare": [
+      [
+        "生理性贫血主因",
+        "生后血氧升高 → EPO 减少 → 暂时性骨髓造血低下（2–3 月达最低谷）"
+      ],
+      [
+        "与 IDA 区分",
+        "储铁不足与未加含铁辅食是 6 月–2 岁 IDA 的病因，非生理性贫血主因"
+      ]
+    ]
+  },
+  {
+    "id": "qz-m07-ch13-a1-3",
+    "chapter": "造血特点与贫血",
+    "tier": 80,
+    "tag": "第7版学习指导 · ch13 A1-3",
+    "question": "新生儿，生后 10 h，外周血 WBC 22×10⁹/L，N 65%，L 35%，幼稚粒细胞偶见，该血象的意义为",
+    "options": [
+      "机体有细菌感染",
+      "大致正常",
+      "白血病",
+      "类白血病反应",
+      "骨髓外造血"
+    ],
+    "answer": 1,
+    "compare": [
+      [
+        "生后 6–12 h WBC",
+        "生理性高峰可达 21–28×10⁹/L，中性粒细胞占优，偶见幼稚粒细胞属大致正常"
+      ],
+      [
+        "后续演变",
+        "生后 1 周降至约 12×10⁹/L，4–6 天出现第一次中性粒与淋巴细胞交叉"
+      ]
+    ]
+  },
+  {
+    "id": "qz-m07-ch13-a1-4",
+    "chapter": "缺铁性贫血IDA",
+    "tier": 60,
+    "tag": "第7版学习指导 · ch13 A1-4",
+    "question": "下列食物中，含铁最为丰富的是",
+    "options": [
+      "瘦肉、猪肝",
+      "牛奶、蛋黄",
+      "牛奶、谷类",
+      "蔬菜、水果",
+      "蔬菜、瘦肉"
+    ],
+    "answer": 0,
+    "compare": [
+      [
+        "血红素铁（易吸收）",
+        "瘦肉、动物肝脏、动物血含铁丰富且生物利用度高"
+      ],
+      [
+        "常见误区",
+        "牛奶含铁低且吸收差；蛋黄与菠菜含非血红素铁，受磷酸/草酸干扰吸收率低"
+      ]
+    ]
+  },
+  {
+    "id": "qz-m07-ch13-a1-5",
+    "chapter": "缺铁性贫血IDA",
+    "tier": 60,
+    "tag": "第7版学习指导 · ch13 A1-5",
+    "question": "关于营养性缺铁性贫血铁剂治疗，正确的是",
+    "options": [
+      "铁剂宜空腹服用",
+      "优先使用注射铁剂",
+      "口服铁剂宜选用三价铁盐",
+      "口服铁剂不宜与维生素C同时口服",
+      "铁剂用至血红蛋白正常后2~3个月再停药"
+    ],
+    "answer": 4,
+    "compare": [
+      [
+        "铁剂正确原则",
+        "首选口服二价铁、两餐间服、同服 Vit C、Hb 正常后继服约 2–3 个月补足储存铁"
+      ],
+      [
+        "常见干扰项",
+        "三价铁难吸收；注射铁剂仅用于严重不耐受或吸收障碍者"
+      ]
+    ]
+  },
+  {
+    "id": "qz-m07-ch13-a1-6",
+    "chapter": "缺铁性贫血IDA",
+    "tier": 60,
+    "tag": "第7版学习指导 · ch13 A1-6",
+    "question": "患儿男，1 岁半，诊断：IDA。经铁剂治疗 1 周后，首先出现的有效治疗反应是",
+    "options": [
+      "红细胞总数增加",
+      "血清铁增加",
+      "血清铁饱和度升高",
+      "网织红细胞升高",
+      "红细胞平均容积恢复正常"
+    ],
+    "answer": 3,
+    "compare": [
+      [
+        "实验室最早反应",
+        "服铁 2–3 d 网织红细胞（Ret）开始升高，5–7 d 达高峰"
+      ],
+      [
+        "Hb 恢复时间",
+        "1–2 周后 Hb 才开始上升，3–4 周仍无效须查病因或依从性"
+      ]
+    ]
+  },
+  {
+    "id": "qz-m07-ch13-a1-7",
+    "chapter": "巨幼贫补全",
+    "tier": 60,
+    "tag": "第7版学习指导 · ch13 A1-7",
+    "question": "有明显神经精神症状的营养性巨幼细胞贫血，首选的治疗是",
+    "options": [
+      "叶酸",
+      "铁剂",
+      "维生素B₁₂",
+      "铁剂加维生素C",
+      "叶酸加维生素B₁₂"
+    ],
+    "answer": 2,
+    "compare": [
+      [
+        "Vit B₁₂ 缺乏特征",
+        "突出神经精神退行、表情呆滞、震颤、腱反射亢进，首选维生素 B₁₂"
+      ],
+      [
+        "用药红线",
+        "严禁单独给予叶酸，以免血象暂时好转而掩盖并加重不可逆神经损害"
+      ]
+    ]
+  },
+  {
+    "id": "qz-m07-ch13-a1-11",
+    "chapter": "造血特点与贫血",
+    "tier": 60,
+    "tag": "第7版学习指导 · ch13 A1-11",
+    "question": "患儿男，10 个月，人工喂养未加辅食。面色苍白、精神不振、食欲差 2 个月。肝肋下 3 cm，脾肋下 1 cm，末梢血 Hb 75 g/L，RBC 2.0×10¹²/L，网织红细胞 0.005。肝脾增大的原因最可能是",
+    "options": [
+      "CMV感染",
+      "心力衰竭",
+      "先天性代谢疾病",
+      "髓外造血",
+      "乙型肝炎"
+    ],
+    "answer": 3,
+    "compare": [
+      [
+        "髓外造血触发",
+        "婴幼儿中重度贫血或严重感染时，肝、脾、淋巴结代偿性恢复造血而肿大"
+      ],
+      [
+        "血象佐证",
+        "可伴外周血有核红细胞或幼稚粒细胞，贫血纠正后肝脾回缩"
+      ]
+    ]
+  },
+  {
+    "id": "qz-m07-ch13-a1-12",
+    "chapter": "造血特点与贫血",
+    "tier": 60,
+    "tag": "第7版学习指导 · ch13 A1-12",
+    "question": "患儿，男，8 岁。血常规检查示：Hb 88 g/L，护士告诉家长该患儿的贫血程度是",
+    "options": [
+      "无贫血",
+      "轻度贫血",
+      "中度贫血",
+      "重度贫血",
+      "极重度贫血"
+    ],
+    "answer": 2,
+    "compare": [
+      [
+        "传统闭卷分度",
+        "轻 ≥90 至正常下限、中 60–<90、重 30–<60、极重 <30 g/L → 88 属中度"
+      ],
+      [
+        "WHO 2024 对照",
+        "5–11 岁中度贫血为 80–109 g/L，两套口径在此题结论一致"
+      ]
+    ]
+  },
+  {
+    "id": "qz-m07-ch13-a1-13",
+    "chapter": "造血特点与贫血",
+    "tier": 80,
+    "tag": "第7版学习指导 · ch13 A1-13",
+    "question": "为慢性严重贫血的患儿输血时需要考虑的原则是",
+    "options": [
+      "贫血越重，每次输血量越大，速度也越快",
+      "贫血越重，每次输血量越小，但速度要快",
+      "贫血越重，每次输血量越大，但速度要慢",
+      "贫血越重，每次输血量越小，速度也宜慢",
+      "贫血越重，每次输血量越大，速度不考虑"
+    ],
+    "answer": 3,
+    "compare": [
+      [
+        "少量慢输原则",
+        "慢性重度贫血心肌长期缺氧储备差，快输或大量输易诱发急性左心衰与肺水肿"
+      ],
+      [
+        "输血指征临床注",
+        "须结合血流动力学、严重缺氧症状及 Hb 评估，不单纯因合并轻度感染即输血"
+      ]
+    ]
+  },
+  {
+    "id": "qz-m07-ch13-a1-14",
+    "chapter": "造血特点与贫血",
+    "tier": 80,
+    "tag": "第7版学习指导 · ch13 A1-14",
+    "question": "42 d 婴儿，35 周早产，出生体重 2.5 kg，人工喂养。目前体重 3.5 kg，口唇稍苍白，心、肺未见异常，肝肋下 2 cm，脾肋下刚及。Hb 90 g/L，RBC 2.8×10¹²/L，WBC 7×10⁹/L，N 0.35，L 0.65，PLT 150×10⁹/L，网织红细胞 0.005。最可能的诊断为",
+    "options": [
+      "先天性纯红细胞再生障碍性贫血",
+      "营养性混合性贫血",
+      "营养性缺铁性贫血",
+      "生理性贫血",
+      "溶血性贫血"
+    ],
+    "answer": 3,
+    "compare": [
+      [
+        "早产儿生理低谷",
+        "早产儿生理性贫血出现早（生后 4–8 周）、Hb 低谷比足月儿更低，一般状态良好"
+      ],
+      [
+        "临床注",
+        "早产儿仍需按 2025 指南评估储铁与喂养耐受，适时给予个体化预防性补铁"
+      ]
+    ]
+  },
+  {
+    "id": "qz-m07-ch13-a3-1",
+    "chapter": "缺铁性贫血IDA",
+    "tier": 60,
+    "tag": "第7版学习指导 · ch13 A3-1",
+    "question": "【共用题干】患儿，男，11 个月，生后人工喂养，时有腹泻，两月来加少量粥和菜汤，近 3 个月来面色苍白明显，伴厌食，欠活泼。体检：心肺正常，肝肋下 2 cm，Hb 80 g/L，RBC 3.2×10¹²/L，红细胞大小不等，以小细胞为多，中央淡染区扩大。\n该患儿属于",
+    "options": [
+      "正常",
+      "轻度贫血",
+      "中度贫血",
+      "重度贫血",
+      "极重度贫血"
+    ],
+    "answer": 2,
+    "compare": [
+      [
+        "传统分度判定",
+        "Hb 80 g/L 落于 60–<90 g/L 区间 → 中度贫血"
+      ],
+      [
+        "WHO 2024 对照",
+        "6–23 月中度贫血为 70–94 g/L，亦为中度贫血"
+      ]
+    ]
+  },
+  {
+    "id": "qz-m07-ch13-a3-2",
+    "chapter": "缺铁性贫血IDA",
+    "tier": 60,
+    "tag": "第7版学习指导 · ch13 A3-2",
+    "question": "【共用题干：11 个月男婴，人工喂养+腹泻，仅加少量粥菜汤，Hb 80 g/L，小细胞为主，中央淡染区扩大】\n该患儿最可能的诊断是",
+    "options": [
+      "营养性缺铁性贫血",
+      "营养性巨幼细胞贫血",
+      "再生障碍性贫血",
+      "海洋性贫血",
+      "生理性贫血"
+    ],
+    "answer": 0,
+    "compare": [
+      [
+        "IDA 典型三要素",
+        "6 月–2 岁高发期 + 未加富铁辅食/腹泻 + 小细胞低色素（中央淡染区扩大）"
+      ],
+      [
+        "巨幼贫排除",
+        "巨幼贫呈大细胞性贫血，无中央淡染区扩大"
+      ]
+    ]
+  },
+  {
+    "id": "qz-m07-ch13-a3-3",
+    "chapter": "缺铁性贫血IDA",
+    "tier": 80,
+    "tag": "第7版学习指导 · ch13 A3-3",
+    "question": "【共用题干：11 个月男婴，疑诊营养性缺铁性贫血】\n为进一步明确诊断，应首选的检查是",
+    "options": [
+      "测血小板计数、白细胞计数及分类",
+      "骨髓穿刺",
+      "红细胞脆性试验",
+      "测血清铁、总铁结合力",
+      "测维生素B₁₂、叶酸的浓度"
+    ],
+    "answer": 3,
+    "compare": [
+      [
+        "铁代谢核心指标",
+        "IDA 表现为 SF↓、SI↓、TIBC↑、TS <15%，无创优先于骨穿"
+      ],
+      [
+        "临床注",
+        "SF 是最早下降的储铁指标，合并感染/炎症时需结合 CRP 解读"
+      ]
+    ]
+  },
+  {
+    "id": "qz-m07-ch13-a3-4",
+    "chapter": "巨幼贫补全",
+    "tier": 60,
+    "tag": "第7版学习指导 · ch13 A3-4",
+    "question": "【共用题干】患儿，男，1 岁，母乳喂养，未加辅食，家长 2 个月前发现患儿活动少，不哭、不笑，面色蜡黄，表情呆滞，手及下肢颤抖。检查发现肝、脾增大，血 RBC 1×10¹²/L，Hb 65 g/L，血清铁、叶酸正常，血清维生素 B₁₂ 降低。\n对该患儿处理正确的是",
+    "options": [
+      "口服铁剂治疗",
+      "添加山楂、鸡内金",
+      "避免服用维生素C",
+      "用维生素B₁₂治疗",
+      "用维生素C和叶酸治疗"
+    ],
+    "answer": 3,
+    "compare": [
+      [
+        "对因治疗",
+        "血清 Vit B₁₂ 降低且有明显表情呆滞、肢体颤抖，立即补充维生素 B₁₂"
+      ],
+      [
+        "E 选项陷阱",
+        "叶酸正常却用叶酸替代 B₁₂ 会延误神经系统恢复，属典型致命坑"
+      ]
+    ]
+  },
+  {
+    "id": "qz-m07-ch13-a3-5",
+    "chapter": "巨幼贫补全",
+    "tier": 60,
+    "tag": "第7版学习指导 · ch13 A3-5",
+    "question": "【共用题干：1 岁男婴，纯母乳未加辅食，维生素 B₁₂ 缺乏性巨幼细胞贫血】\n预防该疾病应强调",
+    "options": [
+      "预防感染",
+      "多晒太阳",
+      "加强锻炼",
+      "促进小儿食欲",
+      "按时添加辅食"
+    ],
+    "answer": 4,
+    "compare": [
+      [
+        "一级预防核心",
+        "乳母均衡营养 + 婴儿满 6 月龄起按时添加富铁及动物性辅食（肉泥、蛋类等）"
+      ],
+      [
+        "同步预防",
+        "及时添加辅食同时预防 IDA 与营养性巨幼细胞贫血"
+      ]
+    ]
+  },
+  {
+    "id": "qz-m07-ch12-a1-1",
+    "chapter": "急性肾炎AGN",
+    "tier": 60,
+    "tag": "第7版学习指导 · ch12 A1-1",
+    "question": "儿童期无尿是指 24 h 尿量低于",
+    "options": [
+      "30 mL",
+      "50 mL",
+      "80 mL",
+      "100 mL",
+      "150 mL"
+    ],
+    "answer": 1,
+    "compare": [
+      [
+        "闭卷绝对值",
+        "少尿：婴幼 <200、学龄前 <300、学龄 <400 mL/24h；无尿 <50 mL/24h"
+      ],
+      [
+        "临床注",
+        "临床常按体重评估：持续 ≥6 h 尿量 <0.5 mL/(kg·h) 提示 AKI/少尿红旗"
+      ]
+    ]
+  },
+  {
+    "id": "qz-m07-ch12-a1-2",
+    "chapter": "急性肾炎AGN",
+    "tier": 90,
+    "tag": "第7版学习指导 · ch12 A1-2",
+    "question": "儿童尿渗透压接近成人水平的年龄是",
+    "options": [
+      "1岁以后",
+      "1.5岁以后",
+      "2岁以后",
+      "2.5岁以后",
+      "3岁以后"
+    ],
+    "answer": 0,
+    "compare": [
+      [
+        "肾小管浓缩功能",
+        "新生儿浓缩功能差，1 岁以后尿渗透压可接近成人水平"
+      ],
+      [
+        "解剖记忆点",
+        "2 岁以内肾脏位置较低、腹部易触及；女婴尿道短易上行感染"
+      ]
+    ]
+  },
+  {
+    "id": "qz-m07-ch12-a1-3",
+    "chapter": "急性肾炎AGN",
+    "tier": 60,
+    "tag": "第7版学习指导 · ch12 A1-3",
+    "question": "急性肾小球肾炎患儿应限制钠盐摄入的情况是",
+    "options": [
+      "少尿水肿时",
+      "出现氮质血症",
+      "出现贫血时",
+      "出现血尿时",
+      "尿检中有颗粒或红细胞管型"
+    ],
+    "answer": 0,
+    "compare": [
+      [
+        "限盐指征",
+        "少尿、水肿、高血压期限盐（闭卷记食盐 <1 g/d 或 60 mg NaCl/(kg·d)）"
+      ],
+      [
+        "限蛋白指征",
+        "仅在出现氮质血症时暂限蛋白 0.5 g/(kg·d)，单纯血尿无需限盐"
+      ]
+    ]
+  },
+  {
+    "id": "qz-m07-ch12-a1-4",
+    "chapter": "急性肾炎AGN",
+    "tier": 60,
+    "tag": "第7版学习指导 · ch12 A1-4",
+    "question": "与急性肾小球肾炎发病相关性最大的是",
+    "options": [
+      "金葡菌",
+      "大肠埃希菌",
+      "链球菌",
+      "肺炎双球菌",
+      "流感嗜血杆菌"
+    ],
+    "answer": 2,
+    "compare": [
+      [
+        "最常见前驱菌",
+        "A 组 β 溶血性链球菌（咽炎或皮肤脓疱疮）诱发免疫复合物损伤"
+      ],
+      [
+        "大肠埃希菌区分",
+        "大肠埃希菌是泌尿道感染（非 AGN）的主要致病菌"
+      ]
+    ]
+  },
+  {
+    "id": "qz-m07-ch12-a1-5",
+    "chapter": "急性肾炎AGN",
+    "tier": 60,
+    "tag": "第7版学习指导 · ch12 A1-5",
+    "question": "急性肾小球肾炎出现严重循环充血治疗首选",
+    "options": [
+      "腹膜透析",
+      "血液透析",
+      "利尿剂和血管扩张剂",
+      "脱水剂和强心剂",
+      "利尿剂和强心剂"
+    ],
+    "answer": 2,
+    "compare": [
+      [
+        "病理机制决定选药",
+        "AGN 循环充血系水钠潴留血容量剧增所致，非心肌泵功能原发衰竭"
+      ],
+      [
+        "首选方案",
+        "严格限水钠 + 利尿剂（呋塞米）+ 血管扩张剂（硝普钠），不首选强心剂"
+      ]
+    ]
+  },
+  {
+    "id": "qz-m07-ch12-a1-6",
+    "chapter": "急性肾炎AGN",
+    "tier": 60,
+    "tag": "第7版学习指导 · ch12 A1-6",
+    "question": "急性肾小球肾炎发病时间多为前驱感染后",
+    "options": [
+      "1~3h",
+      "1~3d",
+      "1~3周",
+      "1~3个月",
+      "半年"
+    ],
+    "answer": 2,
+    "compare": [
+      [
+        "免疫潜伏期",
+        "多在链球菌前驱感染后 1–3 周发病（咽炎常 1–2 周，皮肤感染可 2–6 周）"
+      ],
+      [
+        "鉴别提示",
+        "感染后 1–3 天即血尿需警惕 IgA 肾病，而非典型 PSGN"
+      ]
+    ]
+  },
+  {
+    "id": "qz-m07-ch12-a1-7",
+    "chapter": "急性肾炎AGN",
+    "tier": 60,
+    "tag": "第7版学习指导 · ch12 A1-7",
+    "question": "急性肾小球肾炎患儿水肿最先出现的部位是",
+    "options": [
+      "眼睑",
+      "面部",
+      "腰部",
+      "胫骨前",
+      "踝部"
+    ],
+    "answer": 0,
+    "compare": [
+      [
+        "肾源性水肿规律",
+        "晨起最先见于组织疏松的眼睑及颜面部，自上而下波及躯干与四肢"
+      ],
+      [
+        "心源性水肿对比",
+        "心源性水肿多先见于身体低垂部位（踝部、胫骨前或骶尾部）"
+      ]
+    ]
+  },
+  {
+    "id": "qz-m07-ch12-a1-8",
+    "chapter": "急性肾炎AGN",
+    "tier": 60,
+    "tag": "第7版学习指导 · ch12 A1-8",
+    "question": "急性肾小球肾炎最常见的初起症状是",
+    "options": [
+      "高血压",
+      "少尿",
+      "水肿",
+      "蛋白尿",
+      "贫血"
+    ],
+    "answer": 2,
+    "compare": [
+      [
+        "初起症状顺位",
+        "约 70% 患儿以眼睑水肿为最常见初起症状，50%–70% 伴肉眼血尿"
+      ],
+      [
+        "四大典型主征",
+        "水肿、血尿、少尿、高血压"
+      ]
+    ]
+  },
+  {
+    "id": "qz-m07-ch12-a1-9",
+    "chapter": "肾病综合征NS",
+    "tier": 60,
+    "tag": "第7版学习指导 · ch12 A1-9",
+    "question": "肾病综合征最根本的病理生理改变是",
+    "options": [
+      "低蛋白血症",
+      "低血容量",
+      "水肿",
+      "大量蛋白尿",
+      "高胆固醇血症"
+    ],
+    "answer": 3,
+    "compare": [
+      [
+        "因果链起点",
+        "基底膜通透性增高 → 大量蛋白尿（最根本改变）→ 低蛋白血症 → 水肿与高脂血症"
+      ],
+      [
+        "诊断必备双条件",
+        "大量蛋白尿 + 低蛋白血症（国内 <25 g/L；KDIGO 2025 <30 g/L）"
+      ]
+    ]
+  },
+  {
+    "id": "qz-m07-ch12-a1-10",
+    "chapter": "肾病综合征NS",
+    "tier": 60,
+    "tag": "第7版学习指导 · ch12 A1-10",
+    "question": "肾病综合征患儿易合并感染的主要原因是",
+    "options": [
+      "长期使用利尿剂",
+      "长期使用激素",
+      "低盐饮食",
+      "限制饮水",
+      "活动量增多"
+    ],
+    "answer": 1,
+    "compare": [
+      [
+        "闭卷核心原因",
+        "长期使用糖皮质激素（及免疫抑制剂）导致免疫功能下降"
+      ],
+      [
+        "临床注补充",
+        "尿中大量丢失免疫球蛋白及补体因子、皮肤水肿屏障受损亦显著增加感染风险"
+      ]
+    ]
+  },
+  {
+    "id": "qz-m07-ch12-a1-11",
+    "chapter": "急性肾炎AGN",
+    "tier": 60,
+    "tag": "第7版学习指导 · ch12 A1-11",
+    "question": "患儿，男，7 岁，因眼睑水肿、肉眼血尿 4 d 伴头痛以急性肾小球肾炎收住入院，现已住院 2 周，家长询问该患儿何时可以上学，正确的回答是",
+    "options": [
+      "尿沉渣检查正常",
+      "肉眼血尿消失",
+      "血沉正常",
+      "病后1~2个月",
+      "水肿消退、血压降至正常"
+    ],
+    "answer": 2,
+    "compare": [
+      [
+        "四阶段精准对应",
+        "三症消失→下床；血沉（ESR）正常→上学免体育；Addis 正常→正常活动"
+      ],
+      [
+        "临床注",
+        "现代临床按水肿、血压、肾功能与活动耐受度个体化复学，不单凭 ESR 机械卡控"
+      ]
+    ]
+  },
+  {
+    "id": "qz-m07-ch12-a1-12",
+    "chapter": "急性肾炎AGN",
+    "tier": 60,
+    "tag": "第7版学习指导 · ch12 A1-12",
+    "question": "9 岁男孩，因眼睑水肿并少尿 3 d，血尿 2 d 收住入院，该患儿目前饮食应为",
+    "options": [
+      "禁止饮食",
+      "无盐饮食",
+      "低盐饮食",
+      "低脂饮食",
+      "低蛋白饮食"
+    ],
+    "answer": 2,
+    "compare": [
+      [
+        "水肿少尿期饮食",
+        "予低盐饮食（食盐 <1 g/d 或 60 mg NaCl/(kg·d)），不要求绝对无盐"
+      ],
+      [
+        "低蛋白陷阱",
+        "未提示氮质血症（BUN/Cr 升高）时无需常规低蛋白饮食"
+      ]
+    ]
+  },
+  {
+    "id": "qz-m07-ch12-a3-1",
+    "chapter": "急性肾炎AGN",
+    "tier": 60,
+    "tag": "第7版学习指导 · ch12 A3-1",
+    "question": "【共用题干】患儿，女，8 岁，眼睑水肿伴尿少 4 d，近 2 d 尿呈浓茶色，无尿频尿急尿痛。3 周前曾患上呼吸道感染。BP 150/100 mmHg，双眼睑颜面水肿，双足背轻度非凹陷性水肿。尿蛋白 ++，镜下见大量红细胞和红细胞管型，ASO 升高，C3 下降。\n该患儿可能的临床诊断是",
+    "options": [
+      "先天性肾病",
+      "单纯性肾病",
+      "肾炎性肾病",
+      "急性肾小球肾炎",
+      "泌尿系感染"
+    ],
+    "answer": 3,
+    "compare": [
+      [
+        "AGN 五联题眼",
+        "1–3 周前链球菌史 + 水肿/少尿/浓茶尿/高血压 + 红细胞管型 + ASO↑ + C3↓"
+      ],
+      [
+        "与肾炎性肾病区分",
+        "本例无大量蛋白尿及低白蛋白血症，核心为急性肾炎综合征"
+      ]
+    ]
+  },
+  {
+    "id": "qz-m07-ch12-a3-2",
+    "chapter": "急性肾炎AGN",
+    "tier": 60,
+    "tag": "第7版学习指导 · ch12 A3-2",
+    "question": "【共用题干：8 岁女童，起病 4 d，典型急性肾小球肾炎，BP 150/100 mmHg】\n目前重要的护理措施是",
+    "options": [
+      "绝对卧床休息",
+      "限制水的入量",
+      "快速利尿",
+      "应用降压药",
+      "计24h出入量"
+    ],
+    "answer": 0,
+    "compare": [
+      [
+        "急性期 2 周内首位护理",
+        "卧床休息可减轻心血管及代谢负荷，预防严重循环充血与高血压脑病"
+      ],
+      [
+        "机制修正",
+        "卧床重在降负荷控症状，删去「卧床必增心排量/GFR」的旧错误推导"
+      ]
+    ]
+  },
+  {
+    "id": "qz-m07-ch12-a3-3",
+    "chapter": "急性肾炎AGN",
+    "tier": 60,
+    "tag": "第7版学习指导 · ch12 A3-3",
+    "question": "【共用题干：8 岁女童，AGN，BP 150/100 mmHg】\n入院第 2 d 患儿出现剧烈头痛呕吐，视物模糊，该患儿可能发生了",
+    "options": [
+      "急性呼吸衰竭",
+      "急性酸中毒",
+      "严重循环充血",
+      "急性肾功能衰竭",
+      "高血压脑病"
+    ],
+    "answer": 4,
+    "compare": [
+      [
+        "高血压脑病题眼",
+        "血压明显升高 + 剧烈头痛、呕吐、视物模糊/复视/一过性失明 → 惊厥昏迷"
+      ],
+      [
+        "严重循环充血区分",
+        "循环充血以气促、端坐呼吸、肺湿啰音、粉红泡沫痰为核心"
+      ]
+    ]
+  },
+  {
+    "id": "qz-m07-ch12-a3-4",
+    "chapter": "急性肾炎AGN",
+    "tier": 60,
+    "tag": "第7版学习指导 · ch12 A3-4",
+    "question": "【共用题干：8 岁女童，AGN 并发高血压脑病】\n此时应首选的治疗药物是",
+    "options": [
+      "利血平",
+      "尼群地平",
+      "氯化钙",
+      "激素",
+      "硝普钠"
+    ],
+    "answer": 4,
+    "compare": [
+      [
+        "硝普钠护理红线",
+        "现用现配、全程避光、严格控速（闭卷 ≤8 μg/(kg·min)）、连续测压"
+      ],
+      [
+        "临床注",
+        "须在 ICU 严密监护下避免降压过快致脑低灌注，肾衰时警惕氰化物/硫氰酸盐毒性"
+      ]
+    ]
+  },
+  {
+    "id": "qz-m07-ch12-a3-5",
+    "chapter": "急性肾炎AGN",
+    "tier": 60,
+    "tag": "第7版学习指导 · ch12 A3-5",
+    "question": "【共用题干】6 岁男孩，2 周前患扁桃体炎。近 2 d 出现眼睑水肿，尿少，尿呈浓茶色，血压 150/110 mmHg。尿常规：蛋白（++），大量红细胞。ASO 增高，C3 减少。\n该患儿最可能的临床诊断是",
+    "options": [
+      "急性肾小球肾炎",
+      "急进性肾炎",
+      "肾炎型肾病",
+      "慢性肾炎",
+      "泌尿性感染"
+    ],
+    "answer": 0,
+    "compare": [
+      [
+        "典型 PSGN",
+        "扁桃体炎后 2 周发病 + 水肿/少尿/血尿/高血压 + ASO↑ + C3↓"
+      ],
+      [
+        "预后与随访",
+        "多数自限、C3 多于 6–8 周恢复；持续低 C3 或肾功能恶化须进一步鉴别"
+      ]
+    ]
+  },
+  {
+    "id": "qz-m07-ch12-a3-6",
+    "chapter": "急性肾炎AGN",
+    "tier": 80,
+    "tag": "第7版学习指导 · ch12 A3-6",
+    "question": "【共用题干：6 岁男孩，急性肾小球肾炎，尿呈浓茶色】\n该患儿尿液呈浓茶色的原因是",
+    "options": [
+      "血尿并呈酸性",
+      "血尿并呈弱碱性",
+      "尿中含管型",
+      "饮水量过少",
+      "尿中含蛋白"
+    ],
+    "answer": 0,
+    "compare": [
+      [
+        "尿色与 pH 关系",
+        "酸性尿中红细胞溶解形成酸化血红蛋白 → 茶褐色/浓茶色/烟蒂水样"
+      ],
+      [
+        "中性/弱碱性尿",
+        "红细胞形态相对完整 → 呈洗肉水样肉眼血尿"
+      ]
+    ]
+  },
+  {
+    "id": "qz-m07-ch12-a3-7",
+    "chapter": "急性肾炎AGN",
+    "tier": 60,
+    "tag": "第7版学习指导 · ch12 A3-7",
+    "question": "【共用题干：6 岁男孩，急性肾小球肾炎】\n患儿尿液转为淡黄色时（伴水肿消退、血压正常）可以",
+    "options": [
+      "停测血压",
+      "停止用药",
+      "室内轻微活动",
+      "带药出院",
+      "恢复正常活动"
+    ],
+    "answer": 2,
+    "compare": [
+      [
+        "阶段 2 节点",
+        "肉眼血尿消失（尿转淡黄）+ 水肿消退 + 血压正常 → 下床室内轻微活动"
+      ],
+      [
+        "阶段 3/4 节点",
+        "ESR 正常才可上学免体育；Addis 计数正常才恢复正常体育活动"
+      ]
+    ]
+  },
+  {
+    "id": "qz-m07-ch12-a3-8",
+    "chapter": "急性肾炎AGN",
+    "tier": 60,
+    "tag": "第7版学习指导 · ch12 A3-8",
+    "question": "【共用题干：6 岁男孩，AGN 急性期，BP 150/110 mmHg】\n患儿目前最主要的护理措施是",
+    "options": [
+      "饮食护理",
+      "休息",
+      "输氧",
+      "保持安静",
+      "健康教育"
+    ],
+    "answer": 1,
+    "compare": [
+      [
+        "急性期首位措施",
+        "起病 2 周内卧床休息是预防循环充血、高血压脑病的核心护理措施"
+      ],
+      [
+        "配套观察",
+        "同步监测血压、心率呼吸、24 h 出入量与尿色变化"
+      ]
+    ]
+  },
+  {
+    "id": "qz-m07-trap-01",
+    "chapter": "肾病综合征NS",
+    "tier": 60,
+    "tag": "指南定量 · 双口径核验",
+    "question": "依据中国儿科学会 2016 指南，诊断儿童肾病综合征的必备定量标准是",
+    "options": [
+      "24h尿蛋白≥25 mg/kg，血清白蛋白<35 g/L",
+      "24h尿蛋白≥50 mg/kg，血清白蛋白<25 g/L",
+      "24h尿蛋白≥30 mg/kg，血清白蛋白<30 g/L",
+      "总胆固醇>5.7 mmol/L，伴明显凹陷性水肿",
+      "尿蛋白++，伴血清补体C3显著下降"
+    ],
+    "answer": 1,
+    "compare": [
+      [
+        "国内 2016 必备标准",
+        "24 h 尿蛋白 ≥50 mg/kg（或 UPCR ≥2.0 mg/mg）且白蛋白 <25 g/L"
+      ],
+      [
+        "KDIGO 2025 对照",
+        "uPCR ≥200 mg/mmol（或 ≥1000 mg/m²/d）且白蛋白 <30 g/L（勿混淆 25 与 30）"
+      ]
+    ]
+  },
+  {
+    "id": "qz-m07-trap-02",
+    "chapter": "肾病综合征NS",
+    "tier": 60,
+    "tag": "安全红线 · A类修正",
+    "question": "关于肾病综合征患儿预防感染与水肿护理的做法，符合现代临床安全规范的是",
+    "options": [
+      "每日使用3%硼酸溶液坐浴1~2次以预防尿路感染",
+      "只要出现明显凹陷性水肿，立即常规大剂量强效利尿",
+      "清水温和清洁会阴、勤换内衣，严重水肿时尽量避免肌内注射",
+      "所有肾病综合征患儿均须长期绝对卧床并严格禁水",
+      "水肿呈非凹陷性即可完全排除肾病综合征"
+    ],
+    "answer": 2,
+    "compare": [
+      [
+        "会阴与防感染红线",
+        "删除日常 3% 硼酸坐浴（防皮肤黏膜吸收毒性），改清水温和清洁、避肌注"
+      ],
+      [
+        "利尿与鉴别红线",
+        "NS 有 underfill 低血容量风险，严禁盲目强利尿；凹陷与否非 AGN/NS 硬切线"
+      ]
+    ]
+  },
+  {
+    "id": "qz-m07-trap-03",
+    "chapter": "缺铁性贫血IDA",
+    "tier": 60,
+    "tag": "安全红线 · A类修正",
+    "question": "关于预防婴幼儿缺铁性贫血及口服铁剂指导，以下表述正确的是",
+    "options": [
+      "6月龄婴儿可用煮沸后的普通鲜牛奶替代母乳作为主要饮品",
+      "WHO 2024将6~23月龄贫血诊断切点更新为Hb<105 g/L",
+      "服铁期间只要大便发黑或呈黏稠柏油样便，均属绝对正常无需评估",
+      "纯母乳喂养满4个月即可完全满足婴儿至1岁的全部铁需求",
+      "铁剂应与浓茶、牛奶同服以减少胃肠道刺激"
+    ],
+    "answer": 1,
+    "compare": [
+      [
+        "预防与 Hb 新切点",
+        "6 月前纯母乳、6 月起加富铁辅食、<12 月不以鲜牛奶为主饮；WHO 2024 6–23 月 <105 g/L"
+      ],
+      [
+        "黑便安全鉴别",
+        "铁剂可使大便发黑，但黏稠柏油样便伴腹痛或苍白加重须排查消化道出血"
+      ]
+    ]
+  },
+  {
+    "id": "qz-m07-multi-01",
+    "chapter": "缺铁性贫血IDA",
+    "tier": 60,
+    "tag": "高频多选 · 铁剂护理",
+    "question": "【多选题】关于婴幼儿营养性缺铁性贫血口服铁剂的护理指导，正确的有",
+    "options": [
+      "首选二价铁剂，从小剂量开始，宜两餐间服用",
+      "可与维生素C同服以促进铁的吸收",
+      "液体铁剂宜用吸管或滴管服用，服后漱口防牙齿染黑",
+      "血红蛋白恢复正常后即应立即停药以防铁中毒",
+      "告知大便可能变深发黑，但真柏油样便伴腹痛或苍白加重须及时就诊"
+    ],
+    "answer": [
+      0,
+      1,
+      2,
+      4
+    ],
+    "compare": [
+      [
+        "停药红线（D 错）",
+        "Hb 恢复正常后须继续服药约 2 个月（或 2–3 个月）以补足体内储存铁"
+      ],
+      [
+        "黑便鉴别（E 对）",
+        "区分普通铁剂深黑便与消化道出血所致的黏稠柏油样便"
+      ]
+    ]
+  },
+  {
+    "id": "qz-m07-multi-02",
+    "chapter": "造血特点与贫血",
+    "tier": 80,
+    "tag": "高频多选 · 贫血切点与分型",
+    "question": "【多选题】关于儿童贫血诊断标准与营养性贫血鉴别的叙述，正确的有",
+    "options": [
+      "WHO传统非重叠切点为：6~59月<110 g/L、5~11岁<115 g/L、12~14岁<120 g/L",
+      "营养性缺铁性贫血呈小细胞低色素性贫血，血清铁蛋白最早下降",
+      "维生素B₁₂缺乏性巨幼贫常伴发育倒退、震颤等明显神经精神症状",
+      "对维生素B₁₂缺乏的巨幼贫患儿可单独大剂量口服叶酸替代治疗",
+      "婴幼儿严重贫血时肝脾肿大及外周血见幼稚细胞提示髓外造血"
+    ],
+    "answer": [
+      0,
+      1,
+      2,
+      4
+    ],
+    "compare": [
+      [
+        "D 项致命陷阱",
+        "单独给叶酸可掩盖血象而加重 B₁₂ 缺乏导致的不可逆神经系统损伤"
+      ],
+      [
+        "WHO 2024 补充",
+        "WHO 2024 将 6–23 月贫血切点调整为 <105 g/L，24–59 月仍为 <110 g/L"
+      ]
+    ]
+  },
+  {
+    "id": "qz-m07-multi-03",
+    "chapter": "急性肾炎AGN",
+    "tier": 60,
+    "tag": "高频多选 · AGN并发症与用药",
+    "question": "【多选题】关于急性肾小球肾炎（AGN）起病 2 周内严重并发症及处理的叙述，正确的有",
+    "options": [
+      "严重循环充血首选严格限水钠、利尿剂及血管扩张剂，不首选强心剂",
+      "高血压脑病可表现为剧烈头痛、呕吐、复视或一过性失明、惊厥",
+      "使用硝普钠静滴时须现用现配、全程避光并严密监测血压",
+      "儿童急性肾炎只有舒张压超过90 mmHg时才需要评估降压治疗",
+      "容量足够情况下持续≥6h尿量<0.5 mL/(kg·h)为急性肾损伤红旗征象"
+    ],
+    "answer": [
+      0,
+      1,
+      2,
+      4
+    ],
+    "compare": [
+      [
+        "D 项 A 类红线",
+        "儿童血压按年龄、性别、身高百分位及靶器官损害评估，不可死等舒张压 >90 mmHg"
+      ],
+      [
+        "三大并发症",
+        "严重循环充血、高血压脑病、急性肾衰竭（均高发于起病 2 周内）"
+      ]
+    ]
+  },
+  {
+    "id": "qz-m07-multi-04",
+    "chapter": "肾病综合征NS",
+    "tier": 60,
+    "tag": "高频多选 · NS特征与分型",
+    "question": "【多选题】关于儿童肾病综合征（NS）临床特征、分型及并发症的叙述，正确的有",
+    "options": [
+      "大量蛋白尿和低蛋白血症是诊断肾病综合征的必备条件",
+      "肾炎性肾病除四大特征外，可伴明显血尿、持续高血压、低补体或氮质血症",
+      "感染是肾病综合征最常见的并发症，也是导致复发和死亡的重要原因",
+      "肾病综合征水肿同时涉及underfill与overfill机制，不可见水肿即盲目强利尿",
+      "单纯性肾病首选治疗药物为环磷酰胺等细胞毒免疫抑制剂"
+    ],
+    "answer": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "compare": [
+      [
+        "首选药物（E 错）",
+        "糖皮质激素是首选药物；免疫抑制剂用于激素耐药、依赖或频复发病例"
+      ],
+      [
+        "安全警讯",
+        "严重水肿需先评估有效血容量再决定利尿，防低血容量休克与血栓形成"
+      ]
+    ]
+  },
+  {
+    "id": "qz-m07-multi-05",
+    "chapter": "肾病综合征NS",
+    "tier": 80,
+    "tag": "高频多选 · NS护理与用药观察",
+    "question": "【多选题】对接受糖皮质激素及免疫抑制剂治疗的肾病综合征患儿实施护理时，正确的有",
+    "options": [
+      "严重水肿和高血压期应卧床休息，缓解后鼓励适度活动以防血栓",
+      "长期应用环磷酰胺期间应重点监测白细胞计数、肝功能及出血性膀胱炎",
+      "严重水肿患儿应尽量避免肌内注射，做好皮肤清洁保护",
+      "中重度水肿期应限制食盐摄入，激素期食欲亢进时适当控制总食量",
+      "尿蛋白一旦转阴即可由家长自行立即停用糖皮质激素"
+    ],
+    "answer": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "compare": [
+      [
+        "E 项致命坑",
+        "糖皮质激素须严格遵医嘱足疗程缓慢减量，骤停易诱发肾病复发或肾上腺危象"
+      ],
+      [
+        "感染防护",
+        "清水温和清洁会阴、保护性隔离、避免去人群密集场所（不用 3% 硼酸坐浴）"
+      ]
+    ]
+  },
+  {
+    "id": "qz-m07-multi-06",
+    "chapter": "急性肾炎AGN",
+    "tier": 80,
+    "tag": "高频多选 · AGN vs NS鉴别",
+    "question": "【多选题】比较急性肾小球肾炎（AGN）与单纯性肾病综合征（NS），下列说法正确的有",
+    "options": [
+      "AGN「体液过多」护理诊断相关因素为「与肾小球滤过率下降有关」",
+      "NS「体液过多」护理诊断相关因素为「与低蛋白血症导致的水钠潴留有关」",
+      "典型链球菌感染后AGN血清补体C3早期下降，多在6~8周恢复正常",
+      "单纯性肾病综合征血清补体C3通常正常",
+      "肉眼血尿的诊断定义为尿沉渣镜检红细胞固定超过50个/HP"
+    ],
+    "answer": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "compare": [
+      [
+        "E 项 A 类修正",
+        "肉眼血尿指肉眼见尿色改变且镜检证实有红细胞，不按固定 >50/HP 定义"
+      ],
+      [
+        "C3 鉴别价值",
+        "PSGN 早期 C3 暂降 6–8 周恢复；单纯性 NS 补体正常；持续低 C3 需查他病"
+      ]
+    ]
+  },
+  {
+    "id": "qz-m07-en-01",
+    "chapter": "缺铁性贫血IDA",
+    "tier": 60,
+    "tag": "英文单选 · 21级真题风向",
+    "question": "Which of the following co-administered agents best enhances the gastrointestinal absorption of oral ferrous iron in a child with iron deficiency anemia (IDA)?",
+    "options": [
+      "Cow's milk",
+      "Vitamin C (ascorbic acid)",
+      "Strong tea",
+      "Egg yolk",
+      "Calcium carbonate"
+    ],
+    "answer": 1,
+    "compare": [
+      [
+        "Promote absorption",
+        "Vitamin C reduces Fe³⁺ to Fe²⁺ and enhances oral iron absorption (★21 级真题)"
+      ],
+      [
+        "Inhibit absorption",
+        "Milk, tea, coffee, phytates, and egg yolk reduce non-heme iron absorption"
+      ]
+    ]
+  },
+  {
+    "id": "qz-m07-en-02",
+    "chapter": "急性肾炎AGN",
+    "tier": 60,
+    "tag": "英文单选 · 23级真题风向",
+    "question": "In the traditional textbook schedule for a child with acute glomerulonephritis (AGN), when is the child generally allowed to resume school attendance (while still avoiding strenuous sports)?",
+    "options": [
+      "Immediately after 3 days of bed rest",
+      "As soon as gross hematuria resolves, regardless of blood pressure",
+      "When clinical symptoms resolve and erythrocyte sedimentation rate (ESR) returns to normal",
+      "Only after serum ASO titer becomes completely negative",
+      "Only after 12 months of complete bed rest"
+    ],
+    "answer": 2,
+    "compare": [
+      [
+        "Traditional 4 stages",
+        "2w bed rest → edema/BP/gross hematuria resolved: light ambulation → ESR normal: school (no sports) → Addis normal: full activity"
+      ],
+      [
+        "Clinical note",
+        "Modern care individualizes return to school/activity by clinical recovery rather than ESR/Addis alone"
+      ]
+    ]
+  },
+  {
+    "id": "qz-m07-en-03",
+    "chapter": "肾病综合征NS",
+    "tier": 60,
+    "tag": "英文单选 · 核心概念",
+    "question": "Which pair of findings is mandatory (essential) to establish the diagnosis of nephrotic syndrome (NS) in children?",
+    "options": [
+      "Gross hematuria and hypertension",
+      "Massive proteinuria and hypoalbuminemia",
+      "Hyperlipidemia and hypocomplementemia",
+      "Oliguria and elevated ASO titer",
+      "Azotemia and red blood cell casts"
+    ],
+    "answer": 1,
+    "compare": [
+      [
+        "Essential pair",
+        "Massive proteinuria + hypoalbuminemia (China 2016: Alb <25 g/L; KDIGO 2025: Alb <30 g/L)"
+      ],
+      [
+        "First-line therapy",
+        "Corticosteroids are first-line; infection is the most common complication"
+      ]
+    ]
+  }
+];
+    const STORAGE_KEY = "frs_fudan_peds_peds_m07_v1";
+    const LEGACY_STORAGE_KEYS = [];
+    const THEME_KEY = "fudan_theme_pref";
+
+    const ALL_CHAPTER = CHAPTERS[0] || '全部';
+
+    const DAILY_HINTS = [
+      '先思考 3 秒，再轻点空白处看采分点',
+      '脑中主动提取一次，胜过干看十遍 · 轻点揭晓',
+      '试着说出 2 个关键词，点此核对答案',
+      '卡壳也没关系，翻开标红就是提分点',
+      '先做完再做好，想好再轻点翻面'
+    ];
+
+    window.addEventListener('storage', (e) => {
+      if (e.key === THEME_KEY && (e.newValue === 'dark' || e.newValue === 'light')) {
+        document.documentElement.dataset.theme = e.newValue;
+      }
+    });
+    window.addEventListener('pageshow', () => {
+      try {
+        const t = localStorage.getItem(THEME_KEY);
+        if (t === 'dark' || t === 'light') document.documentElement.dataset.theme = t;
+      } catch {}
+    });
+
+    const saved = (() => {
+      try {
+        let raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) {
+          for (const k of LEGACY_STORAGE_KEYS) {
+            raw = localStorage.getItem(k);
+            if (raw) break;
+          }
+        }
+        return JSON.parse(raw || '{}');
+      } catch { return {}; }
+    })();
+
+    const defaultMode = FLASHCARDS.length ? 'flashcard' : (FEYNMAN_ITEMS.length ? 'feynman' : 'quiz');
+    const validModes = ['flashcard', 'feynman', 'quiz'];
+    const savedMode = saved.mode === 'poison' ? 'quiz' : saved.mode;
+
+    const state = {
+      mode: validModes.includes(savedMode) ? savedMode : defaultMode,
+      chapter: CHAPTERS.includes(saved.chapter) ? saved.chapter : ALL_CHAPTER,
+      tier: TIERS.some(t => t.id === saved.tier) ? saved.tier : TIERS[0].id,
+      onlyWrong: false,
+      mastered: new Set(saved.mastered || []),
+      wrong: new Set(saved.wrong || []),
+      fmMarks: new Set(saved.fmMarks || []),
+      tourDone: Boolean(saved.tourDone),
+      index: { flashcard: 0, feynman: 0, quiz: 0 },
+      positions: (saved.positions && typeof saved.positions === 'object') ? { ...saved.positions } : {},
+      fcRevealed: false,
+      fmViewState: {},
+      fmCardInitId: null,
+      fmAllOpen: false,
+      pqSelected: null,
+      pqMultiPicks: new Set()
+    };
+
+    function persist() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify({
+          mode: state.mode,
+          chapter: state.chapter,
+          tier: state.tier,
+          mastered: [...state.mastered],
+          wrong: [...state.wrong],
+          fmMarks: [...state.fmMarks],
+          tourDone: state.tourDone,
+          positions: state.positions
+        }));
+      } catch {}
+    }
+
+    function escapeHtml(s) {
+      return String(s == null ? '' : s)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;');
+    }
+
+    function renderHighlighted(text) {
+      return escapeHtml(text).replace(/\{\{(.*?)\}\}/g, '<span class="hl">$1</span>');
+    }
+
+    function getFeynmanClozeKeys(item) {
+      const keys = [];
+      let idx = 0;
+      String(item.answer || '').replace(/\{\{(.*?)\}\}/g, () => {
+        keys.push(`${item.id}:${idx++}`);
+        return '';
+      });
+      return keys;
+    }
+
+    function getItemWrongMarksCount(itemId) {
+      const prefix = `${itemId}:`;
+      let n = 0;
+      state.fmMarks.forEach(k => { if (k.startsWith(prefix)) n++; });
+      return n;
+    }
+
+    function syncFeynmanWrongSet(itemId) {
+      const count = getItemWrongMarksCount(itemId);
+      if (count > 0) {
+        state.wrong.add(itemId);
+        state.mastered.delete(itemId);
+      } else {
+        state.wrong.delete(itemId);
+      }
+    }
+
+    function getClozeClass(key) {
+      const v = state.fmViewState[key] || 'hidden';
+      const isMarked = state.fmMarks.has(key);
+      if (v === 'yellow') return 'cloze-yellow';
+      if (v === 'revealed') return 'cloze-revealed';
+      if (v === 'soft-open') return 'cloze-revealed soft-open';
+      return 'cloze-hidden' + (isMarked ? ' has-mark' : '');
+    }
+
+    function initFeynmanCardView(item) {
+      const sig = `${item.id}@${state.onlyWrong ? 'W' : 'N'}`;
+      if (state.fmCardInitId === sig) return;
+      state.fmCardInitId = sig;
+      state.fmViewState = {};
+      state.fmAllOpen = false;
+      const keys = getFeynmanClozeKeys(item);
+      const hasAnyMark = getItemWrongMarksCount(item.id) > 0;
+      keys.forEach(k => {
+        const isMarked = state.fmMarks.has(k);
+        if (state.onlyWrong && hasAnyMark) {
+          state.fmViewState[k] = isMarked ? 'hidden' : 'soft-open';
+        } else {
+          state.fmViewState[k] = 'hidden';
+        }
+      });
+    }
+
+    function renderCloze(item) {
+      initFeynmanCardView(item);
+      let idx = 0;
+      return escapeHtml(item.answer).split('\n').map(line => {
+        if (!line.trim()) return '<div class="fm-gap"></div>';
+        const html = line.replace(/\{\{(.*?)\}\}/g, (_, word) => {
+          const key = `${item.id}:${idx++}`;
+          return `<span data-cloze="${key}" class="${getClozeClass(key)}">${word}</span>`;
+        });
+        return `<p>${html}</p>`;
+      }).join('');
+    }
+
+    function getFlashcardHint(item, idx, list) {
+      const tierObj = TIERS.find(t => t.id === state.tier) || TIERS[0];
+      const tierName = tierObj.short;
+      const masteredCount = list.filter(x => state.mastered.has(x.id)).length;
+      const pct = list.length ? Math.round((masteredCount / list.length) * 100) : 0;
+
+      if (state.onlyWrong) return '专程来消灭错题了，先回忆再轻点揭晓';
+      if (item.isForeign || item.isEn) return '看懂专业外文术语就能拿分，试着直译中文再轻点核对';
+      if (pct === 100 && list.length > 0) return `「${tierName}」已全部打卡，轻点卡片二刷巩固`;
+      if (pct >= 90 && pct < 100) return `只剩最后几张就能刷穿「${tierName}」了，点此验证`;
+      if (pct >= 72 && pct <= 82) return `继续加油！你已完成「${tierName}」${pct}% 的内容，点击看答案`;
+      if (pct >= 48 && pct <= 56) return `「${tierName}」进度过半啦，先回忆再轻点核对`;
+      if (pct >= 22 && pct <= 30) return `已经啃下「${tierName}」约 1/4 了，轻点翻面`;
+      if (masteredCount === 0 && idx === 0) return '先在脑海里过一遍，轻点卡片看答案';
+      if (item.emphasis || item.pptRed) {
+        if (idx % 2 === 1) return '课件标红高频点，想清关键词再轻点查看';
+      }
+      return DAILY_HINTS[idx % DAILY_HINTS.length];
+    }
+
+    function getSourceList(mode) {
+      if (mode === 'flashcard') return FLASHCARDS;
+      if (mode === 'feynman') return FEYNMAN_ITEMS;
+      return QUIZ_ITEMS;
+    }
+
+    function getFilteredList(mode = state.mode) {
+      return getSourceList(mode).filter(item => {
+        const chOk = state.chapter === ALL_CHAPTER || item.chapter === state.chapter;
+        const tierOk = item.tier <= state.tier;
+        const wrongOk = !state.onlyWrong || state.wrong.has(item.id);
+        return chOk && tierOk && wrongOk;
+      });
+    }
+
+    function getBucketKey(mode = state.mode, chapter = state.chapter, tier = state.tier, onlyWrong = state.onlyWrong) {
+      return `${onlyWrong ? 'W' : 'N'}|${mode}|${chapter}|${tier}`;
+    }
+
+    function clearTransientCardUI() {
+      state.fcRevealed = false;
+      state.fmCardInitId = null;
+      state.fmViewState = {};
+      state.fmAllOpen = false;
+      state.pqSelected = null;
+      state.pqMultiPicks = new Set();
+    }
+
+    function saveCurrentPosition(list) {
+      if (typeof tourState !== 'undefined' && tourState.active) return;
+      const key = getBucketKey();
+      if (!list || !list.length) {
+        delete state.positions[key];
+        return;
+      }
+      const idx = Math.max(0, Math.min(state.index[state.mode] || 0, list.length - 1));
+      const item = list[idx];
+      if (item && item.id) {
+        state.positions[key] = item.id;
+      }
+    }
+
+    function restorePositionForCurrentBucket() {
+      const list = getFilteredList();
+      if (!list.length) {
+        state.index[state.mode] = 0;
+        return;
+      }
+      const key = getBucketKey();
+      const savedId = state.positions[key];
+      if (savedId) {
+        const found = list.findIndex(x => x.id === savedId);
+        if (found >= 0) {
+          state.index[state.mode] = found;
+          return;
+        }
+      }
+      if (!state.onlyWrong) {
+        const firstTodo = list.findIndex(x => !state.mastered.has(x.id));
+        state.index[state.mode] = firstTodo >= 0 ? firstTodo : 0;
+      } else {
+        state.index[state.mode] = 0;
+      }
+    }
+
+    function resetCardView() {
+      clearTransientCardUI();
+      restorePositionForCurrentBucket();
+    }
+
+    function stepIndex(delta, list) {
+      if (!list.length) return;
+      clearTransientCardUI();
+      state.index[state.mode] = (state.index[state.mode] + delta + list.length) % list.length;
+      saveCurrentPosition(list);
+      persist();
+      renderAll(true);
+    }
+
+    function judgeItem(item, isPass) {
+      if (isPass) {
+        state.mastered.add(item.id);
+        state.wrong.delete(item.id);
+      } else {
+        state.wrong.add(item.id);
+        state.mastered.delete(item.id);
+      }
+      const nextList = getFilteredList();
+      clearTransientCardUI();
+      if (nextList.length > 0) {
+        if (state.onlyWrong && isPass) {
+          state.index[state.mode] = state.index[state.mode] % nextList.length;
+        } else {
+          state.index[state.mode] = (state.index[state.mode] + 1) % nextList.length;
+        }
+        saveCurrentPosition(nextList);
+      } else {
+        delete state.positions[getBucketKey()];
+      }
+      persist();
+      renderAll(true);
+    }
+
+    function updateChromeMetrics() {
+      const wrongCount = [...state.wrong].filter(id =>
+        getSourceList(state.mode).some(x => x.id === id)
+      ).length;
+      document.getElementById('wrong-count').textContent = wrongCount;
+
+      const list = getFilteredList();
+      const masteredCount = list.filter(x => state.mastered.has(x.id)).length;
+      const pct = list.length ? Math.round((masteredCount / list.length) * 100) : 0;
+      document.getElementById('progress-label').textContent = `${masteredCount}/${list.length}`;
+      document.getElementById('progress-bar').style.width = `${pct}%`;
+    }
+
+    function renderChrome() {
+      const chEl = document.getElementById('chapter-tabs');
+      chEl.innerHTML = CHAPTERS.map(ch => {
+        const active = state.chapter === ch ? 'active' : '';
+        return `<button type="button" data-ch="${escapeHtml(ch)}" class="chip ${active}">${escapeHtml(ch)}</button>`;
+      }).join('');
+      chEl.querySelectorAll('button').forEach(btn => {
+        btn.onclick = () => {
+          saveCurrentPosition(getFilteredList());
+          state.chapter = btn.dataset.ch;
+          resetCardView();
+          saveCurrentPosition(getFilteredList());
+          persist();
+          renderAll(true);
+        };
+      });
+
+      const wrongBtn = document.getElementById('wrong-filter-btn');
+      wrongBtn.className = 'wrong-btn' + (state.onlyWrong ? ' active' : '');
+      wrongBtn.onclick = () => {
+        saveCurrentPosition(getFilteredList());
+        state.onlyWrong = !state.onlyWrong;
+        resetCardView();
+        saveCurrentPosition(getFilteredList());
+        persist();
+        renderAll(true);
+      };
+
+      document.getElementById('help-btn').onclick = () => startTour();
+
+      const tierEl = document.getElementById('tier-tabs');
+      tierEl.innerHTML = TIERS.map(t => {
+        const active = state.tier === t.id ? 'active' : '';
+        return `<button type="button" data-tier="${t.id}" class="tier-btn ${active}">${escapeHtml(t.label)}</button>`;
+      }).join('');
+      tierEl.querySelectorAll('button').forEach(btn => {
+        btn.onclick = () => {
+          saveCurrentPosition(getFilteredList());
+          state.tier = Number(btn.dataset.tier);
+          resetCardView();
+          saveCurrentPosition(getFilteredList());
+          persist();
+          renderAll(true);
+        };
+      });
+
+      updateChromeMetrics();
+
+      const modes = [
+        { id: 'flashcard', label: MODE_LABELS.flashcard || '题眼闪卡' },
+        { id: 'feynman', label: MODE_LABELS.feynman || '涂黑费曼' },
+        { id: 'quiz', label: MODE_LABELS.quiz || '题库刷题' }
+      ];
+      const modeEl = document.getElementById('mode-tabs');
+      modeEl.innerHTML = modes.map(m => {
+        const active = state.mode === m.id ? 'active' : '';
+        return `<button type="button" data-mode="${m.id}" class="mode-btn ${active}">
+          <span>${escapeHtml(m.label)}</span>
+          <span class="mode-bar"></span>
+        </button>`;
+      }).join('');
+      modeEl.querySelectorAll('button').forEach(btn => {
+        btn.onclick = () => {
+          saveCurrentPosition(getFilteredList());
+          state.mode = btn.dataset.mode;
+          resetCardView();
+          saveCurrentPosition(getFilteredList());
+          persist();
+          renderAll(true);
+        };
+      });
+    }
+
+    function pagerHtml(idx, total) {
+      return `<div class="pager">
+        <button type="button" data-step="-1" class="pager-btn" aria-label="上一题">‹</button>
+        <span>${idx + 1}/${total}</span>
+        <button type="button" data-step="1" class="pager-btn" aria-label="下一题">›</button>
+      </div>`;
+    }
+
+    function bindPager(stage, list) {
+      stage.querySelectorAll('[data-step]').forEach(btn => {
+        btn.onclick = (e) => {
+          e.stopPropagation();
+          stepIndex(Number(btn.dataset.step), list);
+        };
+      });
+    }
+
+    function renderStage(animate = false) {
+      const stage = document.getElementById('main-stage');
+      const list = getFilteredList();
+
+      if (list.length === 0) {
+        const nextTier = TIERS.find(t => t.id > state.tier);
+        const btnText = state.onlyWrong
+          ? '返回全部题目'
+          : (nextTier ? `切换到 ${nextTier.label}` : '查看全部章节');
+        stage.innerHTML = `<div class="empty">
+          <div class="empty-title">${state.onlyWrong ? '当前筛选下已无错题' : '当前筛选下暂无题目'}</div>
+          <button type="button" id="reset-filter-btn" class="empty-btn">${escapeHtml(btnText)}</button>
+        </div>`;
+        document.getElementById('reset-filter-btn').onclick = () => {
+          if (state.onlyWrong) state.onlyWrong = false;
+          else if (nextTier) state.tier = nextTier.id;
+          else state.chapter = ALL_CHAPTER;
+          resetCardView();
+          persist();
+          renderAll(true);
+        };
+        return;
+      }
+
+      if (state.index[state.mode] >= list.length) state.index[state.mode] = 0;
+      const idx = state.index[state.mode];
+      const item = list[idx];
+
+      if (state.mode === 'flashcard') renderFlashcard(stage, item, idx, list, animate);
+      else if (state.mode === 'feynman') renderFeynman(stage, item, idx, list, animate);
+      else renderQuiz(stage, item, idx, list, animate);
+    }
+
+    // ==================== Mode 1: Flashcards (in-place reveal, zero flash) ====================
+    function renderFlashcard(stage, item, idx, list, animate) {
+      const tierObj = TIERS.find(t => t.id === item.tier) || TIERS[0];
+      const isWrong = state.wrong.has(item.id);
+      const isMastered = state.mastered.has(item.id);
+      const isHighlight = Boolean(item.emphasis || item.pptRed);
+      const isForeign = Boolean(item.isForeign || item.isEn);
+      const topicText = item.topic || item.disease || '';
+      const hintText = getFlashcardHint(item, idx, list);
+
+      stage.innerHTML = `<div class="card-wrap ${animate ? 'card-enter' : ''}">
+        <div id="fc-card" class="card ${state.fcRevealed ? '' : 'clickable'}">
+          <div class="meta-row">
+            <div class="meta-left">
+              <span>${escapeHtml(item.chapter)} · ${escapeHtml(tierObj.short)}</span>
+              ${isHighlight ? '<span class="badge badge-red">标红</span>' : ''}
+              ${isForeign ? '<span class="badge badge-foreign">外文术语</span>' : ''}
+              ${isWrong ? '<span class="badge badge-wrong">错题</span>' : ''}
+              ${isMastered ? '<span class="badge badge-pass">已过</span>' : ''}
+            </div>
+            ${pagerHtml(idx, list.length)}
+          </div>
+
+          <div class="fc-front">${escapeHtml(item.front)}</div>
+
+          <div id="fc-tap-zone" class="fc-tap-zone ${state.fcRevealed ? 'is-hidden' : ''}">
+            <div class="fc-tap-dot"></div>
+            <div class="fc-hint-text">${escapeHtml(hintText)}</div>
+          </div>
+
+          <div id="fc-back" class="fc-back ${state.fcRevealed ? '' : 'is-hidden'}">
+            <div class="fc-topic">${escapeHtml(topicText)}</div>
+            <ul class="fc-list">
+              ${item.points.map(p => `<li><span class="bullet">•</span><span>${renderHighlighted(p)}</span></li>`).join('')}
+            </ul>
+          </div>
+        </div>
+
+        <div id="fc-actions" class="sticky-actions ${state.fcRevealed ? '' : 'is-hidden'}">
+          <div class="actions cols-2">
+            <button type="button" id="btn-wrong" class="btn btn-danger">卡壳 · 标红</button>
+            <button type="button" id="btn-pass" class="btn btn-primary">秒杀 · 过</button>
+          </div>
+        </div>
+      </div>`;
+
+      bindPager(stage, list);
+
+      function revealFlashcardInPlace() {
+        if (state.fcRevealed) return;
+        state.fcRevealed = true;
+        const card = document.getElementById('fc-card');
+        const tapZone = document.getElementById('fc-tap-zone');
+        const back = document.getElementById('fc-back');
+        const actions = document.getElementById('fc-actions');
+        if (card) card.classList.remove('clickable');
+        if (tapZone) tapZone.classList.add('is-hidden');
+        if (back) {
+          back.classList.remove('is-hidden');
+          back.classList.add('reveal-anim');
+        }
+        if (actions) {
+          actions.classList.remove('is-hidden');
+          actions.classList.add('reveal-anim');
+        }
+      }
+
+      document.getElementById('fc-card').onclick = revealFlashcardInPlace;
+      document.getElementById('btn-wrong').onclick = () => judgeItem(item, false);
+      document.getElementById('btn-pass').onclick = () => judgeItem(item, true);
+    }
+
+    // ==================== Mode 2: 3-State Feynman Cloze (zero flash) ====================
+    function updateFeynmanLocalUI(item) {
+      const wrongMarks = getItemWrongMarksCount(item.id);
+      const isMastered = state.mastered.has(item.id);
+
+      const badgeSlot = document.getElementById('fm-status-badges');
+      if (badgeSlot) {
+        badgeSlot.innerHTML =
+          (wrongMarks > 0 ? `<span class="badge badge-warn">错点 ${wrongMarks}</span>` : '') +
+          (isMastered && wrongMarks === 0 ? '<span class="badge badge-pass">已过</span>' : '');
+      }
+
+      const hintEl = document.getElementById('fm-state-hint');
+      if (hintEl) {
+        hintEl.textContent = state.onlyWrong && wrongMarks > 0
+          ? '错题模式：仅重测黄边错点'
+          : '点1下揭晓 · 再点变荧光黄入错题';
+      }
+
+      const toggleEl = document.getElementById('toggle-all-cloze');
+      if (toggleEl) {
+        toggleEl.textContent = state.fmAllOpen ? '全部遮住' : '全部揭晓';
+      }
+
+      const btn = document.getElementById('fm-main-btn');
+      if (btn) {
+        if (wrongMarks > 0) {
+          btn.className = 'btn btn-warn';
+          btn.textContent = `保留 ${wrongMarks} 处错点 · 下一题`;
+          btn.dataset.action = 'keep';
+        } else {
+          btn.className = 'btn btn-primary';
+          btn.textContent = '能默写 · 下一题';
+          btn.dataset.action = 'pass';
+        }
+      }
+
+      updateChromeMetrics();
+    }
+
+    function renderFeynman(stage, item, idx, list, animate) {
+      initFeynmanCardView(item);
+
+      stage.innerHTML = `<div class="card-wrap ${animate ? 'card-enter' : ''}">
+        <div class="card">
+          <div class="meta-row">
+            <div class="meta-left">
+              <span>${escapeHtml(item.chapter)} · ${escapeHtml(item.qType)}</span>
+              <span id="fm-status-badges" style="display:inline-flex;gap:5px;align-items:center"></span>
+            </div>
+            ${pagerHtml(idx, list.length)}
+          </div>
+
+          <div class="fm-q">${escapeHtml(item.question)}</div>
+
+          <div class="fm-tools">
+            <span id="fm-state-hint" class="fm-state-hint"></span>
+            <button type="button" id="toggle-all-cloze" class="fm-toggle"></button>
+          </div>
+
+          <div id="cloze-body" class="fm-body">
+            ${renderCloze(item)}
+          </div>
+        </div>
+
+        <div class="sticky-actions">
+          <div class="actions cols-1">
+            <button type="button" id="fm-main-btn" class="btn btn-primary"></button>
+          </div>
+        </div>
+      </div>`;
+
+      bindPager(stage, list);
+      updateFeynmanLocalUI(item);
+
+      const bodyEl = document.getElementById('cloze-body');
+      bodyEl.querySelectorAll('[data-cloze]').forEach(el => {
+        el.onclick = () => {
+          const k = el.dataset.cloze;
+          const cur = state.fmViewState[k] || 'hidden';
+
+          if (cur === 'hidden') {
+            state.fmViewState[k] = 'revealed';
+            if (state.onlyWrong && state.fmMarks.has(k)) {
+              state.fmMarks.delete(k);
+              syncFeynmanWrongSet(item.id);
+              persist();
+            }
+          } else if (cur === 'revealed' || cur === 'soft-open') {
+            state.fmViewState[k] = 'yellow';
+            state.fmMarks.add(k);
+            syncFeynmanWrongSet(item.id);
+            persist();
+          } else {
+            state.fmViewState[k] = 'hidden';
+            state.fmMarks.delete(k);
+            syncFeynmanWrongSet(item.id);
+            persist();
+          }
+
+          el.className = getClozeClass(k);
+          updateFeynmanLocalUI(item);
+        };
+      });
+
+      document.getElementById('toggle-all-cloze').onclick = () => {
+        state.fmAllOpen = !state.fmAllOpen;
+        const keys = getFeynmanClozeKeys(item);
+        keys.forEach(k => {
+          state.fmViewState[k] = state.fmAllOpen
+            ? (state.fmMarks.has(k) ? 'yellow' : 'revealed')
+            : 'hidden';
+        });
+        bodyEl.querySelectorAll('[data-cloze]').forEach(el => {
+          el.className = getClozeClass(el.dataset.cloze);
+        });
+        updateFeynmanLocalUI(item);
+      };
+
+      document.getElementById('fm-main-btn').onclick = (e) => {
+        if (e.currentTarget.dataset.action === 'keep') {
+          syncFeynmanWrongSet(item.id);
+          persist();
+          stepIndex(1, getFilteredList());
+        } else {
+          judgeItem(item, true);
+        }
+      };
+    }
+
+    // ==================== Mode 3: Single / Multi-Choice Quiz (zero flash) ====================
+    function renderQuiz(stage, item, idx, list, animate) {
+      const isMulti = Array.isArray(item.answer);
+      const ansSet = new Set(isMulti ? item.answer : [item.answer]);
+      const answered = state.pqSelected !== null;
+      const isWrong = state.wrong.has(item.id);
+      const isMastered = state.mastered.has(item.id);
+
+      stage.innerHTML = `<div class="card-wrap ${animate ? 'card-enter' : ''}">
+        <div class="card">
+          <div class="meta-row">
+            <div class="meta-left">
+              <span>${escapeHtml(item.chapter)} · ${escapeHtml(item.tag)}</span>
+              ${isMulti ? '<span class="badge badge-multi">多选</span>' : ''}
+              <span id="pq-status-badges" style="display:inline-flex;gap:5px;align-items:center">
+                ${isWrong ? '<span class="badge badge-wrong">错题</span>' : ''}
+                ${isMastered ? '<span class="badge badge-pass">已过</span>' : ''}
+              </span>
+            </div>
+            ${pagerHtml(idx, list.length)}
+          </div>
+
+          <div class="pq-q">${escapeHtml(item.question)}</div>
+
+          <div id="pq-opts" class="opts">
+            ${item.options.map((opt, i) => {
+              let cls = 'opt-btn';
+              if (answered) {
+                const picked = isMulti ? state.pqSelected.includes(i) : state.pqSelected === i;
+                if (ansSet.has(i) && picked) cls += ' correct';
+                else if (ansSet.has(i) && !picked) cls += (isMulti ? ' missed' : ' correct');
+                else if (picked) cls += ' wrong';
+                else cls += ' dim';
+              } else if (isMulti && state.pqMultiPicks.has(i)) {
+                cls += ' selected';
+              }
+              return `<button type="button" data-opt="${i}" class="${cls}">
+                <span class="opt-key">${String.fromCharCode(65 + i)}.</span>
+                <span>${escapeHtml(opt)}</span>
+              </button>`;
+            }).join('')}
+          </div>
+
+          <div id="pq-compare" class="compare-box ${answered ? '' : 'is-hidden'}">
+            ${item.compare.map(([k, v]) => `
+              <div class="compare-row">
+                <span class="compare-k">${escapeHtml(k)}</span>
+                <span class="compare-v">${escapeHtml(v)}</span>
+              </div>
+            `).join('')}
+          </div>
+        </div>
+
+        ${isMulti ? `<div id="pq-submit-wrap" class="sticky-actions ${answered ? 'is-hidden' : ''}">
+          <div class="actions cols-1">
+            <button type="button" id="pq-submit" class="btn btn-primary" ${state.pqMultiPicks.size ? '' : 'style="opacity:0.5"'}>
+              ${state.pqMultiPicks.size ? `确认提交（已选 ${state.pqMultiPicks.size} 项）` : '请点选所有正确项'}
+            </button>
+          </div>
+        </div>` : ''}
+
+        <div id="pq-actions" class="sticky-actions ${answered ? '' : 'is-hidden'}">
+          <div class="actions cols-1">
+            <button type="button" id="pq-next" class="btn btn-primary">下一题</button>
+          </div>
+        </div>
+      </div>`;
+
+      bindPager(stage, list);
+
+      const optBtns = [...document.getElementById('pq-opts').querySelectorAll('[data-opt]')];
+      const finalizeAnswer = (pickedArr) => {
+        state.pqSelected = isMulti ? pickedArr : pickedArr[0];
+        const ok = pickedArr.length === ansSet.size && pickedArr.every(x => ansSet.has(x));
+        if (ok) {
+          state.mastered.add(item.id);
+          state.wrong.delete(item.id);
+        } else {
+          state.wrong.add(item.id);
+          state.mastered.delete(item.id);
+        }
+        persist();
+
+        const pickSet = new Set(pickedArr);
+        optBtns.forEach((b, i) => {
+          if (ansSet.has(i) && pickSet.has(i)) b.className = 'opt-btn correct';
+          else if (ansSet.has(i) && !pickSet.has(i)) b.className = isMulti ? 'opt-btn missed' : 'opt-btn correct';
+          else if (pickSet.has(i)) b.className = 'opt-btn wrong';
+          else b.className = 'opt-btn dim';
+        });
+        const badges = document.getElementById('pq-status-badges');
+        if (badges) {
+          badges.innerHTML = ok
+            ? '<span class="badge badge-pass">已过</span>'
+            : '<span class="badge badge-wrong">错题</span>';
+        }
+        const subWrap = document.getElementById('pq-submit-wrap');
+        if (subWrap) subWrap.classList.add('is-hidden');
+        const cmp = document.getElementById('pq-compare');
+        if (cmp) { cmp.classList.remove('is-hidden'); cmp.classList.add('reveal-anim'); }
+        const act = document.getElementById('pq-actions');
+        if (act) { act.classList.remove('is-hidden'); act.classList.add('reveal-anim'); }
+        updateChromeMetrics();
+      };
+
+      optBtns.forEach(btn => {
+        btn.onclick = () => {
+          if (state.pqSelected !== null) return;
+          const pick = Number(btn.dataset.opt);
+          if (!isMulti) {
+            finalizeAnswer([pick]);
+          } else {
+            if (state.pqMultiPicks.has(pick)) {
+              state.pqMultiPicks.delete(pick);
+              btn.className = 'opt-btn';
+            } else {
+              state.pqMultiPicks.add(pick);
+              btn.className = 'opt-btn selected';
+            }
+            const subBtn = document.getElementById('pq-submit');
+            if (subBtn) {
+              const n = state.pqMultiPicks.size;
+              subBtn.style.opacity = n ? '1' : '0.5';
+              subBtn.textContent = n ? `确认提交（已选 ${n} 项）` : '请点选所有正确项';
+            }
+          }
+        };
+      });
+
+      const subBtn = document.getElementById('pq-submit');
+      if (subBtn) {
+        subBtn.onclick = () => {
+          if (state.pqSelected !== null || state.pqMultiPicks.size === 0) return;
+          finalizeAnswer([...state.pqMultiPicks].sort((a, b) => a - b));
+        };
+      }
+
+      document.getElementById('pq-next').onclick = () => {
+        const nextList = getFilteredList();
+        state.pqSelected = null;
+        state.pqMultiPicks = new Set();
+        if (nextList.length > 0) {
+          const removed = state.onlyWrong && !state.wrong.has(item.id);
+          state.index[state.mode] = removed
+            ? state.index[state.mode] % nextList.length
+            : (state.index[state.mode] + 1) % nextList.length;
+        }
+        saveCurrentPosition(nextList);
+        persist();
+        renderAll(true);
+      };
+    }
+
+    // ==================== Spotlight + Glassmorphism Onboarding ====================
+    const tourState = { active: false, step: 0, restoreMode: null, restoreWrong: false, restoreTier: null, restoreChapter: null };
+
+    function buildTourSteps() {
+      const t0 = TIERS[0] || { label: '60% 掌握' };
+      const t1 = TIERS[1] || { label: '80% 熟悉' };
+      const t2 = TIERS[2] || { label: '90% 了解' };
+      const steps = [
+        {
+          selector: '#tier-row',
+          pad: 6,
+          radius: 12,
+          title: `先刷 ${t0.label}，分层递进`,
+          desc: `顶部按章节定向切换；建议先吃透「${t0.label}」高频必考点，再进阶 ${t1.label} 与 ${t2.label}。`
+        },
+        {
+          selector: '#bottom-nav',
+          pad: 2,
+          radius: 14,
+          title: '三种主动提取模式自由切换',
+          desc: `碎片时间轻点「${MODE_LABELS.flashcard || '题眼闪卡'}」看要点，大题与术语用「${MODE_LABELS.feynman || '涂黑费曼'}」，客观题直刷 ${QUIZ_ITEMS.length} 道「${MODE_LABELS.quiz || '题库刷题'}」。`
+        }
+      ];
+      if (FEYNMAN_ITEMS.length > 0) {
+        steps.push({
+          selector: '#cloze-body',
+          pad: 8,
+          radius: 14,
+          beforeShow: () => {
+            state.onlyWrong = false;
+            state.chapter = ALL_CHAPTER;
+            state.tier = TIERS[TIERS.length - 1].id;
+            state.mode = 'feynman';
+            state.fmCardInitId = null;
+            renderAll(false);
+          },
+          title: '涂黑三态 · 0 闪白精准标错',
+          desc: '默背答案后点 1 下揭晓；背错了再点 1 下亮起 <span class="pill-y">荧光黄</span> 自动入错题；再点 1 下回黑块。'
+        });
+      }
+      steps.push({
+        selector: '#wrong-filter-btn',
+        pad: 5,
+        radius: 999,
+        title: '错题开关 · 只重考标黄错点',
+        desc: '开启「错题」二刷费曼题时，会背的空默认敞开，只把荧光黄错点收成黄边黑块定向重测。点旁边的 ? 可随时重播。'
+      });
+      return steps;
+    }
+
+    const TOUR_STEPS = buildTourSteps();
+
+    function positionTour() {
+      if (!tourState.active) return;
+      const step = TOUR_STEPS[tourState.step];
+      const target = document.querySelector(step.selector);
+      const spot = document.getElementById('tour-spot');
+      const card = document.getElementById('tour-card');
+      if (!target) return;
+
+      const rect = target.getBoundingClientRect();
+      const pad = step.pad ?? 6;
+      const vw = window.innerWidth;
+      const vh = window.innerHeight;
+
+      const sLeft = Math.max(6, rect.left - pad);
+      const sTop = Math.max(6, rect.top - pad);
+      const sWidth = Math.min(vw - 12, rect.width + pad * 2);
+      const sHeight = Math.min(vh - 12, Math.min(rect.height + pad * 2, vh * 0.44));
+
+      spot.style.left = `${sLeft}px`;
+      spot.style.top = `${sTop}px`;
+      spot.style.width = `${sWidth}px`;
+      spot.style.height = `${sHeight}px`;
+      spot.style.borderRadius = `${step.radius || 14}px`;
+
+      const cardRect = card.getBoundingClientRect();
+      const cardH = cardRect.height || 180;
+      const cardW = cardRect.width || Math.min(332, vw - 28);
+      const spaceBelow = vh - (sTop + sHeight);
+      const spaceAbove = sTop;
+
+      let cTop;
+      if (spaceBelow >= cardH + 22) {
+        cTop = sTop + sHeight + 14;
+      } else if (spaceAbove >= cardH + 22) {
+        cTop = sTop - cardH - 14;
+      } else {
+        cTop = Math.max(16, Math.min(vh - cardH - 16, (vh - cardH) / 2));
+      }
+      const cLeft = Math.max(14, Math.min(vw - cardW - 14, (vw - cardW) / 2));
+      card.style.top = `${cTop}px`;
+      card.style.left = `${cLeft}px`;
+    }
+
+    function renderTourStep() {
+      const step = TOUR_STEPS[tourState.step];
+      if (step.beforeShow) step.beforeShow();
+
+      document.getElementById('tour-step-pill').textContent = `${tourState.step + 1} / ${TOUR_STEPS.length}`;
+      document.getElementById('tour-title').textContent = step.title;
+      document.getElementById('tour-desc').innerHTML = step.desc;
+      document.getElementById('tour-prev').style.display = tourState.step === 0 ? 'none' : 'inline-block';
+      document.getElementById('tour-next').textContent =
+        tourState.step === TOUR_STEPS.length - 1 ? '开始刷分' : '下一步';
+      document.getElementById('tour-dots').innerHTML = TOUR_STEPS.map((_, i) =>
+        `<span class="tour-dot ${i === tourState.step ? 'active' : ''}"></span>`
+      ).join('');
+
+      requestAnimationFrame(() => positionTour());
+    }
+
+    function startTour() {
+      tourState.active = true;
+      tourState.step = 0;
+      tourState.restoreMode = state.mode;
+      tourState.restoreWrong = state.onlyWrong;
+      tourState.restoreTier = state.tier;
+      tourState.restoreChapter = state.chapter;
+      document.getElementById('tour-root').classList.add('open');
+      renderTourStep();
+    }
+
+    function endTour() {
+      tourState.active = false;
+      state.tourDone = true;
+      document.getElementById('tour-root').classList.remove('open');
+      if (tourState.restoreMode) {
+        state.mode = tourState.restoreMode;
+        state.onlyWrong = tourState.restoreWrong;
+        state.tier = tourState.restoreTier;
+        if (tourState.restoreChapter) state.chapter = tourState.restoreChapter;
+        resetCardView();
+      }
+      persist();
+      renderAll(false);
+    }
+
+    document.getElementById('tour-skip').onclick = endTour;
+    document.getElementById('tour-blocker').onclick = () => {
+      if (tourState.step < TOUR_STEPS.length - 1) {
+        tourState.step++;
+        renderTourStep();
+      } else {
+        endTour();
+      }
+    };
+    document.getElementById('tour-prev').onclick = () => {
+      if (tourState.step > 0) {
+        tourState.step--;
+        renderTourStep();
+      }
+    };
+    document.getElementById('tour-next').onclick = () => {
+      if (tourState.step < TOUR_STEPS.length - 1) {
+        tourState.step++;
+        renderTourStep();
+      } else {
+        endTour();
+      }
+    };
+    window.addEventListener('resize', positionTour);
+
+    document.addEventListener('keydown', (e) => {
+      if (tourState.active) {
+        if (e.key === 'Escape') endTour();
+        else if (e.key === 'ArrowRight' || e.key === 'Enter') {
+          if (tourState.step < TOUR_STEPS.length - 1) { tourState.step++; renderTourStep(); }
+          else endTour();
+        } else if (e.key === 'ArrowLeft' && tourState.step > 0) {
+          tourState.step--; renderTourStep();
+        }
+        return;
+      }
+      const list = getFilteredList();
+      if (!list.length) return;
+      if (e.key === 'ArrowLeft') {
+        stepIndex(-1, list);
+        return;
+      }
+      if (e.key === 'ArrowRight') {
+        stepIndex(1, list);
+        return;
+      }
+      if (state.mode !== 'flashcard') return;
+      const item = list[state.index.flashcard % list.length];
+      if (e.code === 'Space') {
+        e.preventDefault();
+        const card = document.getElementById('fc-card');
+        if (!state.fcRevealed && card) card.click();
+      } else if (state.fcRevealed && e.key === '1') {
+        judgeItem(item, false);
+      } else if (state.fcRevealed && e.key === '2') {
+        judgeItem(item, true);
+      }
+    });
+
+    function renderAll(animate = false) {
+      renderChrome();
+      renderStage(animate);
+    }
+
+    restorePositionForCurrentBucket();
+    window.addEventListener('pagehide', () => {
+      saveCurrentPosition(getFilteredList());
+      persist();
+    });
+    renderAll(false);
+    if (!state.tourDone) {
+      setTimeout(startTour, 260);
+    }
+  </script>
+</body>
+</html>

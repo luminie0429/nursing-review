@@ -1,0 +1,3666 @@
+<!-- FRS_META:{"storage_key": "frs_fudan_peds_peds_m02_v1", "legacy_storage_keys": [], "counts": {"fc": 36, "fm": 12, "pq": 45}, "total": 93} -->
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <script>
+    (function () {
+      try {
+        var k = "fudan_theme_pref";
+        var saved = localStorage.getItem(k);
+        if (saved === 'dark' || saved === 'light') {
+          document.documentElement.dataset.theme = saved;
+        } else if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
+          document.documentElement.dataset.theme = 'dark';
+        } else {
+          document.documentElement.dataset.theme = 'light';
+        }
+      } catch (e) {
+        document.documentElement.dataset.theme = 'light';
+      }
+    })();
+  </script>
+  <title>儿科护理学 · 营养障碍·护理技能 v1</title>
+  <style>
+    /* 2+1 Editorial Palette: 70% Bone Paper / 22% Charcoal Ink & Warm Surface / 8% Signal Vermilion */
+    :root,
+    :root[data-theme="light"] {
+      --bg: #F3F1EC;
+      --card: #FCFBF8;
+      --fg: #191C22;
+      --muted: #5C6573;
+      --hint: rgba(25, 28, 34, 0.44);
+      --border: rgba(25, 28, 34, 0.095);
+      --secondary: #EAE6DE;
+      --primary: #191C22;
+      --primary-fg: #FCFBF8;
+      --info: #2B547E;
+      --info-soft: rgba(43, 84, 126, 0.11);
+      --error: #D64531;
+      --error-bg: rgba(214, 69, 49, 0.10);
+      --error-bd: rgba(214, 69, 49, 0.36);
+      --success: #15803D;
+      --success-bg: rgba(21, 128, 61, 0.12);
+      --warn-bg: #FEF08A;
+      --warn-fg: #713F12;
+      --warn-bd: #EAB308;
+      --warn-soft: rgba(234, 179, 8, 0.18);
+      --glass-bg: rgba(252, 251, 248, 0.88);
+      --glass-bd: rgba(255, 255, 255, 0.94);
+      --glass-fg: #191C22;
+      --glass-muted: #4B5563;
+      --shadow: 0 2px 8px rgba(25, 28, 34, 0.045);
+    }
+
+    :root[data-theme="dark"] {
+      --bg: #111317;
+      --card: #1A1D23;
+      --fg: #F0EFEA;
+      --muted: #98A1AE;
+      --hint: rgba(240, 239, 234, 0.46);
+      --border: rgba(240, 239, 234, 0.095);
+      --secondary: #252A34;
+      --primary: #EAE6DE;
+      --primary-fg: #111317;
+      --info: #7AA2D4;
+      --info-soft: rgba(122, 162, 212, 0.16);
+      --error: #EF6B58;
+      --error-bg: rgba(239, 107, 88, 0.15);
+      --error-bd: rgba(239, 107, 88, 0.42);
+      --success: #4ADE80;
+      --success-bg: rgba(74, 222, 128, 0.14);
+      --warn-bg: #FDE047;
+      --warn-fg: #422006;
+      --warn-bd: #FACC15;
+      --warn-soft: rgba(250, 204, 21, 0.22);
+      --glass-bg: rgba(248, 247, 242, 0.92);
+      --glass-bd: rgba(255, 255, 255, 0.94);
+      --glass-fg: #14171D;
+      --glass-muted: #475569;
+      --shadow: 0 3px 12px rgba(0, 0, 0, 0.36);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg);
+      color: var(--fg);
+      font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Segoe UI", Roboto, sans-serif;
+      -webkit-font-smoothing: antialiased;
+      min-height: 100vh;
+      min-height: 100dvh;
+    }
+    button {
+      font: inherit;
+      color: inherit;
+      background: none;
+      border: none;
+      padding: 0;
+      cursor: pointer;
+    }
+    .app {
+      max-width: 512px;
+      margin: 0 auto;
+      min-height: 100vh;
+      min-height: 100dvh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* Two-row minimal sticky topbar */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: var(--bg);
+      border-bottom: 1px solid var(--border);
+      padding: 8px 12px 8px;
+      padding-top: calc(8px + env(safe-area-inset-top));
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+    .row-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+    }
+    .chapter-tabs {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      overflow-x: auto;
+      min-width: 0;
+      flex: 1;
+      padding: 2px 0;
+      scrollbar-width: none;
+      -ms-overflow-style: none;
+    }
+    .chapter-tabs::-webkit-scrollbar { display: none; }
+    .chip {
+      flex-shrink: 0;
+      font-size: 12px;
+      line-height: 1;
+      padding: 7px 10px;
+      border-radius: 999px;
+      font-weight: 500;
+      background: var(--secondary);
+      color: var(--muted);
+      transition: background 0.15s, color 0.15s;
+    }
+    .chip.active {
+      background: var(--primary);
+      color: var(--primary-fg);
+    }
+    .top-right-tools {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      flex-shrink: 0;
+    }
+    .wrong-btn {
+      flex-shrink: 0;
+      font-size: 12px;
+      font-weight: 500;
+      padding: 5px 9px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--muted);
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      transition: all 0.15s;
+    }
+    .wrong-btn.active {
+      background: var(--error-bg);
+      border-color: var(--error);
+      color: var(--error);
+    }
+    .dot-err {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--error);
+      display: inline-block;
+    }
+    .help-btn {
+      width: 26px;
+      height: 26px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.15s;
+    }
+    .help-btn:active {
+      background: var(--secondary);
+      color: var(--fg);
+    }
+    .row-tier {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+    }
+    .tier-group {
+      flex: 1;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      padding: 2px;
+      border-radius: 9px;
+      background: var(--secondary);
+      border: 1px solid var(--border);
+    }
+    .tier-btn {
+      font-size: 12px;
+      font-weight: 500;
+      padding: 5px 4px;
+      border-radius: 7px;
+      color: var(--muted);
+      transition: all 0.15s;
+    }
+    .tier-btn.active {
+      background: var(--card);
+      color: var(--fg);
+      box-shadow: var(--shadow);
+    }
+    .progress-label {
+      flex-shrink: 0;
+      font-size: 12px;
+      font-variant-numeric: tabular-nums;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      color: var(--muted);
+    }
+    .progress-track {
+      width: 100%;
+      height: 3px;
+      border-radius: 999px;
+      background: var(--secondary);
+      overflow: hidden;
+    }
+    .progress-fill {
+      height: 100%;
+      background: var(--primary);
+      width: 0%;
+      transition: width 0.25s ease;
+    }
+
+    /* Main stage */
+    .stage {
+      flex: 1;
+      padding: 11px 12px calc(66px + env(safe-area-inset-bottom));
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .card-wrap {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .card-wrap.card-enter {
+      animation: fadeSlide 0.16s ease-out;
+    }
+    @keyframes fadeSlide {
+      from { opacity: 0; transform: translateY(5px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes revealIn {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .reveal-anim {
+      animation: revealIn 0.16s ease-out;
+    }
+    .card {
+      flex: 1;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 14px 15px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+    }
+    .card.clickable {
+      cursor: pointer;
+      user-select: none;
+    }
+    .meta-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 12px;
+      color: var(--muted);
+      margin-bottom: 10px;
+    }
+    .meta-left {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 5px;
+    }
+    .badge {
+      font-size: 11px;
+      padding: 2px 6px;
+      border-radius: 5px;
+      font-weight: 500;
+    }
+    .badge-red { color: var(--error); font-weight: 600; padding: 0; }
+    .badge-foreign { background: var(--info-soft); color: var(--info); font-weight: 600; }
+    .badge-wrong { background: var(--error-bg); color: var(--error); }
+    .badge-warn { background: var(--warn-bg); color: var(--warn-fg); font-weight: 600; }
+    .badge-pass { background: var(--success-bg); color: var(--success); }
+    .pager {
+      display: inline-flex;
+      align-items: center;
+      gap: 2px;
+      flex-shrink: 0;
+      font-variant-numeric: tabular-nums;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    }
+    .pager-btn {
+      width: 26px;
+      height: 26px;
+      border-radius: 6px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--muted);
+      font-size: 16px;
+    }
+    .pager-btn:active { background: var(--secondary); }
+
+    /* Mode 1: Flashcards */
+    .fc-front {
+      font-size: 16.5px;
+      font-weight: 600;
+      line-height: 1.55;
+      color: var(--fg);
+    }
+    .fc-tap-zone {
+      flex: 1;
+      min-height: 180px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 24px 18px;
+      gap: 8px;
+    }
+    .fc-hint-text {
+      font-size: 13.5px;
+      line-height: 1.65;
+      color: var(--hint);
+      max-width: 260px;
+      font-weight: 450;
+    }
+    .fc-tap-dot {
+      width: 28px;
+      height: 3px;
+      border-radius: 999px;
+      background: var(--border);
+      opacity: 0.85;
+    }
+    .fc-back {
+      margin-top: 13px;
+      padding-top: 12px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+    .fc-topic {
+      font-size: 14px;
+      font-weight: 650;
+      color: var(--info);
+    }
+    .fc-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      font-size: 14px;
+      line-height: 1.55;
+    }
+    .fc-list li {
+      display: flex;
+      gap: 7px;
+    }
+    .bullet { color: var(--muted); user-select: none; }
+    .hl { color: var(--error); font-weight: 600; }
+
+    /* Mode 2: 3-state Feynman Cloze (zero-flash in-place transitions) */
+    .fm-q {
+      font-size: 14.5px;
+      font-weight: 600;
+      line-height: 1.55;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--border);
+      white-space: pre-line;
+    }
+    .fm-tools {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 6px 0 3px;
+    }
+    .fm-state-hint {
+      font-size: 11px;
+      color: var(--muted);
+    }
+    .fm-toggle {
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--info);
+      padding: 3px 4px;
+    }
+    .fm-body {
+      font-size: 14px;
+      line-height: 1.84;
+      flex: 1;
+    }
+    .fm-body p { margin: 0 0 3px; }
+    .fm-gap { height: 7px; }
+    .cloze-hidden {
+      background: var(--fg);
+      color: transparent;
+      border-radius: 5px;
+      padding: 1px 7px;
+      margin: 0 2px;
+      cursor: pointer;
+      user-select: none;
+      display: inline-block;
+      line-height: 1.38;
+      border: 1.5px solid transparent;
+      transition: background-color 0.16s ease, color 0.16s ease, border-color 0.16s ease, box-shadow 0.16s ease;
+    }
+    .cloze-hidden.has-mark {
+      border-color: var(--warn-bd);
+      box-shadow: 0 0 0 2px var(--warn-soft);
+    }
+    .cloze-revealed {
+      background: transparent;
+      color: var(--info);
+      font-weight: 600;
+      padding: 1px 3px;
+      margin: 0 1px;
+      border-bottom: 1.5px solid var(--info);
+      border-radius: 2px;
+      cursor: pointer;
+      display: inline;
+      transition: background-color 0.16s ease, color 0.16s ease, border-color 0.16s ease;
+    }
+    .cloze-revealed.soft-open {
+      color: var(--muted);
+      font-weight: 500;
+      border-bottom-color: var(--border);
+    }
+    .cloze-yellow {
+      background: var(--warn-bg);
+      color: var(--warn-fg);
+      font-weight: 700;
+      padding: 1px 5px;
+      margin: 0 1px;
+      border-radius: 5px;
+      box-shadow: inset 0 -1.5px 0 var(--warn-bd);
+      cursor: pointer;
+      display: inline;
+      transition: background-color 0.16s ease, color 0.16s ease, box-shadow 0.16s ease;
+    }
+
+    /* Mode 3: Single / Multi-Choice Quiz & Trap Comparison */
+    .pq-q {
+      font-size: 14.5px;
+      font-weight: 600;
+      line-height: 1.55;
+      margin-bottom: 12px;
+    }
+    .opts {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .opt-btn {
+      width: 100%;
+      text-align: left;
+      font-size: 14px;
+      line-height: 1.42;
+      padding: 11px 12px;
+      min-height: 46px;
+      border-radius: 11px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--fg);
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+      transition: background-color 0.16s ease, border-color 0.16s ease, color 0.16s ease, opacity 0.16s ease;
+    }
+    .opt-btn:active { transform: scale(0.99); }
+    .opt-key {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      opacity: 0.65;
+      flex-shrink: 0;
+    }
+    .opt-btn.correct {
+      background: var(--success-bg);
+      border-color: var(--success);
+      color: var(--success);
+      font-weight: 600;
+    }
+    .opt-btn.wrong {
+      background: var(--error-bg);
+      border-color: var(--error);
+      color: var(--error);
+    }
+    .opt-btn.selected {
+      background: var(--info-soft);
+      border-color: var(--info);
+      color: var(--info);
+    }
+    .opt-btn.missed {
+      background: var(--warn-soft);
+      border-color: var(--warn-bd);
+      color: var(--warn-fg);
+    }
+    .badge-multi {
+      background: var(--info-soft);
+      color: var(--info);
+    }
+    .opt-btn.dim {
+      color: var(--muted);
+      opacity: 0.6;
+    }
+    .compare-box {
+      margin-top: 12px;
+      padding-top: 10px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+    .compare-row {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 10px;
+      font-size: 12.5px;
+      line-height: 1.42;
+      padding: 2px 0;
+    }
+    .compare-k {
+      font-weight: 600;
+      color: var(--fg);
+      flex-shrink: 0;
+    }
+    .compare-v {
+      text-align: right;
+      color: var(--muted);
+    }
+
+    /* Sticky bottom actions */
+    .sticky-actions {
+      position: sticky;
+      bottom: calc(58px + env(safe-area-inset-bottom));
+      z-index: 15;
+      padding: 6px 0 2px;
+      background: linear-gradient(to bottom, transparent, var(--bg) 28%);
+    }
+    .actions {
+      display: grid;
+      gap: 10px;
+    }
+    .actions.cols-1 { grid-template-columns: 1fr; }
+    .actions.cols-2 { grid-template-columns: 1fr 1fr; }
+    .btn {
+      min-height: 48px;
+      border-radius: 12px;
+      font-size: 14px;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: transform 0.1s, background-color 0.16s, color 0.16s, border-color 0.16s;
+    }
+    .btn:active { transform: scale(0.98); }
+    .btn-primary {
+      background: var(--primary);
+      color: var(--primary-fg);
+    }
+    .btn-danger {
+      background: var(--card);
+      border: 1px solid var(--error-bd);
+      color: var(--error);
+      box-shadow: inset 0 0 0 100px var(--error-bg);
+    }
+    .btn-warn {
+      background: var(--warn-bg);
+      border: 1px solid var(--warn-bd);
+      color: var(--warn-fg);
+    }
+    .is-hidden { display: none !important; }
+
+    /* Empty state */
+    .empty {
+      margin: auto 0;
+      padding: 56px 16px;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 14px;
+    }
+    .empty-title { font-size: 15px; font-weight: 600; }
+    .empty-btn {
+      font-size: 13px;
+      font-weight: 500;
+      padding: 10px 18px;
+      border-radius: 10px;
+      background: var(--secondary);
+      color: var(--fg);
+    }
+
+    /* Bottom 3-mode navigation bar */
+    .bottom-nav {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 20;
+      background: var(--card);
+      border-top: 1px solid var(--border);
+      padding-bottom: env(safe-area-inset-bottom);
+    }
+    .mode-tabs {
+      max-width: 512px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      height: 52px;
+    }
+    .mode-btn {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 3px;
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--muted);
+    }
+    .mode-btn.active { color: var(--fg); font-weight: 650; }
+    .mode-bar {
+      width: 22px;
+      height: 2.5px;
+      border-radius: 999px;
+      background: var(--error);
+      opacity: 0;
+      transition: opacity 0.15s;
+    }
+    .mode-btn.active .mode-bar { opacity: 1; }
+
+    /* Spotlight + Glassmorphism first-launch onboarding */
+    .tour-root {
+      position: fixed;
+      inset: 0;
+      z-index: 90;
+      display: none;
+    }
+    .tour-root.open {
+      display: block;
+    }
+    .tour-blocker {
+      position: fixed;
+      inset: 0;
+      z-index: 91;
+      background: transparent;
+    }
+    .tour-spot {
+      position: fixed;
+      z-index: 92;
+      pointer-events: none;
+      border-radius: 14px;
+      border: 1.5px solid rgba(255, 255, 255, 0.9);
+      box-shadow:
+        0 0 0 9999px rgba(17, 19, 23, 0.58),
+        0 0 0 5px rgba(255, 255, 255, 0.16);
+      transition:
+        top 0.36s cubic-bezier(0.22, 1, 0.36, 1),
+        left 0.36s cubic-bezier(0.22, 1, 0.36, 1),
+        width 0.36s cubic-bezier(0.22, 1, 0.36, 1),
+        height 0.36s cubic-bezier(0.22, 1, 0.36, 1),
+        border-radius 0.36s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .tour-card {
+      position: fixed;
+      z-index: 95;
+      width: min(332px, calc(100vw - 28px));
+      padding: 16px 16px 14px;
+      border-radius: 20px;
+      background: var(--glass-bg);
+      backdrop-filter: blur(16px) saturate(160%);
+      -webkit-backdrop-filter: blur(16px) saturate(160%);
+      border: 1px solid var(--glass-bd);
+      box-shadow:
+        0 14px 36px rgba(17, 19, 23, 0.26),
+        inset 0 1px 0 rgba(255, 255, 255, 0.95);
+      color: var(--glass-fg);
+      transition:
+        top 0.32s cubic-bezier(0.22, 1, 0.36, 1),
+        left 0.32s cubic-bezier(0.22, 1, 0.36, 1),
+        opacity 0.22s ease;
+    }
+    .tour-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 8px;
+    }
+    .tour-step-pill {
+      font-size: 11px;
+      font-weight: 600;
+      color: #D64531;
+      background: rgba(214, 69, 49, 0.11);
+      padding: 3px 8px;
+      border-radius: 999px;
+      font-variant-numeric: tabular-nums;
+    }
+    .tour-skip {
+      font-size: 12px;
+      color: var(--glass-muted);
+      padding: 3px 4px;
+    }
+    .tour-title {
+      font-size: 15px;
+      font-weight: 700;
+      margin-bottom: 5px;
+      color: var(--glass-fg);
+    }
+    .tour-desc {
+      font-size: 13px;
+      line-height: 1.6;
+      color: var(--glass-muted);
+      margin-bottom: 13px;
+    }
+    .tour-desc .pill-y {
+      background: var(--warn-bg);
+      color: var(--warn-fg);
+      font-weight: 700;
+      padding: 0 5px;
+      border-radius: 4px;
+    }
+    .tour-foot {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .tour-dots {
+      display: flex;
+      gap: 5px;
+      align-items: center;
+    }
+    .tour-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 999px;
+      background: rgba(100, 116, 139, 0.32);
+      transition: all 0.2s;
+    }
+    .tour-dot.active {
+      width: 18px;
+      background: #191C22;
+    }
+    .tour-btns {
+      display: flex;
+      gap: 7px;
+      align-items: center;
+    }
+    .tour-prev {
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--glass-muted);
+      padding: 7px 11px;
+      border-radius: 10px;
+      background: rgba(25, 28, 34, 0.06);
+    }
+    .tour-next {
+      font-size: 12.5px;
+      font-weight: 600;
+      color: #FCFBF8;
+      background: #191C22;
+      padding: 7px 14px;
+      border-radius: 10px;
+      box-shadow: 0 4px 12px rgba(25, 28, 34, 0.22);
+    }
+
+    .home-back-btn {
+      width: 28px;
+      height: 28px;
+      border-radius: 999px;
+      background: var(--secondary);
+      color: var(--muted);
+      font-size: 16px;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      text-decoration: none;
+      flex-shrink: 0;
+      line-height: 1;
+      transition: background 0.15s, color 0.15s;
+    }
+    .home-back-btn:active { background: var(--border); color: var(--fg); }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <header id="topbar" class="topbar">
+      <div class="row-top">
+        <a href="./peds.html" class="home-back-btn" aria-label="返回儿科主页" title="返回儿科主页">‹</a>
+        <div id="chapter-tabs" class="chapter-tabs"></div>
+        <div class="top-right-tools">
+          <button id="wrong-filter-btn" class="wrong-btn" type="button">
+            <span class="dot-err"></span>
+            <span id="wrong-label">错题</span>
+            <span id="wrong-count" style="font-variant-numeric:tabular-nums">0</span>
+          </button>
+          <button id="help-btn" class="help-btn" type="button" aria-label="使用向导">?</button>
+        </div>
+      </div>
+      <div id="tier-row" class="row-tier">
+        <div id="tier-tabs" class="tier-group"></div>
+        <div id="progress-label" class="progress-label">0/0</div>
+      </div>
+      <div class="progress-track">
+        <div id="progress-bar" class="progress-fill"></div>
+      </div>
+    </header>
+
+    <main id="main-stage" class="stage"></main>
+
+    <nav id="bottom-nav" class="bottom-nav">
+      <div id="mode-tabs" class="mode-tabs"></div>
+    </nav>
+  </div>
+
+  <!-- Spotlight + Glassmorphism onboarding overlay -->
+  <div id="tour-root" class="tour-root" aria-modal="true" role="dialog">
+    <div id="tour-blocker" class="tour-blocker"></div>
+    <div id="tour-spot" class="tour-spot"></div>
+    <div id="tour-card" class="tour-card">
+      <div class="tour-head">
+        <span id="tour-step-pill" class="tour-step-pill">1 / 4</span>
+        <button id="tour-skip" class="tour-skip" type="button">跳过</button>
+      </div>
+      <div id="tour-title" class="tour-title"></div>
+      <div id="tour-desc" class="tour-desc"></div>
+      <div class="tour-foot">
+        <div id="tour-dots" class="tour-dots"></div>
+        <div class="tour-btns">
+          <button id="tour-prev" class="tour-prev" type="button">上一步</button>
+          <button id="tour-next" class="tour-next" type="button">下一步</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const CHAPTERS = [
+  "全部",
+  "佝偻病",
+  "手足搐搦症",
+  "营养不良与肥胖",
+  "暖箱蓝光与技能"
+];
+    const TIERS = [
+  {
+    "id": 60,
+    "label": "60% 掌握",
+    "short": "掌握"
+  },
+  {
+    "id": 80,
+    "label": "80% 熟悉",
+    "short": "熟悉"
+  },
+  {
+    "id": 90,
+    "label": "90% 了解",
+    "short": "了解"
+  }
+];
+    const MODE_LABELS = {
+  "flashcard": "题眼闪卡",
+  "feynman": "涂黑费曼",
+  "quiz": "题库刷题"
+};
+    const FLASHCARDS = [
+  {
+    "id": "fc-m02-01",
+    "chapter": "佝偻病",
+    "tier": 60,
+    "emphasis": true,
+    "isForeign": false,
+    "front": "维生素 D 缺乏性佝偻病的定义、人体 VitD 主要来源及五大病因（首位是什么）？",
+    "topic": "佝偻病定义与五大病因",
+    "points": [
+      "定义：体内 {{VitD 不足}} → 钙磷代谢失常 → 骨样组织钙化障碍 → 以{{骨骼病变}}为特征的全身慢性营养性疾病（好发于 3M～2岁）",
+      "主要来源：{{皮肤经紫外线（日光）照射合成}}",
+      "五大病因：{{接触日光不足（首要病因）}}、围生期贮备不足、生长速度快需要量增加、摄入不足、疾病与药物影响"
+    ]
+  },
+  {
+    "id": "fc-m02-02",
+    "chapter": "佝偻病",
+    "tier": 60,
+    "emphasis": true,
+    "isForeign": false,
+    "front": "同是 VitD 缺乏，甲状旁腺激素（PTH）的反应如何决定患儿发展为「佝偻病」还是「手足搐搦症」？",
+    "topic": "发病机制分流（佝偻病 vs 手足搐搦症）",
+    "points": [
+      "共同起点：VitD 缺乏 → 肠道钙、磷吸收减少 → 血钙下降",
+      "{{PTH 代偿亢进（分泌↑）}} → 动员旧骨脱钙（维持血钙正常或稍低）+ 抑制肾小管重吸收磷（尿磷↑、血磷↓）→ 钙磷乘积↓ → 骨钙化障碍 → {{佝偻病}}（{{骨质软化}}、{{骨样组织堆积}}）",
+      "{{PTH 反应迟钝/相对不足}} → 骨钙不能及时游离入血 → {{血清离子钙持续降低}} → 神经肌肉兴奋性增高 → {{手足搐搦症}}"
+    ]
+  },
+  {
+    "id": "fc-m02-03",
+    "chapter": "佝偻病",
+    "tier": 60,
+    "emphasis": true,
+    "isForeign": false,
+    "front": "佝偻病「初期」与「激期（头部）」的典型好发月龄及特征性临床表现是什么？",
+    "topic": "佝偻病分期（初期 + 激期头部）",
+    "points": [
+      "{{初期（早期，多见于 3～6个月以内）}}：非特异性神经精神症状——{{易激惹、烦躁不安、夜惊}}、与季节室温无关的{{多汗}}及{{枕秃}}（无明显骨骼改变，临床注：非特异症状不能单独确诊）",
+      "{{激期头部}}：{{3～6个月}}出现{{颅骨软化（乒乓头，ping-pong skull）}}；{{7～8个月}}呈{{方颅}}；前囟闭合延迟；乳牙萌出延迟、牙釉质缺乏易患龋齿"
+    ]
+  },
+  {
+    "id": "fc-m02-04",
+    "chapter": "佝偻病",
+    "tier": 60,
+    "emphasis": true,
+    "isForeign": false,
+    "front": "佝偻病激期「胸部、四肢、脊柱」骨骼改变与运动发育迟缓分别有哪些标志性体征？",
+    "topic": "佝偻病激期（胸/四肢/脊柱/肌肉）",
+    "points": [
+      "胸部（{{1岁左右}}）：{{佝偻病串珠}}（肋骨与肋软骨交界膨大）、{{赫氏沟/郝氏沟}}（膈肌附着处牵拉内陷横沟）、{{鸡胸}}、{{漏斗胸}}",
+      "四肢与脊柱：{{6个月以后}}出现{{手镯、足镯}}；{{1岁左右学步后}}形成{{O型腿（膝内翻）/ X型腿（膝外翻）}}；会坐站后脊柱侧弯或后凸",
+      "肌肉与神经：低血磷致肌肉糖代谢障碍 → 全身肌张力低下、坐立行走落后、{{蛙腹}}；重症易合并贫血与反复感染",
+      "后遗症期（>2岁）：临床症状与生化正常，仅遗留骨骼畸形（严重者 4 岁后可考虑{{矫形手术}}）"
+    ]
+  },
+  {
+    "id": "fc-m02-05",
+    "chapter": "佝偻病",
+    "tier": 60,
+    "emphasis": true,
+    "isForeign": false,
+    "front": "第7版教材核实的佝偻病 VitD「预防量」与「激期治疗量/疗程」是多少（含 B1 双轨临床注）？",
+    "topic": "VitD 预防与治疗方案（第7版核实）",
+    "points": [
+      "预防量：无论何种喂养，婴儿均补 {{400 IU/d}}，1岁（12月龄）以上至少 {{600 IU/d}}（早产/双胎生后即补；生后 2～3 周户外活动每日 1～2h）",
+      "激期治疗（首选{{口服}}，第7版 P87 & 2016 国际共识一致）：{{2000 IU/d（50μg）}}为最小治疗量（复旦 PPT 写 2000～6000 IU/d），{{疗程至少 3 个月（≥12周）}}，后改预防量 400～600 IU/d",
+      "同步补钙：强调同时补钙，推荐钙元素 {{500 mg/d}}（乳品为最好钙源；纯母乳不能预防佝偻病）",
+      "临床注（B1）：优先口服给药，避免将大剂量肌注突击疗法（5万～30万 IU）作为无条件常规；肌注须用粗针头深部肌注"
+    ]
+  },
+  {
+    "id": "fc-m02-06",
+    "chapter": "佝偻病",
+    "tier": 60,
+    "emphasis": true,
+    "isForeign": false,
+    "front": "佝偻病如何预防骨骼畸形与骨折？VitD 中毒的早期表现与处理措施是什么？",
+    "topic": "防畸形骨折护理与 VitD 中毒",
+    "points": [
+      "防骨骼畸形与骨折：衣着柔软宽松，{{避免早坐、久坐、早站、久站、早行走}}；护理操作轻柔，禁重压或强力牵拉防肋骨/长骨骨折",
+      "{{VitD 中毒}}早期表现：{{厌食、烦躁不安、哭闹}}（伴低热、呕吐、顽固性便秘、多饮多尿）",
+      "中毒处理：{{立即停用 VitD 及钙剂}}，避免日晒，必要时遵医嘱应用肾上腺皮质激素（临床注：须及时评估高钙血症与肾损害，不可仅靠不晒太阳替代治疗）"
+    ]
+  },
+  {
+    "id": "fc-m02-en-01",
+    "chapter": "佝偻病",
+    "tier": 60,
+    "emphasis": false,
+    "isForeign": true,
+    "front": "Vitamin D Deficiency Rickets / Ping-Pong Skull / Rachitic Rosary / Harrison Groove",
+    "topic": "佝偻病核心英文术语（EN→ZH）",
+    "points": [
+      "Vitamin D Deficiency Rickets = {{维生素 D 缺乏性佝偻病}}",
+      "Ping-Pong Skull = {{乒乓头（颅骨软化）}}；Rachitic Rosary = {{佝偻病串珠}}",
+      "Harrison Groove = {{赫氏沟（肋膈沟）}}；Pigeon Chest / Funnel Chest = {{鸡胸 / 漏斗胸}}；Scoliosis / Kyphosis = {{脊柱侧弯 / 后凸}}"
+    ]
+  },
+  {
+    "id": "fc-m02-07",
+    "chapter": "佝偻病",
+    "tier": 80,
+    "emphasis": false,
+    "isForeign": false,
+    "front": "佝偻病初期与激期的血生化（血钙、血磷、钙磷乘积、AKP、25-(OH)D3）如何变化？",
+    "topic": "佝偻病血生化分期鉴别",
+    "points": [
+      "初期：血钙正常或稍低、血磷降低、钙磷乘积稍低、AKP 正常或增高、25-(OH)D3 下降",
+      "激期：血钙稍低、{{血磷明显降低}}、{{钙磷乘积降低}}、{{AKP（碱性磷酸酶）明显增高}}、{{25-(OH)D3 <30 nmol/L}}",
+      "临床注：25-(OH)D3 <30 nmol/L 支持缺乏，但不能独立判定激期；儿童总 ALP 需参照年龄别正常值"
+    ]
+  },
+  {
+    "id": "fc-m02-08",
+    "chapter": "佝偻病",
+    "tier": 80,
+    "emphasis": false,
+    "isForeign": false,
+    "front": "佝偻病四个分期的长骨 X 线特征分别是什么（C2 缺漏补全）？",
+    "topic": "佝偻病各期 X 线表现",
+    "points": [
+      "初期：X 线可{{无明显改变}}（或仅临时钙化带稍模糊）",
+      "{{活动期（激期）}}：生长板增宽，长骨干骺端{{临时钙化带模糊或消失}}，呈{{毛刷状、杯口状}}改变，骨骺软骨盘增宽、{{骨质稀疏}}",
+      "恢复期：临时钙化带{{重新出现钙化线}}，干骺端改变逐渐改善",
+      "后遗症期：骨化与生化恢复正常，可遗留骨骼弯曲畸形"
+    ]
+  },
+  {
+    "id": "fc-m02-09",
+    "chapter": "手足搐搦症",
+    "tier": 60,
+    "emphasis": true,
+    "isForeign": false,
+    "front": "维生素 D 缺乏性手足搐搦症的好发年龄、直接病因及三大诱发因素是什么？",
+    "topic": "手足搐搦症直接病因与诱因",
+    "points": [
+      "好发人群：多见于 {{6个月以下}}小婴儿（人工喂养儿多见）",
+      "直接原因：{{血清离子钙降低}}致神经肌肉兴奋性增高",
+      "三大促低钙诱因：① {{甲状旁腺反应迟钝/不足}}；② 钙吸收与骨钙化失衡（{{春末夏初日照增多}}或{{初用 VitD 治疗}}时钙迅速沉积于骨）；③ 血磷↑致离子钙↓（合并发热/感染/饥饿，或人工喂养食高磷乳制品）"
+    ]
+  },
+  {
+    "id": "fc-m02-10",
+    "chapter": "手足搐搦症",
+    "tier": 60,
+    "emphasis": true,
+    "isForeign": false,
+    "front": "手足搐搦症「隐匿型」与「发作型」的血钙界值及三项隐匿体征是什么（含 B3 临床注）？",
+    "topic": "隐匿型 vs 发作型血钙界值",
+    "points": [
+      "{{隐匿型}}（总血钙 {{1.75～1.88 mmol/L}}）：无典型发作，查体可见三征——{{面神经征（Chvostek 征）}}、{{陶瑟征（Trousseau 征）}}、{{腓反射（peroneal reflex）}}",
+      "{{发作型}}（总血钙 {{<1.75 mmol/L}}）：出现惊厥、手足抽搐、喉痉挛",
+      "临床注（B3）：临床是否发作直接取决于{{血清离子钙}}、下降速度及 pH（总钙受白蛋白影响），绝不能等待化验达阈值才抢救"
+    ]
+  },
+  {
+    "id": "fc-m02-11",
+    "chapter": "手足搐搦症",
+    "tier": 60,
+    "emphasis": true,
+    "isForeign": false,
+    "front": "手足搐搦症三大显性表现各自的好发年龄与最大临床特征/危险是什么？",
+    "topic": "手足搐搦症三大显性表现",
+    "points": [
+      "{{惊厥}}：多见于 {{<6个月}}，{{婴儿期最常见显性症状}}（无热、突发两眼上翻/四肢抽动、持续数秒至数分、醒后如常、每日可发数次）",
+      "{{手足抽搐}}：多见于 {{>6个月}}，{{本病最特殊（特异）症状}}（腕屈曲、手指伸直拇指内收呈「助产士手/鹰爪手」，足跖屈呈「芭蕾舞足」）",
+      "{{喉痉挛}}：多见于婴儿（第7版习题选 {{1岁以下}}，PPT 写 <2岁），吸气性呼吸困难、喉鸣，{{重症极易因窒息而猝死}}"
+    ]
+  },
+  {
+    "id": "fc-m02-12",
+    "chapter": "手足搐搦症",
+    "tier": 60,
+    "emphasis": true,
+    "isForeign": false,
+    "front": "手足搐搦症急救的「严格处理顺序」及镇静药安全剂量是什么（★A1 必改高危错量）？",
+    "topic": "急救顺序与镇静药安全剂量（A1 核正）",
+    "points": [
+      "闭卷处理顺序：{{① 保持气道通畅/吸氧 + 迅速止惊（镇静）}} → {{② 尽快静脉补钙}} → {{③ 急性期控制后补充 VitD}}（禁先用 VitD 致血钙骤降）",
+      "喉痉挛急救：立即将{{舌头拉出口外}}、上下牙间置牙垫防咬伤、吸氧并备气管插管/切开",
+      "A1 致命剂量纠错：10% 水合氯醛历史保留灌肠剂量为 {{40～50 mg/kg}}（折 10% 溶液 {{0.4～0.5 mL/kg}}），课件误写 mL/kg 放大 100 倍必须彻底纠正！",
+      "地西泮（安定）：{{0.1～0.3 mg/kg}} 缓慢静注、密观呼吸（临床注 C3：持续惊厥控惊同时尽快补钙，现代一线不推水合氯醛且安定肌注吸收不可靠）"
+    ]
+  },
+  {
+    "id": "fc-m02-13",
+    "chapter": "手足搐搦症",
+    "tier": 60,
+    "emphasis": true,
+    "isForeign": false,
+    "front": "10% 葡萄糖酸钙静脉推注有哪些不可违背的「铁律」？口服 10% 氯化钙如何稀释？",
+    "topic": "钙剂给药护理铁律",
+    "points": [
+      "静注法（惊厥反复发作）：10% 葡萄糖酸钙 5～10ml 加 10% 葡萄糖液 5～20ml {{稀释}}后{{缓慢静推（>10min）或滴注}}",
+      "五大安全铁律：① {{缓慢推注}}；② {{监测心率/心电图}}（防心动过缓甚至心脏骤停）；③ {{严防药液外渗}}（致局部组织坏死）；④ {{切勿皮下或肌内注射}}；⑤ {{勿与碳酸氢钠同一通路混合}}",
+      "口服法（控惊后）：10% 氯化钙 5～10ml，糖水稀释 {{3～5 倍}}（防刺激胃黏膜），日 3 次连服 3～5 天后改葡萄糖酸钙或乳酸钙"
+    ]
+  },
+  {
+    "id": "fc-m02-en-02",
+    "chapter": "手足搐搦症",
+    "tier": 60,
+    "emphasis": false,
+    "isForeign": true,
+    "front": "Tetany of Vitamin D Deficiency / Chvostek Sign / Trousseau Sign / Peroneal Reflex / Laryngospasm",
+    "topic": "手足搐搦症核心英文（EN→ZH）",
+    "points": [
+      "Tetany of Vitamin D Deficiency = {{维生素 D 缺乏性手足搐搦症}}",
+      "Chvostek Sign = {{面神经征}}；Trousseau Sign = {{陶瑟征}}；Peroneal Reflex = {{腓反射}}",
+      "Laryngospasm = {{喉痉挛}}（最危急窒息死因）；Calcium Gluconate = {{葡萄糖酸钙}}"
+    ]
+  },
+  {
+    "id": "fc-m02-14",
+    "chapter": "营养不良与肥胖",
+    "tier": 60,
+    "emphasis": true,
+    "isForeign": false,
+    "front": "蛋白质-能量营养不良（PEM）的最常见病因、最早表现及皮下脂肪消耗顺序是什么？",
+    "topic": "PEM 病因、早期表现与脂肪消耗顺序",
+    "points": [
+      "定义与好发：能量和/或蛋白质长期摄入不足致自身组织消耗，多见于 {{3岁以下}}婴幼儿；我国最常见病因为{{喂养不当}}",
+      "最早出现症状：{{体重不增}}（继之体重下降、活动减少）",
+      "皮下脂肪消耗顺序：{{腹部（最先）→ 躯干 → 臀部 → 四肢 → 面颊部（最后）}}",
+      "判断营养不良程度的重要指标：{{腹部皮下脂肪层厚度}}"
+    ]
+  },
+  {
+    "id": "fc-m02-15",
+    "chapter": "营养不良与肥胖",
+    "tier": 60,
+    "emphasis": true,
+    "isForeign": false,
+    "front": "复旦 PPT 的 PEM「Ⅰ/Ⅱ/Ⅲ度」核心鉴别指标（腹壁皮褶/体重/面容）如何区分（含 B2 双轨注）？",
+    "topic": "PEM 传统轻中重三度（B2 核正）",
+    "points": [
+      "{{Ⅰ度（轻度）}}：腹壁皮褶 {{0.8～0.4cm}}，PPT 实际占理想体重 80%～89%，身长正常、肌张力与精神正常",
+      "{{Ⅱ度（中度）}}：腹壁皮褶 {{<0.4cm}}，PPT 占 70%～79%，身长低于正常、肌肉松弛、烦躁不安",
+      "{{Ⅲ度（重度）}}：腹壁皮褶 {{消失}}，PPT 占 <70%，身长明显 <P3、{{皮包骨样/老人面容}}、肌肉萎缩、萎靡与烦躁交替",
+      "B2 双轨避坑：切勿把 PPT 理想体重 % 与 5 岁以下 Z 值分度随意拼接；临床以 WAZ/HAZ/WHZ Z 值、MUAC 及双侧凹陷性水肿综合评价"
+    ]
+  },
+  {
+    "id": "fc-m02-16",
+    "chapter": "营养不良与肥胖",
+    "tier": 60,
+    "emphasis": true,
+    "isForeign": false,
+    "front": "重度营养不良患儿最易致死的并发症是什么？常在何时发作？还有哪些常见并发症？",
+    "topic": "PEM 四大并发症",
+    "points": [
+      "{{自发性低血糖}}：常突发于{{夜间或清晨}}（表现为面色苍白、神志不清、体温不升、呼吸暂停），是{{重度患儿猝死的重要原因}}，须立即静注高渗葡萄糖",
+      "营养性贫血：以{{小细胞低色素性贫血（缺铁性贫血）}}最常见",
+      "多种维生素及微量元素缺乏（VitA 缺致干眼症、VitD 缺、锌缺致异食癖等）",
+      "反复继发感染（免疫低下、易发肺炎/腹泻/鹅口疮）"
+    ]
+  },
+  {
+    "id": "fc-m02-17",
+    "chapter": "营养不良与肥胖",
+    "tier": 60,
+    "emphasis": true,
+    "isForeign": false,
+    "front": "PEM 的饮食调整原则、PPT 标红热能递增方案及补充途径顺序是什么？",
+    "topic": "PEM 饮食调整与热能递增",
+    "points": [
+      "核心原则：{{由少到多、由稀到稠、循序渐进}}（严禁马上调整到正常高热饮食）",
+      "PPT 标红热能递增：{{Ⅰ度}}从 {{60～80 kcal/(kg·d)}} 增至 {{140}}；{{Ⅱ度以上}}从 {{45～55 kcal/(kg·d)}} 增至 {{120～170}}；蛋白质 1.5～2.0 → 3.0～4.5 g/(kg·d)",
+      "补充途径：{{口服首选}} → 鼻胃管喂养 → 静脉营养（临床注：重度消瘦/水肿须分稳定期、过渡期、恢复期渐进喂养，严防{{再喂养综合征}}与液体过负荷）"
+    ]
+  },
+  {
+    "id": "fc-m02-18",
+    "chapter": "营养不良与肥胖",
+    "tier": 60,
+    "emphasis": true,
+    "isForeign": false,
+    "front": "小儿肥胖症的诊断界值是什么（★A2 必改：绝不能把成人 BMI 24/28 套用于儿童）？",
+    "topic": "小儿肥胖症诊断标准（A2 核正）",
+    "points": [
+      "体重超均值法（传统）：超同性别同身高正常均值 {{10%～19%}} 为超重，{{≥20%}} 为肥胖（轻 20%～29%、中 30%～49%、重 ≥50%）",
+      "A2 必改（BMI 儿童标准）：{{24/28 为中国成人界值，严禁用于儿童！}} 儿童必须按{{年龄别、性别 BMI 界值或 Z 分数}}评价——7 岁以下用 {{WS/T 423—2022}}，6～18 岁学龄儿童用 {{WS/T 586—2018}}（或同龄同性 P85～P95/P97 超重、>P95/P97 肥胖）"
+    ]
+  },
+  {
+    "id": "fc-m02-19",
+    "chapter": "营养不良与肥胖",
+    "tier": 60,
+    "emphasis": true,
+    "isForeign": false,
+    "front": "★21级名解真题：肥胖-换氧不良综合征（Pickwickian syndrome）的定义与核心临床表现是什么？",
+    "topic": "★21级名解：Pickwickian Syndrome（A3+C1）",
+    "points": [
+      "拼写核正（A3）：{{Pickwickian syndrome}}（现代称 {{obesity hypoventilation syndrome, OHS，肥胖低通气综合征}}）",
+      "标准定义（C1 补全）：指{{严重肥胖}}相关的{{肺泡低通气}}状态（需排除其他原因引起的低通气），表现为{{清醒时高碳酸血症}}，常伴{{低氧血症、白天嗜睡、睡眠呼吸障碍（打鼾/呼吸暂停）}}",
+      "严重后果：长期低氧与高碳酸血症可并发{{肺动脉高压、肺源性心脏病及右心功能不全}}（儿童须按年龄别肥胖标准评估，不可套用成人 BMI≥30 条件）"
+    ]
+  },
+  {
+    "id": "fc-m02-en-03",
+    "chapter": "营养不良与肥胖",
+    "tier": 60,
+    "emphasis": false,
+    "isForeign": true,
+    "front": "Protein-Energy Malnutrition (PEM) / Underweight / Stunting / Wasting",
+    "topic": "营养不良核心英文（EN→ZH）",
+    "points": [
+      "Protein-Energy Malnutrition (PEM) = {{蛋白质-能量营养不良}}",
+      "Underweight = {{体重低下}}（体重 < 同龄同性均值 -2SD）",
+      "Stunting = {{生长迟缓}}（身高 < 同龄同性均值 -2SD，慢性长期）；Wasting = {{消瘦}}（体重 < 同性同身高均值 -2SD，近期急性）"
+    ]
+  },
+  {
+    "id": "fc-m02-en-04",
+    "chapter": "营养不良与肥胖",
+    "tier": 60,
+    "emphasis": false,
+    "isForeign": true,
+    "front": "Pickwickian Syndrome / Obesity Hypoventilation Syndrome (OHS) / Body Mass Index (BMI)",
+    "topic": "★21级真题肥胖核心英文（EN→ZH）",
+    "points": [
+      "Pickwickian Syndrome = {{肥胖-换氧不良综合征}}（21级名解真题，注意完整拼写 syndrome）",
+      "Obesity Hypoventilation Syndrome (OHS) = {{肥胖低通气综合征}}（现代规范名称）",
+      "Body Mass Index (BMI) = {{体质指数}}（体重 kg / 身高 m²）"
+    ]
+  },
+  {
+    "id": "fc-m02-20",
+    "chapter": "营养不良与肥胖",
+    "tier": 80,
+    "emphasis": false,
+    "isForeign": false,
+    "front": "【第7版简答】5 岁以下儿童营养不良如何分型与分度？最特异 vs 最灵敏的血清生化指标是什么？",
+    "topic": "5岁以下 PEM 三型分度与辅助检查",
+    "points": [
+      "{{体重低下}}（体重 < 同龄同性均值 -2SD）：中度 -2～-3SD（中位数 70%～79%），重度 <-3SD（<70%）",
+      "{{生长迟缓}}（身高 < 同龄同性均值 -2SD，反映慢性长期）：中度 85%～89%，重度 <85%",
+      "{{消瘦}}（体重 < 同性同身高均值 -2SD，反映近期急性）：中度 70%～79%，重度 <70%",
+      "辅助检查：{{血清白蛋白降低}}最特征性（总蛋白 <40g/L、白蛋白 <20g/L 易水肿），{{前白蛋白、视黄醇结合蛋白与 IGF-1 下降}}更早期灵敏"
+    ]
+  },
+  {
+    "id": "fc-m02-21",
+    "chapter": "营养不良与肥胖",
+    "tier": 80,
+    "emphasis": false,
+    "isForeign": false,
+    "front": "脂肪细胞增殖最显著的三个时期是什么？儿童肥胖症的饮食与运动干预核心原则有哪些？",
+    "topic": "肥胖细胞增殖期与干预原则",
+    "points": [
+      "脂肪细胞数量增多三阶段：{{出生前 3 个月}}、{{出生后第 1 年}}、{{青春期}}（多细胞性肥胖治疗困难且易复发）",
+      "内分泌特点：高胰岛素血症与胰岛素抵抗、低体温倾向、血尿酸↑、生长激素（GH）常减低而 IGF-1 可正常",
+      "饮食原则：以体重控制为目标，{{严禁饥饿或变相饥饿疗法}}，选{{体积大、饱腹感强、热量低}}食物，保证生长所需蛋白/维生素",
+      "运动原则：家庭参与、{{有效、容易坚持、非竞争性}}、循序渐进（临床注：不可将“不疲劳”误解为禁止适龄中高强度身体活动）"
+    ]
+  },
+  {
+    "id": "fc-m02-22",
+    "chapter": "暖箱蓝光与技能",
+    "tier": 60,
+    "emphasis": true,
+    "isForeign": false,
+    "front": "暖箱的入箱条件、出箱条件及核心操作参数（加什么水、预热/湿度/肤温探头/清洁周期）是什么？",
+    "topic": "暖箱入出箱条件与核心参数",
+    "points": [
+      "入箱条件（传统考点）：体重 {{<2000g}}、体温偏低或不升（如硬肿症）、需保护性隔离（如剥脱性皮炎）",
+      "核心参数：水槽加{{蒸馏水}}；预热 {{30～60min}}；箱内湿度 {{60%～80%}}；肤温探头置{{腹部较平坦处}}，维持肤温 {{36～36.5℃}}；最初 2h 每 {{30～60min}} 测温，稳定后每 {{1～4h}} 测 1 次",
+      "出箱条件：体重 {{≥2000g}}、室温 22～24℃ 能维持正常体温且吸吮有力（或箱内满 1 月、体重未达 2000g 但一般情况好遵医嘱）",
+      "清洁消毒：室温 22～26℃；{{每天}}消毒液擦拭后清水再擦并换蒸馏水；{{每周}}更换暖箱彻底消毒（临床注：勿混用箱温/肤温/腋温，服从设备与院感规范）"
+    ]
+  },
+  {
+    "id": "fc-m02-23",
+    "chapter": "暖箱蓝光与技能",
+    "tier": 60,
+    "emphasis": true,
+    "isForeign": false,
+    "front": "不同出生体重早产儿（1.0 / 1.5 / 2.0 / >2.5kg）的适中暖箱温度规律如何速记？",
+    "topic": "早产儿适中暖箱温度表",
+    "points": [
+      "1.0 kg：出生 10d 内 {{35℃}} → 10d 后 34℃ → 3 周后 33℃ → 5 周后 32℃",
+      "1.5 kg：10d 内 {{34℃}} → 10d 后 33℃ → 4 周后 32℃",
+      "2.0 kg：2d 内 {{34℃}} → 2d 后 33℃ → 3 周后 32℃",
+      ">2.5 kg：2d 内 {{33℃}} → 2 天后 {{32℃}}（临床注：体重越轻、日龄越小箱温越高；临床需按胎龄、日龄与伺服模式个体化调节，维持体温 36.5～37.5℃）"
+    ]
+  },
+  {
+    "id": "fc-m02-24",
+    "chapter": "暖箱蓝光与技能",
+    "tier": 60,
+    "emphasis": true,
+    "isForeign": false,
+    "front": "蓝光光疗降胆红素的真正机理（★A4 必改）、最有效波长及传统 vs 现代光疗指征是什么？",
+    "topic": "蓝光光疗机理与波长（A4+A5 核正）",
+    "points": [
+      "A4 机理核正：蓝光主要通过{{光化学异构化}}（构型与结构异构化）将脂溶性{{未结合胆红素}}转化为{{水溶性异构体}}，经胆汁与尿液排出（光氧化属次要另一机制，不可混写成“氧化分解为异构体”）",
+      "波长与设备：传统教材以波长 {{450 nm}} 蓝光最有效（AAP 强化光疗为 {{460～490 nm}} 窄谱蓝光，有效辐照度 ≥30 μW/(cm²·nm)）；{{双面光优于单面光}}",
+      "A5 指征双轨：课件传统写 TSB >205 μmol/L 可光疗、疗程多不超过 4 天；临床注：现代光疗指征必须按{{胎龄、小时龄及神经毒性风险曲线}}判定"
+    ]
+  },
+  {
+    "id": "fc-m02-25",
+    "chapter": "暖箱蓝光与技能",
+    "tier": 60,
+    "emphasis": true,
+    "isForeign": false,
+    "front": "蓝光光疗的「六大护理红线」是什么（皮肤禁忌、眼/会阴/足踝保护、测温喂乳与 A5 核正）？",
+    "topic": "蓝光光疗护理红线（A5 核正）",
+    "points": [
+      "暴露与保护：光疗箱预热 30℃，全身裸露，戴{{遮光眼罩}}防视网膜损伤，专用尿布护会阴，剪指甲、四肢骨隆突/双足外踝贴{{透明薄膜保护}}，{{严禁在皮肤涂油类或粉剂}}",
+      "监护频率：每 {{4h}} 测 TPR、每 {{3h}} 喂乳、每 {{2h}} 交替翻身（仰/俯卧）、每小时巡视黄疸与肌张力",
+      "体温暂停红线：课件/第7版习题口径——维持 36.5～37.2℃，{{高于 37.8℃}}（或低体温）暂停光疗；临床注（A5）：体温异常应及时评估纠正与必要时暂停，{{绝不等待降至 <35℃ 严重低体温}}",
+      "液体管理：光疗增加不显性失水（课件估 30%～50%），临床注（A5）：以{{保证充足乳量或按医嘱补液}}为主，不常规额外喂白开水"
+    ]
+  },
+  {
+    "id": "fc-m02-26",
+    "chapter": "暖箱蓝光与技能",
+    "tier": 60,
+    "emphasis": true,
+    "isForeign": false,
+    "front": "光疗有哪些主要不良反应？什么是「青铜症（Bronze baby syndrome）」与核黄素缺乏？",
+    "topic": "光疗不良反应与青铜症（第7版名解）",
+    "points": [
+      "常见副作用：发热、脱水、腹泻（绿便）、皮疹、低血钙、贫血、{{核黄素（VitB2）缺乏}}（课件/第7版习题口径：光疗超过 {{24h}} 易致，按医嘱补充）",
+      "{{青铜症}}（第7版名解）：光疗后数小时患儿皮肤、尿液、泪液呈青铜色；课件口径见于血清{{结合胆红素 >68.4 μmol/L（4 mg/dl）}}且 ALT/ALP 增高时，停光疗后 2～3 周逐渐消退",
+      "临床注：青铜症常提示合并{{胆汁淤积}}，必须追查原发病因，不可绝对保证无神经损害，也不自行仅凭肤色随意中断必要光疗"
+    ]
+  },
+  {
+    "id": "fc-m02-27",
+    "chapter": "暖箱蓝光与技能",
+    "tier": 60,
+    "emphasis": true,
+    "isForeign": false,
+    "front": "小儿静脉留置针的进针角度、敷贴与胶布固定口诀、正压封管手法及拔管四步是什么？",
+    "topic": "静脉留置针穿刺、固定与正压封管",
+    "points": [
+      "穿刺进针：绷紧皮肤，以 {{15°～30°}} 进针，见回血后降低角度再进 {{0.2cm}}，退针芯送外套管",
+      "固定规范：透明敷贴{{无张力粘贴}}；胶布固定口诀——{{「一横、二交叉、三S」（高举平抬法）}}",
+      "{{正压封管}}：缓推 {{2～3ml}} 封管液，剩 {{0.5ml}} 时{{边推注边拔针}}（临床注：无针接头须按正压/负压/中性接头说明规范夹管封管）",
+      "拔管四步：{{松（敷贴）— 关（调节器）— 拔（导管）— 按（穿刺点）}}"
+    ]
+  },
+  {
+    "id": "fc-m02-en-05",
+    "chapter": "暖箱蓝光与技能",
+    "tier": 60,
+    "emphasis": false,
+    "isForeign": true,
+    "front": "Phototherapy / Photoisomerization / Bronze Baby Syndrome / Incubator / PICC / EMLA Cream",
+    "topic": "儿科护理技能核心英文（EN→ZH）",
+    "points": [
+      "Phototherapy = {{光照疗法}}；Photoisomerization = {{光化学异构化}}（蓝光主要机制）",
+      "Bronze Baby Syndrome = {{青铜症}}；Incubator = {{暖箱/温箱}}；Diaper Rash = {{尿布皮炎（红臀）}}",
+      "PICC = {{经外周穿刺中心静脉导管}}；EMLA Cream = {{复方利多卡因乳膏}}（含利多卡因+丙胺卡因，低龄早产儿核说明书）"
+    ]
+  },
+  {
+    "id": "fc-m02-28",
+    "chapter": "暖箱蓝光与技能",
+    "tier": 80,
+    "emphasis": false,
+    "isForeign": false,
+    "front": "静脉留置针 24G～18G 的色标与参考流速、留置导管三型（含 PICC 目的）及儿科穿刺镇痛措施？",
+    "topic": "留置针色标、PICC 目的与无痛穿刺",
+    "points": [
+      "常见色标流速（课件参考）：{{24G 黄}}（20ml/min）、{{22G 蓝}}（33ml/min）、{{20G 粉红}}（54ml/min）、{{18G 绿}}（80ml/min）",
+      "PICC 目的（第7版名解与单选）：经外周浅静脉穿刺达靠近心脏的大静脉，{{提供长时间给药管道、避免重复穿刺、减少药物对外周静脉刺激}}（目的不包括「预防感染」）",
+      "穿刺止痛：安抚奶嘴、{{20% 葡萄糖口服}}（新生儿短时操作规范）、{{EMLA 药膏}}"
+    ]
+  },
+  {
+    "id": "fc-m02-29",
+    "chapter": "暖箱蓝光与技能",
+    "tier": 80,
+    "emphasis": false,
+    "isForeign": false,
+    "front": "红臀（尿布皮炎）的致病机理、继发真菌体征及分级预防处理要点是什么（C5 核正）？",
+    "topic": "红臀（尿布皮炎）护理（C5 核正）",
+    "points": [
+      "机制与鉴别：尿粪分解产{{氨}}刺激皮肤；继发念珠菌（真菌）感染呈{{边界清晰鲜红皮疹 + 卫星灶}}",
+      "基础护理「三勤」与禁忌：{{勤换尿布、温水轻洗（忌肥皂水/擦洗）、轻拍干、涂屏障护臀膏}}；{{避免用塑料膜或油布包裹尿布}}",
+      "C5 核正用药：完好/潮红首选 {{5% 鞣酸软膏 / 氧化锌软膏 / 凡士林 / 3M 保护膜}}；疑真菌皮炎须评估针对性抗真菌（不默认复方激素药，亦不推荐常规红外线烤灯）"
+    ]
+  },
+  {
+    "id": "fc-m02-30",
+    "chapter": "暖箱蓝光与技能",
+    "tier": 80,
+    "emphasis": false,
+    "isForeign": false,
+    "front": "奶瓶喂养试温部位、不同月龄流速、清醒婴儿严重气道梗阻抢救（★A6 必改）及口服给药禁忌？",
+    "topic": "乳瓶喂养、梗阻急救（A6）与口服给药",
+    "points": [
+      "奶瓶喂养：奶液滴于成人{{手腕掌侧（内侧）}}试温（非外侧）；流速 <3M 间断滴、3～6M 连续滴、>6M 快速滴；奶后竖抱拍嗝，入睡后一律仰卧平坦床面",
+      "A6 严重气道异物梗阻必改：区分溢乳与严重气道梗阻！清醒婴儿严重异物梗阻须采用{{交替 5 次背部拍击 + 5 次胸部冲击}}；失去反应立即启动 {{CPR}} 与急救呼叫（不可仅靠头低脚高拍背吸净替代）",
+      "口服给药：{{切忌捏住双侧鼻孔强灌}}；用口服注射器沿{{颊侧}}少量缓慢给予；油类药物不可快速直滴咽后部防误吸"
+    ]
+  },
+  {
+    "id": "fc-m02-31",
+    "chapter": "暖箱蓝光与技能",
+    "tier": 90,
+    "emphasis": false,
+    "isForeign": false,
+    "front": "儿科输液泵的工作原理、微量模式精度、低/空电量报警时限及报警处置原则是什么？",
+    "topic": "输液泵参数与报警处理",
+    "points": [
+      "原理与模式：{{蠕动泵}}工作原理；微量模式精确到 {{0.1}}；快进默认 {{5ml}}",
+      "电量报警时限（课件设备参考）：{{低电量 30min 前报警}}，{{空电量 3min 前报警}}",
+      "报警处置：课件常规先按停止键排查气泡/阻塞；临床注：须同步{{先评估患儿与输液通路}}，防止血管活性药等关键持续用药被随意长时间中断"
+    ]
+  }
+];
+    const FEYNMAN_ITEMS = [
+  {
+    "id": "fm-m02-01",
+    "chapter": "佝偻病",
+    "tier": 60,
+    "qType": "简答",
+    "question": "简述维生素 D 缺乏性佝偻病「激期」各部位典型骨骼体征及长骨 X 线改变。",
+    "answer": "1. 典型骨骼体征：\n① 头部：3～6M {{颅骨软化（乒乓头）}}；7～8M {{方颅}}；前囟迟闭；出牙延迟、牙釉质缺乏。\n② 胸部（1岁左右）：{{佝偻病串珠}}、{{赫氏沟/郝氏沟}}（膈肌附着处牵拉内陷横沟）、{{鸡胸}}、{{漏斗胸}}。\n③ 四肢与脊柱：>6M {{手镯、足镯}}；学步后 {{O型腿/X型腿}}；会坐站后脊柱后凸或侧弯。\n④ 肌肉松弛：坐立行走延迟、{{蛙腹}}。\n\n2. 激期长骨 X 线改变：生长板增宽，长骨干骺端临时钙化带 {{模糊或消失}}，呈 {{毛刷状、杯口状}}改变，边缘不规则、{{骨质稀疏}}。"
+  },
+  {
+    "id": "fm-m02-02",
+    "chapter": "佝偻病",
+    "tier": 60,
+    "qType": "简答",
+    "question": "【第7版简答】简述维生素 D 缺乏性佝偻病的预防措施、激期治疗方案及防畸形/中毒护理要点。",
+    "answer": "1. 预防措施：① 多户外活动晒太阳（每日 {{1～2h}}）；② 提倡母乳喂养，及时添富含 VitD/钙/磷辅食（乳品是最好钙源）；③ 婴儿每日补 VitD {{400 IU/d}}，12月龄以上至少 {{600 IU/d}}。\n\n2. 激期治疗（第7版）：首选 {{口服 VitD}}，最小治疗剂量 {{2000 IU/d}}（PPT 2000～6000 IU/d），强调同时补钙（钙元素 {{500 mg/d}}），疗程至少 {{3个月（≥12周）}}后改预防量。\n\n3. 防畸形与中毒护理：① 衣着宽松，避免 {{早坐、久坐、早站、久站、早行走}}，操作轻柔防骨折；② 警惕 VitD 中毒（早期 {{厌食、烦躁、哭闹}}），一旦发生立即 {{停用 VitD 与钙剂}}并评估高钙血症。"
+  },
+  {
+    "id": "fm-m02-03",
+    "chapter": "佝偻病",
+    "tier": 60,
+    "qType": "病例分析",
+    "question": "【第7版 P90 案例原题】11个月女婴，冬季出生，近日睡眠不安、多汗、夜惊、烦躁，查体见明显方颅、串珠肋、郝氏沟。写出①临床诊断 ②主要护理诊断 ③核心护理措施。",
+    "answer": "1. 临床诊断：{{维生素 D 缺乏性佝偻病（活动期/激期）}}。\n\n2. 主要护理诊断（规范表达）：\n① {{营养失调：低于机体需要量}}（与日光照射不足和维生素 D 摄入不足有关）；\n② {{生长发育迟缓}}（与钙磷代谢异常致骨骼、神经发育迟缓有关）；\n③ {{有感染的危险}}（与免疫功能低下有关）；\n④ 潜在并发症：{{骨骼畸形、骨折、药物中毒}}；⑤ 知识缺乏（家长）。\n\n3. 核心护理措施：① 每日户外活动 1～2h 增日照；② 按医嘱口服治疗量 VitD（≥2000 IU/d × ≥3M）并补钙，监测中毒表现；③ {{预防骨骼畸形与骨折}}（衣着宽松、避免早坐久坐早站早走、操作轻柔）；④ 加强生活护理防感染；⑤ 主动/被动体格锻炼矫正畸形与家长健康教育。"
+  },
+  {
+    "id": "fm-m02-04",
+    "chapter": "手足搐搦症",
+    "tier": 60,
+    "qType": "简答",
+    "question": "【第7版简答 + A1纠错】简述维生素 D 缺乏性手足搐搦症的治疗原则、急救措施及 10% 葡萄糖酸钙静推护理要点。",
+    "answer": "1. 治疗原则与严格顺序：{{① 保持气道通畅/吸氧 + 迅速止惊（镇静）}} → {{② 同时尽快静脉补钙}} → {{③ 急性期控制后补充 VitD}}。\n\n2. 急救措施：\n① 惊厥：就地抢救、松衣领、头偏向一侧清分泌物防窒息；\n② 喉痉挛：立即将 {{舌头拉出口外}}、上下牙间置牙垫、吸氧并备气管插管；\n③ 镇静药：地西泮 {{0.1～0.3 mg/kg}} 缓慢静注；10% 水合氯醛历史保留灌肠剂量为 {{40～50 mg/kg（折 0.4～0.5 mL/kg）}}（严禁错用 mL/kg 致 100 倍过量；临床注：现代不作一线）。\n\n3. 10% 葡萄糖酸钙静推要点：5～10ml 加 10% 葡萄糖液 {{稀释}}后 {{缓慢静推（>10min）}}，全程 {{监测心率/ECG}}，{{严防药液外渗}}致坏死，{{严禁皮下或肌内注射}}，{{勿与碳酸氢钠同一通路混合}}。"
+  },
+  {
+    "id": "fm-m02-05",
+    "chapter": "手足搐搦症",
+    "tier": 60,
+    "qType": "英文命题",
+    "question": "List the three overt clinical manifestations and three latent signs of tetany of vitamin D deficiency, and state the emergency management sequence.",
+    "answer": "1. 三大显性发作（血钙 {{<1.75 mmol/L}}）：\n① {{惊厥（Convulsions）}}：<6M 最常见显性症状，无热突发、醒后如常；\n② {{手足抽搐（Carpopedal spasm）}}：>6M 最特异症状（助产士手、芭蕾舞足）；\n③ {{喉痉挛（Laryngospasm）}}：婴儿最危急，极易窒息猝死。\n\n2. 三项隐匿体征（血钙 {{1.75～1.88 mmol/L}}）：{{面神经征（Chvostek sign）}}、{{陶瑟征（Trousseau sign）}}、{{腓反射（peroneal reflex）}}。\n\n3. 急救顺序：{{保持气道通畅/吸氧 + 迅速止惊}} → {{稀释后缓慢静推（>10min）10% 葡萄糖酸钙}} → {{急性期控制后补充维生素 D}}。"
+  },
+  {
+    "id": "fm-m02-06",
+    "chapter": "营养不良与肥胖",
+    "tier": 60,
+    "qType": "简答",
+    "question": "【第7版简答】简述 5 岁以下儿童营养不良的分型分度、皮下脂肪消耗顺序及饮食调整原则。",
+    "answer": "1. 5岁以下三型分度（均以 <参照人群均值 -2SD 为界）：\n① {{体重低下（underweight）}}：体重 -2～-3SD（中位数 70%～79%）为中度，<-3SD（<70%）为重度；\n② {{生长迟缓（stunting，慢性长期）}}：身高 85%～89% 为中度，<85% 为重度；\n③ {{消瘦（wasting，近期急性）}}：身高别体重 70%～79% 为中度，<70% 为重度。\n\n2. 皮下脂肪消耗顺序：{{腹部（最先）→ 躯干 → 臀部 → 四肢 → 面颊部}}（腹壁皮褶厚度是判断程度重要指标）。\n\n3. 饮食调整原则：{{由少到多、由稀到稠、循序渐进}}，{{口服首选}}；PPT 递增：Ⅰ度 60～80 → 140 kcal/(kg·d)，Ⅱ度以上 45～55 → 120～170 kcal/(kg·d)（临床注：重度须分期喂养，警惕夜间/清晨 {{自发性低血糖}}与 {{再喂养综合征}}）。"
+  },
+  {
+    "id": "fm-m02-07",
+    "chapter": "营养不良与肥胖",
+    "tier": 60,
+    "qType": "名解·21级真题",
+    "question": "★21级名解真题（A2+A3+C1）：解释「肥胖-换氧不良综合征（Pickwickian syndrome）」，并简述儿童肥胖症正确 BMI 诊断标准与干预原则。",
+    "answer": "1. 肥胖-换氧不良综合征（{{Pickwickian syndrome}}，现代称 {{obesity hypoventilation syndrome, OHS}}）：\n指 {{严重肥胖}}相关的 {{肺泡低通气}}状态（须排除其他低通气原因），特征为 {{清醒时高碳酸血症}}，常伴 {{低氧血症、嗜睡、睡眠呼吸障碍}}，严重者并发 {{肺动脉高压及右心功能不全}}。\n\n2. 儿童肥胖 BMI 诊断（A2核正）：严禁套用成人 24/28 界值，须按 {{年龄别、性别 BMI 界值或 Z 分数}}评价（7岁以下 {{WS/T 423—2022}}，6～18岁 {{WS/T 586—2018}}）；传统体重超均值 {{≥20%}} 为肥胖。\n\n3. 干预原则：以家庭为中心综合饮食+运动+行为管理；{{严禁饥饿或变相饥饿疗法}}，选 {{体积大、饱腹感强、热量低}}食物；运动须有效、易坚持、非竞争性。"
+  },
+  {
+    "id": "fm-m02-08",
+    "chapter": "营养不良与肥胖",
+    "tier": 60,
+    "qType": "英文命题",
+    "question": "Define Pickwickian syndrome (OHS), and explain why spontaneous hypoglycemia is a critical nursing focus in severe PEM.",
+    "answer": "1. Pickwickian syndrome（{{肥胖-换氧不良综合征 / OHS}}）：严重肥胖导致的 {{肺泡低通气}}，表现为 {{清醒时高碳酸血症}}、低氧、白天嗜睡与睡眠呼吸障碍，重者进展为 {{肺动脉高压与右心功能不全}}。\n\n2. 重度 PEM 自发性低血糖警戒要点：\n① 机制：长期营养匮乏致糖原储备耗竭、糖异生受抑；\n② 发作时段与表现：常突发于 {{夜间或清晨}}，表现为 {{面色苍白、神志不清、体温不升、呼吸暂停}}；\n③ 危害与急救：是重度 PEM {{猝死的重要原因}}，一旦怀疑应立即 {{静脉注射高渗葡萄糖}}救治。"
+  },
+  {
+    "id": "fm-m02-09",
+    "chapter": "暖箱蓝光与技能",
+    "tier": 60,
+    "qType": "简答",
+    "question": "简述新生儿暖箱的入箱条件、出箱条件、核心运行参数及清洁消毒规范。",
+    "answer": "1. 入箱条件：出生体重 {{<2000g}}；体温偏低或不升（如硬肿症）；需保护性隔离者（如剥脱性皮炎）。\n2. 核心参数：水槽加 {{蒸馏水}}；预热 {{30～60min}}；湿度 {{60%～80%}}；肤温探头置于 {{腹部较平坦处}}，维持肤温 {{36～36.5℃}}；入箱最初 2h 每 {{30～60min}} 测温，稳定后每 {{1～4h}} 测 1 次。\n3. 出箱条件：体重 {{≥2000g}}、室温 22～24℃ 可维持正常体温、吸吮有力且一般情况良好（或入箱满 1 个月体重未达标但情况良好遵医嘱）。\n4. 清洁消毒：室温 22～26℃；{{每天}}消毒液擦拭后清水再擦一遍并换蒸馏水；{{每周}}更换暖箱 1 次彻底消毒。"
+  },
+  {
+    "id": "fm-m02-10",
+    "chapter": "暖箱蓝光与技能",
+    "tier": 60,
+    "qType": "简答",
+    "question": "【A4+A5核正】简述蓝光光照疗法的降黄机制、光疗核心护理要点及「青铜症」等不良反应。",
+    "answer": "1. 机制（A4核正）：波长 {{450 nm}}（AAP 强化 460～490 nm）蓝光主要通过 {{光化学异构化}}（构型与结构异构化），将未结合胆红素转化为 {{水溶性异构体}}，经胆汁与尿液排出。\n\n2. 护理要点：\n① 预热至 30℃，全身裸露，戴 {{遮光眼罩}}、护会阴、骨隆突/双足外踝贴 {{透明薄膜}}，{{严禁涂油类或粉剂}}；\n② 每 {{4h}} 测 TPR、每 {{3h}} 喂乳、每 {{2h}} 交替翻身（仰/俯卧），每小时巡视；\n③ 体温与补液（A5核正）：教材口径高于 {{37.8℃}}暂停光疗；临床须对体温异常及时评估纠正或暂停，不待 <35℃ 才停；以 {{保证充足乳量/医嘱补液}}为主，不常规额外喂白水。\n\n3. 不良反应：发热、脱水、腹泻、皮疹、低钙、{{核黄素缺乏}}（>24h）及 {{青铜症}}（皮肤/尿/泪呈青铜色，见于结合胆红素 {{>68.4 μmol/L}}，需查胆汁淤积病因，停光疗后渐退）。"
+  },
+  {
+    "id": "fm-m02-11",
+    "chapter": "暖箱蓝光与技能",
+    "tier": 80,
+    "qType": "简答",
+    "question": "简述小儿静脉留置针穿刺、固定（「一横二交叉三S」）、正压封管及拔管的核心操作要点。",
+    "answer": "1. 穿刺要点：选合适型号（如 {{24G 黄色}} 20ml/min），绷紧皮肤以 {{15°～30°}} 进针，见回血后降低角度再进 {{0.2cm}}，退针芯送外套管。\n2. 固定要点：透明敷贴 {{无张力粘贴}}；胶布按 {{「一横、二交叉、三S」（高举平抬法）}}固定，注明置管时间。\n3. 正压封管：缓推 {{2～3ml}} 封管液，剩 {{0.5ml}} 时 {{边推注边拔针}}（无针接头依其正/负/中性类型规范封管）。\n4. 拔管四步：{{松（敷贴）— 关（调节器）— 拔（导管）— 按（压迫止血）}}。"
+  },
+  {
+    "id": "fm-m02-12",
+    "chapter": "暖箱蓝光与技能",
+    "tier": 80,
+    "qType": "简答",
+    "question": "【A6+C5核正】简述红臀（尿布皮炎）的预防与分级护理、奶瓶试温部位及清醒婴儿严重气道异物梗阻抢救要点。",
+    "answer": "1. 红臀护理（C5核正）：\n① 预防「三勤」：勤换尿布、便后温水轻洗（忌肥皂水/用力擦洗）、轻拍干、涂保护屏障，{{避免用塑料膜或油布包裹}}；\n② 分级用药：完好/潮红涂 {{5% 鞣酸软膏 / 氧化锌软膏 / 3M 保护膜}}；疑继发念珠菌感染（{{边界清晰鲜红皮疹 + 卫星灶}}）需针对性抗真菌评估（不推荐常规红外线烤灯）。\n\n2. 奶瓶喂养：奶液滴于成人 {{手腕掌侧（内侧）}}试温；喂后竖抱拍嗝，入睡后一律 {{仰卧平坦坚实床面}}。\n\n3. 气道异物梗阻急救（A6核正）：清醒婴儿严重异物梗阻立即行 {{交替 5 次背部拍击 + 5 次胸部冲击}}；若失去反应立即启动 {{CPR}} 与急救呼叫。"
+  }
+];
+    const QUIZ_ITEMS = [
+  {
+    "id": "qz-m02-ch08-a101",
+    "chapter": "佝偻病",
+    "tier": 60,
+    "tag": "学习指导 · 佝偻病来源",
+    "question": "人体内维生素D的主要来源是",
+    "options": [
+      "肾脏合成",
+      "肝脏合成",
+      "食物获得",
+      "甲状腺分泌",
+      "皮肤的光照合成"
+    ],
+    "answer": 4,
+    "compare": [
+      [
+        "主要来源 E",
+        "皮肤中 7-脱氢胆固醇经紫外线（日光）照射合成内源性 VitD3"
+      ],
+      [
+        "临床联动",
+        "故婴幼儿接触日光不足是佝偻病首要病因"
+      ]
+    ]
+  },
+  {
+    "id": "qz-m02-ch08-a102",
+    "chapter": "营养不良与肥胖",
+    "tier": 60,
+    "tag": "学习指导 · PEM病因",
+    "question": "我国儿童营养不良最常见的病因是",
+    "options": [
+      "先天不足",
+      "喂养不当",
+      "缺乏锻炼",
+      "疾病影响",
+      "免疫缺陷"
+    ],
+    "answer": 1,
+    "compare": [
+      [
+        "最常见病因",
+        "我国儿童营养不良最常见病因为喂养不当（如母乳不足、过早断奶、辅食不当）"
+      ],
+      [
+        "好发年龄",
+        "主要见于 3 岁以下婴幼儿"
+      ]
+    ]
+  },
+  {
+    "id": "qz-m02-ch08-a103",
+    "chapter": "营养不良与肥胖",
+    "tier": 60,
+    "tag": "学习指导 · PEM程度指标",
+    "question": "下列是判断营养不良程度的重要指标是",
+    "options": [
+      "皮下脂肪层厚度",
+      "食欲减退",
+      "肌肉松弛",
+      "血糖下降",
+      "血清蛋白降低"
+    ],
+    "answer": 0,
+    "compare": [
+      [
+        "重要指标 A",
+        "腹部皮下脂肪层厚度是判断营养不良程度的重要指标"
+      ],
+      [
+        "三度数值",
+        "轻度 0.8～0.4cm、中度 <0.4cm、重度消失"
+      ]
+    ]
+  },
+  {
+    "id": "qz-m02-ch08-a104",
+    "chapter": "营养不良与肥胖",
+    "tier": 60,
+    "tag": "学习指导 · PEM脂肪消耗",
+    "question": "皮下脂肪消耗最先出现的部位是",
+    "options": [
+      "面部",
+      "躯干",
+      "四肢",
+      "腹部",
+      "臀部"
+    ],
+    "answer": 3,
+    "compare": [
+      [
+        "消耗顺序",
+        "腹部（最先）→ 躯干 → 臀部 → 四肢 → 面颊部（最后）"
+      ],
+      [
+        "重度面容",
+        "面颊脂肪最后消失时出现「老人面容」"
+      ]
+    ]
+  },
+  {
+    "id": "qz-m02-ch08-a105",
+    "chapter": "营养不良与肥胖",
+    "tier": 60,
+    "tag": "学习指导 · 重度PEM监测",
+    "question": "护理重度营养不良患儿应该特别注意观察的情况是",
+    "options": [
+      "重度贫血",
+      "低血钙",
+      "低血钾",
+      "自发性低血糖",
+      "继发感染"
+    ],
+    "answer": 3,
+    "compare": [
+      [
+        "首要致死因 D",
+        "自发性低血糖常在夜间或清晨突发，是重度营养不良猝死重要原因"
+      ],
+      [
+        "识别与急救",
+        "面色苍白、神志不清、体温不升、呼吸暂停 → 立即静注高渗葡萄糖"
+      ]
+    ]
+  },
+  {
+    "id": "qz-m02-ch08-a106",
+    "chapter": "营养不良与肥胖",
+    "tier": 60,
+    "tag": "学习指导 · PEM饮食护理",
+    "question": "营养不良患儿的护理措施，错误的是",
+    "options": [
+      "加强护理，预防感染",
+      "密切观察病情",
+      "马上调整到正常饮食",
+      "补充营养物质",
+      "促进消化、改善食欲"
+    ],
+    "answer": 2,
+    "compare": [
+      [
+        "错项 C",
+        "严禁「马上调整到正常饮食」，须由少到多、由稀到稠、循序渐进"
+      ],
+      [
+        "临床注",
+        "过快高热喂养易诱发腹泻、心衰与再喂养综合征"
+      ]
+    ]
+  },
+  {
+    "id": "qz-m02-ch08-a107",
+    "chapter": "佝偻病",
+    "tier": 60,
+    "tag": "学习指导 · 佝偻病初期",
+    "question": "佝偻病活动初期的主要表现是",
+    "options": [
+      "方颅",
+      "肋骨串珠",
+      "鸡胸",
+      "出牙迟",
+      "易激惹，多汗"
+    ],
+    "answer": 4,
+    "compare": [
+      [
+        "初期表现 E",
+        "多见于 3～6M 以内：易激惹、烦闹、夜惊、多汗、枕秃（尚无典型骨骼畸形）"
+      ],
+      [
+        "激期鉴别",
+        "方颅、肋骨串珠、鸡胸、出牙迟均属活动期（激期）骨骼改变"
+      ]
+    ]
+  },
+  {
+    "id": "qz-m02-ch08-a108",
+    "chapter": "佝偻病",
+    "tier": 60,
+    "tag": "学习指导 · 佝偻病预防",
+    "question": "预防佝偻病的措施，错误的是",
+    "options": [
+      "纯母乳喂养可以有效预防佝偻病",
+      "及时添加含钙丰富的辅食",
+      "补充维生素D",
+      "乳品是最好钙源",
+      "经常晒太阳"
+    ],
+    "answer": 0,
+    "compare": [
+      [
+        "错项 A",
+        "母乳中 VitD 含量较低，纯母乳喂养不能有效预防佝偻病，仍须常规补 VitD 400 IU/d"
+      ],
+      [
+        "正确预防",
+        "多晒太阳、常规补 VitD、及时添含钙辅食（乳品为最好钙源）"
+      ]
+    ]
+  },
+  {
+    "id": "qz-m02-ch08-a109",
+    "chapter": "佝偻病",
+    "tier": 60,
+    "tag": "学习指导 · 佝偻病病因",
+    "question": "婴儿佝偻病的主要病因是",
+    "options": [
+      "饮食中缺钙",
+      "甲状旁腺素缺乏",
+      "缺乏维生素D",
+      "缺乏维生素A",
+      "食物中钙磷比例不当"
+    ],
+    "answer": 2,
+    "compare": [
+      [
+        "主要病因 C",
+        "体内缺乏维生素 D 导致钙磷代谢失常与骨样组织钙化障碍"
+      ],
+      [
+        "易混排除",
+        "单纯缺钙非根本病因，佝偻病时 PTH 呈代偿性亢进"
+      ]
+    ]
+  },
+  {
+    "id": "qz-m02-ch08-a110",
+    "chapter": "佝偻病",
+    "tier": 60,
+    "tag": "学习指导 · VitD预防量",
+    "question": "婴儿预防佝偻病，每天服用维生素D的剂量是",
+    "options": [
+      "100~200IU",
+      "300~500IU",
+      "400~600IU",
+      "1000~1500IU",
+      "1500~2000IU"
+    ],
+    "answer": 2,
+    "compare": [
+      [
+        "第7版标答 C",
+        "预防佝偻病每日 400～600 IU（婴儿 400 IU/d，12 月龄以上至少 600 IU/d）"
+      ],
+      [
+        "对比治疗量",
+        "激期治疗最小剂量 ≥2000 IU/d，切勿混淆预防量与治疗量"
+      ]
+    ]
+  },
+  {
+    "id": "qz-m02-ch08-a111",
+    "chapter": "佝偻病",
+    "tier": 60,
+    "tag": "学习指导 · VitD疗程（7版核实）",
+    "question": "佝偻病的治疗疗程一般至少为",
+    "options": [
+      "1个月",
+      "2个月",
+      "3个月",
+      "4个月",
+      "5个月"
+    ],
+    "answer": 2,
+    "compare": [
+      [
+        "第7版确认 C",
+        "口服 VitD 最小治疗量 2000 IU/d（50μg）+ 补钙 500mg/d，疗程至少 3 个月（≥12周）"
+      ],
+      [
+        "临床注（B1）",
+        "与 2016 国际营养性佝偻病共识一致；疗程结束后改维持预防量 400～600 IU/d"
+      ]
+    ]
+  },
+  {
+    "id": "qz-m02-ch08-a112",
+    "chapter": "佝偻病",
+    "tier": 60,
+    "tag": "学习指导 · 佝偻病护理",
+    "question": "关于维生素D缺乏性佝偻病的护理，以下不正确的是",
+    "options": [
+      "增加日光照射",
+      "增加富含维生素D的食物",
+      "衣着宽松舒适",
+      "补充维生素D",
+      "通过多站、早走，锻炼骨骼"
+    ],
+    "answer": 4,
+    "compare": [
+      [
+        "错项 E",
+        "激期骨骼软化易变形，应避免早坐、久坐、早站、久站及早行走（忌多站早走）"
+      ],
+      [
+        "其余均对",
+        "增日照、富含 VitD 食物、衣着宽松舒适、按医嘱补 VitD"
+      ]
+    ]
+  },
+  {
+    "id": "qz-m02-ch08-a113",
+    "chapter": "手足搐搦症",
+    "tier": 60,
+    "tag": "学习指导 · 手足搐搦症病因",
+    "question": "婴儿手足抽搐搦症最主要的原因是",
+    "options": [
+      "血清磷增高",
+      "血清钙降低",
+      "血清钙磷乘积小于30",
+      "血清钾增高",
+      "血清白蛋白降低"
+    ],
+    "answer": 1,
+    "compare": [
+      [
+        "直接病因 B",
+        "血清钙（尤其是血清离子钙）降低导致神经肌肉兴奋性增高"
+      ],
+      [
+        "机制区分",
+        "甲状旁腺反应迟钝未能及时动员骨钙，致血钙进一步下降"
+      ]
+    ]
+  },
+  {
+    "id": "qz-m02-ch08-a114",
+    "chapter": "手足搐搦症",
+    "tier": 60,
+    "tag": "学习指导 · 喉痉挛危险",
+    "question": "婴儿手足抽搐搦症突然窒息致死的原因最可能是",
+    "options": [
+      "惊厥",
+      "手足抽搐",
+      "喉痉挛",
+      "面神经征",
+      "异物吸入"
+    ],
+    "answer": 2,
+    "compare": [
+      [
+        "最危急死因 C",
+        "喉痉挛可致吸气性呼吸困难与气道梗阻，重症突然窒息猝死"
+      ],
+      [
+        "抢救要点",
+        "就地拉出舌头、置牙垫、吸氧、迅速止惊补钙并备气管插管"
+      ]
+    ]
+  },
+  {
+    "id": "qz-m02-ch08-a115",
+    "chapter": "手足搐搦症",
+    "tier": 60,
+    "tag": "学习指导 · 钙剂静推规范",
+    "question": "维生素D缺乏性手足抽搐搦症患儿惊厥发作时下列处理原则正确的是",
+    "options": [
+      "立即肌注维生素D",
+      "迅速口服大量维生素D",
+      "快速静脉推注10%葡萄糖酸钙",
+      "缓慢静脉推注10%葡萄糖酸钙",
+      "大量维生素D和钙剂同时服用"
+    ],
+    "answer": 3,
+    "compare": [
+      [
+        "正确操作 D",
+        "稀释后缓慢静脉推注（>10min）10% 葡萄糖酸钙，同时监测心率防心搏骤停"
+      ],
+      [
+        "禁区排除",
+        "严禁快速静推、严禁先大剂量用 VitD（会加速钙沉积于骨致血钙更低）"
+      ]
+    ]
+  },
+  {
+    "id": "qz-m02-ch08-a116",
+    "chapter": "手足搐搦症",
+    "tier": 60,
+    "tag": "学习指导 · 血钙界值",
+    "question": "当发生手足抽搐搦症时说明患儿血钙已经低于",
+    "options": [
+      "1.25~1.38mmol/L",
+      "1.5~1.63mmol/L",
+      "1.75~1.88mmol/L",
+      "2.0~2.5mmol/L",
+      "2.6~3.0mmol/L"
+    ],
+    "answer": 2,
+    "compare": [
+      [
+        "第7版界值 C",
+        "总血钙 <1.75～1.88 mmol/L（1.75～1.88 隐匿型，<1.75 典型发作）"
+      ],
+      [
+        "临床注（B3）",
+        "临床取决于离子钙水平与下降速度，不可等待血钙报告才抢救"
+      ]
+    ]
+  },
+  {
+    "id": "qz-m02-ch08-a117",
+    "chapter": "手足搐搦症",
+    "tier": 60,
+    "tag": "学习指导 · 手足搐搦症特点",
+    "question": "下列不是维生素D缺乏性手足抽搐搦症特点的是",
+    "options": [
+      "惊厥",
+      "手足抽搐",
+      "喉痉挛",
+      "血清钙降低",
+      "血清钾降低"
+    ],
+    "answer": 4,
+    "compare": [
+      [
+        "无关项 E",
+        "本病核心是血清钙降低，与血清钾降低无关"
+      ],
+      [
+        "核心特征",
+        "三显性发作（惊厥/手足抽搐/喉痉挛）+ 低血钙"
+      ]
+    ]
+  },
+  {
+    "id": "qz-m02-ch08-a118",
+    "chapter": "手足搐搦症",
+    "tier": 80,
+    "tag": "学习指导 · 喉痉挛年龄",
+    "question": "维生素D缺乏性手足抽搐搦症发生喉痉挛患儿年龄主要见于",
+    "options": [
+      "1岁以下",
+      "2~3岁",
+      "3~4岁",
+      "5~7岁",
+      "7~10岁"
+    ],
+    "answer": 0,
+    "compare": [
+      [
+        "第7版标答 A",
+        "喉痉挛主要见于 1 岁以下婴儿（复旦 PPT 亦概括为 <2 岁）"
+      ],
+      [
+        "三表现年龄",
+        "惊厥 <6M 最常见、手足抽搐 >6M 最特异、喉痉挛 1 岁以下最凶险"
+      ]
+    ]
+  },
+  {
+    "id": "qz-m02-ch08-a119",
+    "chapter": "营养不良与肥胖",
+    "tier": 60,
+    "tag": "学习指导 · PEM分度病例",
+    "question": "女婴，7个月体重5.5kg，生后以母乳喂养，量少，未引入其他食物，尚未出牙，不会爬。查体：神志清，精神尚可，稍苍白，腹部皮下脂肪0.5cm，肌肉稍松弛。可能的诊断是",
+    "options": [
+      "正常儿",
+      "佝偻病",
+      "重度营养不良",
+      "轻度营养不良",
+      "中度营养不良"
+    ],
+    "answer": 3,
+    "compare": [
+      [
+        "锁定题眼 D",
+        "腹部皮下脂肪 0.5cm（落在 0.8～0.4cm 区间）、精神尚可、肌肉稍松弛 → 轻度（Ⅰ度）营养不良"
+      ],
+      [
+        "三度对照",
+        "轻度 0.8～0.4cm；中度 <0.4cm；重度消失"
+      ]
+    ]
+  },
+  {
+    "id": "qz-m02-ch08-a120",
+    "chapter": "佝偻病",
+    "tier": 80,
+    "tag": "学习指导 · 后遗症期处理",
+    "question": "患儿4岁，曾患佝偻病。查体见：鸡胸、严重的“X”形腿。该患儿的治疗原则是",
+    "options": [
+      "多晒太阳",
+      "多做户外运动",
+      "给予预防量维生素D",
+      "给予治疗量维生素D",
+      "可考虑矫形手术治疗"
+    ],
+    "answer": 4,
+    "compare": [
+      [
+        "4岁严重畸形 E",
+        "已处后遗症期（>2岁），无活动性病变，无需治疗量 VitD；严重鸡胸/X型腿可考虑矫形手术"
+      ],
+      [
+        "常见误选",
+        "不要选 D（治疗量 VitD 仅用于活动期/激期）"
+      ]
+    ]
+  },
+  {
+    "id": "qz-m02-ch08-a121",
+    "chapter": "手足搐搦症",
+    "tier": 60,
+    "tag": "学习指导 · 急救严格顺序",
+    "question": "患儿，男，6个月，平时易激惹，夜间啼哭，人工喂养。曾多次发生惊厥，持续1min左右，醒后如常，无发热、呕吐，今有突发惊厥，现处理措施正确的是",
+    "options": [
+      "先止惊，再补充维生素D，最后补钙",
+      "先补钙，再止惊，最后补充维生素D",
+      "先止惊，再补钙，最后补充维生素D",
+      "先止惊，再同时补维生素D和钙剂",
+      "先补充维生素D再止惊，最后补钙"
+    ],
+    "answer": 2,
+    "compare": [
+      [
+        "标准顺序 C",
+        "先止惊（控惊厥防窒息）→ 再补钙（纠正低钙）→ 最后急性期控制后补充 VitD"
+      ],
+      [
+        "临床注（C3）",
+        "控惊与纠正症状性低钙须紧密衔接，喉痉挛先保通气"
+      ]
+    ]
+  },
+  {
+    "id": "qz-m02-ch08-a301",
+    "chapter": "佝偻病",
+    "tier": 60,
+    "tag": "学习指导 · A3佝偻病分期",
+    "question": "患儿，女，8个月，出生于冬季，人工喂养，这几个月夜间经常哭闹，多汗，睡眠不安，查体可见方颅，还未出牙，X线发现干骺端钙化带消失，呈毛刷状改变。 该患儿考虑为佝偻病的",
+    "options": [
+      "早期",
+      "激期",
+      "恢复期",
+      "后遗症期",
+      "晚期"
+    ],
+    "answer": 1,
+    "compare": [
+      [
+        "激期特征 B",
+        "8个月见方颅、未出牙 + X 线干骺端临时钙化带消失呈毛刷状改变 → 典型激期（活动期）"
+      ],
+      [
+        "与初期区分",
+        "初期仅神经精神多汗枕秃，无明显骨骼畸形与 X 线毛刷改变"
+      ]
+    ]
+  },
+  {
+    "id": "qz-m02-ch08-a302",
+    "chapter": "佝偻病",
+    "tier": 60,
+    "tag": "学习指导 · A3治疗疗程",
+    "question": "患儿，女，8个月，出生于冬季，人工喂养，这几个月夜间经常哭闹，多汗，睡眠不安，查体可见方颅，还未出牙，X线发现干骺端钙化带消失，呈毛刷状改变。 该患儿若口服维生素D治疗，治疗量应持续",
+    "options": [
+      "5个月",
+      "4个月",
+      "3个月",
+      "2个月",
+      "1个月"
+    ],
+    "answer": 2,
+    "compare": [
+      [
+        "第7版标答 C",
+        "口服治疗量 VitD（≥2000 IU/d）应持续至少 3 个月（≥12周），后改预防量"
+      ],
+      [
+        "易错陷阱",
+        "不要误选 E（1个月）；第7版正文与课后题双双确认至少 3 个月"
+      ]
+    ]
+  },
+  {
+    "id": "qz-m02-ch08-a303",
+    "chapter": "手足搐搦症",
+    "tier": 60,
+    "tag": "学习指导 · A3惊厥直接因",
+    "question": "患儿，男，6个月，人工喂养，因多次惊厥就诊。为突发惊厥，表现为两眼上翻，肢体抽搐，神志不清，持续数秒钟，过后如常，T37℃，有枕秃和颅骨软化，血清钙1.65mmol/L。 该患儿惊厥的主要原因是",
+    "options": [
+      "维生素D缺乏",
+      "高热惊厥",
+      "癫痫发作",
+      "酸中毒",
+      "血清钙减少"
+    ],
+    "answer": 4,
+    "compare": [
+      [
+        "直接原因 E",
+        "血清钙 1.65 mmol/L（<1.75）导致神经肌肉兴奋性增高是本次惊厥的直接原因"
+      ],
+      [
+        "A vs E 辨析",
+        "VitD 缺乏是根本病因，但诱发无热惊厥的直接原因是血清钙减少"
+      ]
+    ]
+  },
+  {
+    "id": "qz-m02-ch08-a304",
+    "chapter": "手足搐搦症",
+    "tier": 60,
+    "tag": "学习指导 · A3低钙急救",
+    "question": "患儿，男，6个月，人工喂养，因多次惊厥就诊。为突发惊厥，表现为两眼上翻，肢体抽搐，神志不清，持续数秒钟，过后如常，T37℃，有枕秃和颅骨软化，血清钙1.65mmol/L。 对该患儿的护理首先应",
+    "options": [
+      "补充维生素D",
+      "降温",
+      "尽快给予葡萄糖酸钙",
+      "及时纠正酸中毒",
+      "做脑电图检查"
+    ],
+    "answer": 2,
+    "compare": [
+      [
+        "首选措施 C",
+        "5个选项中无镇静剂，立即稀释缓慢静推 10% 葡萄糖酸钙是唯一直接救命措施"
+      ],
+      [
+        "禁区提醒",
+        "绝不可先补 VitD（A），否则血钙更低加重惊厥与喉痉挛"
+      ]
+    ]
+  },
+  {
+    "id": "qz-m02-ch06-a101",
+    "chapter": "暖箱蓝光与技能",
+    "tier": 60,
+    "tag": "学习指导 · 红臀护理",
+    "question": "护理红臀患儿正确的做法是",
+    "options": [
+      "便后用肥皂水清洗臀部",
+      "便后用小毛巾直接擦洗臀部",
+      "局部表皮剥脱可涂抗生素软膏",
+      "局部有皮疹者可涂激素类软膏",
+      "避免用塑料膜或油布包裹尿布"
+    ],
+    "answer": 4,
+    "compare": [
+      [
+        "正确项 E",
+        "塑料膜/油布不透气，易积聚潮湿与氨刺激加重红臀，应严禁包裹"
+      ],
+      [
+        "排错要点",
+        "忌肥皂水与用力擦洗（应温水轻洗拍干）；不常规盲目涂抗生素或激素软膏"
+      ]
+    ]
+  },
+  {
+    "id": "qz-m02-ch06-a102",
+    "chapter": "暖箱蓝光与技能",
+    "tier": 60,
+    "tag": "学习指导 · 红臀用药",
+    "question": "患儿 4 个月，因腹泻导致臀部皮肤潮红，局部清洗后涂药宜选用",
+    "options": [
+      "红霉素软膏",
+      "鞣酸软膏",
+      "1%龙胆紫",
+      "硝酸咪康唑霜",
+      "硫酸锌软膏"
+    ],
+    "answer": 1,
+    "compare": [
+      [
+        "轻度潮红首选 B",
+        "5% 鞣酸软膏（或氧化锌软膏/凡士林/3M保护膜）收敛保护皮肤屏障"
+      ],
+      [
+        "鉴别用药",
+        "硝酸咪康唑霜用于确诊继发念珠菌（真菌）感染；不用 1% 龙胆紫掩盖皮损"
+      ]
+    ]
+  },
+  {
+    "id": "qz-m02-ch06-a104",
+    "chapter": "暖箱蓝光与技能",
+    "tier": 60,
+    "tag": "学习指导 · 光疗红线",
+    "question": "下列关于光照疗法的描述，错误的是",
+    "options": [
+      "患儿入箱前须在皮肤上涂润肤油，以减少光照对皮肤的损害",
+      "在光疗过程中，护士需及时纠正患儿的不良体位",
+      "患儿体温高于 37.8℃ 时应暂时停止光疗",
+      "光疗超过 24h 会造成患儿体内核黄素缺乏",
+      "光疗是一种降低血清未结合胆红素的简便易行的方法"
+    ],
+    "answer": 0,
+    "compare": [
+      [
+        "红线错项 A",
+        "光疗禁忌在皮肤涂任何粉剂或油类（易阻挡光线或灼伤皮肤）"
+      ],
+      [
+        "其余考点",
+        "第7版口径：>37.8℃ 暂休光疗、>24h 易核黄素缺乏；临床注：体温异常即刻处理不待 <35℃"
+      ]
+    ]
+  },
+  {
+    "id": "qz-m02-ch06-a107",
+    "chapter": "暖箱蓝光与技能",
+    "tier": 60,
+    "tag": "学习指导 · 奶瓶喂养",
+    "question": "下列关于奶瓶喂养的描述，错误的是",
+    "options": [
+      "喂养时斜抱患儿，呈头高足低位",
+      "喂奶前在手腕外侧试温",
+      "喂奶结束后置患儿于右侧卧位",
+      "选择合适的奶头",
+      "喂养过程中如有呛咳，应该立即停止喂养"
+    ],
+    "answer": 1,
+    "compare": [
+      [
+        "错项 B",
+        "试温应将奶液滴于成人「手腕掌侧（内侧）」，而非皮肤较厚的手腕外侧"
+      ],
+      [
+        "临床注（A6）",
+        "第7版写奶后右侧卧，现代临床强调清醒竖抱拍嗝、入睡后一律仰卧平坦床面"
+      ]
+    ]
+  },
+  {
+    "id": "qz-m02-ch06-a111",
+    "chapter": "暖箱蓝光与技能",
+    "tier": 80,
+    "tag": "学习指导 · PICC目的",
+    "question": "放置 PICC 的目的不包括",
+    "options": [
+      "避免重复静脉穿刺",
+      "减少药物对外周静脉的刺激",
+      "提供长时间给药的管道",
+      "减少护士的穿刺工作量",
+      "预防感染"
+    ],
+    "answer": 4,
+    "compare": [
+      [
+        "无关项 E",
+        "PICC 属中心静脉侵入性置管，本身反而有导管相关血流感染风险，目的绝非预防感染"
+      ],
+      [
+        "核心目的",
+        "长时间给药（数周至数月）、避免反复穿刺、保护外周血管免受高渗/化疗药刺激"
+      ]
+    ]
+  },
+  {
+    "id": "qz-m02-ch06-a113",
+    "chapter": "暖箱蓝光与技能",
+    "tier": 80,
+    "tag": "学习指导 · 光疗前准备",
+    "question": "光疗前需要做的准备包括",
+    "options": [
+      "记录黄疸程度",
+      "患儿全身裸露",
+      "测量生命体征 2 次",
+      "调节蓝光箱温度为 32~36℃",
+      "蓝光床湿度保持在 30%~50%"
+    ],
+    "answer": 0,
+    "compare": [
+      [
+        "正确项 A",
+        "光疗前须评估孕周/日龄/胆红素结果并记录皮肤黄疸程度，便于对照疗效"
+      ],
+      [
+        "其余错因",
+        "裸露时须戴眼罩并遮盖会阴（不能单纯写全身裸露）；光疗箱预热 30℃、湿度 55%～65%"
+      ]
+    ]
+  },
+  {
+    "id": "qz-m02-trap-01",
+    "chapter": "营养不良与肥胖",
+    "tier": 60,
+    "tag": "A2核正 · 儿童肥胖BMI标准",
+    "question": "关于我国儿童超重与肥胖的 BMI 诊断标准，下列叙述正确的是",
+    "options": [
+      "与成人相同，BMI 24～27.9 为超重，≥28 为肥胖",
+      "统一以 BMI ≥30 作为各年龄儿童肥胖诊断界值",
+      "须采用年龄别、性别对应的儿童 BMI 界值或 Z 分数（如 WS/T 423—2022、WS/T 586—2018）",
+      "仅凭体重低于均值 -2SD 即可排除肥胖",
+      "6 岁以下儿童必须使用成人腰围标准判定肥胖"
+    ],
+    "answer": 2,
+    "compare": [
+      [
+        "A2 必改铁律",
+        "24/28 是中国成人界值，儿童必须按年龄别、性别 BMI 界值或 Z 分数评价"
+      ],
+      [
+        "对应标准",
+        "7 岁以下用 WS/T 423—2022，6～18 岁学龄儿童用 WS/T 586—2018"
+      ]
+    ]
+  },
+  {
+    "id": "qz-m02-trap-02",
+    "chapter": "营养不良与肥胖",
+    "tier": 60,
+    "tag": "★21级名解 · Pickwickian",
+    "question": "严重肥胖儿童并发肥胖-换氧不良综合征（Pickwickian syndrome）的核心病理生理特征是",
+    "options": [
+      "过度通气伴呼吸性碱中毒",
+      "严重肥胖相关肺泡低通气，表现为清醒时高碳酸血症，可伴低氧与嗜睡",
+      "单纯夜间偶发打鼾而血气始终正常",
+      "高血糖酮症酸中毒伴深大呼吸",
+      "生长激素分泌亢进致肢端肥大"
+    ],
+    "answer": 1,
+    "compare": [
+      [
+        "★21级名解（A3+C1）",
+        "Pickwickian syndrome（现代称 OHS）：严重肥胖+肺泡低通气+清醒高碳酸血症+低氧/嗜睡"
+      ],
+      [
+        "远期风险",
+        "重者可进展为肺动脉高压及右心功能不全"
+      ]
+    ]
+  },
+  {
+    "id": "qz-m02-trap-03",
+    "chapter": "手足搐搦症",
+    "tier": 60,
+    "tag": "★A1高危核正 · 水合氯醛剂量",
+    "question": "手足搐搦症惊厥发作需查阅传统保留灌肠镇静剂量时，10% 水合氯醛（100 mg/mL）正确的历史剂量表述是",
+    "options": [
+      "每次 40～50 mL/kg 保留灌肠",
+      "每次 40～50 mg/kg（折 10% 溶液 0.4～0.5 mL/kg）保留灌肠",
+      "每次 4～5 mL/kg 静脉推注",
+      "每次 400～500 mg/kg 口服",
+      "每次 0.4～0.5 mg/kg 肌内注射"
+    ],
+    "answer": 1,
+    "compare": [
+      [
+        "A1 致命纠错",
+        "课件误写 40～50 mL/kg 放大 100 倍！正确量纲为 40～50 mg/kg = 10% 溶液 0.4～0.5 mL/kg"
+      ],
+      [
+        "临床注",
+        "该剂量为历史教学校勘，现代持续惊厥急救不推荐水合氯醛作一线用药"
+      ]
+    ]
+  },
+  {
+    "id": "qz-m02-trap-04",
+    "chapter": "暖箱蓝光与技能",
+    "tier": 60,
+    "tag": "高分陷阱 · 暖箱核心参数",
+    "question": "关于早产儿暖箱使用法，下列操作与参数描述不正确的是",
+    "options": [
+      "暖箱水槽内应加入蒸馏水，湿度维持在 60%～80%",
+      "肤温传感器探头应固定于患儿腹部较平坦处，维持肤温 36～36.5℃",
+      "入箱最初 2h 每 30～60min 测体温 1 次，稳定后每 1～4h 测 1 次",
+      "每天用消毒液擦拭暖箱内外后，需用清水再擦拭一遍并更换蒸馏水",
+      "常规每天彻底更换暖箱 1 次，且水槽可直接加自来水"
+    ],
+    "answer": 4,
+    "compare": [
+      [
+        "错项 E",
+        "应「每周」更换暖箱 1 次彻底消毒，水槽必须加「蒸馏水」防结垢污染"
+      ],
+      [
+        "入/出箱传统线",
+        "体重 <2000g 入箱；≥2000g 且室温 22～24℃ 能维持体温、吸吮有力可出箱"
+      ]
+    ]
+  },
+  {
+    "id": "qz-m02-trap-05",
+    "chapter": "暖箱蓝光与技能",
+    "tier": 80,
+    "tag": "护理技能 · 留置针与正压封管",
+    "question": "关于小儿外周静脉留置针穿刺与维护，下列描述正确的是",
+    "options": [
+      "24G 留置针色标为绿色，流速可达 80 ml/min",
+      "穿刺进针角度为 45°～60°，见回血后直接全长送入针芯",
+      "透明敷贴应采用无张力粘贴，胶布按「一横、二交叉、三S」高举平抬固定",
+      "封管液推完拔针后再关闭留置针夹子",
+      "拔管顺序为先拔出导管再松开透明敷贴"
+    ],
+    "answer": 2,
+    "compare": [
+      [
+        "正确项 C",
+        "15°～30° 进针见回血降角再进 0.2cm；无张力贴膜；胶布「一横二交叉三S」"
+      ],
+      [
+        "色标与封管",
+        "24G 为黄色（20ml/min），18G 才为绿色；正压封管剩 0.5ml 边推边拔；拔管「松-关-拔-按」"
+      ]
+    ]
+  },
+  {
+    "id": "qz-m02-trap-06",
+    "chapter": "暖箱蓝光与技能",
+    "tier": 80,
+    "tag": "A6核正 · 梗阻急救与输液泵",
+    "question": "对于清醒的 6 个月婴儿发生严重气道异物梗阻（无法发声、剧烈呼吸困难），首选现场急救手法是",
+    "options": [
+      "立即置头低脚高位，单纯用吸痰管吸引并予鼻导管吸氧",
+      "交替实施 5 次背部拍击与 5 次胸部冲击，直至异物排出或患儿失去反应转入 CPR",
+      "捏住双侧鼻孔强行喂温开水冲下异物",
+      "立即实施成人腹部冲击法（海姆立克手法）",
+      "让婴儿平卧静待 10 分钟观察自行咳出"
+    ],
+    "answer": 1,
+    "compare": [
+      [
+        "A6 必改急救",
+        "清醒 <1岁婴儿严重气道梗阻采用「交替 5 次背部拍击 + 5 次胸部冲击」，无反应即刻 CPR"
+      ],
+      [
+        "避坑区分",
+        "<1岁婴儿禁止腹部冲击（防伤肝脾）；不能仅靠体位吸引替代解除梗阻"
+      ]
+    ]
+  },
+  {
+    "id": "qz-m02-ms-01",
+    "chapter": "佝偻病",
+    "tier": 60,
+    "tag": "多选 · 佝偻病激期体征与X线",
+    "question": "【多选】维生素 D 缺乏性佝偻病「激期（活动期）」的典型表现包括（　）",
+    "options": [
+      "3～6 个月出现颅骨软化（乒乓头），7～8 个月出现方颅",
+      "1 岁左右可见佝偻病串珠、赫氏沟、鸡胸或漏斗胸",
+      "血磷明显降低、碱性磷酸酶（AKP）明显增高",
+      "长骨 X 线示干骺端临时钙化带模糊消失，呈毛刷状、杯口状改变",
+      "为促进骨骼强壮应鼓励患儿尽早坐立和长时间站立行走"
+    ],
+    "answer": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "compare": [
+      [
+        "正确选项 ABCD",
+        "涵盖激期头/胸骨骼特征、血生化（磷↓/AKP↑）与经典 X 线毛刷/杯口状"
+      ],
+      [
+        "陷阱 E",
+        "激期骨质软化，必须避免早坐、久坐、早站、久站及早行走以防畸形与骨折"
+      ]
+    ]
+  },
+  {
+    "id": "qz-m02-ms-02",
+    "chapter": "手足搐搦症",
+    "tier": 60,
+    "tag": "多选 · 钙剂静推铁律",
+    "question": "【多选】维生素 D 缺乏性手足搐搦症静脉推注 10% 葡萄糖酸钙时，必须严格遵守的护理安全规范有（　）",
+    "options": [
+      "需用 10% 葡萄糖液稀释后缓慢静脉推注（>10min）或静脉滴注",
+      "推注过程中须密切监测心率/心电图，防心动过缓甚至心脏骤停",
+      "严防药液外渗，避免引起局部组织坏死",
+      "切勿经皮下或肌内注射，且勿与碳酸氢钠经同一通路混合",
+      "惊厥发作时应立即大剂量肌注维生素 D 替代钙剂"
+    ],
+    "answer": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "compare": [
+      [
+        "钙剂四大铁律 ABCD",
+        "稀释慢推 >10min、监测心率/ECG、严防外渗、禁皮下/肌注且不与 NaHCO3 同通路"
+      ],
+      [
+        "致命陷阱 E",
+        "急性发作期先给 VitD 会加速钙向骨沉积，加重低血钙与喉痉挛"
+      ]
+    ]
+  },
+  {
+    "id": "qz-m02-ms-03",
+    "chapter": "营养不良与肥胖",
+    "tier": 60,
+    "tag": "多选 · PEM分型与并发症",
+    "question": "【多选】关于 5 岁以下儿童蛋白质-能量营养不良（PEM），下列叙述正确的有（　）",
+    "options": [
+      "按身高体重减少情况分为体重低下、生长迟缓和消瘦三型",
+      "皮下脂肪最先消耗的部位是腹部，最后是面颊部",
+      "自发性低血糖常发生于夜间或清晨，是重度患儿死亡的重要原因",
+      "血清白蛋白降低最具特征性，前白蛋白及 IGF-1 下降更早期灵敏",
+      "饮食调整应一步到位迅速恢复至同龄正常儿高热量标准"
+    ],
+    "answer": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "compare": [
+      [
+        "核心采分 ABCD",
+        "三型分型、脂肪消耗顺序、夜间清晨低血糖致死、白蛋白 vs 前白蛋白/IGF-1 均正确"
+      ],
+      [
+        "陷阱 E",
+        "饮食必须由少到多、由稀到稠、循序渐进，防腹泻与再喂养综合征"
+      ]
+    ]
+  },
+  {
+    "id": "qz-m02-ms-04",
+    "chapter": "暖箱蓝光与技能",
+    "tier": 60,
+    "tag": "多选 · 蓝光光疗机制与护理",
+    "question": "【多选】关于新生儿蓝光光照疗法（结合 A4/A5 核正），下列叙述正确的有（　）",
+    "options": [
+      "主要通过光化学异构化将脂溶性未结合胆红素转化为水溶性异构体经胆汁与尿液排出",
+      "双面光疗效果优于单面光疗，光疗前须戴遮光眼罩并遮盖会阴部",
+      "严禁在患儿皮肤涂擦油类或粉剂，四肢骨隆突/双足外踝可用透明薄膜保护",
+      "若出现青铜症常提示合并血清结合胆红素增高/胆汁淤积，须查明原发病因",
+      "体温偏低时必须等到降至 35℃ 以下再采取保暖或暂停光疗措施"
+    ],
+    "answer": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "compare": [
+      [
+        "A4/A5 核正",
+        "光化学异构化为主；眼罩/会阴/透明膜保护、禁油粉；青铜症查胆汁淤积"
+      ],
+      [
+        "陷阱 E",
+        "体温异常须及时评估纠正或暂停，绝不可等待发展为 <35℃ 严重低体温"
+      ]
+    ]
+  },
+  {
+    "id": "qz-m02-ms-05",
+    "chapter": "营养不良与肥胖",
+    "tier": 80,
+    "tag": "多选 · 肥胖干预与红臀护理",
+    "question": "【多选】关于小儿单纯性肥胖症干预及婴幼儿红臀护理，下列做法正确的有（　）",
+    "options": [
+      "小儿肥胖症严禁采用饥饿或变相饥饿疗法，以免影响生长发育",
+      "肥胖儿饮食宜选体积大、饱腹感强、热量低的食物，并配合家庭行为与运动管理",
+      "脂肪细胞数量增多最显著的时期为出生前 3 个月、出生后第 1 年和青春期",
+      "红臀预防坚持「勤换尿布、温水轻洗拍干、涂护臀屏障」原则，忌塑料膜包裹",
+      "红臀出现边界清晰鲜红皮疹伴卫星灶时提示细菌化脓感染，应常规红外线烤灯"
+    ],
+    "answer": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "compare": [
+      [
+        "正确项 ABCD",
+        "肥胖禁饥饿疗法、三增殖期及红臀基础屏障护理均正确"
+      ],
+      [
+        "陷阱 E（C5核正）",
+        "边界清晰鲜红皮疹+卫星灶提示念珠菌（真菌）感染，且不推荐常规红外线烤灯"
+      ]
+    ]
+  },
+  {
+    "id": "qz-m02-en-01",
+    "chapter": "营养不良与肥胖",
+    "tier": 60,
+    "tag": "★21级英文单选 · Pickwickian Syndrome",
+    "question": "A severely obese 11-year-old boy presents with daytime somnolence, sleep-disordered breathing, awake hypercapnia, and early signs of pulmonary hypertension. Which diagnosis best matches this clinical syndrome?",
+    "options": [
+      "Eisenmenger syndrome",
+      "Pickwickian syndrome (obesity hypoventilation syndrome)",
+      "Reye syndrome",
+      "Nephrotic syndrome",
+      "Marfan syndrome"
+    ],
+    "answer": 1,
+    "compare": [
+      [
+        "★21级真题高仿",
+        "严重肥胖 + 清醒高碳酸血症 + 嗜睡/睡眠呼吸障碍 + 肺动脉高压 = Pickwickian syndrome (OHS)"
+      ],
+      [
+        "高频英文区分",
+        "Eisenmenger syndrome（艾森曼格综合征）亦是 21 级名解，属先心病肺高压右向左分流"
+      ]
+    ]
+  },
+  {
+    "id": "qz-m02-en-02",
+    "chapter": "手足搐搦症",
+    "tier": 60,
+    "tag": "英文单选 · Vitamin D Deficiency Tetany",
+    "question": "A 5-month-old formula-fed infant with serum calcium of 1.62 mmol/L develops recurrent afebrile seizures and a positive Chvostek sign. Which nursing precaution is essential during intravenous administration of 10% calcium gluconate?",
+    "options": [
+      "Administer as a rapid IV bolus over 1 minute",
+      "Inject via the intramuscular route if IV access is difficult",
+      "Dilute and infuse slowly over >10 minutes with continuous heart rate/ECG monitoring while preventing extravasation",
+      "Mix directly with sodium bicarbonate in the same IV line",
+      "Administer high-dose vitamin D first and withhold calcium"
+    ],
+    "answer": 2,
+    "compare": [
+      [
+        "静脉钙剂安全",
+        "10% 葡萄糖酸钙必须稀释、慢推 >10min、心率/ECG 监护、严防外渗坏死"
+      ],
+      [
+        "三大禁忌",
+        "禁快速静推（致心搏骤停）、禁 IM/SC 注射、禁与碳酸氢钠同通路混用"
+      ]
+    ]
+  },
+  {
+    "id": "qz-m02-en-03",
+    "chapter": "暖箱蓝光与技能",
+    "tier": 60,
+    "tag": "英文单选 · Phototherapy Mechanism & Safety",
+    "question": "How does blue-light phototherapy primarily reduce serum unconjugated bilirubin in neonates, and which skin-care precaution must the nurse enforce?",
+    "options": [
+      "By photoisomerization into water-soluble isomers excreted in bile and urine; avoid applying oils or powders to the skin",
+      "By direct hepatic enzyme induction; apply thick baby oil before entering the lightbox",
+      "By binding bilirubin in the colon; keep the infant fully clothed during therapy",
+      "By precipitating bilirubin in renal tubules; remove the eye shield every hour while lights remain on",
+      "By increasing red blood cell hemolysis; restrict milk intake to prevent diarrhea"
+    ],
+    "answer": 0,
+    "compare": [
+      [
+        "A4 英文精准表述",
+        "Photoisomerization（光化学异构化）→ water-soluble isomers（水溶性异构体）经胆汁与尿液排出"
+      ],
+      [
+        "护理红线",
+        "严禁涂油类/粉剂，光疗开启时全程戴遮光眼罩、护会阴并维持充足乳量"
+      ]
+    ]
+  }
+];
+    const STORAGE_KEY = "frs_fudan_peds_peds_m02_v1";
+    const LEGACY_STORAGE_KEYS = [];
+    const THEME_KEY = "fudan_theme_pref";
+
+    const ALL_CHAPTER = CHAPTERS[0] || '全部';
+
+    const DAILY_HINTS = [
+      '先思考 3 秒，再轻点空白处看采分点',
+      '脑中主动提取一次，胜过干看十遍 · 轻点揭晓',
+      '试着说出 2 个关键词，点此核对答案',
+      '卡壳也没关系，翻开标红就是提分点',
+      '先做完再做好，想好再轻点翻面'
+    ];
+
+    window.addEventListener('storage', (e) => {
+      if (e.key === THEME_KEY && (e.newValue === 'dark' || e.newValue === 'light')) {
+        document.documentElement.dataset.theme = e.newValue;
+      }
+    });
+    window.addEventListener('pageshow', () => {
+      try {
+        const t = localStorage.getItem(THEME_KEY);
+        if (t === 'dark' || t === 'light') document.documentElement.dataset.theme = t;
+      } catch {}
+    });
+
+    const saved = (() => {
+      try {
+        let raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) {
+          for (const k of LEGACY_STORAGE_KEYS) {
+            raw = localStorage.getItem(k);
+            if (raw) break;
+          }
+        }
+        return JSON.parse(raw || '{}');
+      } catch { return {}; }
+    })();
+
+    const defaultMode = FLASHCARDS.length ? 'flashcard' : (FEYNMAN_ITEMS.length ? 'feynman' : 'quiz');
+    const validModes = ['flashcard', 'feynman', 'quiz'];
+    const savedMode = saved.mode === 'poison' ? 'quiz' : saved.mode;
+
+    const state = {
+      mode: validModes.includes(savedMode) ? savedMode : defaultMode,
+      chapter: CHAPTERS.includes(saved.chapter) ? saved.chapter : ALL_CHAPTER,
+      tier: TIERS.some(t => t.id === saved.tier) ? saved.tier : TIERS[0].id,
+      onlyWrong: false,
+      mastered: new Set(saved.mastered || []),
+      wrong: new Set(saved.wrong || []),
+      fmMarks: new Set(saved.fmMarks || []),
+      tourDone: Boolean(saved.tourDone),
+      index: { flashcard: 0, feynman: 0, quiz: 0 },
+      positions: (saved.positions && typeof saved.positions === 'object') ? { ...saved.positions } : {},
+      fcRevealed: false,
+      fmViewState: {},
+      fmCardInitId: null,
+      fmAllOpen: false,
+      pqSelected: null,
+      pqMultiPicks: new Set()
+    };
+
+    function persist() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify({
+          mode: state.mode,
+          chapter: state.chapter,
+          tier: state.tier,
+          mastered: [...state.mastered],
+          wrong: [...state.wrong],
+          fmMarks: [...state.fmMarks],
+          tourDone: state.tourDone,
+          positions: state.positions
+        }));
+      } catch {}
+    }
+
+    function escapeHtml(s) {
+      return String(s == null ? '' : s)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;');
+    }
+
+    function renderHighlighted(text) {
+      return escapeHtml(text).replace(/\{\{(.*?)\}\}/g, '<span class="hl">$1</span>');
+    }
+
+    function getFeynmanClozeKeys(item) {
+      const keys = [];
+      let idx = 0;
+      String(item.answer || '').replace(/\{\{(.*?)\}\}/g, () => {
+        keys.push(`${item.id}:${idx++}`);
+        return '';
+      });
+      return keys;
+    }
+
+    function getItemWrongMarksCount(itemId) {
+      const prefix = `${itemId}:`;
+      let n = 0;
+      state.fmMarks.forEach(k => { if (k.startsWith(prefix)) n++; });
+      return n;
+    }
+
+    function syncFeynmanWrongSet(itemId) {
+      const count = getItemWrongMarksCount(itemId);
+      if (count > 0) {
+        state.wrong.add(itemId);
+        state.mastered.delete(itemId);
+      } else {
+        state.wrong.delete(itemId);
+      }
+    }
+
+    function getClozeClass(key) {
+      const v = state.fmViewState[key] || 'hidden';
+      const isMarked = state.fmMarks.has(key);
+      if (v === 'yellow') return 'cloze-yellow';
+      if (v === 'revealed') return 'cloze-revealed';
+      if (v === 'soft-open') return 'cloze-revealed soft-open';
+      return 'cloze-hidden' + (isMarked ? ' has-mark' : '');
+    }
+
+    function initFeynmanCardView(item) {
+      const sig = `${item.id}@${state.onlyWrong ? 'W' : 'N'}`;
+      if (state.fmCardInitId === sig) return;
+      state.fmCardInitId = sig;
+      state.fmViewState = {};
+      state.fmAllOpen = false;
+      const keys = getFeynmanClozeKeys(item);
+      const hasAnyMark = getItemWrongMarksCount(item.id) > 0;
+      keys.forEach(k => {
+        const isMarked = state.fmMarks.has(k);
+        if (state.onlyWrong && hasAnyMark) {
+          state.fmViewState[k] = isMarked ? 'hidden' : 'soft-open';
+        } else {
+          state.fmViewState[k] = 'hidden';
+        }
+      });
+    }
+
+    function renderCloze(item) {
+      initFeynmanCardView(item);
+      let idx = 0;
+      return escapeHtml(item.answer).split('\n').map(line => {
+        if (!line.trim()) return '<div class="fm-gap"></div>';
+        const html = line.replace(/\{\{(.*?)\}\}/g, (_, word) => {
+          const key = `${item.id}:${idx++}`;
+          return `<span data-cloze="${key}" class="${getClozeClass(key)}">${word}</span>`;
+        });
+        return `<p>${html}</p>`;
+      }).join('');
+    }
+
+    function getFlashcardHint(item, idx, list) {
+      const tierObj = TIERS.find(t => t.id === state.tier) || TIERS[0];
+      const tierName = tierObj.short;
+      const masteredCount = list.filter(x => state.mastered.has(x.id)).length;
+      const pct = list.length ? Math.round((masteredCount / list.length) * 100) : 0;
+
+      if (state.onlyWrong) return '专程来消灭错题了，先回忆再轻点揭晓';
+      if (item.isForeign || item.isEn) return '看懂专业外文术语就能拿分，试着直译中文再轻点核对';
+      if (pct === 100 && list.length > 0) return `「${tierName}」已全部打卡，轻点卡片二刷巩固`;
+      if (pct >= 90 && pct < 100) return `只剩最后几张就能刷穿「${tierName}」了，点此验证`;
+      if (pct >= 72 && pct <= 82) return `继续加油！你已完成「${tierName}」${pct}% 的内容，点击看答案`;
+      if (pct >= 48 && pct <= 56) return `「${tierName}」进度过半啦，先回忆再轻点核对`;
+      if (pct >= 22 && pct <= 30) return `已经啃下「${tierName}」约 1/4 了，轻点翻面`;
+      if (masteredCount === 0 && idx === 0) return '先在脑海里过一遍，轻点卡片看答案';
+      if (item.emphasis || item.pptRed) {
+        if (idx % 2 === 1) return '课件标红高频点，想清关键词再轻点查看';
+      }
+      return DAILY_HINTS[idx % DAILY_HINTS.length];
+    }
+
+    function getSourceList(mode) {
+      if (mode === 'flashcard') return FLASHCARDS;
+      if (mode === 'feynman') return FEYNMAN_ITEMS;
+      return QUIZ_ITEMS;
+    }
+
+    function getFilteredList(mode = state.mode) {
+      return getSourceList(mode).filter(item => {
+        const chOk = state.chapter === ALL_CHAPTER || item.chapter === state.chapter;
+        const tierOk = item.tier <= state.tier;
+        const wrongOk = !state.onlyWrong || state.wrong.has(item.id);
+        return chOk && tierOk && wrongOk;
+      });
+    }
+
+    function getBucketKey(mode = state.mode, chapter = state.chapter, tier = state.tier, onlyWrong = state.onlyWrong) {
+      return `${onlyWrong ? 'W' : 'N'}|${mode}|${chapter}|${tier}`;
+    }
+
+    function clearTransientCardUI() {
+      state.fcRevealed = false;
+      state.fmCardInitId = null;
+      state.fmViewState = {};
+      state.fmAllOpen = false;
+      state.pqSelected = null;
+      state.pqMultiPicks = new Set();
+    }
+
+    function saveCurrentPosition(list) {
+      if (typeof tourState !== 'undefined' && tourState.active) return;
+      const key = getBucketKey();
+      if (!list || !list.length) {
+        delete state.positions[key];
+        return;
+      }
+      const idx = Math.max(0, Math.min(state.index[state.mode] || 0, list.length - 1));
+      const item = list[idx];
+      if (item && item.id) {
+        state.positions[key] = item.id;
+      }
+    }
+
+    function restorePositionForCurrentBucket() {
+      const list = getFilteredList();
+      if (!list.length) {
+        state.index[state.mode] = 0;
+        return;
+      }
+      const key = getBucketKey();
+      const savedId = state.positions[key];
+      if (savedId) {
+        const found = list.findIndex(x => x.id === savedId);
+        if (found >= 0) {
+          state.index[state.mode] = found;
+          return;
+        }
+      }
+      if (!state.onlyWrong) {
+        const firstTodo = list.findIndex(x => !state.mastered.has(x.id));
+        state.index[state.mode] = firstTodo >= 0 ? firstTodo : 0;
+      } else {
+        state.index[state.mode] = 0;
+      }
+    }
+
+    function resetCardView() {
+      clearTransientCardUI();
+      restorePositionForCurrentBucket();
+    }
+
+    function stepIndex(delta, list) {
+      if (!list.length) return;
+      clearTransientCardUI();
+      state.index[state.mode] = (state.index[state.mode] + delta + list.length) % list.length;
+      saveCurrentPosition(list);
+      persist();
+      renderAll(true);
+    }
+
+    function judgeItem(item, isPass) {
+      if (isPass) {
+        state.mastered.add(item.id);
+        state.wrong.delete(item.id);
+      } else {
+        state.wrong.add(item.id);
+        state.mastered.delete(item.id);
+      }
+      const nextList = getFilteredList();
+      clearTransientCardUI();
+      if (nextList.length > 0) {
+        if (state.onlyWrong && isPass) {
+          state.index[state.mode] = state.index[state.mode] % nextList.length;
+        } else {
+          state.index[state.mode] = (state.index[state.mode] + 1) % nextList.length;
+        }
+        saveCurrentPosition(nextList);
+      } else {
+        delete state.positions[getBucketKey()];
+      }
+      persist();
+      renderAll(true);
+    }
+
+    function updateChromeMetrics() {
+      const wrongCount = [...state.wrong].filter(id =>
+        getSourceList(state.mode).some(x => x.id === id)
+      ).length;
+      document.getElementById('wrong-count').textContent = wrongCount;
+
+      const list = getFilteredList();
+      const masteredCount = list.filter(x => state.mastered.has(x.id)).length;
+      const pct = list.length ? Math.round((masteredCount / list.length) * 100) : 0;
+      document.getElementById('progress-label').textContent = `${masteredCount}/${list.length}`;
+      document.getElementById('progress-bar').style.width = `${pct}%`;
+    }
+
+    function renderChrome() {
+      const chEl = document.getElementById('chapter-tabs');
+      chEl.innerHTML = CHAPTERS.map(ch => {
+        const active = state.chapter === ch ? 'active' : '';
+        return `<button type="button" data-ch="${escapeHtml(ch)}" class="chip ${active}">${escapeHtml(ch)}</button>`;
+      }).join('');
+      chEl.querySelectorAll('button').forEach(btn => {
+        btn.onclick = () => {
+          saveCurrentPosition(getFilteredList());
+          state.chapter = btn.dataset.ch;
+          resetCardView();
+          saveCurrentPosition(getFilteredList());
+          persist();
+          renderAll(true);
+        };
+      });
+
+      const wrongBtn = document.getElementById('wrong-filter-btn');
+      wrongBtn.className = 'wrong-btn' + (state.onlyWrong ? ' active' : '');
+      wrongBtn.onclick = () => {
+        saveCurrentPosition(getFilteredList());
+        state.onlyWrong = !state.onlyWrong;
+        resetCardView();
+        saveCurrentPosition(getFilteredList());
+        persist();
+        renderAll(true);
+      };
+
+      document.getElementById('help-btn').onclick = () => startTour();
+
+      const tierEl = document.getElementById('tier-tabs');
+      tierEl.innerHTML = TIERS.map(t => {
+        const active = state.tier === t.id ? 'active' : '';
+        return `<button type="button" data-tier="${t.id}" class="tier-btn ${active}">${escapeHtml(t.label)}</button>`;
+      }).join('');
+      tierEl.querySelectorAll('button').forEach(btn => {
+        btn.onclick = () => {
+          saveCurrentPosition(getFilteredList());
+          state.tier = Number(btn.dataset.tier);
+          resetCardView();
+          saveCurrentPosition(getFilteredList());
+          persist();
+          renderAll(true);
+        };
+      });
+
+      updateChromeMetrics();
+
+      const modes = [
+        { id: 'flashcard', label: MODE_LABELS.flashcard || '题眼闪卡' },
+        { id: 'feynman', label: MODE_LABELS.feynman || '涂黑费曼' },
+        { id: 'quiz', label: MODE_LABELS.quiz || '题库刷题' }
+      ];
+      const modeEl = document.getElementById('mode-tabs');
+      modeEl.innerHTML = modes.map(m => {
+        const active = state.mode === m.id ? 'active' : '';
+        return `<button type="button" data-mode="${m.id}" class="mode-btn ${active}">
+          <span>${escapeHtml(m.label)}</span>
+          <span class="mode-bar"></span>
+        </button>`;
+      }).join('');
+      modeEl.querySelectorAll('button').forEach(btn => {
+        btn.onclick = () => {
+          saveCurrentPosition(getFilteredList());
+          state.mode = btn.dataset.mode;
+          resetCardView();
+          saveCurrentPosition(getFilteredList());
+          persist();
+          renderAll(true);
+        };
+      });
+    }
+
+    function pagerHtml(idx, total) {
+      return `<div class="pager">
+        <button type="button" data-step="-1" class="pager-btn" aria-label="上一题">‹</button>
+        <span>${idx + 1}/${total}</span>
+        <button type="button" data-step="1" class="pager-btn" aria-label="下一题">›</button>
+      </div>`;
+    }
+
+    function bindPager(stage, list) {
+      stage.querySelectorAll('[data-step]').forEach(btn => {
+        btn.onclick = (e) => {
+          e.stopPropagation();
+          stepIndex(Number(btn.dataset.step), list);
+        };
+      });
+    }
+
+    function renderStage(animate = false) {
+      const stage = document.getElementById('main-stage');
+      const list = getFilteredList();
+
+      if (list.length === 0) {
+        const nextTier = TIERS.find(t => t.id > state.tier);
+        const btnText = state.onlyWrong
+          ? '返回全部题目'
+          : (nextTier ? `切换到 ${nextTier.label}` : '查看全部章节');
+        stage.innerHTML = `<div class="empty">
+          <div class="empty-title">${state.onlyWrong ? '当前筛选下已无错题' : '当前筛选下暂无题目'}</div>
+          <button type="button" id="reset-filter-btn" class="empty-btn">${escapeHtml(btnText)}</button>
+        </div>`;
+        document.getElementById('reset-filter-btn').onclick = () => {
+          if (state.onlyWrong) state.onlyWrong = false;
+          else if (nextTier) state.tier = nextTier.id;
+          else state.chapter = ALL_CHAPTER;
+          resetCardView();
+          persist();
+          renderAll(true);
+        };
+        return;
+      }
+
+      if (state.index[state.mode] >= list.length) state.index[state.mode] = 0;
+      const idx = state.index[state.mode];
+      const item = list[idx];
+
+      if (state.mode === 'flashcard') renderFlashcard(stage, item, idx, list, animate);
+      else if (state.mode === 'feynman') renderFeynman(stage, item, idx, list, animate);
+      else renderQuiz(stage, item, idx, list, animate);
+    }
+
+    // ==================== Mode 1: Flashcards (in-place reveal, zero flash) ====================
+    function renderFlashcard(stage, item, idx, list, animate) {
+      const tierObj = TIERS.find(t => t.id === item.tier) || TIERS[0];
+      const isWrong = state.wrong.has(item.id);
+      const isMastered = state.mastered.has(item.id);
+      const isHighlight = Boolean(item.emphasis || item.pptRed);
+      const isForeign = Boolean(item.isForeign || item.isEn);
+      const topicText = item.topic || item.disease || '';
+      const hintText = getFlashcardHint(item, idx, list);
+
+      stage.innerHTML = `<div class="card-wrap ${animate ? 'card-enter' : ''}">
+        <div id="fc-card" class="card ${state.fcRevealed ? '' : 'clickable'}">
+          <div class="meta-row">
+            <div class="meta-left">
+              <span>${escapeHtml(item.chapter)} · ${escapeHtml(tierObj.short)}</span>
+              ${isHighlight ? '<span class="badge badge-red">标红</span>' : ''}
+              ${isForeign ? '<span class="badge badge-foreign">外文术语</span>' : ''}
+              ${isWrong ? '<span class="badge badge-wrong">错题</span>' : ''}
+              ${isMastered ? '<span class="badge badge-pass">已过</span>' : ''}
+            </div>
+            ${pagerHtml(idx, list.length)}
+          </div>
+
+          <div class="fc-front">${escapeHtml(item.front)}</div>
+
+          <div id="fc-tap-zone" class="fc-tap-zone ${state.fcRevealed ? 'is-hidden' : ''}">
+            <div class="fc-tap-dot"></div>
+            <div class="fc-hint-text">${escapeHtml(hintText)}</div>
+          </div>
+
+          <div id="fc-back" class="fc-back ${state.fcRevealed ? '' : 'is-hidden'}">
+            <div class="fc-topic">${escapeHtml(topicText)}</div>
+            <ul class="fc-list">
+              ${item.points.map(p => `<li><span class="bullet">•</span><span>${renderHighlighted(p)}</span></li>`).join('')}
+            </ul>
+          </div>
+        </div>
+
+        <div id="fc-actions" class="sticky-actions ${state.fcRevealed ? '' : 'is-hidden'}">
+          <div class="actions cols-2">
+            <button type="button" id="btn-wrong" class="btn btn-danger">卡壳 · 标红</button>
+            <button type="button" id="btn-pass" class="btn btn-primary">秒杀 · 过</button>
+          </div>
+        </div>
+      </div>`;
+
+      bindPager(stage, list);
+
+      function revealFlashcardInPlace() {
+        if (state.fcRevealed) return;
+        state.fcRevealed = true;
+        const card = document.getElementById('fc-card');
+        const tapZone = document.getElementById('fc-tap-zone');
+        const back = document.getElementById('fc-back');
+        const actions = document.getElementById('fc-actions');
+        if (card) card.classList.remove('clickable');
+        if (tapZone) tapZone.classList.add('is-hidden');
+        if (back) {
+          back.classList.remove('is-hidden');
+          back.classList.add('reveal-anim');
+        }
+        if (actions) {
+          actions.classList.remove('is-hidden');
+          actions.classList.add('reveal-anim');
+        }
+      }
+
+      document.getElementById('fc-card').onclick = revealFlashcardInPlace;
+      document.getElementById('btn-wrong').onclick = () => judgeItem(item, false);
+      document.getElementById('btn-pass').onclick = () => judgeItem(item, true);
+    }
+
+    // ==================== Mode 2: 3-State Feynman Cloze (zero flash) ====================
+    function updateFeynmanLocalUI(item) {
+      const wrongMarks = getItemWrongMarksCount(item.id);
+      const isMastered = state.mastered.has(item.id);
+
+      const badgeSlot = document.getElementById('fm-status-badges');
+      if (badgeSlot) {
+        badgeSlot.innerHTML =
+          (wrongMarks > 0 ? `<span class="badge badge-warn">错点 ${wrongMarks}</span>` : '') +
+          (isMastered && wrongMarks === 0 ? '<span class="badge badge-pass">已过</span>' : '');
+      }
+
+      const hintEl = document.getElementById('fm-state-hint');
+      if (hintEl) {
+        hintEl.textContent = state.onlyWrong && wrongMarks > 0
+          ? '错题模式：仅重测黄边错点'
+          : '点1下揭晓 · 再点变荧光黄入错题';
+      }
+
+      const toggleEl = document.getElementById('toggle-all-cloze');
+      if (toggleEl) {
+        toggleEl.textContent = state.fmAllOpen ? '全部遮住' : '全部揭晓';
+      }
+
+      const btn = document.getElementById('fm-main-btn');
+      if (btn) {
+        if (wrongMarks > 0) {
+          btn.className = 'btn btn-warn';
+          btn.textContent = `保留 ${wrongMarks} 处错点 · 下一题`;
+          btn.dataset.action = 'keep';
+        } else {
+          btn.className = 'btn btn-primary';
+          btn.textContent = '能默写 · 下一题';
+          btn.dataset.action = 'pass';
+        }
+      }
+
+      updateChromeMetrics();
+    }
+
+    function renderFeynman(stage, item, idx, list, animate) {
+      initFeynmanCardView(item);
+
+      stage.innerHTML = `<div class="card-wrap ${animate ? 'card-enter' : ''}">
+        <div class="card">
+          <div class="meta-row">
+            <div class="meta-left">
+              <span>${escapeHtml(item.chapter)} · ${escapeHtml(item.qType)}</span>
+              <span id="fm-status-badges" style="display:inline-flex;gap:5px;align-items:center"></span>
+            </div>
+            ${pagerHtml(idx, list.length)}
+          </div>
+
+          <div class="fm-q">${escapeHtml(item.question)}</div>
+
+          <div class="fm-tools">
+            <span id="fm-state-hint" class="fm-state-hint"></span>
+            <button type="button" id="toggle-all-cloze" class="fm-toggle"></button>
+          </div>
+
+          <div id="cloze-body" class="fm-body">
+            ${renderCloze(item)}
+          </div>
+        </div>
+
+        <div class="sticky-actions">
+          <div class="actions cols-1">
+            <button type="button" id="fm-main-btn" class="btn btn-primary"></button>
+          </div>
+        </div>
+      </div>`;
+
+      bindPager(stage, list);
+      updateFeynmanLocalUI(item);
+
+      const bodyEl = document.getElementById('cloze-body');
+      bodyEl.querySelectorAll('[data-cloze]').forEach(el => {
+        el.onclick = () => {
+          const k = el.dataset.cloze;
+          const cur = state.fmViewState[k] || 'hidden';
+
+          if (cur === 'hidden') {
+            state.fmViewState[k] = 'revealed';
+            if (state.onlyWrong && state.fmMarks.has(k)) {
+              state.fmMarks.delete(k);
+              syncFeynmanWrongSet(item.id);
+              persist();
+            }
+          } else if (cur === 'revealed' || cur === 'soft-open') {
+            state.fmViewState[k] = 'yellow';
+            state.fmMarks.add(k);
+            syncFeynmanWrongSet(item.id);
+            persist();
+          } else {
+            state.fmViewState[k] = 'hidden';
+            state.fmMarks.delete(k);
+            syncFeynmanWrongSet(item.id);
+            persist();
+          }
+
+          el.className = getClozeClass(k);
+          updateFeynmanLocalUI(item);
+        };
+      });
+
+      document.getElementById('toggle-all-cloze').onclick = () => {
+        state.fmAllOpen = !state.fmAllOpen;
+        const keys = getFeynmanClozeKeys(item);
+        keys.forEach(k => {
+          state.fmViewState[k] = state.fmAllOpen
+            ? (state.fmMarks.has(k) ? 'yellow' : 'revealed')
+            : 'hidden';
+        });
+        bodyEl.querySelectorAll('[data-cloze]').forEach(el => {
+          el.className = getClozeClass(el.dataset.cloze);
+        });
+        updateFeynmanLocalUI(item);
+      };
+
+      document.getElementById('fm-main-btn').onclick = (e) => {
+        if (e.currentTarget.dataset.action === 'keep') {
+          syncFeynmanWrongSet(item.id);
+          persist();
+          stepIndex(1, getFilteredList());
+        } else {
+          judgeItem(item, true);
+        }
+      };
+    }
+
+    // ==================== Mode 3: Single / Multi-Choice Quiz (zero flash) ====================
+    function renderQuiz(stage, item, idx, list, animate) {
+      const isMulti = Array.isArray(item.answer);
+      const ansSet = new Set(isMulti ? item.answer : [item.answer]);
+      const answered = state.pqSelected !== null;
+      const isWrong = state.wrong.has(item.id);
+      const isMastered = state.mastered.has(item.id);
+
+      stage.innerHTML = `<div class="card-wrap ${animate ? 'card-enter' : ''}">
+        <div class="card">
+          <div class="meta-row">
+            <div class="meta-left">
+              <span>${escapeHtml(item.chapter)} · ${escapeHtml(item.tag)}</span>
+              ${isMulti ? '<span class="badge badge-multi">多选</span>' : ''}
+              <span id="pq-status-badges" style="display:inline-flex;gap:5px;align-items:center">
+                ${isWrong ? '<span class="badge badge-wrong">错题</span>' : ''}
+                ${isMastered ? '<span class="badge badge-pass">已过</span>' : ''}
+              </span>
+            </div>
+            ${pagerHtml(idx, list.length)}
+          </div>
+
+          <div class="pq-q">${escapeHtml(item.question)}</div>
+
+          <div id="pq-opts" class="opts">
+            ${item.options.map((opt, i) => {
+              let cls = 'opt-btn';
+              if (answered) {
+                const picked = isMulti ? state.pqSelected.includes(i) : state.pqSelected === i;
+                if (ansSet.has(i) && picked) cls += ' correct';
+                else if (ansSet.has(i) && !picked) cls += (isMulti ? ' missed' : ' correct');
+                else if (picked) cls += ' wrong';
+                else cls += ' dim';
+              } else if (isMulti && state.pqMultiPicks.has(i)) {
+                cls += ' selected';
+              }
+              return `<button type="button" data-opt="${i}" class="${cls}">
+                <span class="opt-key">${String.fromCharCode(65 + i)}.</span>
+                <span>${escapeHtml(opt)}</span>
+              </button>`;
+            }).join('')}
+          </div>
+
+          <div id="pq-compare" class="compare-box ${answered ? '' : 'is-hidden'}">
+            ${item.compare.map(([k, v]) => `
+              <div class="compare-row">
+                <span class="compare-k">${escapeHtml(k)}</span>
+                <span class="compare-v">${escapeHtml(v)}</span>
+              </div>
+            `).join('')}
+          </div>
+        </div>
+
+        ${isMulti ? `<div id="pq-submit-wrap" class="sticky-actions ${answered ? 'is-hidden' : ''}">
+          <div class="actions cols-1">
+            <button type="button" id="pq-submit" class="btn btn-primary" ${state.pqMultiPicks.size ? '' : 'style="opacity:0.5"'}>
+              ${state.pqMultiPicks.size ? `确认提交（已选 ${state.pqMultiPicks.size} 项）` : '请点选所有正确项'}
+            </button>
+          </div>
+        </div>` : ''}
+
+        <div id="pq-actions" class="sticky-actions ${answered ? '' : 'is-hidden'}">
+          <div class="actions cols-1">
+            <button type="button" id="pq-next" class="btn btn-primary">下一题</button>
+          </div>
+        </div>
+      </div>`;
+
+      bindPager(stage, list);
+
+      const optBtns = [...document.getElementById('pq-opts').querySelectorAll('[data-opt]')];
+      const finalizeAnswer = (pickedArr) => {
+        state.pqSelected = isMulti ? pickedArr : pickedArr[0];
+        const ok = pickedArr.length === ansSet.size && pickedArr.every(x => ansSet.has(x));
+        if (ok) {
+          state.mastered.add(item.id);
+          state.wrong.delete(item.id);
+        } else {
+          state.wrong.add(item.id);
+          state.mastered.delete(item.id);
+        }
+        persist();
+
+        const pickSet = new Set(pickedArr);
+        optBtns.forEach((b, i) => {
+          if (ansSet.has(i) && pickSet.has(i)) b.className = 'opt-btn correct';
+          else if (ansSet.has(i) && !pickSet.has(i)) b.className = isMulti ? 'opt-btn missed' : 'opt-btn correct';
+          else if (pickSet.has(i)) b.className = 'opt-btn wrong';
+          else b.className = 'opt-btn dim';
+        });
+        const badges = document.getElementById('pq-status-badges');
+        if (badges) {
+          badges.innerHTML = ok
+            ? '<span class="badge badge-pass">已过</span>'
+            : '<span class="badge badge-wrong">错题</span>';
+        }
+        const subWrap = document.getElementById('pq-submit-wrap');
+        if (subWrap) subWrap.classList.add('is-hidden');
+        const cmp = document.getElementById('pq-compare');
+        if (cmp) { cmp.classList.remove('is-hidden'); cmp.classList.add('reveal-anim'); }
+        const act = document.getElementById('pq-actions');
+        if (act) { act.classList.remove('is-hidden'); act.classList.add('reveal-anim'); }
+        updateChromeMetrics();
+      };
+
+      optBtns.forEach(btn => {
+        btn.onclick = () => {
+          if (state.pqSelected !== null) return;
+          const pick = Number(btn.dataset.opt);
+          if (!isMulti) {
+            finalizeAnswer([pick]);
+          } else {
+            if (state.pqMultiPicks.has(pick)) {
+              state.pqMultiPicks.delete(pick);
+              btn.className = 'opt-btn';
+            } else {
+              state.pqMultiPicks.add(pick);
+              btn.className = 'opt-btn selected';
+            }
+            const subBtn = document.getElementById('pq-submit');
+            if (subBtn) {
+              const n = state.pqMultiPicks.size;
+              subBtn.style.opacity = n ? '1' : '0.5';
+              subBtn.textContent = n ? `确认提交（已选 ${n} 项）` : '请点选所有正确项';
+            }
+          }
+        };
+      });
+
+      const subBtn = document.getElementById('pq-submit');
+      if (subBtn) {
+        subBtn.onclick = () => {
+          if (state.pqSelected !== null || state.pqMultiPicks.size === 0) return;
+          finalizeAnswer([...state.pqMultiPicks].sort((a, b) => a - b));
+        };
+      }
+
+      document.getElementById('pq-next').onclick = () => {
+        const nextList = getFilteredList();
+        state.pqSelected = null;
+        state.pqMultiPicks = new Set();
+        if (nextList.length > 0) {
+          const removed = state.onlyWrong && !state.wrong.has(item.id);
+          state.index[state.mode] = removed
+            ? state.index[state.mode] % nextList.length
+            : (state.index[state.mode] + 1) % nextList.length;
+        }
+        saveCurrentPosition(nextList);
+        persist();
+        renderAll(true);
+      };
+    }
+
+    // ==================== Spotlight + Glassmorphism Onboarding ====================
+    const tourState = { active: false, step: 0, restoreMode: null, restoreWrong: false, restoreTier: null, restoreChapter: null };
+
+    function buildTourSteps() {
+      const t0 = TIERS[0] || { label: '60% 掌握' };
+      const t1 = TIERS[1] || { label: '80% 熟悉' };
+      const t2 = TIERS[2] || { label: '90% 了解' };
+      const steps = [
+        {
+          selector: '#tier-row',
+          pad: 6,
+          radius: 12,
+          title: `先刷 ${t0.label}，分层递进`,
+          desc: `顶部按章节定向切换；建议先吃透「${t0.label}」高频必考点，再进阶 ${t1.label} 与 ${t2.label}。`
+        },
+        {
+          selector: '#bottom-nav',
+          pad: 2,
+          radius: 14,
+          title: '三种主动提取模式自由切换',
+          desc: `碎片时间轻点「${MODE_LABELS.flashcard || '题眼闪卡'}」看要点，大题与术语用「${MODE_LABELS.feynman || '涂黑费曼'}」，客观题直刷 ${QUIZ_ITEMS.length} 道「${MODE_LABELS.quiz || '题库刷题'}」。`
+        }
+      ];
+      if (FEYNMAN_ITEMS.length > 0) {
+        steps.push({
+          selector: '#cloze-body',
+          pad: 8,
+          radius: 14,
+          beforeShow: () => {
+            state.onlyWrong = false;
+            state.chapter = ALL_CHAPTER;
+            state.tier = TIERS[TIERS.length - 1].id;
+            state.mode = 'feynman';
+            state.fmCardInitId = null;
+            renderAll(false);
+          },
+          title: '涂黑三态 · 0 闪白精准标错',
+          desc: '默背答案后点 1 下揭晓；背错了再点 1 下亮起 <span class="pill-y">荧光黄</span> 自动入错题；再点 1 下回黑块。'
+        });
+      }
+      steps.push({
+        selector: '#wrong-filter-btn',
+        pad: 5,
+        radius: 999,
+        title: '错题开关 · 只重考标黄错点',
+        desc: '开启「错题」二刷费曼题时，会背的空默认敞开，只把荧光黄错点收成黄边黑块定向重测。点旁边的 ? 可随时重播。'
+      });
+      return steps;
+    }
+
+    const TOUR_STEPS = buildTourSteps();
+
+    function positionTour() {
+      if (!tourState.active) return;
+      const step = TOUR_STEPS[tourState.step];
+      const target = document.querySelector(step.selector);
+      const spot = document.getElementById('tour-spot');
+      const card = document.getElementById('tour-card');
+      if (!target) return;
+
+      const rect = target.getBoundingClientRect();
+      const pad = step.pad ?? 6;
+      const vw = window.innerWidth;
+      const vh = window.innerHeight;
+
+      const sLeft = Math.max(6, rect.left - pad);
+      const sTop = Math.max(6, rect.top - pad);
+      const sWidth = Math.min(vw - 12, rect.width + pad * 2);
+      const sHeight = Math.min(vh - 12, Math.min(rect.height + pad * 2, vh * 0.44));
+
+      spot.style.left = `${sLeft}px`;
+      spot.style.top = `${sTop}px`;
+      spot.style.width = `${sWidth}px`;
+      spot.style.height = `${sHeight}px`;
+      spot.style.borderRadius = `${step.radius || 14}px`;
+
+      const cardRect = card.getBoundingClientRect();
+      const cardH = cardRect.height || 180;
+      const cardW = cardRect.width || Math.min(332, vw - 28);
+      const spaceBelow = vh - (sTop + sHeight);
+      const spaceAbove = sTop;
+
+      let cTop;
+      if (spaceBelow >= cardH + 22) {
+        cTop = sTop + sHeight + 14;
+      } else if (spaceAbove >= cardH + 22) {
+        cTop = sTop - cardH - 14;
+      } else {
+        cTop = Math.max(16, Math.min(vh - cardH - 16, (vh - cardH) / 2));
+      }
+      const cLeft = Math.max(14, Math.min(vw - cardW - 14, (vw - cardW) / 2));
+      card.style.top = `${cTop}px`;
+      card.style.left = `${cLeft}px`;
+    }
+
+    function renderTourStep() {
+      const step = TOUR_STEPS[tourState.step];
+      if (step.beforeShow) step.beforeShow();
+
+      document.getElementById('tour-step-pill').textContent = `${tourState.step + 1} / ${TOUR_STEPS.length}`;
+      document.getElementById('tour-title').textContent = step.title;
+      document.getElementById('tour-desc').innerHTML = step.desc;
+      document.getElementById('tour-prev').style.display = tourState.step === 0 ? 'none' : 'inline-block';
+      document.getElementById('tour-next').textContent =
+        tourState.step === TOUR_STEPS.length - 1 ? '开始刷分' : '下一步';
+      document.getElementById('tour-dots').innerHTML = TOUR_STEPS.map((_, i) =>
+        `<span class="tour-dot ${i === tourState.step ? 'active' : ''}"></span>`
+      ).join('');
+
+      requestAnimationFrame(() => positionTour());
+    }
+
+    function startTour() {
+      tourState.active = true;
+      tourState.step = 0;
+      tourState.restoreMode = state.mode;
+      tourState.restoreWrong = state.onlyWrong;
+      tourState.restoreTier = state.tier;
+      tourState.restoreChapter = state.chapter;
+      document.getElementById('tour-root').classList.add('open');
+      renderTourStep();
+    }
+
+    function endTour() {
+      tourState.active = false;
+      state.tourDone = true;
+      document.getElementById('tour-root').classList.remove('open');
+      if (tourState.restoreMode) {
+        state.mode = tourState.restoreMode;
+        state.onlyWrong = tourState.restoreWrong;
+        state.tier = tourState.restoreTier;
+        if (tourState.restoreChapter) state.chapter = tourState.restoreChapter;
+        resetCardView();
+      }
+      persist();
+      renderAll(false);
+    }
+
+    document.getElementById('tour-skip').onclick = endTour;
+    document.getElementById('tour-blocker').onclick = () => {
+      if (tourState.step < TOUR_STEPS.length - 1) {
+        tourState.step++;
+        renderTourStep();
+      } else {
+        endTour();
+      }
+    };
+    document.getElementById('tour-prev').onclick = () => {
+      if (tourState.step > 0) {
+        tourState.step--;
+        renderTourStep();
+      }
+    };
+    document.getElementById('tour-next').onclick = () => {
+      if (tourState.step < TOUR_STEPS.length - 1) {
+        tourState.step++;
+        renderTourStep();
+      } else {
+        endTour();
+      }
+    };
+    window.addEventListener('resize', positionTour);
+
+    document.addEventListener('keydown', (e) => {
+      if (tourState.active) {
+        if (e.key === 'Escape') endTour();
+        else if (e.key === 'ArrowRight' || e.key === 'Enter') {
+          if (tourState.step < TOUR_STEPS.length - 1) { tourState.step++; renderTourStep(); }
+          else endTour();
+        } else if (e.key === 'ArrowLeft' && tourState.step > 0) {
+          tourState.step--; renderTourStep();
+        }
+        return;
+      }
+      const list = getFilteredList();
+      if (!list.length) return;
+      if (e.key === 'ArrowLeft') {
+        stepIndex(-1, list);
+        return;
+      }
+      if (e.key === 'ArrowRight') {
+        stepIndex(1, list);
+        return;
+      }
+      if (state.mode !== 'flashcard') return;
+      const item = list[state.index.flashcard % list.length];
+      if (e.code === 'Space') {
+        e.preventDefault();
+        const card = document.getElementById('fc-card');
+        if (!state.fcRevealed && card) card.click();
+      } else if (state.fcRevealed && e.key === '1') {
+        judgeItem(item, false);
+      } else if (state.fcRevealed && e.key === '2') {
+        judgeItem(item, true);
+      }
+    });
+
+    function renderAll(animate = false) {
+      renderChrome();
+      renderStage(animate);
+    }
+
+    restorePositionForCurrentBucket();
+    window.addEventListener('pagehide', () => {
+      saveCurrentPosition(getFilteredList());
+      persist();
+    });
+    renderAll(false);
+    if (!state.tourDone) {
+      setTimeout(startTour, 260);
+    }
+  </script>
+</body>
+</html>

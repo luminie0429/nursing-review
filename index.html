@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="default" />
-  <meta name="apple-mobile-web-app-title" content="内护刷分" />
+  <meta name="apple-mobile-web-app-title" content="护理刷分" />
   <script>
     (function () {
       try {
@@ -22,26 +22,26 @@
       }
     })();
   </script>
-  <title>内科护理学 · 分层刷分</title>
+  <title>护理学 · 分层刷分</title>
   <style>
-    /* 2+1 黄金配色：70% 骨纸白 #F3F1EC / 22% 炭岩墨灰 #191C22 / 8% 信号朱砂 #D64531 */
+    /* 2+1 Editorial Book-Atlas Portal: 70% Bone Paper #F3F1EC / 22% Charcoal Ink #191C22 / 8% Volume Focal */
     :root {
       --page-bg: #F3F1EC;
       --surface: #FCFBF8;
       --fg: #191C22;
       --muted: #5C6573;
-      --border: rgba(25, 28, 34, 0.085);
+      --border: rgba(25, 28, 34, 0.09);
       --secondary: #EAE6DE;
-      --accent: #D64531;
+      --spine-line: rgba(25, 28, 34, 0.085);
+      --spine-shade: rgba(25, 28, 34, 0.035);
+      --accent-int: #D64531;
+      --accent-ped: #CE5928;
       --success: #16a34a;
-      --num-bg: #ECEAE2;
-      --num-fg: #191C22;
       --bar-fill: #191C22;
-      --shadow: 0 2px 10px rgba(25, 28, 34, 0.045);
+      --shadow: 0 4px 18px rgba(25, 28, 34, 0.055);
       --glass-rgb: 252, 251, 248;
-      --glass-rim: rgba(255, 255, 255, 0.92);
+      --glass-rim: rgba(255, 255, 255, 0.94);
 
-      /* 液态玻璃日夜滑块变量（浅色） */
       --tgl-track-bg: linear-gradient(180deg, rgba(227, 222, 213, 0.78), rgba(246, 243, 237, 0.92));
       --tgl-track-bd: rgba(255, 255, 255, 0.90);
       --tgl-track-sh: inset 0 1px 2.5px rgba(25, 28, 34, 0.11), 0 1px 2px rgba(25, 28, 34, 0.04);
@@ -56,18 +56,18 @@
       --surface: #1A1D23;
       --fg: #F0EFEA;
       --muted: #98A1AE;
-      --border: rgba(240, 239, 234, 0.09);
+      --border: rgba(240, 239, 234, 0.095);
       --secondary: #252A34;
-      --accent: #EF6B58;
+      --spine-line: rgba(240, 239, 234, 0.09);
+      --spine-shade: rgba(0, 0, 0, 0.28);
+      --accent-int: #EF6B58;
+      --accent-ped: #E87C4C;
       --success: #4ade80;
-      --num-bg: #272B35;
-      --num-fg: #E6E4DD;
       --bar-fill: #E6E4DD;
-      --shadow: 0 4px 16px rgba(0, 0, 0, 0.36);
+      --shadow: 0 6px 22px rgba(0, 0, 0, 0.42);
       --glass-rgb: 26, 29, 35;
-      --glass-rim: rgba(255, 255, 255, 0.13);
+      --glass-rim: rgba(255, 255, 255, 0.12);
 
-      /* 液态玻璃日夜滑块变量（深色） */
       --tgl-track-bg: linear-gradient(180deg, rgba(36, 40, 49, 0.92), rgba(20, 23, 29, 0.96));
       --tgl-track-bd: rgba(255, 255, 255, 0.16);
       --tgl-track-sh: inset 0 1.5px 3px rgba(0, 0, 0, 0.55), 0 1px 0 rgba(255, 255, 255, 0.06);
@@ -97,13 +97,12 @@
     .wrap {
       max-width: 512px;
       margin: 0 auto;
-      padding: calc(14px + env(safe-area-inset-top)) 14px calc(28px + env(safe-area-inset-bottom));
+      padding: calc(16px + env(safe-area-inset-top)) 14px calc(30px + env(safe-area-inset-bottom));
       display: flex;
       flex-direction: column;
-      gap: 13px;
+      gap: 15px;
     }
 
-    /* 顶部极简工具行：左上角 Apple 液态玻璃 ☀️/🌙 切换 + 右上角总进度胶囊 */
     .top-util {
       display: flex;
       align-items: center;
@@ -131,9 +130,7 @@
       flex-shrink: 0;
       transition: background 0.24s ease, border-color 0.24s ease, box-shadow 0.24s ease;
     }
-    .theme-pill:active {
-      transform: scale(0.96);
-    }
+    .theme-pill:active { transform: scale(0.96); }
     .theme-thumb {
       position: absolute;
       top: 2px;
@@ -148,9 +145,7 @@
       transition: transform 0.28s cubic-bezier(0.34, 1.32, 0.64, 1), background 0.22s ease, box-shadow 0.22s ease;
       pointer-events: none;
     }
-    :root[data-theme="dark"] .theme-thumb {
-      transform: translateX(28px);
-    }
+    :root[data-theme="dark"] .theme-thumb { transform: translateX(28px); }
     .theme-slot {
       position: relative;
       z-index: 1;
@@ -167,44 +162,13 @@
       display: block;
       transition: color 0.22s ease, opacity 0.22s ease, transform 0.25s ease;
     }
-    .slot-sun {
-      color: var(--tgl-icon-active);
-    }
-    .slot-moon {
-      color: var(--tgl-icon-idle);
-    }
-    :root[data-theme="dark"] .slot-sun {
-      color: var(--tgl-icon-idle);
-    }
-    :root[data-theme="dark"] .slot-moon {
-      color: var(--tgl-icon-active);
-    }
-    .slot-moon .moon-fill {
-      fill: transparent;
-      transition: fill 0.22s ease;
-    }
-    :root[data-theme="dark"] .slot-moon .moon-fill {
-      fill: currentColor;
-    }
+    .slot-sun { color: var(--tgl-icon-active); }
+    .slot-moon { color: var(--tgl-icon-idle); }
+    :root[data-theme="dark"] .slot-sun { color: var(--tgl-icon-idle); }
+    :root[data-theme="dark"] .slot-moon { color: var(--tgl-icon-active); }
+    .slot-moon .moon-fill { fill: transparent; transition: fill 0.22s ease; }
+    :root[data-theme="dark"] .slot-moon .moon-fill { fill: currentColor; }
 
-    .hero {
-      padding: 0 2px 2px;
-      display: flex;
-      align-items: flex-end;
-      justify-content: space-between;
-      gap: 10px;
-    }
-    .hero-title {
-      font-size: 21px;
-      font-weight: 700;
-      letter-spacing: -0.02em;
-      line-height: 1.25;
-    }
-    .hero-sub {
-      margin-top: 4px;
-      font-size: 12px;
-      color: var(--muted);
-    }
     .hero-pill {
       flex-shrink: 0;
       font-size: 11px;
@@ -216,53 +180,94 @@
       font-variant-numeric: tabular-nums;
     }
 
-    .list {
-      display: flex;
-      flex-direction: column;
-      gap: 11px;
+    .hero {
+      padding: 2px 2px 2px;
+    }
+    .hero-title {
+      font-size: 22px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      line-height: 1.25;
+    }
+    .hero-sub {
+      margin-top: 4px;
+      font-size: 12px;
+      color: var(--muted);
     }
 
-    /* =====================================================================
-       标准留白态卡片：8 大构成主义透明器官 + 渐进液态玻璃 + 红框精准两行
-       ===================================================================== */
-    .sys-card {
+    .book-list {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    /* Hardcover Medical Atlas Monograph Card */
+    .book-card {
+      --vol-accent: var(--accent-int);
       position: relative;
       display: block;
       text-decoration: none;
       color: var(--fg);
       background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 15px 15px 13px;
+      border-radius: 6px 18px 18px 6px;
+      padding: 18px 16px 15px 26px;
       box-shadow: var(--shadow), inset 0 1px 0 var(--glass-rim);
       overflow: hidden;
       isolation: isolate;
-      transition: transform 0.12s ease, border-color 0.15s ease, background 0.22s ease;
+      transition: transform 0.13s ease, border-color 0.16s ease, background 0.22s ease;
     }
-    .sys-card:active {
-      transform: scale(0.985);
+    .book-card.vol-peds {
+      --vol-accent: var(--accent-ped);
+    }
+    .book-card:active { transform: scale(0.985); }
+
+    /* Subtle hardcover spine band + pressed crease */
+    .book-card::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      left: 0;
+      width: 11px;
+      background: var(--spine-shade);
+      border-right: 1px solid var(--spine-line);
+      z-index: 4;
+      pointer-events: none;
+    }
+    .book-card::after {
+      content: "";
+      position: absolute;
+      top: 18px;
+      left: 0;
+      width: 3px;
+      height: 28px;
+      border-radius: 0 3px 3px 0;
+      background: var(--vol-accent);
+      z-index: 5;
+      pointer-events: none;
     }
 
     .art-layer {
       position: absolute;
       z-index: 1;
       pointer-events: none;
-      right: 16px;
+      right: 14px;
       top: 50%;
-      transform: translateY(-60%);
-      width: 116px;
-      height: 114px;
+      transform: translateY(-56%);
+      width: 132px;
+      height: 132px;
       display: flex;
       align-items: center;
       justify-content: center;
-      opacity: 0.95;
+      opacity: 0.96;
       -webkit-mask-image:
-        linear-gradient(96deg, transparent 0%, rgba(0,0,0,0.55) 12%, #000 30%),
-        linear-gradient(180deg, #000 0%, #000 66%, rgba(0,0,0,0.18) 92%, transparent 100%);
+        linear-gradient(96deg, transparent 0%, rgba(0,0,0,0.55) 14%, #000 32%),
+        linear-gradient(180deg, #000 0%, #000 70%, rgba(0,0,0,0.20) 94%, transparent 100%);
       -webkit-mask-composite: source-in;
       mask-image:
-        linear-gradient(96deg, transparent 0%, rgba(0,0,0,0.55) 12%, #000 30%),
-        linear-gradient(180deg, #000 0%, #000 66%, rgba(0,0,0,0.18) 92%, transparent 100%);
+        linear-gradient(96deg, transparent 0%, rgba(0,0,0,0.55) 14%, #000 32%),
+        linear-gradient(180deg, #000 0%, #000 70%, rgba(0,0,0,0.20) 94%, transparent 100%);
       mask-composite: intersect;
     }
     .art-layer img {
@@ -277,64 +282,59 @@
       inset: 0;
       z-index: 2;
       pointer-events: none;
-      backdrop-filter: blur(6px) saturate(118%);
-      -webkit-backdrop-filter: blur(6px) saturate(118%);
+      backdrop-filter: blur(5px) saturate(116%);
+      -webkit-backdrop-filter: blur(5px) saturate(116%);
       background:
         linear-gradient(95deg,
-          rgba(var(--glass-rgb), 0.92) 0%,
-          rgba(var(--glass-rgb), 0.72) 55%,
-          rgba(var(--glass-rgb), 0.08) 72%,
-          rgba(var(--glass-rgb), 0.00) 84%
+          rgba(var(--glass-rgb), 0.94) 0%,
+          rgba(var(--glass-rgb), 0.74) 52%,
+          rgba(var(--glass-rgb), 0.08) 70%,
+          rgba(var(--glass-rgb), 0.00) 82%
         ),
         linear-gradient(0deg,
           rgba(var(--glass-rgb), 0.96) 0%,
-          rgba(var(--glass-rgb), 0.84) 26%,
-          rgba(var(--glass-rgb), 0.18) 44%,
-          rgba(var(--glass-rgb), 0.00) 58%
+          rgba(var(--glass-rgb), 0.84) 24%,
+          rgba(var(--glass-rgb), 0.16) 42%,
+          rgba(var(--glass-rgb), 0.00) 56%
         );
       -webkit-mask-image:
-        radial-gradient(ellipse 96px 58px at 78% 36%, transparent 0%, rgba(0,0,0,0.18) 66%, #000 100%);
+        radial-gradient(ellipse 104px 66px at 78% 38%, transparent 0%, rgba(0,0,0,0.16) 66%, #000 100%);
       mask-image:
-        radial-gradient(ellipse 96px 58px at 78% 36%, transparent 0%, rgba(0,0,0,0.18) 66%, #000 100%);
+        radial-gradient(ellipse 104px 66px at 78% 38%, transparent 0%, rgba(0,0,0,0.16) 66%, #000 100%);
     }
 
-    .card-body {
+    .book-body {
       position: relative;
       z-index: 3;
     }
-    .sys-top {
+
+    .book-eyebrow {
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 8px;
     }
-    .sys-left {
+    .vol-chip-row {
       display: flex;
       align-items: center;
-      gap: 8px;
-      min-width: 0;
+      gap: 6px;
     }
-    .sys-num {
-      font-size: 11px;
+    .vol-code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 10.5px;
       font-weight: 700;
-      color: var(--num-fg);
-      background: var(--num-bg);
-      padding: 3px 7px;
-      border-radius: 6px;
-      font-variant-numeric: tabular-nums;
-      letter-spacing: 0.03em;
+      letter-spacing: 0.06em;
+      color: var(--vol-accent);
+      background: color-mix(in srgb, var(--vol-accent) 11%, transparent);
+      padding: 2.5px 7px;
+      border-radius: 5px;
     }
-    .sys-name {
-      font-size: 16.5px;
-      font-weight: 700;
-      letter-spacing: -0.01em;
-    }
-    .sys-ver {
+    .vol-ed {
       font-size: 11px;
+      font-weight: 600;
       color: var(--muted);
-      font-weight: 500;
     }
-    .sys-right {
+    .book-right {
       display: flex;
       align-items: center;
       gap: 6px;
@@ -343,347 +343,262 @@
     .badge-err {
       font-size: 11px;
       font-weight: 600;
-      color: var(--accent);
-      background: color-mix(in srgb, var(--surface) 78%, transparent);
-      border: 1px solid color-mix(in srgb, var(--accent) 28%, transparent);
+      color: var(--vol-accent);
+      background: color-mix(in srgb, var(--surface) 80%, transparent);
+      border: 1px solid color-mix(in srgb, var(--vol-accent) 30%, transparent);
       padding: 2.5px 8px;
       border-radius: 999px;
-      font-variant-numeric: tabular-nums;
       backdrop-filter: blur(8px);
       -webkit-backdrop-filter: blur(8px);
+      font-variant-numeric: tabular-nums;
     }
-    .sys-arrow {
+    .book-arrow {
       font-size: 18px;
       color: var(--muted);
       line-height: 1;
     }
 
-    .sys-sub {
+    .book-title {
       margin-top: 8px;
-      max-width: 61%;
-      min-height: 37.5px;
-      font-size: 12px;
-      line-height: 1.56;
+      font-size: 20px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      line-height: 1.25;
+    }
+    .book-en {
+      margin-top: 2px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 10px;
+      letter-spacing: 0.12em;
       color: var(--muted);
-    }
-    .nw {
-      white-space: nowrap;
-    }
-    .dot {
-      opacity: 0.65;
+      opacity: 0.72;
     }
 
-    .sys-meta {
-      margin-top: 13px;
+    .book-tags {
+      margin-top: 10px;
+      font-size: 12px;
+      line-height: 1.6;
+      color: var(--muted);
+    }
+    .book-card.has-art .book-tags {
+      max-width: 58%;
+    }
+    .book-tags .nw { white-space: nowrap; display: inline-block; }
+    .book-tags .dot { opacity: 0.5; margin: 0 2px; }
+
+    .book-meta {
+      margin-top: 14px;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 8px;
       font-size: 11.5px;
       color: var(--muted);
       font-variant-numeric: tabular-nums;
     }
-    .sys-pct {
+    .book-pct {
       font-weight: 600;
       color: var(--fg);
     }
+
     .bar-track {
       margin-top: 6px;
       height: 3.5px;
-      border-radius: 999px;
       background: var(--secondary);
+      border-radius: 999px;
       overflow: hidden;
     }
     .bar-fill {
       height: 100%;
-      width: 0%;
-      border-radius: 999px;
       background: var(--bar-fill);
+      border-radius: 999px;
       transition: width 0.3s ease;
     }
     .bar-fill.done { background: var(--success); }
 
-    .upcoming {
-      margin-top: 2px;
+    .upcoming-row {
       display: flex;
+      align-items: center;
       flex-wrap: wrap;
       gap: 6px;
-      align-items: center;
+      padding: 2px 4px 0;
     }
     .up-label {
       font-size: 11.5px;
       color: var(--muted);
-      margin-right: 2px;
     }
     .up-chip {
       font-size: 11.5px;
       color: var(--muted);
       background: var(--secondary);
-      padding: 5px 10px;
+      padding: 3.5px 9px;
       border-radius: 999px;
-      opacity: 0.72;
     }
-    .foot {
-      margin-top: 6px;
+
+    .foot-note {
       text-align: center;
-      font-size: 11px;
-      line-height: 1.6;
+      font-size: 11.5px;
       color: var(--muted);
-      opacity: 0.82;
+      padding-top: 4px;
+      line-height: 1.5;
     }
   </style>
 </head>
 <body>
   <div class="wrap">
     <div class="top-util">
-      <button id="theme-toggle" class="theme-pill" type="button" role="switch" aria-label="切换深色或浅色模式" aria-checked="false">
+      <button id="theme-toggle" class="theme-pill" type="button" role="switch" aria-checked="false" aria-label="切换浅色或深色模式">
         <span class="theme-thumb" aria-hidden="true"></span>
         <span class="theme-slot slot-sun" aria-hidden="true">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
-            <circle cx="12" cy="12" r="4.2" fill="currentColor" stroke="none" />
-            <line x1="12" y1="2.8" x2="12" y2="5.1" />
-            <line x1="12" y1="18.9" x2="12" y2="21.2" />
-            <line x1="2.8" y1="12" x2="5.1" y2="12" />
-            <line x1="18.9" y1="12" x2="21.2" y2="12" />
-            <line x1="5.5" y1="5.5" x2="7.1" y2="7.1" />
-            <line x1="16.9" y1="16.9" x2="18.5" y2="18.5" />
-            <line x1="18.5" y1="5.5" x2="16.9" y2="7.1" />
-            <line x1="7.1" y1="16.9" x2="5.5" y2="18.5" />
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="4"></circle>
+            <path d="M12 2.5v2.2M12 19.3v2.2M4.93 4.93l1.56 1.56M17.51 17.51l1.56 1.56M2.5 12h2.2M19.3 12h2.2M4.93 19.07l1.56-1.56M17.51 6.49l1.56-1.56"></path>
           </svg>
         </span>
         <span class="theme-slot slot-moon" aria-hidden="true">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
-            <path class="moon-fill" d="M20.2 14.8A8.3 8.3 0 1 1 9.2 3.8a6.6 6.6 0 0 0 11 11z" />
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path class="moon-fill" d="M20.5 14.2A8.5 8.5 0 1 1 9.8 3.5a6.8 6.8 0 0 0 10.7 10.7z"></path>
           </svg>
         </span>
       </button>
-      <span id="total-pill" class="hero-pill">共 863 题</span>
+      <div class="hero-pill" id="total-pill">加载中</div>
     </div>
 
-    <header class="hero">
-      <div>
-        <div class="hero-title">内科护理学 · 分层刷分</div>
-        <div class="hero-sub">60% 掌握 → 80% 熟悉 → 90% 了解</div>
-      </div>
-    </header>
+    <div class="hero">
+      <div class="hero-title">护理学 · 分层刷分</div>
+      <div class="hero-sub">60% 掌握 → 80% 熟悉 → 90% 了解</div>
+    </div>
 
-    <main id="sys-list" class="list"></main>
+    <div class="book-list" id="book-list"></div>
 
-    <section id="upcoming-row" class="upcoming"></section>
+    <div class="upcoming-row">
+      <span class="up-label">待上线：</span>
+      <span class="up-chip">VOL.03 急救护理学 · 2 学分</span>
+    </div>
 
-    <footer class="foot">
-      iPhone 点 Safari 底部「分享 → 添加到主屏幕」即可全屏刷题
-    </footer>
+    <div class="foot-note">iPhone 点 Safari 底部「分享 → 添加到主屏幕」即可全屏离线刷题</div>
   </div>
 
   <script>
-    const SYSTEMS = [
+    const SUBJECTS = [
   {
-    "num": "01",
-    "name": "呼吸系统",
-    "ver": "v4",
-    "slug": "resp",
-    "src_file": "呼吸系统_分层刷分_v4.html",
-    "out_file": "resp.html",
+    "vol": "VOL.01",
+    "edition": "第7版",
+    "name": "内科护理学",
+    "sub_en": "MEDICAL NURSING",
+    "href": "./internal.html",
+    "accent_class": "vol-internal",
+    "credits": "8 学分",
+    "modules_label": "8 大系统",
+    "icon": "assets/portal_01_internal.webp",
     "tags": [
-      "COPD",
-      "哮喘",
-      "肺炎",
-      "肺结核",
-      "呼衰/ARDS",
-      "机械通气",
-      "肺癌"
+      "呼吸",
+      "循环",
+      "消化",
+      "泌尿",
+      "血液",
+      "内分泌",
+      "风湿",
+      "神经"
     ],
-    "storage_keys": [
-      "fudan_resp_study_v3",
-      "fudan_resp_study_v2",
-      "fudan_resp_study_v1"
-    ],
+    "total": 863,
     "counts": {
-      "fc": 56,
-      "fm": 27,
-      "pq": 83
+      "fc": 232,
+      "fm": 113,
+      "pq": 518
     },
-    "total": 166
+    "storage_groups": [
+      [
+        "fudan_resp_study_v3",
+        "fudan_resp_study_v2",
+        "fudan_resp_study_v1"
+      ],
+      [
+        "fudan_cv_study_v2",
+        "fudan_cv_study_v1"
+      ],
+      [
+        "fudan_gi_study_v2",
+        "fudan_gi_study_v1"
+      ],
+      [
+        "fudan_urinary_study_v2",
+        "fudan_urinary_study_v1"
+      ],
+      [
+        "fudan_heme_study_v2",
+        "fudan_heme_study_v1"
+      ],
+      [
+        "fudan_endo_study_v3",
+        "fudan_endo_study_v2",
+        "fudan_endo_study_v1"
+      ],
+      [
+        "fudan_rheum_study_v3",
+        "fudan_rheum_study_v2",
+        "fudan_rheum_study_v1"
+      ],
+      [
+        "fudan_neuro_study_v3",
+        "fudan_neuro_study_v2",
+        "fudan_neuro_study_v1"
+      ]
+    ]
   },
   {
-    "num": "02",
-    "name": "循环系统",
-    "ver": "v3",
-    "slug": "cv",
-    "src_file": "循环系统_分层刷分_v3.html",
-    "out_file": "cv.html",
+    "vol": "VOL.02",
+    "edition": "第7版",
+    "name": "儿科护理学",
+    "sub_en": "PEDIATRIC NURSING",
+    "href": "./peds.html",
+    "accent_class": "vol-peds",
+    "credits": "3 学分",
+    "modules_label": "8 大模块",
+    "icon": "assets/portal_02_pediatrics.webp",
     "tags": [
-      "总论",
-      "心力衰竭",
-      "心律失常",
-      "冠心病",
-      "高血压",
-      "心肌疾病"
+      "生长保健",
+      "营养技能",
+      "新生儿",
+      "呼吸",
+      "液体腹泻",
+      "先心川崎",
+      "血泌",
+      "传神外"
     ],
-    "storage_keys": [
-      "fudan_cv_study_v2",
-      "fudan_cv_study_v1"
-    ],
+    "total": 669,
     "counts": {
-      "fc": 29,
-      "fm": 14,
-      "pq": 85
+      "fc": 247,
+      "fm": 80,
+      "pq": 342
     },
-    "total": 128
-  },
-  {
-    "num": "03",
-    "name": "消化系统",
-    "ver": "v3",
-    "slug": "gi",
-    "src_file": "消化系统_分层刷分_v3.html",
-    "out_file": "gi.html",
-    "tags": [
-      "胃炎",
-      "溃疡",
-      "消化道出血",
-      "IBD",
-      "肝硬化",
-      "肝性脑病",
-      "胰腺炎"
-    ],
-    "storage_keys": [
-      "fudan_gi_study_v2",
-      "fudan_gi_study_v1"
-    ],
-    "counts": {
-      "fc": 33,
-      "fm": 13,
-      "pq": 92
-    },
-    "total": 138
-  },
-  {
-    "num": "04",
-    "name": "泌尿系统",
-    "ver": "v3",
-    "slug": "urinary",
-    "src_file": "泌尿系统_分层刷分_v3.html",
-    "out_file": "urinary.html",
-    "tags": [
-      "肾活检",
-      "肾炎",
-      "肾病综合征",
-      "尿路感染",
-      "AKI",
-      "CKD",
-      "透析"
-    ],
-    "storage_keys": [
-      "fudan_urinary_study_v2",
-      "fudan_urinary_study_v1"
-    ],
-    "counts": {
-      "fc": 22,
-      "fm": 12,
-      "pq": 65
-    },
-    "total": 99
-  },
-  {
-    "num": "05",
-    "name": "血液系统",
-    "ver": "v3",
-    "slug": "heme",
-    "src_file": "血液系统_分层刷分_v3.html",
-    "out_file": "heme.html",
-    "tags": [
-      "贫血（IDA/再障/溶贫）",
-      "出血（ITP）",
-      "白血病",
-      "淋巴瘤"
-    ],
-    "storage_keys": [
-      "fudan_heme_study_v2",
-      "fudan_heme_study_v1"
-    ],
-    "counts": {
-      "fc": 22,
-      "fm": 12,
-      "pq": 65
-    },
-    "total": 99
-  },
-  {
-    "num": "06",
-    "name": "内分泌系统",
-    "ver": "v4",
-    "slug": "endo",
-    "src_file": "内分泌系统_分层刷分_v4.html",
-    "out_file": "endo.html",
-    "tags": [
-      "甲亢/危象",
-      "甲减与甲肿",
-      "糖尿病（胰岛素/DKA）"
-    ],
-    "storage_keys": [
-      "fudan_endo_study_v3",
-      "fudan_endo_study_v2",
-      "fudan_endo_study_v1"
-    ],
-    "counts": {
-      "fc": 28,
-      "fm": 14,
-      "pq": 50
-    },
-    "total": 92
-  },
-  {
-    "num": "07",
-    "name": "风湿性疾病",
-    "ver": "v4",
-    "slug": "rheum",
-    "src_file": "风湿性疾病_分层刷分_v4.html",
-    "out_file": "rheum.html",
-    "tags": [
-      "总论与雷诺",
-      "红斑狼疮（SLE）",
-      "类风湿关节炎（RA）"
-    ],
-    "storage_keys": [
-      "fudan_rheum_study_v3",
-      "fudan_rheum_study_v2",
-      "fudan_rheum_study_v1"
-    ],
-    "counts": {
-      "fc": 18,
-      "fm": 9,
-      "pq": 26
-    },
-    "total": 53
-  },
-  {
-    "num": "08",
-    "name": "神经系统",
-    "ver": "v4",
-    "slug": "neuro",
-    "src_file": "神经系统_分层刷分_v4.html",
-    "out_file": "neuro.html",
-    "tags": [
-      "脑血管病（梗死/出血/SAH）",
-      "癫痫与偏头痛",
-      "重症肌无力"
-    ],
-    "storage_keys": [
-      "fudan_neuro_study_v3",
-      "fudan_neuro_study_v2",
-      "fudan_neuro_study_v1"
-    ],
-    "counts": {
-      "fc": 24,
-      "fm": 12,
-      "pq": 52
-    },
-    "total": 88
+    "storage_groups": [
+      [
+        "frs_fudan_peds_peds_m01_v1"
+      ],
+      [
+        "frs_fudan_peds_peds_m02_v1"
+      ],
+      [
+        "frs_fudan_peds_peds_m03_v1"
+      ],
+      [
+        "frs_fudan_peds_peds_m04_v1"
+      ],
+      [
+        "frs_fudan_peds_peds_m05_v1"
+      ],
+      [
+        "frs_fudan_peds_peds_m06_v1"
+      ],
+      [
+        "frs_fudan_peds_peds_m07_v1"
+      ],
+      [
+        "frs_fudan_peds_peds_m08_v1"
+      ]
+    ]
   }
 ];
-    const UPCOMING = [];
 
     function syncThemeAria() {
       const isDark = document.documentElement.dataset.theme === 'dark';
@@ -699,20 +614,23 @@
     });
     syncThemeAria();
 
-    function readProgress(keys) {
-      try {
-        for (const k of keys) {
-          const raw = localStorage.getItem(k);
-          if (raw) {
-            const obj = JSON.parse(raw);
-            return {
-              mastered: Array.isArray(obj.mastered) ? obj.mastered.length : 0,
-              wrong: Array.isArray(obj.wrong) ? obj.wrong.length : 0
-            };
+    function readGroupProgress(storageGroups) {
+      let mastered = 0;
+      let wrong = 0;
+      for (const keys of storageGroups) {
+        try {
+          for (const k of keys) {
+            const raw = localStorage.getItem(k);
+            if (raw) {
+              const obj = JSON.parse(raw);
+              mastered += Array.isArray(obj.mastered) ? obj.mastered.length : 0;
+              wrong += Array.isArray(obj.wrong) ? obj.wrong.length : 0;
+              break;
+            }
           }
-        }
-      } catch (e) {}
-      return { mastered: 0, wrong: 0 };
+        } catch (e) {}
+      }
+      return { mastered, wrong };
     }
 
     function renderTags(tags) {
@@ -723,36 +641,37 @@
     }
 
     function render() {
-      const listEl = document.getElementById('sys-list');
-      let sumMastered = 0;
-      let sumTotal = 0;
+      const listEl = document.getElementById('book-list');
+      let grandMastered = 0;
+      let grandTotal = 0;
 
-      listEl.innerHTML = SYSTEMS.map(function (s) {
-        const p = readProgress(s.storage_keys);
+      listEl.innerHTML = SUBJECTS.map(function (s) {
+        const p = readGroupProgress(s.storage_groups);
         const pct = s.total ? Math.min(100, Math.round((p.mastered / s.total) * 100)) : 0;
-        sumMastered += p.mastered;
-        sumTotal += s.total;
-        return `<a class="sys-card" href="./${s.out_file}">
-          <div class="art-layer" aria-hidden="true">
-            <img src="./assets/${s.slug}.webp" alt="" loading="lazy" decoding="async" />
-          </div>
-          <div class="veil-layer" aria-hidden="true"></div>
-          <div class="card-body">
-            <div class="sys-top">
-              <div class="sys-left">
-                <span class="sys-num">${s.num}</span>
-                <span class="sys-name">${s.name}</span>
-                <span class="sys-ver">${s.ver}</span>
+        grandMastered += p.mastered;
+        grandTotal += s.total;
+        const artHtml = s.icon
+          ? `<div class="art-layer" aria-hidden="true"><img src="./${s.icon}" alt="" loading="lazy" decoding="async" /></div><div class="veil-layer" aria-hidden="true"></div>`
+          : '';
+        return `<a class="book-card ${s.accent_class} ${s.icon ? 'has-art' : ''}" href="${s.href}">
+          ${artHtml}
+          <div class="book-body">
+            <div class="book-eyebrow">
+              <div class="vol-chip-row">
+                <span class="vol-code">${s.vol}</span>
+                <span class="vol-ed">${s.edition} · ${s.credits}</span>
               </div>
-              <div class="sys-right">
+              <div class="book-right">
                 ${p.wrong > 0 ? `<span class="badge-err">错题 ${p.wrong}</span>` : ''}
-                <span class="sys-arrow">›</span>
+                <span class="book-arrow">›</span>
               </div>
             </div>
-            <div class="sys-sub">${renderTags(s.tags)}</div>
-            <div class="sys-meta">
-              <span>闪卡 ${s.counts.fc} · 费曼 ${s.counts.fm} · 原题 ${s.counts.pq}</span>
-              <span class="sys-pct">${p.mastered}/${s.total} (${pct}%)</span>
+            <div class="book-title">${s.name}</div>
+            <div class="book-en">${s.sub_en}</div>
+            <div class="book-tags">${renderTags(s.tags)}</div>
+            <div class="book-meta">
+              <span>${s.modules_label} · 闪卡 ${s.counts.fc} · 费曼 ${s.counts.fm} · 题库 ${s.counts.pq}</span>
+              <span class="book-pct">${p.mastered}/${s.total} (${pct}%)</span>
             </div>
             <div class="bar-track">
               <div class="bar-fill ${pct === 100 ? 'done' : ''}" style="width:${pct}%"></div>
@@ -762,16 +681,7 @@
       }).join('');
 
       document.getElementById('total-pill').textContent =
-        sumMastered > 0 ? `总已过 ${sumMastered}/${sumTotal}` : `共 ${sumTotal} 题`;
-
-      const upEl = document.getElementById('upcoming-row');
-      if (UPCOMING.length === 0) {
-        upEl.style.display = 'none';
-      } else {
-        upEl.style.display = '';
-        upEl.innerHTML = '<span class="up-label">待上线：</span>' +
-          UPCOMING.map(u => `<span class="up-chip">${u}</span>`).join('');
-      }
+        grandMastered > 0 ? `总已过 ${grandMastered}/${grandTotal}` : `共 ${grandTotal} 题`;
     }
 
     render();

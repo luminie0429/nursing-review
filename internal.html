@@ -1,0 +1,808 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="内护刷分" />
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem('fudan_theme_pref');
+        if (saved === 'dark' || saved === 'light') {
+          document.documentElement.dataset.theme = saved;
+        } else if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
+          document.documentElement.dataset.theme = 'dark';
+        } else {
+          document.documentElement.dataset.theme = 'light';
+        }
+      } catch (e) {
+        document.documentElement.dataset.theme = 'light';
+      }
+    })();
+  </script>
+  <title>内科护理学 · 分层刷分</title>
+  <style>
+    /* 2+1 黄金配色：70% 骨纸白 #F3F1EC / 22% 炭岩墨灰 #191C22 / 8% 信号朱砂 #D64531 */
+    :root {
+      --page-bg: #F3F1EC;
+      --surface: #FCFBF8;
+      --fg: #191C22;
+      --muted: #5C6573;
+      --border: rgba(25, 28, 34, 0.085);
+      --secondary: #EAE6DE;
+      --accent: #D64531;
+      --success: #16a34a;
+      --num-bg: #ECEAE2;
+      --num-fg: #191C22;
+      --bar-fill: #191C22;
+      --shadow: 0 2px 10px rgba(25, 28, 34, 0.045);
+      --glass-rgb: 252, 251, 248;
+      --glass-rim: rgba(255, 255, 255, 0.92);
+
+      /* 液态玻璃日夜滑块变量（浅色） */
+      --tgl-track-bg: linear-gradient(180deg, rgba(227, 222, 213, 0.78), rgba(246, 243, 237, 0.92));
+      --tgl-track-bd: rgba(255, 255, 255, 0.90);
+      --tgl-track-sh: inset 0 1px 2.5px rgba(25, 28, 34, 0.11), 0 1px 2px rgba(25, 28, 34, 0.04);
+      --tgl-thumb-bg: linear-gradient(150deg, rgba(255, 255, 255, 0.96) 0%, rgba(244, 240, 233, 0.86) 100%);
+      --tgl-thumb-sh: inset 0 1px 1.5px rgba(255, 255, 255, 0.98), inset 0 -1px 1.5px rgba(25, 28, 34, 0.07), 0 2px 6px rgba(25, 28, 34, 0.14);
+      --tgl-icon-active: #191C22;
+      --tgl-icon-idle: rgba(25, 28, 34, 0.42);
+    }
+
+    :root[data-theme="dark"] {
+      --page-bg: #111317;
+      --surface: #1A1D23;
+      --fg: #F0EFEA;
+      --muted: #98A1AE;
+      --border: rgba(240, 239, 234, 0.09);
+      --secondary: #252A34;
+      --accent: #EF6B58;
+      --success: #4ade80;
+      --num-bg: #272B35;
+      --num-fg: #E6E4DD;
+      --bar-fill: #E6E4DD;
+      --shadow: 0 4px 16px rgba(0, 0, 0, 0.36);
+      --glass-rgb: 26, 29, 35;
+      --glass-rim: rgba(255, 255, 255, 0.13);
+
+      /* 液态玻璃日夜滑块变量（深色） */
+      --tgl-track-bg: linear-gradient(180deg, rgba(36, 40, 49, 0.92), rgba(20, 23, 29, 0.96));
+      --tgl-track-bd: rgba(255, 255, 255, 0.16);
+      --tgl-track-sh: inset 0 1.5px 3px rgba(0, 0, 0, 0.55), 0 1px 0 rgba(255, 255, 255, 0.06);
+      --tgl-thumb-bg: linear-gradient(145deg, rgba(78, 84, 96, 0.88) 0%, rgba(44, 48, 58, 0.92) 100%);
+      --tgl-thumb-sh: inset 0 1px 1.5px rgba(255, 255, 255, 0.34), inset 0 -1px 2px rgba(0, 0, 0, 0.48), 0 2px 8px rgba(0, 0, 0, 0.52);
+      --tgl-icon-active: #F8F7F2;
+      --tgl-icon-idle: rgba(240, 239, 234, 0.42);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--page-bg);
+      color: var(--fg);
+      font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Segoe UI", Roboto, sans-serif;
+      -webkit-font-smoothing: antialiased;
+      min-height: 100vh;
+      min-height: 100dvh;
+      transition: background 0.22s ease, color 0.22s ease;
+    }
+
+    .wrap {
+      max-width: 512px;
+      margin: 0 auto;
+      padding: calc(14px + env(safe-area-inset-top)) 14px calc(28px + env(safe-area-inset-bottom));
+      display: flex;
+      flex-direction: column;
+      gap: 13px;
+    }
+
+    /* 顶部极简工具行：左上角 Apple 液态玻璃 ☀️/🌙 切换 + 右上角总进度胶囊 */
+    .top-util {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 0 2px;
+    }
+
+    .theme-pill {
+      position: relative;
+      width: 58px;
+      height: 30px;
+      padding: 0;
+      border-radius: 999px;
+      border: 1px solid var(--tgl-track-bd);
+      background: var(--tgl-track-bg);
+      box-shadow: var(--tgl-track-sh);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      display: inline-flex;
+      align-items: center;
+      justify-content: space-between;
+      cursor: pointer;
+      outline: none;
+      flex-shrink: 0;
+      transition: background 0.24s ease, border-color 0.24s ease, box-shadow 0.24s ease;
+    }
+    .theme-pill:active {
+      transform: scale(0.96);
+    }
+    .theme-thumb {
+      position: absolute;
+      top: 2px;
+      left: 2px;
+      width: 24px;
+      height: 24px;
+      border-radius: 999px;
+      background: var(--tgl-thumb-bg);
+      box-shadow: var(--tgl-thumb-sh);
+      backdrop-filter: blur(6px);
+      -webkit-backdrop-filter: blur(6px);
+      transition: transform 0.28s cubic-bezier(0.34, 1.32, 0.64, 1), background 0.22s ease, box-shadow 0.22s ease;
+      pointer-events: none;
+    }
+    :root[data-theme="dark"] .theme-thumb {
+      transform: translateX(28px);
+    }
+    .theme-slot {
+      position: relative;
+      z-index: 1;
+      width: 28px;
+      height: 28px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      pointer-events: none;
+    }
+    .theme-slot svg {
+      width: 14px;
+      height: 14px;
+      display: block;
+      transition: color 0.22s ease, opacity 0.22s ease, transform 0.25s ease;
+    }
+    .slot-sun {
+      color: var(--tgl-icon-active);
+    }
+    .slot-moon {
+      color: var(--tgl-icon-idle);
+    }
+    :root[data-theme="dark"] .slot-sun {
+      color: var(--tgl-icon-idle);
+    }
+    :root[data-theme="dark"] .slot-moon {
+      color: var(--tgl-icon-active);
+    }
+    .slot-moon .moon-fill {
+      fill: transparent;
+      transition: fill 0.22s ease;
+    }
+    :root[data-theme="dark"] .slot-moon .moon-fill {
+      fill: currentColor;
+    }
+
+    .hero {
+      padding: 0 2px 2px;
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .hero-title {
+      font-size: 21px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      line-height: 1.25;
+    }
+    .hero-sub {
+      margin-top: 4px;
+      font-size: 12px;
+      color: var(--muted);
+    }
+    .hero-pill {
+      flex-shrink: 0;
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--fg);
+      background: var(--secondary);
+      padding: 4.5px 10px;
+      border-radius: 999px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .list {
+      display: flex;
+      flex-direction: column;
+      gap: 11px;
+    }
+
+    /* =====================================================================
+       标准留白态卡片：8 大构成主义透明器官 + 渐进液态玻璃 + 红框精准两行
+       ===================================================================== */
+    .sys-card {
+      position: relative;
+      display: block;
+      text-decoration: none;
+      color: var(--fg);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 15px 15px 13px;
+      box-shadow: var(--shadow), inset 0 1px 0 var(--glass-rim);
+      overflow: hidden;
+      isolation: isolate;
+      transition: transform 0.12s ease, border-color 0.15s ease, background 0.22s ease;
+    }
+    .sys-card:active {
+      transform: scale(0.985);
+    }
+
+    .art-layer {
+      position: absolute;
+      z-index: 1;
+      pointer-events: none;
+      right: 16px;
+      top: 50%;
+      transform: translateY(-60%);
+      width: 116px;
+      height: 114px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      opacity: 0.95;
+      -webkit-mask-image:
+        linear-gradient(96deg, transparent 0%, rgba(0,0,0,0.55) 12%, #000 30%),
+        linear-gradient(180deg, #000 0%, #000 66%, rgba(0,0,0,0.18) 92%, transparent 100%);
+      -webkit-mask-composite: source-in;
+      mask-image:
+        linear-gradient(96deg, transparent 0%, rgba(0,0,0,0.55) 12%, #000 30%),
+        linear-gradient(180deg, #000 0%, #000 66%, rgba(0,0,0,0.18) 92%, transparent 100%);
+      mask-composite: intersect;
+    }
+    .art-layer img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      display: block;
+    }
+
+    .veil-layer {
+      position: absolute;
+      inset: 0;
+      z-index: 2;
+      pointer-events: none;
+      backdrop-filter: blur(6px) saturate(118%);
+      -webkit-backdrop-filter: blur(6px) saturate(118%);
+      background:
+        linear-gradient(95deg,
+          rgba(var(--glass-rgb), 0.92) 0%,
+          rgba(var(--glass-rgb), 0.72) 55%,
+          rgba(var(--glass-rgb), 0.08) 72%,
+          rgba(var(--glass-rgb), 0.00) 84%
+        ),
+        linear-gradient(0deg,
+          rgba(var(--glass-rgb), 0.96) 0%,
+          rgba(var(--glass-rgb), 0.84) 26%,
+          rgba(var(--glass-rgb), 0.18) 44%,
+          rgba(var(--glass-rgb), 0.00) 58%
+        );
+      -webkit-mask-image:
+        radial-gradient(ellipse 96px 58px at 78% 36%, transparent 0%, rgba(0,0,0,0.18) 66%, #000 100%);
+      mask-image:
+        radial-gradient(ellipse 96px 58px at 78% 36%, transparent 0%, rgba(0,0,0,0.18) 66%, #000 100%);
+    }
+
+    .card-body {
+      position: relative;
+      z-index: 3;
+    }
+    .sys-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .sys-left {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      min-width: 0;
+    }
+    .sys-num {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--num-fg);
+      background: var(--num-bg);
+      padding: 3px 7px;
+      border-radius: 6px;
+      font-variant-numeric: tabular-nums;
+      letter-spacing: 0.03em;
+    }
+    .sys-name {
+      font-size: 16.5px;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+    }
+    .sys-ver {
+      font-size: 11px;
+      color: var(--muted);
+      font-weight: 500;
+    }
+    .sys-right {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+    .badge-err {
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--accent);
+      background: color-mix(in srgb, var(--surface) 78%, transparent);
+      border: 1px solid color-mix(in srgb, var(--accent) 28%, transparent);
+      padding: 2.5px 8px;
+      border-radius: 999px;
+      font-variant-numeric: tabular-nums;
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+    }
+    .sys-arrow {
+      font-size: 18px;
+      color: var(--muted);
+      line-height: 1;
+    }
+
+    .sys-sub {
+      margin-top: 8px;
+      max-width: 61%;
+      min-height: 37.5px;
+      font-size: 12px;
+      line-height: 1.56;
+      color: var(--muted);
+    }
+    .nw {
+      white-space: nowrap;
+    }
+    .dot {
+      opacity: 0.65;
+    }
+
+    .sys-meta {
+      margin-top: 13px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 11.5px;
+      color: var(--muted);
+      font-variant-numeric: tabular-nums;
+    }
+    .sys-pct {
+      font-weight: 600;
+      color: var(--fg);
+    }
+    .bar-track {
+      margin-top: 6px;
+      height: 3.5px;
+      border-radius: 999px;
+      background: var(--secondary);
+      overflow: hidden;
+    }
+    .bar-fill {
+      height: 100%;
+      width: 0%;
+      border-radius: 999px;
+      background: var(--bar-fill);
+      transition: width 0.3s ease;
+    }
+    .bar-fill.done { background: var(--success); }
+
+    .upcoming {
+      margin-top: 2px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      align-items: center;
+    }
+    .up-label {
+      font-size: 11.5px;
+      color: var(--muted);
+      margin-right: 2px;
+    }
+    .up-chip {
+      font-size: 11.5px;
+      color: var(--muted);
+      background: var(--secondary);
+      padding: 5px 10px;
+      border-radius: 999px;
+      opacity: 0.72;
+    }
+    .foot {
+      margin-top: 6px;
+      text-align: center;
+      font-size: 11px;
+      line-height: 1.6;
+      color: var(--muted);
+      opacity: 0.82;
+    }
+
+    .top-left-grp {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .portal-back {
+      width: 30px;
+      height: 30px;
+      border-radius: 999px;
+      background: var(--secondary);
+      border: 1px solid var(--border);
+      color: var(--fg);
+      font-size: 17px;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      text-decoration: none;
+      line-height: 1;
+      flex-shrink: 0;
+      transition: transform 0.12s ease, background 0.15s ease;
+    }
+    .portal-back:active { transform: scale(0.94); }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="top-util">
+      <div class="top-left-grp">
+        <a href="./index.html" class="portal-back" aria-label="返回学科总入口" title="返回学科总入口">‹</a>
+        <button id="theme-toggle" class="theme-pill" type="button" role="switch" aria-label="切换深色或浅色模式" aria-checked="false">
+        <span class="theme-thumb" aria-hidden="true"></span>
+        <span class="theme-slot slot-sun" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <circle cx="12" cy="12" r="4.2" fill="currentColor" stroke="none" />
+            <line x1="12" y1="2.8" x2="12" y2="5.1" />
+            <line x1="12" y1="18.9" x2="12" y2="21.2" />
+            <line x1="2.8" y1="12" x2="5.1" y2="12" />
+            <line x1="18.9" y1="12" x2="21.2" y2="12" />
+            <line x1="5.5" y1="5.5" x2="7.1" y2="7.1" />
+            <line x1="16.9" y1="16.9" x2="18.5" y2="18.5" />
+            <line x1="18.5" y1="5.5" x2="16.9" y2="7.1" />
+            <line x1="7.1" y1="16.9" x2="5.5" y2="18.5" />
+          </svg>
+        </span>
+        <span class="theme-slot slot-moon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+            <path class="moon-fill" d="M20.2 14.8A8.3 8.3 0 1 1 9.2 3.8a6.6 6.6 0 0 0 11 11z" />
+          </svg>
+        </span>
+      </button>
+      </div>
+      <span id="total-pill" class="hero-pill">共 863 题</span>
+    </div>
+
+    <header class="hero">
+      <div>
+        <div class="hero-title">内科护理学 · 分层刷分</div>
+        <div class="hero-sub">60% 掌握 → 80% 熟悉 → 90% 了解</div>
+      </div>
+    </header>
+
+    <main id="sys-list" class="list"></main>
+
+    <section id="upcoming-row" class="upcoming"></section>
+
+    <footer class="foot">
+      iPhone 点 Safari 底部「分享 → 添加到主屏幕」即可全屏刷题
+    </footer>
+  </div>
+
+  <script>
+    const SYSTEMS = [
+  {
+    "num": "01",
+    "name": "呼吸系统",
+    "ver": "v4",
+    "slug": "resp",
+    "src_file": "呼吸系统_分层刷分_v4.html",
+    "out_file": "resp.html",
+    "tags": [
+      "COPD",
+      "哮喘",
+      "肺炎",
+      "肺结核",
+      "呼衰/ARDS",
+      "机械通气",
+      "肺癌"
+    ],
+    "storage_keys": [
+      "fudan_resp_study_v3",
+      "fudan_resp_study_v2",
+      "fudan_resp_study_v1"
+    ],
+    "counts": {
+      "fc": 56,
+      "fm": 27,
+      "pq": 83
+    },
+    "total": 166
+  },
+  {
+    "num": "02",
+    "name": "循环系统",
+    "ver": "v3",
+    "slug": "cv",
+    "src_file": "循环系统_分层刷分_v3.html",
+    "out_file": "cv.html",
+    "tags": [
+      "总论",
+      "心力衰竭",
+      "心律失常",
+      "冠心病",
+      "高血压",
+      "心肌疾病"
+    ],
+    "storage_keys": [
+      "fudan_cv_study_v2",
+      "fudan_cv_study_v1"
+    ],
+    "counts": {
+      "fc": 29,
+      "fm": 14,
+      "pq": 85
+    },
+    "total": 128
+  },
+  {
+    "num": "03",
+    "name": "消化系统",
+    "ver": "v3",
+    "slug": "gi",
+    "src_file": "消化系统_分层刷分_v3.html",
+    "out_file": "gi.html",
+    "tags": [
+      "胃炎",
+      "溃疡",
+      "消化道出血",
+      "IBD",
+      "肝硬化",
+      "肝性脑病",
+      "胰腺炎"
+    ],
+    "storage_keys": [
+      "fudan_gi_study_v2",
+      "fudan_gi_study_v1"
+    ],
+    "counts": {
+      "fc": 33,
+      "fm": 13,
+      "pq": 92
+    },
+    "total": 138
+  },
+  {
+    "num": "04",
+    "name": "泌尿系统",
+    "ver": "v3",
+    "slug": "urinary",
+    "src_file": "泌尿系统_分层刷分_v3.html",
+    "out_file": "urinary.html",
+    "tags": [
+      "肾活检",
+      "肾炎",
+      "肾病综合征",
+      "尿路感染",
+      "AKI",
+      "CKD",
+      "透析"
+    ],
+    "storage_keys": [
+      "fudan_urinary_study_v2",
+      "fudan_urinary_study_v1"
+    ],
+    "counts": {
+      "fc": 22,
+      "fm": 12,
+      "pq": 65
+    },
+    "total": 99
+  },
+  {
+    "num": "05",
+    "name": "血液系统",
+    "ver": "v3",
+    "slug": "heme",
+    "src_file": "血液系统_分层刷分_v3.html",
+    "out_file": "heme.html",
+    "tags": [
+      "贫血（IDA/再障/溶贫）",
+      "出血（ITP）",
+      "白血病",
+      "淋巴瘤"
+    ],
+    "storage_keys": [
+      "fudan_heme_study_v2",
+      "fudan_heme_study_v1"
+    ],
+    "counts": {
+      "fc": 22,
+      "fm": 12,
+      "pq": 65
+    },
+    "total": 99
+  },
+  {
+    "num": "06",
+    "name": "内分泌系统",
+    "ver": "v4",
+    "slug": "endo",
+    "src_file": "内分泌系统_分层刷分_v4.html",
+    "out_file": "endo.html",
+    "tags": [
+      "甲亢/危象",
+      "甲减与甲肿",
+      "糖尿病（胰岛素/DKA）"
+    ],
+    "storage_keys": [
+      "fudan_endo_study_v3",
+      "fudan_endo_study_v2",
+      "fudan_endo_study_v1"
+    ],
+    "counts": {
+      "fc": 28,
+      "fm": 14,
+      "pq": 50
+    },
+    "total": 92
+  },
+  {
+    "num": "07",
+    "name": "风湿性疾病",
+    "ver": "v4",
+    "slug": "rheum",
+    "src_file": "风湿性疾病_分层刷分_v4.html",
+    "out_file": "rheum.html",
+    "tags": [
+      "总论与雷诺",
+      "红斑狼疮（SLE）",
+      "类风湿关节炎（RA）"
+    ],
+    "storage_keys": [
+      "fudan_rheum_study_v3",
+      "fudan_rheum_study_v2",
+      "fudan_rheum_study_v1"
+    ],
+    "counts": {
+      "fc": 18,
+      "fm": 9,
+      "pq": 26
+    },
+    "total": 53
+  },
+  {
+    "num": "08",
+    "name": "神经系统",
+    "ver": "v4",
+    "slug": "neuro",
+    "src_file": "神经系统_分层刷分_v4.html",
+    "out_file": "neuro.html",
+    "tags": [
+      "脑血管病（梗死/出血/SAH）",
+      "癫痫与偏头痛",
+      "重症肌无力"
+    ],
+    "storage_keys": [
+      "fudan_neuro_study_v3",
+      "fudan_neuro_study_v2",
+      "fudan_neuro_study_v1"
+    ],
+    "counts": {
+      "fc": 24,
+      "fm": 12,
+      "pq": 52
+    },
+    "total": 88
+  }
+];
+    const UPCOMING = [];
+
+    function syncThemeAria() {
+      const isDark = document.documentElement.dataset.theme === 'dark';
+      const btn = document.getElementById('theme-toggle');
+      if (btn) btn.setAttribute('aria-checked', isDark ? 'true' : 'false');
+    }
+
+    document.getElementById('theme-toggle').addEventListener('click', function () {
+      const next = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
+      document.documentElement.dataset.theme = next;
+      try { localStorage.setItem('fudan_theme_pref', next); } catch (e) {}
+      syncThemeAria();
+    });
+    syncThemeAria();
+
+    function readProgress(keys) {
+      try {
+        for (const k of keys) {
+          const raw = localStorage.getItem(k);
+          if (raw) {
+            const obj = JSON.parse(raw);
+            return {
+              mastered: Array.isArray(obj.mastered) ? obj.mastered.length : 0,
+              wrong: Array.isArray(obj.wrong) ? obj.wrong.length : 0
+            };
+          }
+        }
+      } catch (e) {}
+      return { mastered: 0, wrong: 0 };
+    }
+
+    function renderTags(tags) {
+      return tags.map(function (t, idx) {
+        var sep = idx < tags.length - 1 ? '<span class="dot"> ·</span>' : '';
+        return '<span class="nw">' + t + sep + '</span>';
+      }).join(' ');
+    }
+
+    function render() {
+      const listEl = document.getElementById('sys-list');
+      let sumMastered = 0;
+      let sumTotal = 0;
+
+      listEl.innerHTML = SYSTEMS.map(function (s) {
+        const p = readProgress(s.storage_keys);
+        const pct = s.total ? Math.min(100, Math.round((p.mastered / s.total) * 100)) : 0;
+        sumMastered += p.mastered;
+        sumTotal += s.total;
+        return `<a class="sys-card" href="./${s.out_file}">
+          <div class="art-layer" aria-hidden="true">
+            <img src="./assets/${s.slug}.webp" alt="" loading="lazy" decoding="async" />
+          </div>
+          <div class="veil-layer" aria-hidden="true"></div>
+          <div class="card-body">
+            <div class="sys-top">
+              <div class="sys-left">
+                <span class="sys-num">${s.num}</span>
+                <span class="sys-name">${s.name}</span>
+                <span class="sys-ver">${s.ver}</span>
+              </div>
+              <div class="sys-right">
+                ${p.wrong > 0 ? `<span class="badge-err">错题 ${p.wrong}</span>` : ''}
+                <span class="sys-arrow">›</span>
+              </div>
+            </div>
+            <div class="sys-sub">${renderTags(s.tags)}</div>
+            <div class="sys-meta">
+              <span>闪卡 ${s.counts.fc} · 费曼 ${s.counts.fm} · 原题 ${s.counts.pq}</span>
+              <span class="sys-pct">${p.mastered}/${s.total} (${pct}%)</span>
+            </div>
+            <div class="bar-track">
+              <div class="bar-fill ${pct === 100 ? 'done' : ''}" style="width:${pct}%"></div>
+            </div>
+          </div>
+        </a>`;
+      }).join('');
+
+      document.getElementById('total-pill').textContent =
+        sumMastered > 0 ? `总已过 ${sumMastered}/${sumTotal}` : `共 ${sumTotal} 题`;
+
+      const upEl = document.getElementById('upcoming-row');
+      if (UPCOMING.length === 0) {
+        upEl.style.display = 'none';
+      } else {
+        upEl.style.display = '';
+        upEl.innerHTML = '<span class="up-label">待上线：</span>' +
+          UPCOMING.map(u => `<span class="up-chip">${u}</span>`).join('');
+      }
+    }
+
+    render();
+    window.addEventListener('pageshow', render);
+  </script>
+</body>
+</html>

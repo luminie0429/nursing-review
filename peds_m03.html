@@ -1,0 +1,3087 @@
+<!-- FRS_META:{"storage_key": "frs_fudan_peds_peds_m03_v1", "legacy_storage_keys": [], "counts": {"fc": 28, "fm": 9, "pq": 28}, "total": 65} -->
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <script>
+    (function () {
+      try {
+        var k = "fudan_theme_pref";
+        var saved = localStorage.getItem(k);
+        if (saved === 'dark' || saved === 'light') {
+          document.documentElement.dataset.theme = saved;
+        } else if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
+          document.documentElement.dataset.theme = 'dark';
+        } else {
+          document.documentElement.dataset.theme = 'light';
+        }
+      } catch (e) {
+        document.documentElement.dataset.theme = 'light';
+      }
+    })();
+  </script>
+  <title>儿科护理学 · 新生儿疾病 v1</title>
+  <style>
+    /* 2+1 Editorial Palette: 70% Bone Paper / 22% Charcoal Ink & Warm Surface / 8% Signal Vermilion */
+    :root,
+    :root[data-theme="light"] {
+      --bg: #F3F1EC;
+      --card: #FCFBF8;
+      --fg: #191C22;
+      --muted: #5C6573;
+      --hint: rgba(25, 28, 34, 0.44);
+      --border: rgba(25, 28, 34, 0.095);
+      --secondary: #EAE6DE;
+      --primary: #191C22;
+      --primary-fg: #FCFBF8;
+      --info: #2B547E;
+      --info-soft: rgba(43, 84, 126, 0.11);
+      --error: #D64531;
+      --error-bg: rgba(214, 69, 49, 0.10);
+      --error-bd: rgba(214, 69, 49, 0.36);
+      --success: #15803D;
+      --success-bg: rgba(21, 128, 61, 0.12);
+      --warn-bg: #FEF08A;
+      --warn-fg: #713F12;
+      --warn-bd: #EAB308;
+      --warn-soft: rgba(234, 179, 8, 0.18);
+      --glass-bg: rgba(252, 251, 248, 0.88);
+      --glass-bd: rgba(255, 255, 255, 0.94);
+      --glass-fg: #191C22;
+      --glass-muted: #4B5563;
+      --shadow: 0 2px 8px rgba(25, 28, 34, 0.045);
+    }
+
+    :root[data-theme="dark"] {
+      --bg: #111317;
+      --card: #1A1D23;
+      --fg: #F0EFEA;
+      --muted: #98A1AE;
+      --hint: rgba(240, 239, 234, 0.46);
+      --border: rgba(240, 239, 234, 0.095);
+      --secondary: #252A34;
+      --primary: #EAE6DE;
+      --primary-fg: #111317;
+      --info: #7AA2D4;
+      --info-soft: rgba(122, 162, 212, 0.16);
+      --error: #EF6B58;
+      --error-bg: rgba(239, 107, 88, 0.15);
+      --error-bd: rgba(239, 107, 88, 0.42);
+      --success: #4ADE80;
+      --success-bg: rgba(74, 222, 128, 0.14);
+      --warn-bg: #FDE047;
+      --warn-fg: #422006;
+      --warn-bd: #FACC15;
+      --warn-soft: rgba(250, 204, 21, 0.22);
+      --glass-bg: rgba(248, 247, 242, 0.92);
+      --glass-bd: rgba(255, 255, 255, 0.94);
+      --glass-fg: #14171D;
+      --glass-muted: #475569;
+      --shadow: 0 3px 12px rgba(0, 0, 0, 0.36);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg);
+      color: var(--fg);
+      font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Segoe UI", Roboto, sans-serif;
+      -webkit-font-smoothing: antialiased;
+      min-height: 100vh;
+      min-height: 100dvh;
+    }
+    button {
+      font: inherit;
+      color: inherit;
+      background: none;
+      border: none;
+      padding: 0;
+      cursor: pointer;
+    }
+    .app {
+      max-width: 512px;
+      margin: 0 auto;
+      min-height: 100vh;
+      min-height: 100dvh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* Two-row minimal sticky topbar */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: var(--bg);
+      border-bottom: 1px solid var(--border);
+      padding: 8px 12px 8px;
+      padding-top: calc(8px + env(safe-area-inset-top));
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+    .row-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+    }
+    .chapter-tabs {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      overflow-x: auto;
+      min-width: 0;
+      flex: 1;
+      padding: 2px 0;
+      scrollbar-width: none;
+      -ms-overflow-style: none;
+    }
+    .chapter-tabs::-webkit-scrollbar { display: none; }
+    .chip {
+      flex-shrink: 0;
+      font-size: 12px;
+      line-height: 1;
+      padding: 7px 10px;
+      border-radius: 999px;
+      font-weight: 500;
+      background: var(--secondary);
+      color: var(--muted);
+      transition: background 0.15s, color 0.15s;
+    }
+    .chip.active {
+      background: var(--primary);
+      color: var(--primary-fg);
+    }
+    .top-right-tools {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      flex-shrink: 0;
+    }
+    .wrong-btn {
+      flex-shrink: 0;
+      font-size: 12px;
+      font-weight: 500;
+      padding: 5px 9px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--muted);
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      transition: all 0.15s;
+    }
+    .wrong-btn.active {
+      background: var(--error-bg);
+      border-color: var(--error);
+      color: var(--error);
+    }
+    .dot-err {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--error);
+      display: inline-block;
+    }
+    .help-btn {
+      width: 26px;
+      height: 26px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.15s;
+    }
+    .help-btn:active {
+      background: var(--secondary);
+      color: var(--fg);
+    }
+    .row-tier {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+    }
+    .tier-group {
+      flex: 1;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      padding: 2px;
+      border-radius: 9px;
+      background: var(--secondary);
+      border: 1px solid var(--border);
+    }
+    .tier-btn {
+      font-size: 12px;
+      font-weight: 500;
+      padding: 5px 4px;
+      border-radius: 7px;
+      color: var(--muted);
+      transition: all 0.15s;
+    }
+    .tier-btn.active {
+      background: var(--card);
+      color: var(--fg);
+      box-shadow: var(--shadow);
+    }
+    .progress-label {
+      flex-shrink: 0;
+      font-size: 12px;
+      font-variant-numeric: tabular-nums;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      color: var(--muted);
+    }
+    .progress-track {
+      width: 100%;
+      height: 3px;
+      border-radius: 999px;
+      background: var(--secondary);
+      overflow: hidden;
+    }
+    .progress-fill {
+      height: 100%;
+      background: var(--primary);
+      width: 0%;
+      transition: width 0.25s ease;
+    }
+
+    /* Main stage */
+    .stage {
+      flex: 1;
+      padding: 11px 12px calc(66px + env(safe-area-inset-bottom));
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .card-wrap {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .card-wrap.card-enter {
+      animation: fadeSlide 0.16s ease-out;
+    }
+    @keyframes fadeSlide {
+      from { opacity: 0; transform: translateY(5px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes revealIn {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .reveal-anim {
+      animation: revealIn 0.16s ease-out;
+    }
+    .card {
+      flex: 1;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 14px 15px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+    }
+    .card.clickable {
+      cursor: pointer;
+      user-select: none;
+    }
+    .meta-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 12px;
+      color: var(--muted);
+      margin-bottom: 10px;
+    }
+    .meta-left {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 5px;
+    }
+    .badge {
+      font-size: 11px;
+      padding: 2px 6px;
+      border-radius: 5px;
+      font-weight: 500;
+    }
+    .badge-red { color: var(--error); font-weight: 600; padding: 0; }
+    .badge-foreign { background: var(--info-soft); color: var(--info); font-weight: 600; }
+    .badge-wrong { background: var(--error-bg); color: var(--error); }
+    .badge-warn { background: var(--warn-bg); color: var(--warn-fg); font-weight: 600; }
+    .badge-pass { background: var(--success-bg); color: var(--success); }
+    .pager {
+      display: inline-flex;
+      align-items: center;
+      gap: 2px;
+      flex-shrink: 0;
+      font-variant-numeric: tabular-nums;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    }
+    .pager-btn {
+      width: 26px;
+      height: 26px;
+      border-radius: 6px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--muted);
+      font-size: 16px;
+    }
+    .pager-btn:active { background: var(--secondary); }
+
+    /* Mode 1: Flashcards */
+    .fc-front {
+      font-size: 16.5px;
+      font-weight: 600;
+      line-height: 1.55;
+      color: var(--fg);
+    }
+    .fc-tap-zone {
+      flex: 1;
+      min-height: 180px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 24px 18px;
+      gap: 8px;
+    }
+    .fc-hint-text {
+      font-size: 13.5px;
+      line-height: 1.65;
+      color: var(--hint);
+      max-width: 260px;
+      font-weight: 450;
+    }
+    .fc-tap-dot {
+      width: 28px;
+      height: 3px;
+      border-radius: 999px;
+      background: var(--border);
+      opacity: 0.85;
+    }
+    .fc-back {
+      margin-top: 13px;
+      padding-top: 12px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+    .fc-topic {
+      font-size: 14px;
+      font-weight: 650;
+      color: var(--info);
+    }
+    .fc-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      font-size: 14px;
+      line-height: 1.55;
+    }
+    .fc-list li {
+      display: flex;
+      gap: 7px;
+    }
+    .bullet { color: var(--muted); user-select: none; }
+    .hl { color: var(--error); font-weight: 600; }
+
+    /* Mode 2: 3-state Feynman Cloze (zero-flash in-place transitions) */
+    .fm-q {
+      font-size: 14.5px;
+      font-weight: 600;
+      line-height: 1.55;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--border);
+      white-space: pre-line;
+    }
+    .fm-tools {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 6px 0 3px;
+    }
+    .fm-state-hint {
+      font-size: 11px;
+      color: var(--muted);
+    }
+    .fm-toggle {
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--info);
+      padding: 3px 4px;
+    }
+    .fm-body {
+      font-size: 14px;
+      line-height: 1.84;
+      flex: 1;
+    }
+    .fm-body p { margin: 0 0 3px; }
+    .fm-gap { height: 7px; }
+    .cloze-hidden {
+      background: var(--fg);
+      color: transparent;
+      border-radius: 5px;
+      padding: 1px 7px;
+      margin: 0 2px;
+      cursor: pointer;
+      user-select: none;
+      display: inline-block;
+      line-height: 1.38;
+      border: 1.5px solid transparent;
+      transition: background-color 0.16s ease, color 0.16s ease, border-color 0.16s ease, box-shadow 0.16s ease;
+    }
+    .cloze-hidden.has-mark {
+      border-color: var(--warn-bd);
+      box-shadow: 0 0 0 2px var(--warn-soft);
+    }
+    .cloze-revealed {
+      background: transparent;
+      color: var(--info);
+      font-weight: 600;
+      padding: 1px 3px;
+      margin: 0 1px;
+      border-bottom: 1.5px solid var(--info);
+      border-radius: 2px;
+      cursor: pointer;
+      display: inline;
+      transition: background-color 0.16s ease, color 0.16s ease, border-color 0.16s ease;
+    }
+    .cloze-revealed.soft-open {
+      color: var(--muted);
+      font-weight: 500;
+      border-bottom-color: var(--border);
+    }
+    .cloze-yellow {
+      background: var(--warn-bg);
+      color: var(--warn-fg);
+      font-weight: 700;
+      padding: 1px 5px;
+      margin: 0 1px;
+      border-radius: 5px;
+      box-shadow: inset 0 -1.5px 0 var(--warn-bd);
+      cursor: pointer;
+      display: inline;
+      transition: background-color 0.16s ease, color 0.16s ease, box-shadow 0.16s ease;
+    }
+
+    /* Mode 3: Single / Multi-Choice Quiz & Trap Comparison */
+    .pq-q {
+      font-size: 14.5px;
+      font-weight: 600;
+      line-height: 1.55;
+      margin-bottom: 12px;
+    }
+    .opts {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .opt-btn {
+      width: 100%;
+      text-align: left;
+      font-size: 14px;
+      line-height: 1.42;
+      padding: 11px 12px;
+      min-height: 46px;
+      border-radius: 11px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--fg);
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+      transition: background-color 0.16s ease, border-color 0.16s ease, color 0.16s ease, opacity 0.16s ease;
+    }
+    .opt-btn:active { transform: scale(0.99); }
+    .opt-key {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      opacity: 0.65;
+      flex-shrink: 0;
+    }
+    .opt-btn.correct {
+      background: var(--success-bg);
+      border-color: var(--success);
+      color: var(--success);
+      font-weight: 600;
+    }
+    .opt-btn.wrong {
+      background: var(--error-bg);
+      border-color: var(--error);
+      color: var(--error);
+    }
+    .opt-btn.selected {
+      background: var(--info-soft);
+      border-color: var(--info);
+      color: var(--info);
+    }
+    .opt-btn.missed {
+      background: var(--warn-soft);
+      border-color: var(--warn-bd);
+      color: var(--warn-fg);
+    }
+    .badge-multi {
+      background: var(--info-soft);
+      color: var(--info);
+    }
+    .opt-btn.dim {
+      color: var(--muted);
+      opacity: 0.6;
+    }
+    .compare-box {
+      margin-top: 12px;
+      padding-top: 10px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+    .compare-row {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 10px;
+      font-size: 12.5px;
+      line-height: 1.42;
+      padding: 2px 0;
+    }
+    .compare-k {
+      font-weight: 600;
+      color: var(--fg);
+      flex-shrink: 0;
+    }
+    .compare-v {
+      text-align: right;
+      color: var(--muted);
+    }
+
+    /* Sticky bottom actions */
+    .sticky-actions {
+      position: sticky;
+      bottom: calc(58px + env(safe-area-inset-bottom));
+      z-index: 15;
+      padding: 6px 0 2px;
+      background: linear-gradient(to bottom, transparent, var(--bg) 28%);
+    }
+    .actions {
+      display: grid;
+      gap: 10px;
+    }
+    .actions.cols-1 { grid-template-columns: 1fr; }
+    .actions.cols-2 { grid-template-columns: 1fr 1fr; }
+    .btn {
+      min-height: 48px;
+      border-radius: 12px;
+      font-size: 14px;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: transform 0.1s, background-color 0.16s, color 0.16s, border-color 0.16s;
+    }
+    .btn:active { transform: scale(0.98); }
+    .btn-primary {
+      background: var(--primary);
+      color: var(--primary-fg);
+    }
+    .btn-danger {
+      background: var(--card);
+      border: 1px solid var(--error-bd);
+      color: var(--error);
+      box-shadow: inset 0 0 0 100px var(--error-bg);
+    }
+    .btn-warn {
+      background: var(--warn-bg);
+      border: 1px solid var(--warn-bd);
+      color: var(--warn-fg);
+    }
+    .is-hidden { display: none !important; }
+
+    /* Empty state */
+    .empty {
+      margin: auto 0;
+      padding: 56px 16px;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 14px;
+    }
+    .empty-title { font-size: 15px; font-weight: 600; }
+    .empty-btn {
+      font-size: 13px;
+      font-weight: 500;
+      padding: 10px 18px;
+      border-radius: 10px;
+      background: var(--secondary);
+      color: var(--fg);
+    }
+
+    /* Bottom 3-mode navigation bar */
+    .bottom-nav {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 20;
+      background: var(--card);
+      border-top: 1px solid var(--border);
+      padding-bottom: env(safe-area-inset-bottom);
+    }
+    .mode-tabs {
+      max-width: 512px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      height: 52px;
+    }
+    .mode-btn {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 3px;
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--muted);
+    }
+    .mode-btn.active { color: var(--fg); font-weight: 650; }
+    .mode-bar {
+      width: 22px;
+      height: 2.5px;
+      border-radius: 999px;
+      background: var(--error);
+      opacity: 0;
+      transition: opacity 0.15s;
+    }
+    .mode-btn.active .mode-bar { opacity: 1; }
+
+    /* Spotlight + Glassmorphism first-launch onboarding */
+    .tour-root {
+      position: fixed;
+      inset: 0;
+      z-index: 90;
+      display: none;
+    }
+    .tour-root.open {
+      display: block;
+    }
+    .tour-blocker {
+      position: fixed;
+      inset: 0;
+      z-index: 91;
+      background: transparent;
+    }
+    .tour-spot {
+      position: fixed;
+      z-index: 92;
+      pointer-events: none;
+      border-radius: 14px;
+      border: 1.5px solid rgba(255, 255, 255, 0.9);
+      box-shadow:
+        0 0 0 9999px rgba(17, 19, 23, 0.58),
+        0 0 0 5px rgba(255, 255, 255, 0.16);
+      transition:
+        top 0.36s cubic-bezier(0.22, 1, 0.36, 1),
+        left 0.36s cubic-bezier(0.22, 1, 0.36, 1),
+        width 0.36s cubic-bezier(0.22, 1, 0.36, 1),
+        height 0.36s cubic-bezier(0.22, 1, 0.36, 1),
+        border-radius 0.36s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .tour-card {
+      position: fixed;
+      z-index: 95;
+      width: min(332px, calc(100vw - 28px));
+      padding: 16px 16px 14px;
+      border-radius: 20px;
+      background: var(--glass-bg);
+      backdrop-filter: blur(16px) saturate(160%);
+      -webkit-backdrop-filter: blur(16px) saturate(160%);
+      border: 1px solid var(--glass-bd);
+      box-shadow:
+        0 14px 36px rgba(17, 19, 23, 0.26),
+        inset 0 1px 0 rgba(255, 255, 255, 0.95);
+      color: var(--glass-fg);
+      transition:
+        top 0.32s cubic-bezier(0.22, 1, 0.36, 1),
+        left 0.32s cubic-bezier(0.22, 1, 0.36, 1),
+        opacity 0.22s ease;
+    }
+    .tour-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 8px;
+    }
+    .tour-step-pill {
+      font-size: 11px;
+      font-weight: 600;
+      color: #D64531;
+      background: rgba(214, 69, 49, 0.11);
+      padding: 3px 8px;
+      border-radius: 999px;
+      font-variant-numeric: tabular-nums;
+    }
+    .tour-skip {
+      font-size: 12px;
+      color: var(--glass-muted);
+      padding: 3px 4px;
+    }
+    .tour-title {
+      font-size: 15px;
+      font-weight: 700;
+      margin-bottom: 5px;
+      color: var(--glass-fg);
+    }
+    .tour-desc {
+      font-size: 13px;
+      line-height: 1.6;
+      color: var(--glass-muted);
+      margin-bottom: 13px;
+    }
+    .tour-desc .pill-y {
+      background: var(--warn-bg);
+      color: var(--warn-fg);
+      font-weight: 700;
+      padding: 0 5px;
+      border-radius: 4px;
+    }
+    .tour-foot {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .tour-dots {
+      display: flex;
+      gap: 5px;
+      align-items: center;
+    }
+    .tour-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 999px;
+      background: rgba(100, 116, 139, 0.32);
+      transition: all 0.2s;
+    }
+    .tour-dot.active {
+      width: 18px;
+      background: #191C22;
+    }
+    .tour-btns {
+      display: flex;
+      gap: 7px;
+      align-items: center;
+    }
+    .tour-prev {
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--glass-muted);
+      padding: 7px 11px;
+      border-radius: 10px;
+      background: rgba(25, 28, 34, 0.06);
+    }
+    .tour-next {
+      font-size: 12.5px;
+      font-weight: 600;
+      color: #FCFBF8;
+      background: #191C22;
+      padding: 7px 14px;
+      border-radius: 10px;
+      box-shadow: 0 4px 12px rgba(25, 28, 34, 0.22);
+    }
+
+    .home-back-btn {
+      width: 28px;
+      height: 28px;
+      border-radius: 999px;
+      background: var(--secondary);
+      color: var(--muted);
+      font-size: 16px;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      text-decoration: none;
+      flex-shrink: 0;
+      line-height: 1;
+      transition: background 0.15s, color 0.15s;
+    }
+    .home-back-btn:active { background: var(--border); color: var(--fg); }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <header id="topbar" class="topbar">
+      <div class="row-top">
+        <a href="./peds.html" class="home-back-btn" aria-label="返回儿科主页" title="返回儿科主页">‹</a>
+        <div id="chapter-tabs" class="chapter-tabs"></div>
+        <div class="top-right-tools">
+          <button id="wrong-filter-btn" class="wrong-btn" type="button">
+            <span class="dot-err"></span>
+            <span id="wrong-label">错题</span>
+            <span id="wrong-count" style="font-variant-numeric:tabular-nums">0</span>
+          </button>
+          <button id="help-btn" class="help-btn" type="button" aria-label="使用向导">?</button>
+        </div>
+      </div>
+      <div id="tier-row" class="row-tier">
+        <div id="tier-tabs" class="tier-group"></div>
+        <div id="progress-label" class="progress-label">0/0</div>
+      </div>
+      <div class="progress-track">
+        <div id="progress-bar" class="progress-fill"></div>
+      </div>
+    </header>
+
+    <main id="main-stage" class="stage"></main>
+
+    <nav id="bottom-nav" class="bottom-nav">
+      <div id="mode-tabs" class="mode-tabs"></div>
+    </nav>
+  </div>
+
+  <!-- Spotlight + Glassmorphism onboarding overlay -->
+  <div id="tour-root" class="tour-root" aria-modal="true" role="dialog">
+    <div id="tour-blocker" class="tour-blocker"></div>
+    <div id="tour-spot" class="tour-spot"></div>
+    <div id="tour-card" class="tour-card">
+      <div class="tour-head">
+        <span id="tour-step-pill" class="tour-step-pill">1 / 4</span>
+        <button id="tour-skip" class="tour-skip" type="button">跳过</button>
+      </div>
+      <div id="tour-title" class="tour-title"></div>
+      <div id="tour-desc" class="tour-desc"></div>
+      <div class="tour-foot">
+        <div id="tour-dots" class="tour-dots"></div>
+        <div class="tour-btns">
+          <button id="tour-prev" class="tour-prev" type="button">上一步</button>
+          <button id="tour-next" class="tour-next" type="button">下一步</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const CHAPTERS = [
+  "全部",
+  "新生儿总论",
+  "窒息与HIE",
+  "NRDS",
+  "黄疸与溶血",
+  "败血症与硬肿"
+];
+    const TIERS = [
+  {
+    "id": 60,
+    "label": "60% 掌握",
+    "short": "掌握"
+  },
+  {
+    "id": 80,
+    "label": "80% 熟悉",
+    "short": "熟悉"
+  },
+  {
+    "id": 90,
+    "label": "90% 了解",
+    "short": "了解"
+  }
+];
+    const MODE_LABELS = {
+  "flashcard": "题眼闪卡",
+  "feynman": "涂黑费曼",
+  "quiz": "题库刷题"
+};
+    const FLASHCARDS = [
+  {
+    "id": "fc-m03-01",
+    "chapter": "新生儿总论",
+    "tier": 60,
+    "emphasis": true,
+    "isForeign": false,
+    "front": "新生儿期、围生期的时间界限，以及按胎龄分类的精确标准（早产、极早早产、足月、过期产）？",
+    "topic": "新生儿与围生期定义 · 按胎龄分类",
+    "points": [
+      "新生儿期：从出生（传统口径脐带结扎）至生后{{满 28 天}}；我国围生期：自{{妊娠 28 周至生后 7 天}}",
+      "按胎龄分类：早产儿{{<37+0 周}}（WHO 极早早产儿{{<28 周}}）；足月儿{{37+0～41+6 周}}；过期产儿{{≥42+0 周}}",
+      "足月细分：早期足月 37+0～38+6 周、完全足月 39+0～40+6 周、晚期足月 41+0～41+6 周"
+    ]
+  },
+  {
+    "id": "fc-m03-02",
+    "chapter": "新生儿总论",
+    "tier": 60,
+    "emphasis": true,
+    "isForeign": false,
+    "front": "新生儿按出生体重及体重-胎龄关系如何分类？21级名解真题 ELBWI 阈值是多少？",
+    "topic": "出生体重与胎龄体重分类（★21级名解）",
+    "points": [
+      "正常出生体重儿：{{2500～4000 g}}；巨大儿：{{>4000 g}}",
+      "低出生体重儿（LBW）{{<2500 g}}；极低出生体重儿（VLBW）{{<1500 g}}；超低出生体重儿（{{ELBW / ELBWI}}）{{<1000 g}}",
+      "体重-胎龄关系：{{SGA}}（<同胎龄同性别第 10 百分位 P10，足月 <2500 g 习称足月小样儿）、{{AGA}}（P10～P90）、{{LGA}}（>P90）"
+    ]
+  },
+  {
+    "id": "fc-m03-03",
+    "chapter": "新生儿总论",
+    "tier": 60,
+    "emphasis": true,
+    "isForeign": false,
+    "front": "21级名解真题：新生儿呼吸暂停（apnea）的完整定义、分类与护理干预？",
+    "topic": "呼吸暂停 Apnea（★21级名解）",
+    "points": [
+      "完整定义：呼吸停止时间{{≥20 秒}}，或虽{{<20 秒}}但伴{{心动过缓（<100 次/min）}}、{{发绀、苍白或血氧下降}}（人卫7版学习指导口径为 15～20s 或 <15s 伴心率 <100 次/min、发绀及肌张力下降）",
+      "分类：中枢性、阻塞性、混合性；短暂停顿伴明显异常即须处理，无须等待心动过缓与发绀同时出现",
+      "护理：肩下垫小软枕防颈屈梗阻，发作时{{拍打足底、托背、触觉刺激}}，排查感染/低血糖/气道阻塞等继发原因，反复发作者遵医嘱药物干预"
+    ]
+  },
+  {
+    "id": "fc-m03-04",
+    "chapter": "新生儿总论",
+    "tier": 80,
+    "emphasis": false,
+    "isForeign": false,
+    "front": "足月儿 vs 早产儿在外观成熟度、排便排尿及免疫球蛋白通过胎盘方面有哪些核心差异？",
+    "topic": "足月儿 vs 早产儿外观与生理特点",
+    "points": [
+      "外观（足月 vs 早产）：身长{{>47 cm}} vs <47 cm；乳腺结节{{>4 mm（平均 7 mm）}} vs 无或 <4 mm；耳舟成形 vs 软塌；足底跖纹{{遍布全足底}} vs 少/无；男婴睾丸已降、女婴大阴唇盖住小阴唇",
+      "生理：腹式呼吸为主（安静 30～60 次/min，平均约 40 次/min）；生后{{10～12 h}}始排胎粪、{{24 h 内}}排尿",
+      "免疫：{{IgG 可通过胎盘}}，{{IgA 与 IgM 不能通过胎盘}}，故新生儿易患呼吸道/消化道感染及革兰阴性菌败血症"
+    ]
+  },
+  {
+    "id": "fc-m03-05",
+    "chapter": "新生儿总论",
+    "tier": 60,
+    "emphasis": true,
+    "isForeign": false,
+    "front": "什么是新生儿适中温度（中性温度）？足月儿与早产儿的室温、湿度及体温控制目标是多少？",
+    "topic": "适中温度与日常护理参数",
+    "points": [
+      "适中温度（中性温度）：能维持正常体核及皮肤温度，且机体{{耗氧量最少、蒸发散热最少、新陈代谢最低}}的最适环境温度",
+      "理想体温：{{36.5～37.5℃}}；足月儿室温{{22～24℃}}，早产儿室温{{24～26℃}}，相对湿度{{55%～65%}}",
+      "氧饱和度：接受氧疗的早产儿维持 SpO2 {{90%～95%}}（健康足月儿室内空气下不人为压低 SpO2）；提倡生后{{半小时}}尽早开奶"
+    ]
+  },
+  {
+    "id": "fc-m03-06",
+    "chapter": "新生儿总论",
+    "tier": 90,
+    "emphasis": false,
+    "isForeign": false,
+    "front": "新生儿能量/液体需要量的教学估算值及 6 种常见特殊生理状态是什么？",
+    "topic": "能量液体估算与特殊生理状态",
+    "points": [
+      "教学估算：足月儿稳态热量约{{100～120 kcal/(kg·d)}}；液体生后第 1 天{{60～100 ml/kg}}，逐日增 20 ml/kg 至 160～180 ml/kg；{{生后第 1 天暂不补 Na、K}}（临床须按胎龄、尿量与电解质动态调整）",
+      "6 种常见特殊生理状态：{{生理性体重下降}}（生后 3～4d 达最低，下降 3%～9%，7～10d 恢复）、{{生理性黄疸}}、乳腺肿大、马牙与螳螂嘴、假月经、粟粒疹"
+    ]
+  },
+  {
+    "id": "fc-m03-en-01",
+    "chapter": "新生儿总论",
+    "tier": 60,
+    "emphasis": true,
+    "isForeign": true,
+    "front": "ELBW (ELBWI) / Apnea (Apnoea)",
+    "topic": "21级名解英文直译",
+    "points": [
+      "ELBW / ELBWI = {{超低出生体重儿}}（Extremely Low Birth Weight Infant，出生体重 {{<1000 g}}）",
+      "Apnea = {{呼吸暂停}}（呼吸停止 {{≥20 s}}，或 <20 s 伴心动过缓 <100 次/min、发绀、苍白或血氧下降）"
+    ]
+  },
+  {
+    "id": "fc-m03-en-02",
+    "chapter": "新生儿总论",
+    "tier": 80,
+    "emphasis": false,
+    "isForeign": true,
+    "front": "Perinatal period / SGA / AGA / LGA / LBW / VLBW",
+    "topic": "新生儿分类高频英文术语",
+    "points": [
+      "Perinatal period = {{围生期}}（我国：妊娠 28 周至生后 7 天）",
+      "SGA / AGA / LGA = {{小于 / 适于 / 大于胎龄儿}}（<P10 / P10～P90 / >P90）",
+      "LBW / VLBW = {{低出生体重儿（<2500 g）}} / {{极低出生体重儿（<1500 g）}}"
+    ]
+  },
+  {
+    "id": "fc-m03-07",
+    "chapter": "窒息与HIE",
+    "tier": 60,
+    "emphasis": true,
+    "isForeign": false,
+    "front": "Apgar 评分的 5 项体征（0/1/2 分标准）及窒息分度是什么？心率 2 分的边界值切勿写错！",
+    "topic": "Apgar 评分标准与分度",
+    "points": [
+      "5 项体征：{{皮肤颜色、心率、呼吸、弹足底/插鼻管反应、肌张力}}（生后 1 min、5 min 评估）",
+      "关键 2 分标准：全身红、心率{{≥100 次/min}}（0 分无，1 分 <100 次/min）、哭声响呼吸正常、咳嗽/打喷嚏/大声啼哭、四肢活动好",
+      "传统考试分度：{{8～10 分}}正常，{{4～7 分}}轻度窒息，{{0～3 分}}重度窒息。临床注：AAP/ACOG 现代口径 5 min 评分 7～10 为较好、4～6 为中度异常、0～3 为低，Apgar 不单独用于诊断围产窒息"
+    ]
+  },
+  {
+    "id": "fc-m03-08",
+    "chapter": "窒息与HIE",
+    "tier": 60,
+    "emphasis": true,
+    "isForeign": false,
+    "front": "新生儿窒息 ABCDE 复苏方案核心顺序是什么？初生呼吸暂停时能否等待 Apgar 评分？",
+    "topic": "新生儿窒息即刻复苏红线",
+    "points": [
+      "ABCDE 方案：{{A 清理呼吸道}}（根本）→ {{B 建立呼吸/正压通气}}（关键）→ {{C 维持循环/胸外按压}} → {{D 药物}} → {{E 评价与保温}}贯穿全程",
+      "安全红线：初生无呼吸、喘息或心率{{<100 次/min}}，经初始步骤后{{立即实施正压通气（PPV）}}",
+      "绝对禁忌：{{绝不等待 1 min Apgar 评分}}，也绝不因推测为原发性呼吸暂停而延误通气"
+    ]
+  },
+  {
+    "id": "fc-m03-09",
+    "chapter": "窒息与HIE",
+    "tier": 80,
+    "emphasis": true,
+    "isForeign": false,
+    "front": "NRP 第 8 版导管前目标 SpO2（1～10 min）与初始正压通气（PPV）氧浓度如何设定？",
+    "topic": "NRP 目标 SpO2 与初始氧浓度",
+    "points": [
+      "生后导管前（右手/右腕）目标 SpO2：1 min {{60%～65%}} → 2 min {{65%～70%}} → 3 min {{70%～75%}} → 4 min {{75%～80%}} → 5 min {{80%～85%}} → 10 min {{85%～95%}}",
+      "NRP 第 8 版考试口径：胎龄{{≥35 周}}初始用 {{21%}}（空气），{{<35 周}}用 {{21%～30%}}",
+      "临床注：AHA/AAP 2025 指南进一步分层，≥35 周用 21%，32～34+6 周用 21%～30%，<32 周起始 30%～100% 合理，均须据导管前 SpO2 滴定"
+    ]
+  },
+  {
+    "id": "fc-m03-10",
+    "chapter": "窒息与HIE",
+    "tier": 60,
+    "emphasis": true,
+    "isForeign": false,
+    "front": "缺氧缺血性脑病（HIE）轻、中、重三度的临床表现核心鉴别及治疗要点？",
+    "topic": "HIE 分度与治疗原则",
+    "points": [
+      "轻度：{{兴奋激惹}}、肌张力正常、拥抱反射活跃、{{无惊厥}}，3 天内消失，预后良好",
+      "中度：{{嗜睡迟钝}}、肌张力减低、拥抱/吸吮减弱、{{常有惊厥}}，10 天后不消失可能留后遗症",
+      "重度：{{昏迷}}、肌张力松软、原始反射消失、中枢呼衰/瞳孔不等大对光消失、前囟饱满紧张（重度可因脑电受抑无明显临床惊厥），病死率高",
+      "治疗：三支持（供氧、纠酸、维持灌注与血糖）+ 控制惊厥首选{{苯巴比妥钠}} + 足月儿中重度生后 {{6 h 内}} 评估{{治疗性亚低温}}（早产儿不宜）"
+    ]
+  },
+  {
+    "id": "fc-m03-en-03",
+    "chapter": "窒息与HIE",
+    "tier": 60,
+    "emphasis": false,
+    "isForeign": true,
+    "front": "Neonatal asphyxia / HIE / NRP / PPV",
+    "topic": "窒息与复苏高频英文术语",
+    "points": [
+      "Neonatal asphyxia = {{新生儿窒息}}；HIE = {{缺氧缺血性脑病}}（Hypoxic-Ischemic Encephalopathy）",
+      "NRP = {{新生儿复苏教程}}（Neonatal Resuscitation Program）；PPV = {{正压通气}}（Positive Pressure Ventilation）"
+    ]
+  },
+  {
+    "id": "fc-m03-11",
+    "chapter": "NRDS",
+    "tier": 60,
+    "emphasis": true,
+    "isForeign": false,
+    "front": "23级15分案例题直击：新生儿呼吸窘迫综合征（NRDS / HMD）的根本病因与典型临床表现？",
+    "topic": "NRDS 病因与临床表现（★23级案例）",
+    "points": [
+      "根本病因：早产儿（尤其胎龄 {{<32 周}}）缺乏Ⅱ型肺泡上皮细胞合成的{{肺表面活性物质（PS）}}，致肺泡表面张力↑、呼气末肺泡进行性萎陷",
+      "典型表现：早产儿生后不久（常在 {{2～6 h 内}}，亦可出生即出现）发生{{进行性加重的呼吸困难}}、呼吸急促（>60 次/min）、{{呼气性呻吟}}、{{吸气性三凹征}}、鼻翼扇动及发绀",
+      "病程特点：生后第 2～3 天最重，72 h 后若肺泡Ⅱ型细胞开始合成 PS 则明显好转"
+    ]
+  },
+  {
+    "id": "fc-m03-12",
+    "chapter": "NRDS",
+    "tier": 60,
+    "emphasis": true,
+    "isForeign": false,
+    "front": "NRDS 的三大特征性胸部 X 线表现及两大核心治疗手段是什么？",
+    "topic": "NRDS X 线特征与核心治疗",
+    "points": [
+      "X 线特征：两肺透亮度普遍降低呈{{毛玻璃样改变}}（细颗粒网状影）→ {{支气管充气征}} → 重症全肺不充气呈{{“白肺”}}",
+      "核心治疗①：经气道给予{{肺表面活性物质（PS）替代疗法}}（常见剂量 100～200 mg/kg，具体频次与重复间隔按制剂规范）",
+      "核心治疗②：{{持续气道正压通气（CPAP）}}维持呼气末正压防止肺泡塌陷，重者气管插管机械通气"
+    ]
+  },
+  {
+    "id": "fc-m03-13",
+    "chapter": "NRDS",
+    "tier": 80,
+    "emphasis": true,
+    "isForeign": false,
+    "front": "NRDS 辅助用药有哪些高危安全红线？（布洛芬与碳酸氢钠）",
+    "topic": "NRDS 辅助用药安全红线（A类修订）",
+    "points": [
+      "布洛芬（A类修正）：仅用于经评估有治疗指征的早产儿{{动脉导管未闭（PDA）}}，绝非治疗 PS 缺乏或退热；经典静脉布洛芬赖氨酸疗程为首剂 {{10 mg/kg}}，24 h、48 h 各 {{5 mg/kg}}，{{严禁用儿童口服退热美林替代}}，用药前后监测肾功能与尿量",
+      "碳酸氢钠：NRDS 呼吸性酸中毒核心在于{{改善通气}}，{{不常规使用碳酸氢钠}}；仅严重代谢性酸中毒在充分通气灌注前提下由医师按确定浓度（如 5% 碳酸氢钠）谨慎评估"
+    ]
+  },
+  {
+    "id": "fc-m03-14",
+    "chapter": "NRDS",
+    "tier": 60,
+    "emphasis": true,
+    "isForeign": false,
+    "front": "23级15分案例题必背：NRDS 患儿的 4 个标准护理诊断及核心护理措施骨架？",
+    "topic": "NRDS 护理诊断与护理措施（★23级案例）",
+    "points": [
+      "护理诊断：①{{低效性呼吸形态}}（或自主呼吸受损/气体交换受损，与 PS 缺乏有关）②{{营养失调：低于机体需要量}}③{{有感染的危险}}④{{家属焦虑}}",
+      "核心措施：①严密监测呼吸/心率/血气/SpO2 ②置中性温度暖箱{{保暖}}（肤温 36～36.5℃，湿度 55%～65%）③保持气道通畅与{{CPAP/机械通气}}护理 ④合理用氧（维持 PaO2 50～70 mmHg、SpO2 90%～95%，防氧中毒与 ROP）⑤{{PS 给药}}及管饲/静脉营养支持 ⑥严格手卫生防院内感染与心理宣教"
+    ]
+  },
+  {
+    "id": "fc-m03-en-04",
+    "chapter": "NRDS",
+    "tier": 60,
+    "emphasis": true,
+    "isForeign": true,
+    "front": "NRDS / HMD / Pulmonary Surfactant (PS) / CPAP",
+    "topic": "NRDS 高频英文术语",
+    "points": [
+      "NRDS / HMD = {{新生儿呼吸窘迫综合征 / 新生儿肺透明膜病}}（Hyaline Membrane Disease）",
+      "PS = {{肺表面活性物质}}（Pulmonary Surfactant）；CPAP = {{持续气道正压通气}}（Continuous Positive Airway Pressure）"
+    ]
+  },
+  {
+    "id": "fc-m03-15",
+    "chapter": "黄疸与溶血",
+    "tier": 60,
+    "emphasis": true,
+    "isForeign": false,
+    "front": "21级简答真题：生理性黄疸 vs 病理性黄疸的核心鉴别点（含单位换算与 AAP 2022 临床注）？",
+    "topic": "生理性 vs 病理性黄疸（★21级简答）",
+    "points": [
+      "生理性：生后 {{2～3 d}} 出现，足月 4～5 d（复旦课件 5～7 d）高峰、{{2 周内}}消退，早产 {{3～4 周}}消退；一般情况良好",
+      "病理性（符合任一即警惕）：①生后 {{24 h 内}}出现 ②程度重（传统：足月 >12.9 mg/dL 约 221 μmol/L，早产 >15 mg/dL 即 {{257 μmol/L}}）或每日上升 {{>85 μmol/L（5 mg/dL）}} ③持续过久（足月 >2 周、早产 >4 周）④{{退而复现}} ⑤结合胆红素增高（7版 >26 μmol/L 即 1.5 mg/dL，复旦课件 >2 mg/dL 即 34 μmol/L）",
+      "临床注：AAP 2022（≥35 周）采用小时龄/胎龄/神经毒性风险曲线判读；{{直接胆红素 >1 mg/dL（约 17.1 μmol/L）}}即属异常须排查胆汁淤积"
+    ]
+  },
+  {
+    "id": "fc-m03-16",
+    "chapter": "黄疸与溶血",
+    "tier": 80,
+    "emphasis": false,
+    "isForeign": false,
+    "front": "新生儿胆红素代谢的 4 大特点及胆红素脑病（核黄疸）的 4 个临床分期？",
+    "topic": "胆红素代谢特点与核黄疸分期",
+    "points": [
+      "代谢特点：①胆红素{{生成较多}}（红细胞寿命短）②血浆白蛋白联结{{转运能力不足}} ③肝摄取（Y/Z 蛋白少）与结合（葡萄糖醛酸转移酶活性低）能力不足 ④{{肠肝循环增加}}",
+      "核黄疸 4 期：{{警告期}}（12～24 h，嗜睡、肌张力↓、吸吮弱）→ {{痉挛期}}（12～24 h，发热、角弓反张、抽搐）→ {{恢复期}}（约 2 周）→ {{后遗症期}}（手足徐动、眼球运动障碍、听觉障碍、牙釉质发育不良）"
+    ]
+  },
+  {
+    "id": "fc-m03-17",
+    "chapter": "黄疸与溶血",
+    "tier": 60,
+    "emphasis": true,
+    "isForeign": false,
+    "front": "新生儿黄疸的核心治疗措施及护理观察重点（含 G-6-PD 缺乏宣教）？",
+    "topic": "新生儿黄疸治疗与护理",
+    "points": [
+      "核心降胆红素治疗：{{光照疗法（蓝光）}}为主，重症达换血指征时行{{换血疗法}}；可遵医嘱予白蛋白或肝酶诱导剂，积极纠正缺氧与酸中毒",
+      "护理观察：密观皮肤巩膜黄染进展、神经系统表现（警惕警告期嗜睡/拒奶/肌张力下降）、大小便次数与颜色（促胎粪排出减少肠肝循环）",
+      "特殊宣教：{{G-6-PD 缺乏}}患儿忌食蚕豆及避免接触已知诱发溶血的氧化性药物与物品"
+    ]
+  },
+  {
+    "id": "fc-m03-18",
+    "chapter": "黄疸与溶血",
+    "tier": 80,
+    "emphasis": true,
+    "isForeign": false,
+    "front": "ABO 溶血 vs Rh 溶血的核心区别？如何正确诊断新生儿溶血病（HDN）？",
+    "topic": "新生儿溶血病 ABO vs Rh（A类修订）",
+    "points": [
+      "ABO 溶血：我国最常见，多为{{母 O 型、婴 A 或 B 型}}，可发于{{第 1 胎}}，生后 2～3 d 出黄疸，贫血与肝脾大较轻，光疗效果好",
+      "Rh 溶血：多为{{母 Rh 阴性、婴 Rh 阳性}}，通常发于第 2 胎及以后（既往致敏者首胎亦可发病），生后 {{24 h 内}}即出现迅速加重的黄疸、重度贫血与肝脾大，常需{{换血}} + 光疗",
+      "综合诊断（A类修正）：结合母婴血型、胆红素水平与升速、贫血/网织红细胞及{{直接抗人球蛋白试验（DAT / Coombs）}}综合判断；DAT 阳性不一定有显著溶血，阴性亦不能完全排除（尤其 ABO）"
+    ]
+  },
+  {
+    "id": "fc-m03-en-05",
+    "chapter": "黄疸与溶血",
+    "tier": 60,
+    "emphasis": false,
+    "isForeign": true,
+    "front": "Neonatal jaundice / TcB / HDN / Coombs test (DAT)",
+    "topic": "黄疸与溶血高频英文术语",
+    "points": [
+      "Neonatal jaundice = {{新生儿黄疸}}；TcB = {{经皮胆红素}}（Transcutaneous Bilirubin）",
+      "HDN = {{新生儿溶血病}}（Hemolytic Disease of the Newborn）；Coombs test / DAT = {{抗人球蛋白试验 / 直接抗人球蛋白试验}}"
+    ]
+  },
+  {
+    "id": "fc-m03-19",
+    "chapter": "败血症与硬肿",
+    "tier": 60,
+    "emphasis": true,
+    "isForeign": false,
+    "front": "新生儿败血症的早/晚发分型界限、早期不典型“四不”表现及抗感染核心原则？",
+    "topic": "新生儿败血症分型与核心诊治",
+    "points": [
+      "传统考试分型：早发型（{{生后 7 天内}}，垂直传播，G- 杆菌为主）；晚发型（{{生后 7 天后}}，水平传播，机会致病菌为主）。临床注：中国 2024 专家共识以 {{≤72 h}} 与 {{>72 h}} 划分 EOS / LOS",
+      "早期非特异警示：{{不吃、不哭、不动、体温不升}}（或发热），可伴病理性黄疸加深、呼吸不规则",
+      "核心治疗：采集{{血培养}}后{{尽早静脉经验性应用抗生素}}（不等药敏结果延误救治），随后据培养结果与 48～72 h 临床复评调整或停药"
+    ]
+  },
+  {
+    "id": "fc-m03-20",
+    "chapter": "败血症与硬肿",
+    "tier": 80,
+    "emphasis": false,
+    "isForeign": false,
+    "front": "新生儿败血症常见病原菌、辅助检查及重点并发症观察指标？",
+    "topic": "新生儿败血症护理与并发症观察",
+    "points": [
+      "我国传统常见病原菌：{{葡萄球菌}}、{{大肠埃希菌}}（实际分布依地区、早晚发及耐药谱而异）；检查重看{{血培养}}（金标准）与 {{CRP}}（非特异辅助）",
+      "护理重点：清除脐部/皮肤等隐蔽局部感染灶，严格手卫生与消毒隔离防交叉感染",
+      "并发症预警：面色青灰/脑性尖叫/前囟饱满/两眼凝视警惕{{化脓性脑膜炎}}；腹胀/便血警惕 {{NEC}}；皮肤发花/四肢厥冷/出血点警惕{{感染性休克或 DIC}}"
+    ]
+  },
+  {
+    "id": "fc-m03-21",
+    "chapter": "败血症与硬肿",
+    "tier": 60,
+    "emphasis": true,
+    "isForeign": false,
+    "front": "新生儿寒冷损伤综合征（硬肿症）的发病机制、硬肿发生顺序及致命并发症是什么？",
+    "topic": "新生儿硬肿症机制与临床表现",
+    "points": [
+      "机制：新生儿体温中枢不完善、体表面积大易散热；{{棕色脂肪}}产热受抑或储备少；皮下脂肪{{饱和脂肪酸含量高、熔点高}}，遇冷易凝固硬化",
+      "表现：低体温（常 {{<35℃}}，重症 <30℃），重度{{腋-肛温差（TA-R）为负值}}；硬肿顺序：{{小腿/双下肢 → 臀部 → 面颊 → 双上肢 → 躯干全身}}",
+      "致命并发症：{{肺出血}}、{{DIC}}、休克及急性肾衰竭"
+    ]
+  },
+  {
+    "id": "fc-m03-22",
+    "chapter": "败血症与硬肿",
+    "tier": 60,
+    "emphasis": true,
+    "isForeign": false,
+    "front": "新生儿寒冷损伤综合征（硬肿症）的核心治疗 🔴复温🔴 原则与 7 版分级复温方案？",
+    "topic": "硬肿症分级复温护理（★核心必考）",
+    "points": [
+      "总原则：{{逐步复温、循序渐进}}，严禁快速复温，严禁热水袋直接贴肤防烫伤与温度骤变",
+      "轻中度（肛温 {{>30℃}} 且 {{TA-R ≥ 0}}）：置预热至中性温度的暖箱中，力争 {{6～12 h}} 内恢复正常体温",
+      "重度（肛温 {{<30℃}} 或 TA-R < 0）：置箱温比患儿肛温高 {{1～2℃}} 的暖箱外加热，每小时提高{{箱温 1～1.5℃}}（课件口径 1℃/h 至 30～32℃，7版箱温不超 34℃），在 {{12～24 h}} 内恢复正常体温"
+    ]
+  },
+  {
+    "id": "fc-m03-en-06",
+    "chapter": "败血症与硬肿",
+    "tier": 80,
+    "emphasis": false,
+    "isForeign": true,
+    "front": "Neonatal septicemia (sepsis) / NEC / Neonatal cold injury syndrome",
+    "topic": "败血症与硬肿症英文术语",
+    "points": [
+      "Neonatal septicemia / sepsis = {{新生儿败血症}}；NEC = {{新生儿坏死性小肠结肠炎}}（Necrotizing Enterocolitis）",
+      "Neonatal cold injury syndrome = {{新生儿寒冷损伤综合征}}（硬肿症 Sclerema neonatorum）"
+    ]
+  }
+];
+    const FEYNMAN_ITEMS = [
+  {
+    "id": "fm-m03-01",
+    "chapter": "NRDS",
+    "tier": 60,
+    "qType": "案例分析 · 23级15分真题",
+    "question": "【23级15分案例原题】患儿，胎龄32周早产儿，出生Apgar评分10分，生后6小时出现呼吸困难，进行性加重，伴吸气性三凹征，胸片示肺部不透明阴影。\n请依次回答：\n1）最可能的临床诊断及依据；\n2）主要护理诊断（写出3～4个）；\n3）主要护理措施。",
+    "answer": "1）最可能的临床诊断及依据：\n① 诊断：{{新生儿呼吸窘迫综合征（NRDS / 新生儿肺透明膜病 HMD）}}。\n② 依据：胎龄 {{32周早产儿}}（高危人群，肺表面活性物质 PS 合成不足）；生后 {{6小时}} 出现{{进行性加重}}的呼吸困难伴{{吸气性三凹征}}；胸片示{{肺部不透明阴影}}（典型进展为毛玻璃样改变、支气管充气征乃至“白肺”）。\n\n2）主要护理诊断：\n① {{低效性呼吸形态}}（或自主呼吸受损 / 气体交换受损）：与肺表面活性物质（PS）缺乏致肺泡萎陷有关；\n② {{营养失调：低于机体需要量}}：与呼吸困难致摄入不足、能量消耗增加有关；\n③ {{有感染的危险}}：与早产儿免疫功能低下及侵入性呼吸支持有关；\n④ {{焦虑（家长）}}：与患儿病情危重、母婴分离有关。\n\n3）主要护理措施：\n① 病情观察：严密监测呼吸频率/节律、三凹征、呻吟、心率、肤色、血气分析及 SpO2；\n② 保暖：置预热暖箱维持{{中性温度}}（肤温 {{36～36.5℃}}，相对湿度 {{55%～65%}}），减少耗氧；\n③ 维持气道通畅与呼吸支持：及时清除口鼻咽分泌物，遵医嘱予{{持续气道正压通气（CPAP）}}维持呼气末正压防止肺泡塌陷，必要时气管插管机械通气；\n④ 合理用氧：维持 PaO2 {{50～70 mmHg}}、SpO2 {{90%～95%}}，避免高浓度长时间用氧致氧中毒及早产儿视网膜病变（ROP）；\n⑤ 用药护理：遵医嘱经气道给予{{肺表面活性物质（PS）替代治疗}}，给药前后注意体位与气道管理，不常规用碳酸氢钠纠呼吸性酸中毒；\n⑥ 营养与防感染：准确补液，不能经口吸吮者行{{鼻饲或静脉营养}}；严格无菌与手卫生预防感染；加强家属沟通与心理支持。"
+  },
+  {
+    "id": "fm-m03-02",
+    "chapter": "黄疸与溶血",
+    "tier": 60,
+    "qType": "简答 · 21级真题",
+    "question": "【21级简答原题】试比较新生儿生理性黄疸与病理性黄疸的区别（含传统考试阈值与最新临床注）。",
+    "answer": "1. 出现时间：\n- 生理性：生后 {{2～3天}} 出现；\n- 病理性：生后 {{24小时内}} 出现。\n\n2. 高峰与消退时间：\n- 生理性：足月儿 4～5天（复旦课件 5～7天）达高峰，{{2周内}}消退；早产儿延至 {{3～4周}} 消退；\n- 病理性：持续时间过长（足月儿 {{>2周}}，早产儿 {{>4周}}），或黄疸{{退而复现}}。\n\n3. 胆红素程度与上升速度（传统考试口径）：\n- 生理性：程度轻，一般情况良好，以未结合胆红素增高为主；\n- 病理性：程度重，足月儿 {{>12.9 mg/dL}}（约 221 μmol/L），早产儿 {{>15 mg/dL}}（{{257 μmol/L}}）；或每日上升 {{>85 μmol/L}}（{{>5 mg/dL}}）。\n\n4. 结合胆红素与一般情况：\n- 病理性结合胆红素增高（7版 {{>26 μmol/L}} 即 1.5 mg/dL，复旦课件 {{>2 mg/dL}} 即 34 μmol/L），可伴拒奶、嗜睡、贫血等异常表现。\n\n临床注：AAP 2022（≥35周）依据{{小时龄、胎龄与神经毒性风险曲线}}判读；{{直接胆红素 >1 mg/dL}}（约 17.1 μmol/L）即属异常须排查胆汁淤积。"
+  },
+  {
+    "id": "fm-m03-03",
+    "chapter": "新生儿总论",
+    "tier": 60,
+    "qType": "名解 · 21级真题",
+    "question": "【21级名解原题】写出以下 4 个高频名词解释（含英文识别）：① ELBWI ② apnea ③ 围生期 ④ 适中温度。",
+    "answer": "1. 超低出生体重儿（{{ELBW / ELBWI}}）：指出生体重 {{<1000 g}} 的新生儿。\n\n2. 呼吸暂停（{{apnea}}）：指新生儿呼吸停止时间 {{≥20秒}}，或虽 {{<20秒}} 但伴有{{心动过缓（<100次/min）}}、{{发绀、苍白或血氧下降}}（人卫7版学习指导口径为 15～20s 或 <15s 伴心率 <100次/min、发绀及肌张力下降）。\n\n3. 围生期（Perinatal period）：我国定义为自{{妊娠 28 周}}至{{生后 7 天（1周）}}。\n\n4. 适中温度（中性温度）：指能维持新生儿正常体核及皮肤温度，且机体{{耗氧量最少、蒸发散热量最少、新陈代谢最低}}的最适宜环境温度。"
+  },
+  {
+    "id": "fm-m03-04",
+    "chapter": "窒息与HIE",
+    "tier": 60,
+    "qType": "简答",
+    "question": "默写新生儿 Apgar 评分 5 项标准、窒息传统分度，以及初生即刻启动正压通气（PPV）的安全红线。",
+    "answer": "1. Apgar 评分 5 项体征（0分 / 1分 / 2分）：\n① {{皮肤颜色}}：青紫或苍白 / 躯干红、四肢青紫 / 全身红；\n② {{心率}}：无 / <100次/min / {{≥100次/min}}；\n③ {{呼吸}}：无 / 浅表不规则、哭声弱 / 正常、哭声响；\n④ {{弹足底或插鼻管反应}}：无反应 / 皱眉等面部动作 / 咳嗽、打喷嚏或大声啼哭；\n⑤ {{肌张力}}：松弛 / 四肢略屈曲 / 四肢活动好。\n\n2. 分度（传统考试口径）：{{8～10分}}正常，{{4～7分}}轻度窒息，{{0～3分}}重度窒息。\n（临床注：AAP/ACOG 现代口径 5 min 评分 7～10 为较好、4～6 为中度异常、0～3 为低，Apgar 不单独诊断窒息。）\n\n3. 即刻通气红线（A类修订）：初生经初始步骤后若{{无呼吸、喘息或心率 <100次/min}}，应{{立即实施正压通气（PPV）}}，{{绝不等待 1 min Apgar 评分}}，也不因推测为原发性呼吸暂停而延误通气。"
+  },
+  {
+    "id": "fm-m03-05",
+    "chapter": "窒息与HIE",
+    "tier": 80,
+    "qType": "简答",
+    "question": "简述新生儿 HIE 轻、中、重三度的临床鉴别要点，以及 NRP 第 8 版目标 SpO2 与初始 PPV 氧浓度。",
+    "answer": "1. HIE 临床分度：\n① 轻度：{{兴奋激惹}}，肌张力正常，拥抱反射活跃，{{无惊厥}}，3天内消失，预后良好；\n② 中度：{{嗜睡、反应迟钝}}，肌张力减低，拥抱/吸吮反射减弱，{{常有惊厥}}，10天后未恢复可能留有后遗症；\n③ 重度：{{昏迷}}，肌张力松软，原始反射消失，伴中枢性呼吸衰竭、瞳孔不等大或扩大对光反射消失、前囟饱满紧张，病死率高（重度可因脑电受抑无明显临床惊厥）。\n\n2. NRP 第 8 版目标 SpO2（生后导管前）：\n1 min {{60%～65%}} → 2 min 65%～70% → 3 min 70%～75% → 4 min 75%～80% → 5 min {{80%～85%}} → 10 min {{85%～95%}}。\n\n3. 初始 PPV 氧浓度：\nNRP 第 8 版考试口径：胎龄 {{≥35周}} 用 {{21%}}，{{<35周}} 用 {{21%～30%}}。\n（临床注：AHA/AAP 2025 指南：≥35周 21%，32～34+6周 21%～30%，<32周 30%～100% 合理，均须随导管前 SpO2 滴定。）"
+  },
+  {
+    "id": "fm-m03-06",
+    "chapter": "黄疸与溶血",
+    "tier": 80,
+    "qType": "简答",
+    "question": "对比 ABO 溶血与 Rh 溶血的发病特点，并写出新生儿溶血病（HDN）的综合诊断依据与核心治疗。",
+    "answer": "1. ABO 溶血 vs Rh 溶血：\n① 血型组合：ABO 多为{{母 O 型、婴 A 或 B 型}}（我国最常见）；Rh 多为{{母 Rh 阴性、婴 Rh 阳性}}；\n② 胎次：ABO 可发于{{第 1 胎}}；Rh 一般发于第 2 胎及以后（既往输血或流产致敏者首胎亦可发生）；\n③ 表现：ABO 多生后 {{2～3天}} 出现黄疸，贫血与肝脾大轻；Rh 多生后 {{24小时内}} 出现迅速加重的黄疸，伴重度贫血、肝脾大甚至胎儿水肿。\n\n2. 综合诊断（A类修订）：\n须结合{{母婴血型、胆红素水平与上升速度、贫血/网织红细胞及直接抗人球蛋白试验（DAT / Coombs）}}综合判断；DAT 阳性不一定有临床显著溶血，阴性亦不能完全排除（尤其 ABO 溶血）。\n\n3. 核心治疗：\n{{光照疗法}}为主；达换血指征或伴急性胆红素脑病早期表现时行{{换血疗法}}。"
+  },
+  {
+    "id": "fm-m03-07",
+    "chapter": "败血症与硬肿",
+    "tier": 60,
+    "qType": "简答",
+    "question": "简述新生儿败血症的分型、早期不典型临床表现、抗菌药物应用原则及重点并发症观察。",
+    "answer": "1. 分型：\n传统考试口径以生后 {{7天}} 为界分为早发型（垂直传播，G- 杆菌为主）与晚发型（水平传播，机会致病菌为主）。\n（临床注：中国 2024 专家共识以 {{≤72小时}} 和 {{>72小时}} 划分临床疑似 EOS/LOS。）\n\n2. 早期不典型表现：\n“四不”警示：{{不吃、不哭、不动、体温不升}}（或发热），可伴病理性黄疸加重、腹胀、呼吸不规则。\n\n3. 抗菌药物原则：\n留取{{血培养}}后{{尽早静脉经验性应用抗生素}}（切忌等待血培养药敏结果才开始用药），随后结合病原学结果与 48～72 h 临床复评调整方案或停药。\n\n4. 并发症观察：\n① 面色青灰、脑性尖叫、前囟饱满、两眼凝视警惕{{化脓性脑膜炎}}；\n② 腹胀、便血警惕{{坏死性小肠结肠炎（NEC）}}；\n③ 皮肤发花、四肢厥冷、脉搏细弱、出血点警惕{{感染性休克或 DIC}}。"
+  },
+  {
+    "id": "fm-m03-08",
+    "chapter": "败血症与硬肿",
+    "tier": 60,
+    "qType": "简答",
+    "question": "简述新生儿寒冷损伤综合征（硬肿症）的硬肿发生顺序及分级复温护理要点。",
+    "answer": "1. 硬肿发生顺序：\n{{小腿/双下肢}} → {{臀部}} → {{面颊}} → {{双上肢}} → {{背、腹、胸（全身）}}。\n\n2. 复温总原则：\n{{逐步复温、循序渐进}}，严禁快速复温，严禁热水袋直接贴敷皮肤以防烫伤。\n\n3. 分级复温方案（人卫7版标准）：\n① 轻中度（肛温 {{>30℃}} 且腋-肛温差 {{TA-R ≥ 0}}）：置于已预热至中性温度的暖箱中，通过减少散热，力争 {{6～12小时}} 内恢复正常体温；\n② 重度（肛温 {{<30℃}} 或 TA-R < 0）：置于箱温比患儿肛温高 {{1～2℃}} 的暖箱外加热，每小时提高{{箱温 1～1.5℃}}（复旦课件口径 1℃/h 至 30～32℃，7版箱温不超过 34℃），在 {{12～24小时}} 内恢复正常体温。\n\n4. 配套护理：监测肛温/腋温、血糖与尿量；严格控液防肺水肿；警惕并防治{{肺出血}}与 {{DIC}}。"
+  },
+  {
+    "id": "fm-m03-09",
+    "chapter": "NRDS",
+    "tier": 80,
+    "qType": "英文命题中文作答",
+    "question": "Explain the primary etiology, classic chest X-ray findings, and two cornerstone therapies of Neonatal Respiratory Distress Syndrome (NRDS).（英译中识题，中文写全采分点）",
+    "answer": "1. 根本病因：\n早产儿（尤其胎龄 {{<32周}}）肺发育不成熟，缺乏Ⅱ型肺泡上皮细胞合成的{{肺表面活性物质（PS）}}，导致肺泡表面张力升高、呼气末肺泡萎陷、顺应性下降。\n\n2. 典型胸片表现：\n早期两肺透亮度普遍降低呈{{毛玻璃样改变}}（散在细小颗粒与网状影）→ 进展出现{{支气管充气征}} → 重症全肺不充气呈{{“白肺”}}。\n\n3. 两大核心治疗：\n① {{肺表面活性物质（PS）}}经气管内替代治疗；\n② {{持续气道正压通气（CPAP）}}维持呼气末正压防止肺泡萎陷（重症行气管插管机械通气）。"
+  }
+];
+    const QUIZ_ITEMS = [
+  {
+    "id": "qz-m03-wb-01",
+    "chapter": "新生儿总论",
+    "tier": 60,
+    "tag": "7版学习指导 · 围生期",
+    "question": "我国围生期是指",
+    "options": [
+      "自妊娠20周至出生后7d",
+      "自妊娠25周至出生后7d",
+      "自妊娠28周至出生后7d",
+      "自妊娠28周至出生后3d",
+      "自妊娠28周至出生后2周"
+    ],
+    "answer": 2,
+    "compare": [
+      [
+        "我国围生期",
+        "妊娠满 28 周（胎儿体重约 1000 g）至出生后 7 d"
+      ],
+      [
+        "新生儿期",
+        "出生（脐带结扎）至生后满 28 d"
+      ]
+    ]
+  },
+  {
+    "id": "qz-m03-wb-02",
+    "chapter": "新生儿总论",
+    "tier": 60,
+    "tag": "7版学习指导 · 足月儿外观",
+    "question": "下述关于足月儿的描述错误的是",
+    "options": [
+      "乳腺有结节",
+      "指/趾甲达到指/趾尖",
+      "耳壳发育好",
+      "睾丸已下降",
+      "足底纹理少"
+    ],
+    "answer": 4,
+    "compare": [
+      [
+        "足月儿外观",
+        "身长 >47 cm、乳腺结节 >4 mm、耳舟成形、足底纹理遍布且深"
+      ],
+      [
+        "早产儿外观",
+        "身长 <47 cm、乳腺无结节或 <4 mm、耳壳软、足底纹理少或无"
+      ]
+    ]
+  },
+  {
+    "id": "qz-m03-wb-03",
+    "chapter": "窒息与HIE",
+    "tier": 60,
+    "tag": "7版学习指导 · Apgar评分",
+    "question": "新生儿轻度窒息生后1min的Apgar评分应为",
+    "options": [
+      "0~3分",
+      "3~7分",
+      "4~7分",
+      "5~7分",
+      "8~10分"
+    ],
+    "answer": 2,
+    "compare": [
+      [
+        "传统考试分度",
+        "8~10 分正常；4~7 分轻度窒息；0~3 分重度窒息"
+      ],
+      [
+        "临床注",
+        "AAP/ACOG 现代口径 5 min 评分 7~10 较好、4~6 中度异常、0~3 低，且不单用 Apgar 诊断窒息"
+      ]
+    ]
+  },
+  {
+    "id": "qz-m03-wb-07",
+    "chapter": "黄疸与溶血",
+    "tier": 60,
+    "tag": "7版学习指导 · 核黄疸",
+    "question": "核黄疸的早期表现有",
+    "options": [
+      "流涎、抽搐",
+      "黄疸突然明显加深",
+      "眼球运动障碍",
+      "听觉障碍",
+      "智能低下"
+    ],
+    "answer": 1,
+    "compare": [
+      [
+        "早期警告期",
+        "黄疸突然明显加深，伴嗜睡、肌张力低下、吸吮减弱"
+      ],
+      [
+        "后遗症期",
+        "眼球运动障碍、听觉障碍、手足徐动、智能低下（C/D/E 均为后期）"
+      ]
+    ]
+  },
+  {
+    "id": "qz-m03-wb-08",
+    "chapter": "黄疸与溶血",
+    "tier": 60,
+    "tag": "7版学习指导 · 生理性黄疸",
+    "question": "女婴，生后第3d出现皮肤轻度黄染，一般情况良好，血清胆红素170μmol/L（10mg/dl）。该女婴可能是",
+    "options": [
+      "新生儿败血症",
+      "新生儿溶血症",
+      "先天性胆道闭锁",
+      "新生儿肝炎",
+      "生理性黄疸"
+    ],
+    "answer": 4,
+    "compare": [
+      [
+        "生理性黄疸",
+        "生后 2~3 d 出现、一般情况好，足月儿传统参考 ≤12.9 mg/dL（221 μmol/L）"
+      ],
+      [
+        "病理性黄疸",
+        "24 h 内出现、足月 >12.9 / 早产 >15 mg/dL（257 μmol/L）或日升 >85 μmol/L"
+      ]
+    ]
+  },
+  {
+    "id": "qz-m03-wb-09",
+    "chapter": "黄疸与溶血",
+    "tier": 80,
+    "tag": "7版学习指导 · 校订注",
+    "question": "新生儿出生体重3.2kg，生后48h血清总胆红素297.5μmol/L，未结合胆红素289μmol/L。在检查黄疸原因时，首选治疗方法是",
+    "options": [
+      "光照疗法",
+      "白蛋白输注",
+      "口服苯巴比妥",
+      "交换输血",
+      "输血浆"
+    ],
+    "answer": 0,
+    "compare": [
+      [
+        "校订注",
+        "学习指导原题干误印 mmol/L、原答案误印为 D（交换输血）；生后 48 h 足月儿 TSB 297.5 μmol/L（约 17.4 mg/dL）查因期间首选安全有效的光照疗法"
+      ],
+      [
+        "换血指征",
+        "传统 ≥342 μmol/L（20 mg/dL）、强化光疗失败或出现急性胆红素脑病早期表现时行换血"
+      ]
+    ]
+  },
+  {
+    "id": "qz-m03-wb-10",
+    "chapter": "败血症与硬肿",
+    "tier": 60,
+    "tag": "7版学习指导 · 败血症用药",
+    "question": "新生儿败血症治疗错误的是",
+    "options": [
+      "注意保暖和防止交叉感染",
+      "供给足够的液体和营养",
+      "根据细菌培养和药敏试验再选用抗生素",
+      "处理局部病灶",
+      "密切观察病情变化"
+    ],
+    "answer": 2,
+    "compare": [
+      [
+        "正确抗感染",
+        "留取血培养后即刻静脉经验性用抗生素，绝不等待培养结果延误救治"
+      ],
+      [
+        "临床注",
+        "中国 2024 共识强调 48~72 h 结合培养及临床复评调整或停药"
+      ]
+    ]
+  },
+  {
+    "id": "qz-m03-wb-13",
+    "chapter": "败血症与硬肿",
+    "tier": 60,
+    "tag": "7版学习指导 · 硬肿复温",
+    "question": "关于寒冷损伤综合征患儿恢复体温的护理措施下列错误的是",
+    "options": [
+      "入院后先用体温计正确测量肛温，做好记录",
+      "监测体温变化，每2h测体温1次",
+      "轻、中度力争6~12h内复温",
+      "重度低体温应让患儿在比其体温高2~4℃的暖箱内复温",
+      "重度低体温患儿在12~24h内恢复正常体温"
+    ],
+    "answer": 3,
+    "compare": [
+      [
+        "重度低体温起始箱温",
+        "应比患儿肛温高 1~2℃（高 2~4℃ 升温过快易诱发肺出血/循环紊乱）"
+      ],
+      [
+        "复温时限",
+        "轻中度（>30℃）6~12 h 复温；重度（<30℃）12~24 h 复温"
+      ]
+    ]
+  },
+  {
+    "id": "qz-m03-wb-14",
+    "chapter": "败血症与硬肿",
+    "tier": 80,
+    "tag": "7版学习指导 · 硬肿机制",
+    "question": "不符合新生儿寒冷损伤综合征发病机制的是",
+    "options": [
+      "新生儿皮下脂肪中饱和脂肪酸成分多，熔点高，体温低时易于凝固",
+      "新生儿期体温调节中枢不够完善，易致散热与产热之间失去平衡",
+      "新生儿体表面积大，皮肤薄，血管多，易于散热而致体温低下",
+      "早产儿棕色脂肪含量少，产热贮备力差，易发生硬肿",
+      "新生儿进食少，释放能量不足"
+    ],
+    "answer": 4,
+    "compare": [
+      [
+        "核心生理机制",
+        "体温中枢不完善 + 体表面积大易散热 + 棕色脂肪少 + 饱和脂肪酸熔点高易凝固"
+      ],
+      [
+        "干扰项识别",
+        "进食少属诱因/后天能量摄入不足，非新生儿固有解剖生理发病机制"
+      ]
+    ]
+  },
+  {
+    "id": "qz-m03-wb-15",
+    "chapter": "败血症与硬肿",
+    "tier": 60,
+    "tag": "7版学习指导 · 硬肿禁忌",
+    "question": "处理新生儿寒冷损伤综合征，错误的是",
+    "options": [
+      "快速复温",
+      "提供足够的热量",
+      "严格控制输液量及速度",
+      "及时处理肺出血",
+      "有感染者选用抗生素"
+    ],
+    "answer": 0,
+    "compare": [
+      [
+        "复温原则",
+        "必须逐步、循序渐进复温；快速复温可致外周血管扩张、休克、酸中毒及肺出血"
+      ],
+      [
+        "配套措施",
+        "保证热量、严格控液、防感染及肺出血/DIC"
+      ]
+    ]
+  },
+  {
+    "id": "qz-m03-wb-16",
+    "chapter": "败血症与硬肿",
+    "tier": 60,
+    "tag": "7版学习指导 · 硬肿复温",
+    "question": "新生儿寒冷损伤综合征复温措施中错误的是",
+    "options": [
+      "先用暖被或绒毯包裹",
+      "争取在4~6h内体温恢复正常",
+      "箱温每小时升高1℃，逐渐调节到30~32℃",
+      "放于26℃室温或暖箱内",
+      "争取在12~24h内体温恢复正常"
+    ],
+    "answer": 1,
+    "compare": [
+      [
+        "禁止 4~6 h 速复温",
+        "复温过快加重耗氧与微循环障碍，轻中度 6~12 h、重度 12~24 h"
+      ],
+      [
+        "升箱温速率",
+        "箱温每小时升 1~1.5℃（注意是箱温，非强求患儿体温每小时升 1℃）"
+      ]
+    ]
+  },
+  {
+    "id": "qz-m03-wb-17",
+    "chapter": "败血症与硬肿",
+    "tier": 60,
+    "tag": "7版学习指导 · 硬肿复温",
+    "question": "新生儿寒冷损伤综合征复温的护理措施不正确的是",
+    "options": [
+      "重度低体温，暖箱温度从比患儿体温高1~2℃开始",
+      "轻度低体温，可立即把患儿放入30℃暖箱中",
+      "无论轻、重度低体温，均要求在6~12h恢复正常体温",
+      "观察暖箱温度及湿度变化",
+      "监测肛温、腋温"
+    ],
+    "answer": 2,
+    "compare": [
+      [
+        "轻中度（肛温 >30℃）",
+        "置中性温度暖箱，6~12 h 恢复正常体温"
+      ],
+      [
+        "重度（肛温 <30℃）",
+        "高 1~2℃ 起步外加热，须 12~24 h 缓慢复温"
+      ]
+    ]
+  },
+  {
+    "id": "qz-m03-wb-a3-1",
+    "chapter": "窒息与HIE",
+    "tier": 60,
+    "tag": "7版学习指导 · A3案例",
+    "question": "足月新生儿，女，因胎儿宫内窘迫、心动过缓急行剖宫产，出生体重4100g，无哭声，肤色苍白，无自主呼吸，无心率，四肢软。该患儿出生时Apgar评分为",
+    "options": [
+      "0分",
+      "3分",
+      "5分",
+      "7分",
+      "10分"
+    ],
+    "answer": 0,
+    "compare": [
+      [
+        "5项逐一核分",
+        "肤色苍白(0) + 无心率(0) + 无呼吸(0) + 无哭声反应(0) + 四肢软(0) = 0 分"
+      ],
+      [
+        "心率 2 分红线",
+        "心率 ≥100 次/min 才得 2 分，<100 次/min 得 1 分，无心率 0 分"
+      ]
+    ]
+  },
+  {
+    "id": "qz-m03-wb-a3-2",
+    "chapter": "窒息与HIE",
+    "tier": 60,
+    "tag": "7版学习指导 · A3案例",
+    "question": "【接上题】足月新生儿，出生时无哭声、肤色苍白、无自主呼吸、无心率、四肢软，Apgar 评分 0 分。该患儿属于",
+    "options": [
+      "轻度窒息",
+      "中度窒息",
+      "重度窒息",
+      "无窒息",
+      "正常新生儿"
+    ],
+    "answer": 2,
+    "compare": [
+      [
+        "传统分度",
+        "0~3 分为重度窒息，4~7 分为轻度窒息，无“中度窒息”一说"
+      ],
+      [
+        "临床注",
+        "复苏时切忌等待 Apgar 评分才行动"
+      ]
+    ]
+  },
+  {
+    "id": "qz-m03-wb-a3-3",
+    "chapter": "窒息与HIE",
+    "tier": 60,
+    "tag": "7版学习指导 · A3案例",
+    "question": "【接上题】该出生时无呼吸、无心率的重度窒息新生儿，下列护理措施中需要立即实施的是",
+    "options": [
+      "立即胸外按压",
+      "清理呼吸道，正压通气",
+      "评估患儿情况",
+      "使用肾上腺素",
+      "使用去甲肾上腺素"
+    ],
+    "answer": 1,
+    "compare": [
+      [
+        "复苏铁律 A→B→C",
+        "新生儿心动过缓多源于通气不足，必须先清理气道并立即正压通气（PPV）"
+      ],
+      [
+        "升级时机",
+        "有效 PPV 30 s 后心率仍 <60 次/min 才启动胸外按压，切忌直接跳过通气按压"
+      ]
+    ]
+  },
+  {
+    "id": "qz-m03-trap-01",
+    "chapter": "NRDS",
+    "tier": 60,
+    "tag": "23级案例高频 · NRDS",
+    "question": "胎龄31周早产儿，生后4小时出现进行性呼吸困难、呼气性呻吟、吸气性三凹征，胸片示两肺毛玻璃样改变及支气管充气征。该病最根本的病因是",
+    "options": [
+      "胎粪吸入堵塞气道",
+      "缺乏肺表面活性物质（PS）",
+      "宫内细菌感染致肺炎",
+      "先天性心脏病左向右分流",
+      "呼吸中枢发育不成熟"
+    ],
+    "answer": 1,
+    "compare": [
+      [
+        "NRDS / HMD",
+        "早产儿（尤其 <32 周）缺乏Ⅱ型肺泡细胞分泌的 PS → 肺泡萎陷、毛玻璃+支气管充气征"
+      ],
+      [
+        "胎粪吸入综合征 MAS",
+        "多见于足月儿/过期产儿，羊水胎粪污染"
+      ]
+    ]
+  },
+  {
+    "id": "qz-m03-trap-02",
+    "chapter": "NRDS",
+    "tier": 80,
+    "tag": "A类安全红线 · 布洛芬",
+    "question": "关于早产儿 NRDS 合并动脉导管未闭（PDA）使用布洛芬的说法，正确的是",
+    "options": [
+      "布洛芬可直接促进肺表面活性物质合成，用于 NRDS 退热",
+      "可直接用儿童口服退热混悬液（美林）5~10 mg/kg 常规替代",
+      "仅用于经评估有指征的早产儿 PDA，经典静脉疗程为首剂 10 mg/kg，24h、48h 各 5 mg/kg",
+      "用药期间无须监测尿量与肾功能",
+      "导管依赖性先天性心脏病患儿亦应尽早用布洛芬关闭导管"
+    ],
+    "answer": 2,
+    "compare": [
+      [
+        "A类修订",
+        "布洛芬仅用于有指征的早产儿 PDA（10/5/5 mg/kg IV），严禁与退热美林混淆"
+      ],
+      [
+        "禁忌与监测",
+        "治疗前后须评估尿量、肾功能、出血、NEC，导管依赖性先心病禁忌关闭"
+      ]
+    ]
+  },
+  {
+    "id": "qz-m03-trap-03",
+    "chapter": "窒息与HIE",
+    "tier": 60,
+    "tag": "A类安全红线 · 复苏启动",
+    "question": "新生儿娩出后经保暖、擦干与刺激等初始步骤，仍无自主呼吸且心率88次/min。此时最恰当的处理是",
+    "options": [
+      "等待满 1 分钟完成 Apgar 评分后再决定是否通气",
+      "先观察 30 秒判断属原发性还是继发性呼吸暂停",
+      "立即开始正压通气（PPV）并监测导管前 SpO2",
+      "立即静脉推注 5% 碳酸氢钠纠正酸中毒",
+      "立即给予纯氧（100%）面罩常压给氧"
+    ],
+    "answer": 2,
+    "compare": [
+      [
+        "A类修订",
+        "无呼吸、喘息或心率 <100 次/min 立即启动 PPV，不等 Apgar，不等辨别原发/继发暂停"
+      ],
+      [
+        "初始氧浓度",
+        "NRP 第8版 ≥35周 21%、<35周 21%~30%；不常规用碳酸氢钠初始复苏"
+      ]
+    ]
+  },
+  {
+    "id": "qz-m03-trap-04",
+    "chapter": "黄疸与溶血",
+    "tier": 80,
+    "tag": "A类修订 · 溶血诊断",
+    "question": "关于新生儿溶血病（HDN）的描述，正确的是",
+    "options": [
+      "我国最常见的是 Rh 血型不合溶血",
+      "ABO 溶血一般不发生在第 1 胎",
+      "只要直接抗人球蛋白试验（DAT/Coombs）阴性即可完全排除 ABO 溶血",
+      "应结合母婴血型、胆红素水平与升速、贫血/网织红细胞及 DAT 综合诊断",
+      "一旦怀疑溶血病，无论胆红素水平如何均应立即换血"
+    ],
+    "answer": 3,
+    "compare": [
+      [
+        "ABO vs Rh",
+        "ABO 我国最常见、母O婴A/B、可发第1胎；Rh 较重且早（24h内）"
+      ],
+      [
+        "DAT 边界（A类）",
+        "DAT 阳性未必有显著溶血，阴性不能完全排除 ABO，须结合多项指标综合判定"
+      ]
+    ]
+  },
+  {
+    "id": "qz-m03-trap-05",
+    "chapter": "新生儿总论",
+    "tier": 60,
+    "tag": "A类修订 · 胎龄体重界值",
+    "question": "以下关于新生儿分类界值的表述，完全准确的是",
+    "options": [
+      "早产儿指胎龄 28~37 周，极早早产儿指 22~25 周",
+      "早产儿指胎龄 <37+0 周，WHO 极早早产儿指 <28 周，过期产儿指 ≥42+0 周",
+      "超低出生体重儿（ELBWI）指出生体重 <1500 g",
+      "过期产儿指胎龄 >42 周（不含满 42 周）",
+      "只要足月儿出生体重 <2500 g 即必然属于 VLBW"
+    ],
+    "answer": 1,
+    "compare": [
+      [
+        "胎龄边界（A类）",
+        "早产 <37+0 周、极早早产 <28 周、足月 37+0~41+6 周、过期产 ≥42+0 周"
+      ],
+      [
+        "体重边界",
+        "LBW <2500 g；VLBW <1500 g；ELBW/ELBWI <1000 g"
+      ]
+    ]
+  },
+  {
+    "id": "qz-m03-ms-01",
+    "chapter": "新生儿总论",
+    "tier": 60,
+    "tag": "多选题 · 新生儿总论",
+    "question": "【多选】关于新生儿分类与正常生理特点，下列说法正确的有",
+    "options": [
+      "超低出生体重儿（ELBWI）指出生体重 <1000 g",
+      "呼吸暂停（apnea）指呼吸停止 ≥20 s，或 <20 s 伴心动过缓、发绀、苍白或低氧",
+      "母体 IgG 可通过胎盘，IgA 与 IgM 不能通过胎盘",
+      "正常足月儿多在生后 10~12 h 始排胎粪、24 h 内排尿",
+      "早产儿暖箱外室温一般维持在 18~20℃"
+    ],
+    "answer": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "compare": [
+      [
+        "ELBWI & Apnea",
+        "21 级名解双必考：ELBWI <1000 g；apnea ≥20 s 或 <20 s 伴 HR<100/发绀/苍白/低氧"
+      ],
+      [
+        "室温对比",
+        "足月儿室温 22~24℃，早产儿室温 24~26℃，湿度 55%~65%"
+      ]
+    ]
+  },
+  {
+    "id": "qz-m03-ms-02",
+    "chapter": "窒息与HIE",
+    "tier": 60,
+    "tag": "多选题 · 窒息与HIE",
+    "question": "【多选】关于新生儿窒息复苏与 HIE 护理，下列叙述正确的有",
+    "options": [
+      "Apgar 评分心率 ≥100 次/min 评为 2 分",
+      "初生无呼吸或心率 <100 次/min 时，不等 Apgar 评分即刻实施正压通气（PPV）",
+      "NRP 第 8 版推荐胎龄 ≥35 周初始 PPV 使用 21% 氧浓度",
+      "HIE 控制惊厥首选苯巴比妥钠",
+      "治疗性亚低温广泛适用于 28 周极早产 HIE 患儿"
+    ],
+    "answer": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "compare": [
+      [
+        "复苏红线",
+        "心率 ≥100 得 2 分；无呼吸/喘息/HR<100 即刻 PPV；≥35周初始 21% O2"
+      ],
+      [
+        "亚低温适应证",
+        "中重度 HIE 治疗性亚低温适用于足月儿（通常生后 6 h 内启动），早产儿尚不宜采用"
+      ]
+    ]
+  },
+  {
+    "id": "qz-m03-ms-03",
+    "chapter": "NRDS",
+    "tier": 60,
+    "tag": "多选题 · NRDS核心",
+    "question": "【多选】关于新生儿呼吸窘迫综合征（NRDS）的典型特征与核心措施，正确的有",
+    "options": [
+      "早产儿生后 2~6 h 内出现进行性加重的呼吸困难与呼气性呻吟",
+      "典型胸片可见两肺毛玻璃样改变、支气管充气征乃至“白肺”",
+      "经气道给予肺表面活性物质（PS）是特异性替代治疗",
+      "持续气道正压通气（CPAP）可维持呼气末正压，防止肺泡萎陷",
+      "护理中应给予高浓度纯氧长时间吸入以维持 SpO2 100%"
+    ],
+    "answer": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "compare": [
+      [
+        "NRDS 三连击",
+        "缺 PS → 进行性呼吸困难/三凹征/呻吟 → 毛玻璃+支气管充气征 → PS + CPAP"
+      ],
+      [
+        "防氧中毒",
+        "氧疗早产儿维持 SpO2 90%~95%，严防高氧致支气管肺发育不良与视网膜病变（ROP）"
+      ]
+    ]
+  },
+  {
+    "id": "qz-m03-ms-04",
+    "chapter": "黄疸与溶血",
+    "tier": 60,
+    "tag": "多选题 · 病理性黄疸",
+    "question": "【多选】下列哪些表现符合新生儿病理性黄疸的警示特征（传统考试标准）？",
+    "options": [
+      "生后 24 小时内出现黄疸",
+      "早产儿血清总胆红素 >257 μmol/L（15 mg/dL）",
+      "血清胆红素每日上升 >85 μmol/L（5 mg/dL）",
+      "黄疸消退后再次复现",
+      "足月儿生后第 3 天出现轻度黄染，第 10 天完全消退"
+    ],
+    "answer": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "compare": [
+      [
+        "病理性 5 大警示",
+        "24 h 内出现、足月 >12.9/早产 >15 mg/dL（257 μmol/L）、日升 >85 μmol/L、超时、退而复现"
+      ],
+      [
+        "临床注",
+        "AAP 2022 采用小时龄风险曲线；直接胆红素 >1 mg/dL（17.1 μmol/L）即须评估"
+      ]
+    ]
+  },
+  {
+    "id": "qz-m03-ms-05",
+    "chapter": "败血症与硬肿",
+    "tier": 60,
+    "tag": "多选题 · 败血症与硬肿",
+    "question": "【多选】关于新生儿败血症与寒冷损伤综合征（硬肿症）的护理要点，正确的有",
+    "options": [
+      "新生儿出现不吃、不哭、不动、体温不升须高度警惕败血症",
+      "疑似败血症应在留取血培养后尽早静脉应用抗生素",
+      "硬肿症硬肿常自双下肢开始，依次累及臀部、面颊、上肢及全身",
+      "重度硬肿症（肛温 <30℃）应从比肛温高 1~2℃ 暖箱起渐进复温，12~24 h 恢复",
+      "硬肿症患儿应直接用热水袋紧贴皮肤快速复温"
+    ],
+    "answer": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "compare": [
+      [
+        "败血症要点",
+        "“四不”早期非特异表现 + 采血培养后尽早静脉用抗生素 + 严防脑膜炎/NEC/DIC"
+      ],
+      [
+        "硬肿症红线",
+        "循序渐进复温，严禁快速复温与热水袋直接贴肤"
+      ]
+    ]
+  },
+  {
+    "id": "qz-m03-en-qz-01",
+    "chapter": "新生儿总论",
+    "tier": 60,
+    "tag": "英文单选 · 21级真题风",
+    "question": "Which of the following definitions accurately describes neonatal apnea?",
+    "options": [
+      "Cessation of breathing for ≥10 seconds without heart rate changes",
+      "Cessation of breathing for ≥20 seconds, or <20 seconds accompanied by bradycardia (<100 bpm), cyanosis, pallor, or oxygen desaturation",
+      "Respiratory rate persistently above 60 breaths/min with expiratory grunting",
+      "Birth weight strictly below 1000 grams regardless of gestational age",
+      "Periodic breathing pauses lasting 5 seconds followed by rapid breathing"
+    ],
+    "answer": 1,
+    "compare": [
+      [
+        "Apnea（呼吸暂停）",
+        "≥20 s，或 <20 s 伴心动过缓（<100 次/min）、发绀、苍白或血氧下降"
+      ],
+      [
+        "ELBWI（D项）",
+        "出生体重 <1000 g 为超低出生体重儿（Extremely Low Birth Weight Infant）"
+      ]
+    ]
+  },
+  {
+    "id": "qz-m03-en-qz-02",
+    "chapter": "NRDS",
+    "tier": 60,
+    "tag": "英文单选 · 23级案例风",
+    "question": "A 31-week preterm neonate develops progressive dyspnea, expiratory grunting, and inspiratory retractions 4 hours after birth. Chest X-ray reveals diffuse ground-glass opacity with air bronchograms. What is the most appropriate cornerstone therapy?",
+    "options": [
+      "Oral ibuprofen suspension and high-flow 100% oxygen",
+      "Intratracheal pulmonary surfactant (PS) replacement and CPAP support",
+      "Immediate exchange transfusion and phototherapy",
+      "Routine intravenous sodium bicarbonate infusion",
+      "Therapeutic hypothermia for 72 hours"
+    ],
+    "answer": 1,
+    "compare": [
+      [
+        "英文题眼识别",
+        "ground-glass opacity（毛玻璃样）+ air bronchograms（支气管充气征）= NRDS"
+      ],
+      [
+        "两大核心治疗",
+        "肺表面活性物质（PS）气道内替代 + CPAP 持续气道正压通气"
+      ]
+    ]
+  },
+  {
+    "id": "qz-m03-en-qz-03",
+    "chapter": "黄疸与溶血",
+    "tier": 60,
+    "tag": "英文单选 · 黄疸鉴别",
+    "question": "Which clinical finding strongly indicates pathological jaundice rather than physiological jaundice in a term newborn?",
+    "options": [
+      "Visible jaundice appearing on day 3 of life with vigorous feeding",
+      "Jaundice appearing within the first 24 hours after birth",
+      "Peak serum bilirubin on day 4 resolving completely by day 12",
+      "Predominantly unconjugated bilirubin of 170 μmol/L on day 3",
+      "Normal stool and urine output with stable weight gain"
+    ],
+    "answer": 1,
+    "compare": [
+      [
+        "24 小时红线",
+        "出生后 24 小时内出现黄疸属于最典型的病理性黄疸警示，须立即测胆红素并排查溶血"
+      ],
+      [
+        "生理性黄疸",
+        "生后 2~3 d 出现，一般情况好，足月 2 周内消退"
+      ]
+    ]
+  }
+];
+    const STORAGE_KEY = "frs_fudan_peds_peds_m03_v1";
+    const LEGACY_STORAGE_KEYS = [];
+    const THEME_KEY = "fudan_theme_pref";
+
+    const ALL_CHAPTER = CHAPTERS[0] || '全部';
+
+    const DAILY_HINTS = [
+      '先思考 3 秒，再轻点空白处看采分点',
+      '脑中主动提取一次，胜过干看十遍 · 轻点揭晓',
+      '试着说出 2 个关键词，点此核对答案',
+      '卡壳也没关系，翻开标红就是提分点',
+      '先做完再做好，想好再轻点翻面'
+    ];
+
+    window.addEventListener('storage', (e) => {
+      if (e.key === THEME_KEY && (e.newValue === 'dark' || e.newValue === 'light')) {
+        document.documentElement.dataset.theme = e.newValue;
+      }
+    });
+    window.addEventListener('pageshow', () => {
+      try {
+        const t = localStorage.getItem(THEME_KEY);
+        if (t === 'dark' || t === 'light') document.documentElement.dataset.theme = t;
+      } catch {}
+    });
+
+    const saved = (() => {
+      try {
+        let raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) {
+          for (const k of LEGACY_STORAGE_KEYS) {
+            raw = localStorage.getItem(k);
+            if (raw) break;
+          }
+        }
+        return JSON.parse(raw || '{}');
+      } catch { return {}; }
+    })();
+
+    const defaultMode = FLASHCARDS.length ? 'flashcard' : (FEYNMAN_ITEMS.length ? 'feynman' : 'quiz');
+    const validModes = ['flashcard', 'feynman', 'quiz'];
+    const savedMode = saved.mode === 'poison' ? 'quiz' : saved.mode;
+
+    const state = {
+      mode: validModes.includes(savedMode) ? savedMode : defaultMode,
+      chapter: CHAPTERS.includes(saved.chapter) ? saved.chapter : ALL_CHAPTER,
+      tier: TIERS.some(t => t.id === saved.tier) ? saved.tier : TIERS[0].id,
+      onlyWrong: false,
+      mastered: new Set(saved.mastered || []),
+      wrong: new Set(saved.wrong || []),
+      fmMarks: new Set(saved.fmMarks || []),
+      tourDone: Boolean(saved.tourDone),
+      index: { flashcard: 0, feynman: 0, quiz: 0 },
+      positions: (saved.positions && typeof saved.positions === 'object') ? { ...saved.positions } : {},
+      fcRevealed: false,
+      fmViewState: {},
+      fmCardInitId: null,
+      fmAllOpen: false,
+      pqSelected: null,
+      pqMultiPicks: new Set()
+    };
+
+    function persist() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify({
+          mode: state.mode,
+          chapter: state.chapter,
+          tier: state.tier,
+          mastered: [...state.mastered],
+          wrong: [...state.wrong],
+          fmMarks: [...state.fmMarks],
+          tourDone: state.tourDone,
+          positions: state.positions
+        }));
+      } catch {}
+    }
+
+    function escapeHtml(s) {
+      return String(s == null ? '' : s)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;');
+    }
+
+    function renderHighlighted(text) {
+      return escapeHtml(text).replace(/\{\{(.*?)\}\}/g, '<span class="hl">$1</span>');
+    }
+
+    function getFeynmanClozeKeys(item) {
+      const keys = [];
+      let idx = 0;
+      String(item.answer || '').replace(/\{\{(.*?)\}\}/g, () => {
+        keys.push(`${item.id}:${idx++}`);
+        return '';
+      });
+      return keys;
+    }
+
+    function getItemWrongMarksCount(itemId) {
+      const prefix = `${itemId}:`;
+      let n = 0;
+      state.fmMarks.forEach(k => { if (k.startsWith(prefix)) n++; });
+      return n;
+    }
+
+    function syncFeynmanWrongSet(itemId) {
+      const count = getItemWrongMarksCount(itemId);
+      if (count > 0) {
+        state.wrong.add(itemId);
+        state.mastered.delete(itemId);
+      } else {
+        state.wrong.delete(itemId);
+      }
+    }
+
+    function getClozeClass(key) {
+      const v = state.fmViewState[key] || 'hidden';
+      const isMarked = state.fmMarks.has(key);
+      if (v === 'yellow') return 'cloze-yellow';
+      if (v === 'revealed') return 'cloze-revealed';
+      if (v === 'soft-open') return 'cloze-revealed soft-open';
+      return 'cloze-hidden' + (isMarked ? ' has-mark' : '');
+    }
+
+    function initFeynmanCardView(item) {
+      const sig = `${item.id}@${state.onlyWrong ? 'W' : 'N'}`;
+      if (state.fmCardInitId === sig) return;
+      state.fmCardInitId = sig;
+      state.fmViewState = {};
+      state.fmAllOpen = false;
+      const keys = getFeynmanClozeKeys(item);
+      const hasAnyMark = getItemWrongMarksCount(item.id) > 0;
+      keys.forEach(k => {
+        const isMarked = state.fmMarks.has(k);
+        if (state.onlyWrong && hasAnyMark) {
+          state.fmViewState[k] = isMarked ? 'hidden' : 'soft-open';
+        } else {
+          state.fmViewState[k] = 'hidden';
+        }
+      });
+    }
+
+    function renderCloze(item) {
+      initFeynmanCardView(item);
+      let idx = 0;
+      return escapeHtml(item.answer).split('\n').map(line => {
+        if (!line.trim()) return '<div class="fm-gap"></div>';
+        const html = line.replace(/\{\{(.*?)\}\}/g, (_, word) => {
+          const key = `${item.id}:${idx++}`;
+          return `<span data-cloze="${key}" class="${getClozeClass(key)}">${word}</span>`;
+        });
+        return `<p>${html}</p>`;
+      }).join('');
+    }
+
+    function getFlashcardHint(item, idx, list) {
+      const tierObj = TIERS.find(t => t.id === state.tier) || TIERS[0];
+      const tierName = tierObj.short;
+      const masteredCount = list.filter(x => state.mastered.has(x.id)).length;
+      const pct = list.length ? Math.round((masteredCount / list.length) * 100) : 0;
+
+      if (state.onlyWrong) return '专程来消灭错题了，先回忆再轻点揭晓';
+      if (item.isForeign || item.isEn) return '看懂专业外文术语就能拿分，试着直译中文再轻点核对';
+      if (pct === 100 && list.length > 0) return `「${tierName}」已全部打卡，轻点卡片二刷巩固`;
+      if (pct >= 90 && pct < 100) return `只剩最后几张就能刷穿「${tierName}」了，点此验证`;
+      if (pct >= 72 && pct <= 82) return `继续加油！你已完成「${tierName}」${pct}% 的内容，点击看答案`;
+      if (pct >= 48 && pct <= 56) return `「${tierName}」进度过半啦，先回忆再轻点核对`;
+      if (pct >= 22 && pct <= 30) return `已经啃下「${tierName}」约 1/4 了，轻点翻面`;
+      if (masteredCount === 0 && idx === 0) return '先在脑海里过一遍，轻点卡片看答案';
+      if (item.emphasis || item.pptRed) {
+        if (idx % 2 === 1) return '课件标红高频点，想清关键词再轻点查看';
+      }
+      return DAILY_HINTS[idx % DAILY_HINTS.length];
+    }
+
+    function getSourceList(mode) {
+      if (mode === 'flashcard') return FLASHCARDS;
+      if (mode === 'feynman') return FEYNMAN_ITEMS;
+      return QUIZ_ITEMS;
+    }
+
+    function getFilteredList(mode = state.mode) {
+      return getSourceList(mode).filter(item => {
+        const chOk = state.chapter === ALL_CHAPTER || item.chapter === state.chapter;
+        const tierOk = item.tier <= state.tier;
+        const wrongOk = !state.onlyWrong || state.wrong.has(item.id);
+        return chOk && tierOk && wrongOk;
+      });
+    }
+
+    function getBucketKey(mode = state.mode, chapter = state.chapter, tier = state.tier, onlyWrong = state.onlyWrong) {
+      return `${onlyWrong ? 'W' : 'N'}|${mode}|${chapter}|${tier}`;
+    }
+
+    function clearTransientCardUI() {
+      state.fcRevealed = false;
+      state.fmCardInitId = null;
+      state.fmViewState = {};
+      state.fmAllOpen = false;
+      state.pqSelected = null;
+      state.pqMultiPicks = new Set();
+    }
+
+    function saveCurrentPosition(list) {
+      if (typeof tourState !== 'undefined' && tourState.active) return;
+      const key = getBucketKey();
+      if (!list || !list.length) {
+        delete state.positions[key];
+        return;
+      }
+      const idx = Math.max(0, Math.min(state.index[state.mode] || 0, list.length - 1));
+      const item = list[idx];
+      if (item && item.id) {
+        state.positions[key] = item.id;
+      }
+    }
+
+    function restorePositionForCurrentBucket() {
+      const list = getFilteredList();
+      if (!list.length) {
+        state.index[state.mode] = 0;
+        return;
+      }
+      const key = getBucketKey();
+      const savedId = state.positions[key];
+      if (savedId) {
+        const found = list.findIndex(x => x.id === savedId);
+        if (found >= 0) {
+          state.index[state.mode] = found;
+          return;
+        }
+      }
+      if (!state.onlyWrong) {
+        const firstTodo = list.findIndex(x => !state.mastered.has(x.id));
+        state.index[state.mode] = firstTodo >= 0 ? firstTodo : 0;
+      } else {
+        state.index[state.mode] = 0;
+      }
+    }
+
+    function resetCardView() {
+      clearTransientCardUI();
+      restorePositionForCurrentBucket();
+    }
+
+    function stepIndex(delta, list) {
+      if (!list.length) return;
+      clearTransientCardUI();
+      state.index[state.mode] = (state.index[state.mode] + delta + list.length) % list.length;
+      saveCurrentPosition(list);
+      persist();
+      renderAll(true);
+    }
+
+    function judgeItem(item, isPass) {
+      if (isPass) {
+        state.mastered.add(item.id);
+        state.wrong.delete(item.id);
+      } else {
+        state.wrong.add(item.id);
+        state.mastered.delete(item.id);
+      }
+      const nextList = getFilteredList();
+      clearTransientCardUI();
+      if (nextList.length > 0) {
+        if (state.onlyWrong && isPass) {
+          state.index[state.mode] = state.index[state.mode] % nextList.length;
+        } else {
+          state.index[state.mode] = (state.index[state.mode] + 1) % nextList.length;
+        }
+        saveCurrentPosition(nextList);
+      } else {
+        delete state.positions[getBucketKey()];
+      }
+      persist();
+      renderAll(true);
+    }
+
+    function updateChromeMetrics() {
+      const wrongCount = [...state.wrong].filter(id =>
+        getSourceList(state.mode).some(x => x.id === id)
+      ).length;
+      document.getElementById('wrong-count').textContent = wrongCount;
+
+      const list = getFilteredList();
+      const masteredCount = list.filter(x => state.mastered.has(x.id)).length;
+      const pct = list.length ? Math.round((masteredCount / list.length) * 100) : 0;
+      document.getElementById('progress-label').textContent = `${masteredCount}/${list.length}`;
+      document.getElementById('progress-bar').style.width = `${pct}%`;
+    }
+
+    function renderChrome() {
+      const chEl = document.getElementById('chapter-tabs');
+      chEl.innerHTML = CHAPTERS.map(ch => {
+        const active = state.chapter === ch ? 'active' : '';
+        return `<button type="button" data-ch="${escapeHtml(ch)}" class="chip ${active}">${escapeHtml(ch)}</button>`;
+      }).join('');
+      chEl.querySelectorAll('button').forEach(btn => {
+        btn.onclick = () => {
+          saveCurrentPosition(getFilteredList());
+          state.chapter = btn.dataset.ch;
+          resetCardView();
+          saveCurrentPosition(getFilteredList());
+          persist();
+          renderAll(true);
+        };
+      });
+
+      const wrongBtn = document.getElementById('wrong-filter-btn');
+      wrongBtn.className = 'wrong-btn' + (state.onlyWrong ? ' active' : '');
+      wrongBtn.onclick = () => {
+        saveCurrentPosition(getFilteredList());
+        state.onlyWrong = !state.onlyWrong;
+        resetCardView();
+        saveCurrentPosition(getFilteredList());
+        persist();
+        renderAll(true);
+      };
+
+      document.getElementById('help-btn').onclick = () => startTour();
+
+      const tierEl = document.getElementById('tier-tabs');
+      tierEl.innerHTML = TIERS.map(t => {
+        const active = state.tier === t.id ? 'active' : '';
+        return `<button type="button" data-tier="${t.id}" class="tier-btn ${active}">${escapeHtml(t.label)}</button>`;
+      }).join('');
+      tierEl.querySelectorAll('button').forEach(btn => {
+        btn.onclick = () => {
+          saveCurrentPosition(getFilteredList());
+          state.tier = Number(btn.dataset.tier);
+          resetCardView();
+          saveCurrentPosition(getFilteredList());
+          persist();
+          renderAll(true);
+        };
+      });
+
+      updateChromeMetrics();
+
+      const modes = [
+        { id: 'flashcard', label: MODE_LABELS.flashcard || '题眼闪卡' },
+        { id: 'feynman', label: MODE_LABELS.feynman || '涂黑费曼' },
+        { id: 'quiz', label: MODE_LABELS.quiz || '题库刷题' }
+      ];
+      const modeEl = document.getElementById('mode-tabs');
+      modeEl.innerHTML = modes.map(m => {
+        const active = state.mode === m.id ? 'active' : '';
+        return `<button type="button" data-mode="${m.id}" class="mode-btn ${active}">
+          <span>${escapeHtml(m.label)}</span>
+          <span class="mode-bar"></span>
+        </button>`;
+      }).join('');
+      modeEl.querySelectorAll('button').forEach(btn => {
+        btn.onclick = () => {
+          saveCurrentPosition(getFilteredList());
+          state.mode = btn.dataset.mode;
+          resetCardView();
+          saveCurrentPosition(getFilteredList());
+          persist();
+          renderAll(true);
+        };
+      });
+    }
+
+    function pagerHtml(idx, total) {
+      return `<div class="pager">
+        <button type="button" data-step="-1" class="pager-btn" aria-label="上一题">‹</button>
+        <span>${idx + 1}/${total}</span>
+        <button type="button" data-step="1" class="pager-btn" aria-label="下一题">›</button>
+      </div>`;
+    }
+
+    function bindPager(stage, list) {
+      stage.querySelectorAll('[data-step]').forEach(btn => {
+        btn.onclick = (e) => {
+          e.stopPropagation();
+          stepIndex(Number(btn.dataset.step), list);
+        };
+      });
+    }
+
+    function renderStage(animate = false) {
+      const stage = document.getElementById('main-stage');
+      const list = getFilteredList();
+
+      if (list.length === 0) {
+        const nextTier = TIERS.find(t => t.id > state.tier);
+        const btnText = state.onlyWrong
+          ? '返回全部题目'
+          : (nextTier ? `切换到 ${nextTier.label}` : '查看全部章节');
+        stage.innerHTML = `<div class="empty">
+          <div class="empty-title">${state.onlyWrong ? '当前筛选下已无错题' : '当前筛选下暂无题目'}</div>
+          <button type="button" id="reset-filter-btn" class="empty-btn">${escapeHtml(btnText)}</button>
+        </div>`;
+        document.getElementById('reset-filter-btn').onclick = () => {
+          if (state.onlyWrong) state.onlyWrong = false;
+          else if (nextTier) state.tier = nextTier.id;
+          else state.chapter = ALL_CHAPTER;
+          resetCardView();
+          persist();
+          renderAll(true);
+        };
+        return;
+      }
+
+      if (state.index[state.mode] >= list.length) state.index[state.mode] = 0;
+      const idx = state.index[state.mode];
+      const item = list[idx];
+
+      if (state.mode === 'flashcard') renderFlashcard(stage, item, idx, list, animate);
+      else if (state.mode === 'feynman') renderFeynman(stage, item, idx, list, animate);
+      else renderQuiz(stage, item, idx, list, animate);
+    }
+
+    // ==================== Mode 1: Flashcards (in-place reveal, zero flash) ====================
+    function renderFlashcard(stage, item, idx, list, animate) {
+      const tierObj = TIERS.find(t => t.id === item.tier) || TIERS[0];
+      const isWrong = state.wrong.has(item.id);
+      const isMastered = state.mastered.has(item.id);
+      const isHighlight = Boolean(item.emphasis || item.pptRed);
+      const isForeign = Boolean(item.isForeign || item.isEn);
+      const topicText = item.topic || item.disease || '';
+      const hintText = getFlashcardHint(item, idx, list);
+
+      stage.innerHTML = `<div class="card-wrap ${animate ? 'card-enter' : ''}">
+        <div id="fc-card" class="card ${state.fcRevealed ? '' : 'clickable'}">
+          <div class="meta-row">
+            <div class="meta-left">
+              <span>${escapeHtml(item.chapter)} · ${escapeHtml(tierObj.short)}</span>
+              ${isHighlight ? '<span class="badge badge-red">标红</span>' : ''}
+              ${isForeign ? '<span class="badge badge-foreign">外文术语</span>' : ''}
+              ${isWrong ? '<span class="badge badge-wrong">错题</span>' : ''}
+              ${isMastered ? '<span class="badge badge-pass">已过</span>' : ''}
+            </div>
+            ${pagerHtml(idx, list.length)}
+          </div>
+
+          <div class="fc-front">${escapeHtml(item.front)}</div>
+
+          <div id="fc-tap-zone" class="fc-tap-zone ${state.fcRevealed ? 'is-hidden' : ''}">
+            <div class="fc-tap-dot"></div>
+            <div class="fc-hint-text">${escapeHtml(hintText)}</div>
+          </div>
+
+          <div id="fc-back" class="fc-back ${state.fcRevealed ? '' : 'is-hidden'}">
+            <div class="fc-topic">${escapeHtml(topicText)}</div>
+            <ul class="fc-list">
+              ${item.points.map(p => `<li><span class="bullet">•</span><span>${renderHighlighted(p)}</span></li>`).join('')}
+            </ul>
+          </div>
+        </div>
+
+        <div id="fc-actions" class="sticky-actions ${state.fcRevealed ? '' : 'is-hidden'}">
+          <div class="actions cols-2">
+            <button type="button" id="btn-wrong" class="btn btn-danger">卡壳 · 标红</button>
+            <button type="button" id="btn-pass" class="btn btn-primary">秒杀 · 过</button>
+          </div>
+        </div>
+      </div>`;
+
+      bindPager(stage, list);
+
+      function revealFlashcardInPlace() {
+        if (state.fcRevealed) return;
+        state.fcRevealed = true;
+        const card = document.getElementById('fc-card');
+        const tapZone = document.getElementById('fc-tap-zone');
+        const back = document.getElementById('fc-back');
+        const actions = document.getElementById('fc-actions');
+        if (card) card.classList.remove('clickable');
+        if (tapZone) tapZone.classList.add('is-hidden');
+        if (back) {
+          back.classList.remove('is-hidden');
+          back.classList.add('reveal-anim');
+        }
+        if (actions) {
+          actions.classList.remove('is-hidden');
+          actions.classList.add('reveal-anim');
+        }
+      }
+
+      document.getElementById('fc-card').onclick = revealFlashcardInPlace;
+      document.getElementById('btn-wrong').onclick = () => judgeItem(item, false);
+      document.getElementById('btn-pass').onclick = () => judgeItem(item, true);
+    }
+
+    // ==================== Mode 2: 3-State Feynman Cloze (zero flash) ====================
+    function updateFeynmanLocalUI(item) {
+      const wrongMarks = getItemWrongMarksCount(item.id);
+      const isMastered = state.mastered.has(item.id);
+
+      const badgeSlot = document.getElementById('fm-status-badges');
+      if (badgeSlot) {
+        badgeSlot.innerHTML =
+          (wrongMarks > 0 ? `<span class="badge badge-warn">错点 ${wrongMarks}</span>` : '') +
+          (isMastered && wrongMarks === 0 ? '<span class="badge badge-pass">已过</span>' : '');
+      }
+
+      const hintEl = document.getElementById('fm-state-hint');
+      if (hintEl) {
+        hintEl.textContent = state.onlyWrong && wrongMarks > 0
+          ? '错题模式：仅重测黄边错点'
+          : '点1下揭晓 · 再点变荧光黄入错题';
+      }
+
+      const toggleEl = document.getElementById('toggle-all-cloze');
+      if (toggleEl) {
+        toggleEl.textContent = state.fmAllOpen ? '全部遮住' : '全部揭晓';
+      }
+
+      const btn = document.getElementById('fm-main-btn');
+      if (btn) {
+        if (wrongMarks > 0) {
+          btn.className = 'btn btn-warn';
+          btn.textContent = `保留 ${wrongMarks} 处错点 · 下一题`;
+          btn.dataset.action = 'keep';
+        } else {
+          btn.className = 'btn btn-primary';
+          btn.textContent = '能默写 · 下一题';
+          btn.dataset.action = 'pass';
+        }
+      }
+
+      updateChromeMetrics();
+    }
+
+    function renderFeynman(stage, item, idx, list, animate) {
+      initFeynmanCardView(item);
+
+      stage.innerHTML = `<div class="card-wrap ${animate ? 'card-enter' : ''}">
+        <div class="card">
+          <div class="meta-row">
+            <div class="meta-left">
+              <span>${escapeHtml(item.chapter)} · ${escapeHtml(item.qType)}</span>
+              <span id="fm-status-badges" style="display:inline-flex;gap:5px;align-items:center"></span>
+            </div>
+            ${pagerHtml(idx, list.length)}
+          </div>
+
+          <div class="fm-q">${escapeHtml(item.question)}</div>
+
+          <div class="fm-tools">
+            <span id="fm-state-hint" class="fm-state-hint"></span>
+            <button type="button" id="toggle-all-cloze" class="fm-toggle"></button>
+          </div>
+
+          <div id="cloze-body" class="fm-body">
+            ${renderCloze(item)}
+          </div>
+        </div>
+
+        <div class="sticky-actions">
+          <div class="actions cols-1">
+            <button type="button" id="fm-main-btn" class="btn btn-primary"></button>
+          </div>
+        </div>
+      </div>`;
+
+      bindPager(stage, list);
+      updateFeynmanLocalUI(item);
+
+      const bodyEl = document.getElementById('cloze-body');
+      bodyEl.querySelectorAll('[data-cloze]').forEach(el => {
+        el.onclick = () => {
+          const k = el.dataset.cloze;
+          const cur = state.fmViewState[k] || 'hidden';
+
+          if (cur === 'hidden') {
+            state.fmViewState[k] = 'revealed';
+            if (state.onlyWrong && state.fmMarks.has(k)) {
+              state.fmMarks.delete(k);
+              syncFeynmanWrongSet(item.id);
+              persist();
+            }
+          } else if (cur === 'revealed' || cur === 'soft-open') {
+            state.fmViewState[k] = 'yellow';
+            state.fmMarks.add(k);
+            syncFeynmanWrongSet(item.id);
+            persist();
+          } else {
+            state.fmViewState[k] = 'hidden';
+            state.fmMarks.delete(k);
+            syncFeynmanWrongSet(item.id);
+            persist();
+          }
+
+          el.className = getClozeClass(k);
+          updateFeynmanLocalUI(item);
+        };
+      });
+
+      document.getElementById('toggle-all-cloze').onclick = () => {
+        state.fmAllOpen = !state.fmAllOpen;
+        const keys = getFeynmanClozeKeys(item);
+        keys.forEach(k => {
+          state.fmViewState[k] = state.fmAllOpen
+            ? (state.fmMarks.has(k) ? 'yellow' : 'revealed')
+            : 'hidden';
+        });
+        bodyEl.querySelectorAll('[data-cloze]').forEach(el => {
+          el.className = getClozeClass(el.dataset.cloze);
+        });
+        updateFeynmanLocalUI(item);
+      };
+
+      document.getElementById('fm-main-btn').onclick = (e) => {
+        if (e.currentTarget.dataset.action === 'keep') {
+          syncFeynmanWrongSet(item.id);
+          persist();
+          stepIndex(1, getFilteredList());
+        } else {
+          judgeItem(item, true);
+        }
+      };
+    }
+
+    // ==================== Mode 3: Single / Multi-Choice Quiz (zero flash) ====================
+    function renderQuiz(stage, item, idx, list, animate) {
+      const isMulti = Array.isArray(item.answer);
+      const ansSet = new Set(isMulti ? item.answer : [item.answer]);
+      const answered = state.pqSelected !== null;
+      const isWrong = state.wrong.has(item.id);
+      const isMastered = state.mastered.has(item.id);
+
+      stage.innerHTML = `<div class="card-wrap ${animate ? 'card-enter' : ''}">
+        <div class="card">
+          <div class="meta-row">
+            <div class="meta-left">
+              <span>${escapeHtml(item.chapter)} · ${escapeHtml(item.tag)}</span>
+              ${isMulti ? '<span class="badge badge-multi">多选</span>' : ''}
+              <span id="pq-status-badges" style="display:inline-flex;gap:5px;align-items:center">
+                ${isWrong ? '<span class="badge badge-wrong">错题</span>' : ''}
+                ${isMastered ? '<span class="badge badge-pass">已过</span>' : ''}
+              </span>
+            </div>
+            ${pagerHtml(idx, list.length)}
+          </div>
+
+          <div class="pq-q">${escapeHtml(item.question)}</div>
+
+          <div id="pq-opts" class="opts">
+            ${item.options.map((opt, i) => {
+              let cls = 'opt-btn';
+              if (answered) {
+                const picked = isMulti ? state.pqSelected.includes(i) : state.pqSelected === i;
+                if (ansSet.has(i) && picked) cls += ' correct';
+                else if (ansSet.has(i) && !picked) cls += (isMulti ? ' missed' : ' correct');
+                else if (picked) cls += ' wrong';
+                else cls += ' dim';
+              } else if (isMulti && state.pqMultiPicks.has(i)) {
+                cls += ' selected';
+              }
+              return `<button type="button" data-opt="${i}" class="${cls}">
+                <span class="opt-key">${String.fromCharCode(65 + i)}.</span>
+                <span>${escapeHtml(opt)}</span>
+              </button>`;
+            }).join('')}
+          </div>
+
+          <div id="pq-compare" class="compare-box ${answered ? '' : 'is-hidden'}">
+            ${item.compare.map(([k, v]) => `
+              <div class="compare-row">
+                <span class="compare-k">${escapeHtml(k)}</span>
+                <span class="compare-v">${escapeHtml(v)}</span>
+              </div>
+            `).join('')}
+          </div>
+        </div>
+
+        ${isMulti ? `<div id="pq-submit-wrap" class="sticky-actions ${answered ? 'is-hidden' : ''}">
+          <div class="actions cols-1">
+            <button type="button" id="pq-submit" class="btn btn-primary" ${state.pqMultiPicks.size ? '' : 'style="opacity:0.5"'}>
+              ${state.pqMultiPicks.size ? `确认提交（已选 ${state.pqMultiPicks.size} 项）` : '请点选所有正确项'}
+            </button>
+          </div>
+        </div>` : ''}
+
+        <div id="pq-actions" class="sticky-actions ${answered ? '' : 'is-hidden'}">
+          <div class="actions cols-1">
+            <button type="button" id="pq-next" class="btn btn-primary">下一题</button>
+          </div>
+        </div>
+      </div>`;
+
+      bindPager(stage, list);
+
+      const optBtns = [...document.getElementById('pq-opts').querySelectorAll('[data-opt]')];
+      const finalizeAnswer = (pickedArr) => {
+        state.pqSelected = isMulti ? pickedArr : pickedArr[0];
+        const ok = pickedArr.length === ansSet.size && pickedArr.every(x => ansSet.has(x));
+        if (ok) {
+          state.mastered.add(item.id);
+          state.wrong.delete(item.id);
+        } else {
+          state.wrong.add(item.id);
+          state.mastered.delete(item.id);
+        }
+        persist();
+
+        const pickSet = new Set(pickedArr);
+        optBtns.forEach((b, i) => {
+          if (ansSet.has(i) && pickSet.has(i)) b.className = 'opt-btn correct';
+          else if (ansSet.has(i) && !pickSet.has(i)) b.className = isMulti ? 'opt-btn missed' : 'opt-btn correct';
+          else if (pickSet.has(i)) b.className = 'opt-btn wrong';
+          else b.className = 'opt-btn dim';
+        });
+        const badges = document.getElementById('pq-status-badges');
+        if (badges) {
+          badges.innerHTML = ok
+            ? '<span class="badge badge-pass">已过</span>'
+            : '<span class="badge badge-wrong">错题</span>';
+        }
+        const subWrap = document.getElementById('pq-submit-wrap');
+        if (subWrap) subWrap.classList.add('is-hidden');
+        const cmp = document.getElementById('pq-compare');
+        if (cmp) { cmp.classList.remove('is-hidden'); cmp.classList.add('reveal-anim'); }
+        const act = document.getElementById('pq-actions');
+        if (act) { act.classList.remove('is-hidden'); act.classList.add('reveal-anim'); }
+        updateChromeMetrics();
+      };
+
+      optBtns.forEach(btn => {
+        btn.onclick = () => {
+          if (state.pqSelected !== null) return;
+          const pick = Number(btn.dataset.opt);
+          if (!isMulti) {
+            finalizeAnswer([pick]);
+          } else {
+            if (state.pqMultiPicks.has(pick)) {
+              state.pqMultiPicks.delete(pick);
+              btn.className = 'opt-btn';
+            } else {
+              state.pqMultiPicks.add(pick);
+              btn.className = 'opt-btn selected';
+            }
+            const subBtn = document.getElementById('pq-submit');
+            if (subBtn) {
+              const n = state.pqMultiPicks.size;
+              subBtn.style.opacity = n ? '1' : '0.5';
+              subBtn.textContent = n ? `确认提交（已选 ${n} 项）` : '请点选所有正确项';
+            }
+          }
+        };
+      });
+
+      const subBtn = document.getElementById('pq-submit');
+      if (subBtn) {
+        subBtn.onclick = () => {
+          if (state.pqSelected !== null || state.pqMultiPicks.size === 0) return;
+          finalizeAnswer([...state.pqMultiPicks].sort((a, b) => a - b));
+        };
+      }
+
+      document.getElementById('pq-next').onclick = () => {
+        const nextList = getFilteredList();
+        state.pqSelected = null;
+        state.pqMultiPicks = new Set();
+        if (nextList.length > 0) {
+          const removed = state.onlyWrong && !state.wrong.has(item.id);
+          state.index[state.mode] = removed
+            ? state.index[state.mode] % nextList.length
+            : (state.index[state.mode] + 1) % nextList.length;
+        }
+        saveCurrentPosition(nextList);
+        persist();
+        renderAll(true);
+      };
+    }
+
+    // ==================== Spotlight + Glassmorphism Onboarding ====================
+    const tourState = { active: false, step: 0, restoreMode: null, restoreWrong: false, restoreTier: null, restoreChapter: null };
+
+    function buildTourSteps() {
+      const t0 = TIERS[0] || { label: '60% 掌握' };
+      const t1 = TIERS[1] || { label: '80% 熟悉' };
+      const t2 = TIERS[2] || { label: '90% 了解' };
+      const steps = [
+        {
+          selector: '#tier-row',
+          pad: 6,
+          radius: 12,
+          title: `先刷 ${t0.label}，分层递进`,
+          desc: `顶部按章节定向切换；建议先吃透「${t0.label}」高频必考点，再进阶 ${t1.label} 与 ${t2.label}。`
+        },
+        {
+          selector: '#bottom-nav',
+          pad: 2,
+          radius: 14,
+          title: '三种主动提取模式自由切换',
+          desc: `碎片时间轻点「${MODE_LABELS.flashcard || '题眼闪卡'}」看要点，大题与术语用「${MODE_LABELS.feynman || '涂黑费曼'}」，客观题直刷 ${QUIZ_ITEMS.length} 道「${MODE_LABELS.quiz || '题库刷题'}」。`
+        }
+      ];
+      if (FEYNMAN_ITEMS.length > 0) {
+        steps.push({
+          selector: '#cloze-body',
+          pad: 8,
+          radius: 14,
+          beforeShow: () => {
+            state.onlyWrong = false;
+            state.chapter = ALL_CHAPTER;
+            state.tier = TIERS[TIERS.length - 1].id;
+            state.mode = 'feynman';
+            state.fmCardInitId = null;
+            renderAll(false);
+          },
+          title: '涂黑三态 · 0 闪白精准标错',
+          desc: '默背答案后点 1 下揭晓；背错了再点 1 下亮起 <span class="pill-y">荧光黄</span> 自动入错题；再点 1 下回黑块。'
+        });
+      }
+      steps.push({
+        selector: '#wrong-filter-btn',
+        pad: 5,
+        radius: 999,
+        title: '错题开关 · 只重考标黄错点',
+        desc: '开启「错题」二刷费曼题时，会背的空默认敞开，只把荧光黄错点收成黄边黑块定向重测。点旁边的 ? 可随时重播。'
+      });
+      return steps;
+    }
+
+    const TOUR_STEPS = buildTourSteps();
+
+    function positionTour() {
+      if (!tourState.active) return;
+      const step = TOUR_STEPS[tourState.step];
+      const target = document.querySelector(step.selector);
+      const spot = document.getElementById('tour-spot');
+      const card = document.getElementById('tour-card');
+      if (!target) return;
+
+      const rect = target.getBoundingClientRect();
+      const pad = step.pad ?? 6;
+      const vw = window.innerWidth;
+      const vh = window.innerHeight;
+
+      const sLeft = Math.max(6, rect.left - pad);
+      const sTop = Math.max(6, rect.top - pad);
+      const sWidth = Math.min(vw - 12, rect.width + pad * 2);
+      const sHeight = Math.min(vh - 12, Math.min(rect.height + pad * 2, vh * 0.44));
+
+      spot.style.left = `${sLeft}px`;
+      spot.style.top = `${sTop}px`;
+      spot.style.width = `${sWidth}px`;
+      spot.style.height = `${sHeight}px`;
+      spot.style.borderRadius = `${step.radius || 14}px`;
+
+      const cardRect = card.getBoundingClientRect();
+      const cardH = cardRect.height || 180;
+      const cardW = cardRect.width || Math.min(332, vw - 28);
+      const spaceBelow = vh - (sTop + sHeight);
+      const spaceAbove = sTop;
+
+      let cTop;
+      if (spaceBelow >= cardH + 22) {
+        cTop = sTop + sHeight + 14;
+      } else if (spaceAbove >= cardH + 22) {
+        cTop = sTop - cardH - 14;
+      } else {
+        cTop = Math.max(16, Math.min(vh - cardH - 16, (vh - cardH) / 2));
+      }
+      const cLeft = Math.max(14, Math.min(vw - cardW - 14, (vw - cardW) / 2));
+      card.style.top = `${cTop}px`;
+      card.style.left = `${cLeft}px`;
+    }
+
+    function renderTourStep() {
+      const step = TOUR_STEPS[tourState.step];
+      if (step.beforeShow) step.beforeShow();
+
+      document.getElementById('tour-step-pill').textContent = `${tourState.step + 1} / ${TOUR_STEPS.length}`;
+      document.getElementById('tour-title').textContent = step.title;
+      document.getElementById('tour-desc').innerHTML = step.desc;
+      document.getElementById('tour-prev').style.display = tourState.step === 0 ? 'none' : 'inline-block';
+      document.getElementById('tour-next').textContent =
+        tourState.step === TOUR_STEPS.length - 1 ? '开始刷分' : '下一步';
+      document.getElementById('tour-dots').innerHTML = TOUR_STEPS.map((_, i) =>
+        `<span class="tour-dot ${i === tourState.step ? 'active' : ''}"></span>`
+      ).join('');
+
+      requestAnimationFrame(() => positionTour());
+    }
+
+    function startTour() {
+      tourState.active = true;
+      tourState.step = 0;
+      tourState.restoreMode = state.mode;
+      tourState.restoreWrong = state.onlyWrong;
+      tourState.restoreTier = state.tier;
+      tourState.restoreChapter = state.chapter;
+      document.getElementById('tour-root').classList.add('open');
+      renderTourStep();
+    }
+
+    function endTour() {
+      tourState.active = false;
+      state.tourDone = true;
+      document.getElementById('tour-root').classList.remove('open');
+      if (tourState.restoreMode) {
+        state.mode = tourState.restoreMode;
+        state.onlyWrong = tourState.restoreWrong;
+        state.tier = tourState.restoreTier;
+        if (tourState.restoreChapter) state.chapter = tourState.restoreChapter;
+        resetCardView();
+      }
+      persist();
+      renderAll(false);
+    }
+
+    document.getElementById('tour-skip').onclick = endTour;
+    document.getElementById('tour-blocker').onclick = () => {
+      if (tourState.step < TOUR_STEPS.length - 1) {
+        tourState.step++;
+        renderTourStep();
+      } else {
+        endTour();
+      }
+    };
+    document.getElementById('tour-prev').onclick = () => {
+      if (tourState.step > 0) {
+        tourState.step--;
+        renderTourStep();
+      }
+    };
+    document.getElementById('tour-next').onclick = () => {
+      if (tourState.step < TOUR_STEPS.length - 1) {
+        tourState.step++;
+        renderTourStep();
+      } else {
+        endTour();
+      }
+    };
+    window.addEventListener('resize', positionTour);
+
+    document.addEventListener('keydown', (e) => {
+      if (tourState.active) {
+        if (e.key === 'Escape') endTour();
+        else if (e.key === 'ArrowRight' || e.key === 'Enter') {
+          if (tourState.step < TOUR_STEPS.length - 1) { tourState.step++; renderTourStep(); }
+          else endTour();
+        } else if (e.key === 'ArrowLeft' && tourState.step > 0) {
+          tourState.step--; renderTourStep();
+        }
+        return;
+      }
+      const list = getFilteredList();
+      if (!list.length) return;
+      if (e.key === 'ArrowLeft') {
+        stepIndex(-1, list);
+        return;
+      }
+      if (e.key === 'ArrowRight') {
+        stepIndex(1, list);
+        return;
+      }
+      if (state.mode !== 'flashcard') return;
+      const item = list[state.index.flashcard % list.length];
+      if (e.code === 'Space') {
+        e.preventDefault();
+        const card = document.getElementById('fc-card');
+        if (!state.fcRevealed && card) card.click();
+      } else if (state.fcRevealed && e.key === '1') {
+        judgeItem(item, false);
+      } else if (state.fcRevealed && e.key === '2') {
+        judgeItem(item, true);
+      }
+    });
+
+    function renderAll(animate = false) {
+      renderChrome();
+      renderStage(animate);
+    }
+
+    restorePositionForCurrentBucket();
+    window.addEventListener('pagehide', () => {
+      saveCurrentPosition(getFilteredList());
+      persist();
+    });
+    renderAll(false);
+    if (!state.tourDone) {
+      setTimeout(startTour, 260);
+    }
+  </script>
+</body>
+</html>
